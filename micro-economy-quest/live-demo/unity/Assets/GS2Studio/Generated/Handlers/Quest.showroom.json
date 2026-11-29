@@ -18,6 +18,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "QuestListHandler",
   "listItemHandler": "QuestListItemHandler",
   "binderListSource": "IQuestBinderListSource",

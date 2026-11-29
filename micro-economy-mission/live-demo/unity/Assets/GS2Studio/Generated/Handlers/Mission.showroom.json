@@ -18,6 +18,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "MissionListHandler",
   "listItemHandler": "MissionListItemHandler",
   "binderListSource": "IMissionBinderListSource",

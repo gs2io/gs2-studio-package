@@ -18,6 +18,22 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_economy_x2d_character_userData_udr_0C241F70MA9JYTJQ9V554ZKC5Q_inventory_ItemSet_itemName",
+      "csharpType": "string",
+      "serviceName": "inventory",
+      "modelName": "ItemSet",
+      "keyName": "itemName"
+    },
+    {
+      "parameterName": "sdk_foundation_x2d_economy_x2d_character_userData_udr_0C241F70MA9JYTJQ9V554ZKC5Q_inventory_ItemSet_itemSetName",
+      "csharpType": "string",
+      "serviceName": "inventory",
+      "modelName": "ItemSet",
+      "keyName": "itemSetName"
+    }
+  ],
   "listHandler": "CharacterListHandler",
   "listItemHandler": "CharacterListItemHandler",
   "binderListSource": "ICharacterBinderListSource",

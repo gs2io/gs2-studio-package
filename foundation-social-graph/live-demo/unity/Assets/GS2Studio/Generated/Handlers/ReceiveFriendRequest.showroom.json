@@ -13,6 +13,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_social_x2d_graph_userData_udr_1SFSPFWZFE9P6R9HCVSHVVEF3M_friend_ReceiveFriendRequest_fromUserId",
+      "csharpType": "string",
+      "serviceName": "friend",
+      "modelName": "ReceiveFriendRequest",
+      "keyName": "fromUserId"
+    }
+  ],
   "listHandler": "ReceiveFriendRequestListHandler",
   "listItemHandler": "ReceiveFriendRequestListItemHandler",
   "binderListSource": "IReceiveFriendRequestBinderListSource",

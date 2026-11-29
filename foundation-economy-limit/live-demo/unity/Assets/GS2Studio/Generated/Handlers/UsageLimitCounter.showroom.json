@@ -18,6 +18,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_economy_x2d_limit_userData_udr_6QV98XRJE8B8R8TDT3FYN967PS_limit_Counter_counterName",
+      "csharpType": "string",
+      "serviceName": "limit",
+      "modelName": "Counter",
+      "keyName": "counterName"
+    }
+  ],
   "listHandler": "UsageLimitCounterListHandler",
   "listItemHandler": "UsageLimitCounterListItemHandler",
   "binderListSource": "IUsageLimitCounterBinderListSource",

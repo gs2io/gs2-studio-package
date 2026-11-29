@@ -13,6 +13,7 @@
       "serializedType": "int"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "WalletListHandler",
   "listItemHandler": "WalletListItemHandler",
   "binderListSource": "IWalletBinderListSource",

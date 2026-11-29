@@ -268,7 +268,7 @@ namespace GS2Studio.Generated.Quest
             __transactionConsumeActionLoader = new Gs2Bind.Gs2Quest.QuestModelConsumeActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionConsumeAction_2) ? _model.Id : __sdk__transactionConsumeAction_2!));
             __transactionAcquireAction2Loader = new Gs2Bind.Gs2Quest.QuestModelFailedAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_2) ? _model.Id : __sdk__transactionAcquireAction2_2!));
             __transactionAcquireAction3Loader = new Gs2Bind.Gs2Quest.QuestModelFirstCompleteAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_2) ? _model.Id : __sdk__transactionAcquireAction3_2!));
-            __membershipQuestCompletedQuestListLoader = new Gs2Bind.Gs2Quest.CompletedQuestListLoader("Quest", (string.IsNullOrEmpty(__sdk__membershipQuestCompletedQuestList_1) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__membershipQuestCompletedQuestList_1!));
+            __membershipQuestCompletedQuestListLoader = new Gs2Bind.Gs2Quest.CompletedQuestListLoader("Quest", (string.IsNullOrEmpty(__sdk__membershipQuestCompletedQuestList_1) ? _model.Collection : __sdk__membershipQuestCompletedQuestList_1!));
         }
 
 

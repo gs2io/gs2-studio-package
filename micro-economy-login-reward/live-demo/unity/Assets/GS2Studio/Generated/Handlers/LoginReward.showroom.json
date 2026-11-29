@@ -23,6 +23,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "LoginRewardListHandler",
   "listItemHandler": "LoginRewardListItemHandler",
   "binderListSource": "ILoginRewardBinderListSource",

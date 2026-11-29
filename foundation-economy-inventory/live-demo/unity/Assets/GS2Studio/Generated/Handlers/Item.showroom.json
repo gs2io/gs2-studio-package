@@ -13,6 +13,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "ItemListHandler",
   "listItemHandler": "ItemListItemHandler",
   "binderListSource": "IItemBinderListSource",

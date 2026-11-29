@@ -13,6 +13,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "AgreementVersionListHandler",
   "listItemHandler": "AgreementVersionListItemHandler",
   "binderListSource": "IAgreementVersionBinderListSource",

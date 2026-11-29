@@ -23,6 +23,22 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_economy_x2d_equipment_userData_udr_6RWZH5HSNCACRV1YWW9AG4J6A4_inventory_ItemSet_itemName",
+      "csharpType": "string",
+      "serviceName": "inventory",
+      "modelName": "ItemSet",
+      "keyName": "itemName"
+    },
+    {
+      "parameterName": "sdk_micro_x2d_economy_x2d_equipment_x2d_enchant_userData_udr_51ERW9BBHEA23VY012ZSBXNAAJ_enchant_RarityParameterStatus_parameterName",
+      "csharpType": "string",
+      "serviceName": "enchant",
+      "modelName": "RarityParameterStatus",
+      "keyName": "parameterName"
+    }
+  ],
   "listHandler": "EquipmentListHandler",
   "listItemHandler": "EquipmentListItemHandler",
   "binderListSource": "IEquipmentBinderListSource",

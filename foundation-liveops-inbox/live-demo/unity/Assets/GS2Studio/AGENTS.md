@@ -196,6 +196,11 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `StoreProductPricesHandler`: `_storeProduct`, `_currencyType`
 - `WalletHandler`: `_slot` = `0`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `MessageHandler`: call `SetSdkKeys(...)` with the `messageName` of the GS2 inbox `Message`
+
 Button actions and condition components (see "Screen states"):
 
 - `FreeDeposit`: button actions `FreeDepositDepositButton`

@@ -13,6 +13,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "CharacterEnhanceMaterialListHandler",
   "listItemHandler": "CharacterEnhanceMaterialListItemHandler",
   "binderListSource": "ICharacterEnhanceMaterialBinderListSource",

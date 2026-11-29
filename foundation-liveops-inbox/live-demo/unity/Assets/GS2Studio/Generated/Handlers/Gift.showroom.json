@@ -7,6 +7,7 @@
   "handler": "GiftHandler",
   "keyed": false,
   "identityKeys": [],
+  "sdkKeys": [],
   "listHandler": "",
   "listItemHandler": "",
   "binderListSource": "",

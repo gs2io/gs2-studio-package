@@ -18,6 +18,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_economy_x2d_equipment_userData_udr_6RWZH5HSNCACRV1YWW9AG4J6A4_inventory_ItemSet_itemName",
+      "csharpType": "string",
+      "serviceName": "inventory",
+      "modelName": "ItemSet",
+      "keyName": "itemName"
+    }
+  ],
   "listHandler": "EquipmentListHandler",
   "listItemHandler": "EquipmentListItemHandler",
   "binderListSource": "IEquipmentBinderListSource",

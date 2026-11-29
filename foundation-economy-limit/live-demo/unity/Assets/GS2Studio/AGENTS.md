@@ -192,6 +192,11 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `UsageLimitCounterListHandler`: `_limit` = `daily` or `weekly`
 - `UsageLimitHandler`: `_id` = `daily` or `weekly`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `UsageLimitCounterHandler`: call `SetSdkKeys(...)` with the `counterName` of the GS2 limit `Counter`
+
 Button actions and condition components (see "Screen states"):
 
 - `AdViewPoint`: button actions `AdViewPointSpendButton`, `AdViewPointWatchButton`

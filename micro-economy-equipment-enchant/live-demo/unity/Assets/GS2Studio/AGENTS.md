@@ -200,6 +200,11 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `StoreProductPricesHandler`: `_storeProduct`, `_currencyType`
 - `WalletHandler`: `_slot` = `0`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `EquipmentHandler`: call `SetSdkKeys(...)` with, in order, the `itemName` of the GS2 inventory `ItemSet`, the `parameterName` of the GS2 enchant `RarityParameterStatus`
+
 Button actions and condition components (see "Screen states"):
 
 - `EquipmentCatalog`: button actions `EquipmentCatalogTakeButton`

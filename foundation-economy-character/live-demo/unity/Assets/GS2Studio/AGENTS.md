@@ -191,6 +191,11 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `CharacterHandler`: `_id` = `archer` or `healer` or `knight` or `mage`, `_propertyId`
 - `CharacterRecruitHandler`: `_id` = `archer` or `healer` or `knight` or `mage`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `CharacterHandler`: call `SetSdkKeys(...)` with, in order, the `itemName` of the GS2 inventory `ItemSet`, the `itemSetName` of the GS2 inventory `ItemSet`
+
 Button actions and condition components (see "Screen states"):
 
 - `CharacterCollection`: active toggles `CharacterCollectionOwnsAnyActiveToggle`

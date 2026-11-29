@@ -18,6 +18,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName",
+      "csharpType": "string",
+      "serviceName": "guild",
+      "modelName": "JoinedGuild",
+      "keyName": "guildModelName"
+    }
+  ],
   "listHandler": "GuildListHandler",
   "listItemHandler": "GuildListItemHandler",
   "binderListSource": "IGuildBinderListSource",

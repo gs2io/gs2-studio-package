@@ -186,7 +186,24 @@ namespace GS2Studio.Generated.Schedule
             try
             {
                 if (_binder != null) return;
-                await UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
+                // No Inspector value supplies the SDK keys; keep waiting for SetSdkKeys, and once everything else has been
+                // ready for a while, say once which keys are still unset. A row handed over through Bind needs no keys.
+                float? missingSdkKeyWarningAt = null;
+                var warnedMissingSdkKeys = false;
+                await UniTask.WaitUntil(() =>
+                {
+                    if (IsReadyForReload()) return true;
+                    if (warnedMissingSdkKeys) return false;
+                    if (_binder != null || !IsReadyExceptSdkKeys())
+                    {
+                        missingSdkKeyWarningAt = null;
+                        return false;
+                    }
+                    var now = UnityEngine.Time.realtimeSinceStartup;
+                    missingSdkKeyWarningAt ??= now + MissingSdkKeyWarningDelaySeconds;
+                    if (now >= missingSdkKeyWarningAt) warnedMissingSdkKeys = WarnMissingSdkKeys();
+                    return false;
+                }, cancellationToken: cancellationToken);
                 if (_binder != null) return;
                 await TryReloadAsync(cancellationToken);
             }
@@ -196,7 +213,24 @@ namespace GS2Studio.Generated.Schedule
             }
         }
 
+        private const float MissingSdkKeyWarningDelaySeconds = 5f;
+
+        /// <summary>Warn about the SDK keys still unset; false, without a warning, when every one is set.</summary>
+        private bool WarnMissingSdkKeys()
+        {
+            var missing = string.Empty;
+            if (string.IsNullOrEmpty(_sdk_foundation_x2d_economy_x2d_schedule_userData_udr_4A5V227Z8JBZ2SXGBDFSS39GRH_schedule_Trigger_triggerName))
+                missing += (missing.Length == 0 ? "" : ", ") + "sdk_foundation_x2d_economy_x2d_schedule_userData_udr_4A5V227Z8JBZ2SXGBDFSS39GRH_schedule_Trigger_triggerName (the triggerName of the GS2 schedule Trigger)";
+            if (missing.Length == 0) return false;
+            Debug.LogWarning($"ScheduleHandler has had its runtime context and Inspector values for {MissingSdkKeyWarningDelaySeconds} seconds, but still lacks SDK keys they cannot supply: {missing}. Call SetSdkKeys(...) on it from your own script with these GS2 key values; it loads as soon as every key is set.", this);
+            return true;
+        }
+
         private bool IsReadyForReload()
+            => IsReadyExceptSdkKeys() && AreSdkKeysSet();
+
+        /// <summary>Everything a reload needs except the SDK keys, which only SetSdkKeys supplies.</summary>
+        private bool IsReadyExceptSdkKeys()
         {
             if (_isDestroyed) return false;
             var provider = ResolveRuntimeProvider();
@@ -204,6 +238,11 @@ namespace GS2Studio.Generated.Schedule
             if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null) return false;
             if (string.IsNullOrEmpty(_id)) return false;
             if (string.IsNullOrEmpty(_trigger)) return false;
+            return true;
+        }
+
+        private bool AreSdkKeysSet()
+        {
             if (string.IsNullOrEmpty(_sdk_foundation_x2d_economy_x2d_schedule_userData_udr_4A5V227Z8JBZ2SXGBDFSS39GRH_schedule_Trigger_triggerName)) return false;
             return true;
         }

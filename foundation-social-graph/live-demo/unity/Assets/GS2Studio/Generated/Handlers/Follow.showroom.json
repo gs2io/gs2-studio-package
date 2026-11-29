@@ -13,6 +13,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_social_x2d_graph_userData_udr_4DXQVXM8MA8HFTDRT0KJT81D6X_friend_FollowUser_targetUserId",
+      "csharpType": "string",
+      "serviceName": "friend",
+      "modelName": "FollowUser",
+      "keyName": "targetUserId"
+    }
+  ],
   "listHandler": "FollowListHandler",
   "listItemHandler": "FollowListItemHandler",
   "binderListSource": "IFollowBinderListSource",

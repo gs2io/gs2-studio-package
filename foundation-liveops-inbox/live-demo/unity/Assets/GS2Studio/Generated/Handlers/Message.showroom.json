@@ -13,6 +13,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_liveops_x2d_inbox_userData_udr_5B2DBE3P7M977TXCSEYBR6973N_inbox_Message_messageName",
+      "csharpType": "string",
+      "serviceName": "inbox",
+      "modelName": "Message",
+      "keyName": "messageName"
+    }
+  ],
   "listHandler": "MessageListHandler",
   "listItemHandler": "MessageListItemHandler",
   "binderListSource": "IMessageBinderListSource",

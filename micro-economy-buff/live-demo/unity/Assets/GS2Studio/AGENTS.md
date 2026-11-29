@@ -199,6 +199,12 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `TriggerPullHandler`: `_id` = `happy-hour`
 - `WalletHandler`: `_slot` = `0`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `ScheduleHandler`: call `SetSdkKeys(...)` with the `triggerName` of the GS2 schedule `Trigger`
+- `TriggerHandler`: call `SetSdkKeys(...)` with the `triggerName` of the GS2 schedule `Trigger`
+
 Button actions and condition components (see "Screen states"):
 
 - `BuffCampaign`: button actions `BuffCampaignEndCampaignButton`, `BuffCampaignStartCampaignButton`

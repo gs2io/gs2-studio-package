@@ -28,7 +28,6 @@ namespace GS2Studio.Generated.Mission
     {
         [SerializeField] private string? _id;
         [SerializeField] private string? _missionCollection;
-        private string? _sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
         private IGs2RuntimeContextProvider? _runtimeOverride;
@@ -72,16 +71,6 @@ namespace GS2Studio.Generated.Mission
                 _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
         }
 
-        /// <summary>Supply the SDK backing keys independently of domain identity.</summary>
-        public void SetSdkKeys(string? sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName)
-        {
-            InvalidateBindingIntent();
-            _sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName = sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName;
-            if (IsReadyForReload())
-                _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
-            else
-                DisposeOwnedBinder();
-        }
 
         /// <summary>
         /// Not needed after an action: the bound row already follows the GS2 SDK cache, which applies action results.
@@ -114,9 +103,7 @@ namespace GS2Studio.Generated.Mission
                     throw new InvalidOperationException("Identity key '_id' is not set.");
                 if (string.IsNullOrEmpty(_missionCollection))
                     throw new InvalidOperationException("Identity key '_missionCollection' is not set.");
-                if (string.IsNullOrEmpty(_sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName))
-                    throw new InvalidOperationException("SDK backing key 'sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName' is not set.");
-                var binder = await ResolveBinderFactory().CreateAsync(new MissionId(_id), new MissionCollectionId(_missionCollection), gs2, session, cancellationToken, __sdk__membershipMissionComplete_1: _sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName);
+                var binder = await ResolveBinderFactory().CreateAsync(new MissionId(_id), new MissionCollectionId(_missionCollection), gs2, session, cancellationToken);
                 // A stale factory result still needs disposal even though it must never become the active binder.
                 if (generation != _bindingIntentGeneration)
                 {
@@ -207,7 +194,6 @@ namespace GS2Studio.Generated.Mission
             if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null) return false;
             if (string.IsNullOrEmpty(_id)) return false;
             if (string.IsNullOrEmpty(_missionCollection)) return false;
-            if (string.IsNullOrEmpty(_sdk_micro_x2d_economy_x2d_mission_userData_udr_2TY87RWWCV9KJVRVXSHVSAGBVE_mission_Complete_missionGroupName)) return false;
             return true;
         }
 

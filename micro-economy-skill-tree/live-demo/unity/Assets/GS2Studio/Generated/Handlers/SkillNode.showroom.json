@@ -18,6 +18,7 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [],
   "listHandler": "SkillNodeListHandler",
   "listItemHandler": "SkillNodeListItemHandler",
   "binderListSource": "ISkillNodeBinderListSource",

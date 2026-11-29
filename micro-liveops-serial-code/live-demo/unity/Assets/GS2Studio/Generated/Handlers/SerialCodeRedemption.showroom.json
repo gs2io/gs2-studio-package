@@ -7,6 +7,7 @@
   "handler": "SerialCodeRedemptionHandler",
   "keyed": false,
   "identityKeys": [],
+  "sdkKeys": [],
   "listHandler": "",
   "listItemHandler": "",
   "binderListSource": "",

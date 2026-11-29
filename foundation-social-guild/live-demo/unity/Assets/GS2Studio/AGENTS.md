@@ -191,6 +191,11 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `GuildHandler`: `_id` = `adventurers`, `_joinedGuildName`
 - `GuildRoleHandler`: `_id` = `master` or `member`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `GuildHandler`: call `SetSdkKeys(...)` with the `guildModelName` of the GS2 guild `JoinedGuild`
+
 No type of this project has a button action or a condition component (see "Screen states").
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's handlers, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.

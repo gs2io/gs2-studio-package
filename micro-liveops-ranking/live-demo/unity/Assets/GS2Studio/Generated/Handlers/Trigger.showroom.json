@@ -13,6 +13,15 @@
       "serializedType": "string"
     }
   ],
+  "sdkKeys": [
+    {
+      "parameterName": "sdk_foundation_x2d_economy_x2d_schedule_userData_udr_0BRD4DM0YFABGS80VXGWB73KQP_schedule_Trigger_triggerName",
+      "csharpType": "string",
+      "serviceName": "schedule",
+      "modelName": "Trigger",
+      "keyName": "triggerName"
+    }
+  ],
   "listHandler": "TriggerListHandler",
   "listItemHandler": "TriggerListItemHandler",
   "binderListSource": "ITriggerBinderListSource",

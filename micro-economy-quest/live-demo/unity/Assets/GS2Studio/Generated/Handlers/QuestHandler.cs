@@ -27,7 +27,6 @@ namespace GS2Studio.Generated.Quest
     {
         [SerializeField] private string? _id;
         [SerializeField] private string? _collection;
-        private string? _sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
         private IGs2RuntimeContextProvider? _runtimeOverride;
@@ -71,16 +70,6 @@ namespace GS2Studio.Generated.Quest
                 _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
         }
 
-        /// <summary>Supply the SDK backing keys independently of domain identity.</summary>
-        public void SetSdkKeys(string? sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName)
-        {
-            InvalidateBindingIntent();
-            _sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName = sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName;
-            if (IsReadyForReload())
-                _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
-            else
-                DisposeOwnedBinder();
-        }
 
         /// <summary>
         /// Not needed after an action: the bound row already follows the GS2 SDK cache, which applies action results.
@@ -113,9 +102,7 @@ namespace GS2Studio.Generated.Quest
                     throw new InvalidOperationException("Identity key '_id' is not set.");
                 if (string.IsNullOrEmpty(_collection))
                     throw new InvalidOperationException("Identity key '_collection' is not set.");
-                if (string.IsNullOrEmpty(_sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName))
-                    throw new InvalidOperationException("SDK backing key 'sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName' is not set.");
-                var binder = await ResolveBinderFactory().CreateAsync(new QuestId(_id), new QuestCollectionId(_collection), gs2, session, cancellationToken, __sdk__membershipQuestCompletedQuestList_1: _sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName);
+                var binder = await ResolveBinderFactory().CreateAsync(new QuestId(_id), new QuestCollectionId(_collection), gs2, session, cancellationToken);
                 // A stale factory result still needs disposal even though it must never become the active binder.
                 if (generation != _bindingIntentGeneration)
                 {
@@ -206,7 +193,6 @@ namespace GS2Studio.Generated.Quest
             if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null) return false;
             if (string.IsNullOrEmpty(_id)) return false;
             if (string.IsNullOrEmpty(_collection)) return false;
-            if (string.IsNullOrEmpty(_sdk_micro_x2d_economy_x2d_quest_userData_udr_4WA8P7P2679A4AQVAPWQHKN6VN_quest_CompletedQuestList_questGroupName)) return false;
             return true;
         }
 

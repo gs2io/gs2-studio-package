@@ -194,6 +194,14 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `ReceiveFriendRequestHandler`: `_id`
 - `SendFriendRequestHandler`: `_id`
 
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `FollowHandler`: call `SetSdkKeys(...)` with the `targetUserId` of the GS2 friend `FollowUser`
+- `FriendHandler`: call `SetSdkKeys(...)` with the `targetUserId` of the GS2 friend `FriendUser`
+- `ReceiveFriendRequestHandler`: call `SetSdkKeys(...)` with the `fromUserId` of the GS2 friend `ReceiveFriendRequest`
+- `SendFriendRequestHandler`: call `SetSdkKeys(...)` with the `targetUserId` of the GS2 friend `SendFriendRequest`
+
 No type of this project has a button action or a condition component (see "Screen states").
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's handlers, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.

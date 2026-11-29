@@ -7,6 +7,7 @@
   "handler": "PaidDepositHandler",
   "keyed": false,
   "identityKeys": [],
+  "sdkKeys": [],
   "listHandler": "",
   "listItemHandler": "",
   "binderListSource": "",
