@@ -19,6 +19,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import energySurface from "../../foundation-economy-energy/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const energy = dependencyPackage(energySurface);
 
 const EnergyProduct = defineDomainType("EnergyProduct", {
@@ -95,7 +97,8 @@ const RateModel = defineMasterDataResource({
 
 export const microShopEnergy = definePackage({
   id: "micro-shop-energy",
-  version: "0.0.2",
+  version: "0.0.3",
+  usageNotes,
   display: {
     ja: { label: "スタミナショップ", description: "スタミナを回復する商品を販売します。" },
     en: { label: "Stamina Shop", description: "A shop that sells products to refill stamina." },

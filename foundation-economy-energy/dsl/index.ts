@@ -19,6 +19,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const Energy = defineDomainType("Energy", {
   properties: {
     defaultMaximum: PT.int32().masterData().required(),
@@ -160,7 +162,8 @@ const RecoveryEnergyTransform = defineActionTransform("RecoveryEnergy", {
 
 export const foundationEconomyEnergy = definePackage({
   id: "foundation-economy-energy",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: { label: "スタミナ", description: "時間経過で回復するスタミナ（行動力）を管理します。" },
     en: { label: "Stamina", description: "Manages a stamina meter that recovers over time." },

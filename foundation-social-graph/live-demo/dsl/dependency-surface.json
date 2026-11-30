@@ -21,12 +21,14 @@
         "FollowerProfileLabel": {
           "kind": "templateLabel",
           "name": "Follow",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{followerProfile}"
         },
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Follow",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{publicProfile}"
         }
       },
       "properties": {
@@ -101,12 +103,14 @@
         "FriendProfileLabel": {
           "kind": "templateLabel",
           "name": "Friend",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{friendProfile}"
         },
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Friend",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{publicProfile}"
         }
       },
       "properties": {
@@ -179,17 +183,20 @@
         "FollowerProfileLabel": {
           "kind": "templateLabel",
           "name": "Profile",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{followerProfile}"
         },
         "FriendProfileLabel": {
           "kind": "templateLabel",
           "name": "Profile",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{friendProfile}"
         },
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Profile",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{publicProfile}"
         }
       },
       "properties": {
@@ -280,7 +287,8 @@
         "IdLabel": {
           "kind": "templateLabel",
           "name": "ReceiveFriendRequest",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{id}"
         }
       },
       "properties": {
@@ -323,7 +331,8 @@
         "IdLabel": {
           "kind": "templateLabel",
           "name": "SendFriendRequest",
-          "packageId": "foundation-social-graph-demo"
+          "packageId": "foundation-social-graph-demo",
+          "template": "{id}"
         }
       },
       "properties": {

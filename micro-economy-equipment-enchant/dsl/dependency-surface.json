@@ -24,7 +24,8 @@
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Equipment",
-          "packageId": "foundation-economy-equipment"
+          "packageId": "foundation-economy-equipment",
+          "template": "{id}"
         },
         "PropertyIdValue": {
           "kind": "value",

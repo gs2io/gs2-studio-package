@@ -30,7 +30,8 @@
         "DayLabel": {
           "kind": "templateLabel",
           "name": "LoginReward",
-          "packageId": "micro-economy-login-reward-demo"
+          "packageId": "micro-economy-login-reward-demo",
+          "template": "{displayName}: {coins} coins"
         },
         "ReceivedActiveToggle": {
           "kind": "activeToggle",
@@ -40,7 +41,8 @@
         "ReceivedLabel": {
           "kind": "templateLabel",
           "name": "LoginReward",
-          "packageId": "micro-economy-login-reward-demo"
+          "packageId": "micro-economy-login-reward-demo",
+          "template": "Received"
         },
         "UnreceivedActiveToggle": {
           "kind": "activeToggle",
@@ -208,7 +210,8 @@
         "LastReceivedLabel": {
           "kind": "templateLabel",
           "name": "LoginRewardCollection",
-          "packageId": "micro-economy-login-reward-demo"
+          "packageId": "micro-economy-login-reward-demo",
+          "template": "Last received: {lastReceivedAt} (UTC)"
         },
         "NeverReceivedActiveToggle": {
           "kind": "activeToggle",
@@ -218,7 +221,8 @@
         "NeverReceivedLabel": {
           "kind": "templateLabel",
           "name": "LoginRewardCollection",
-          "packageId": "micro-economy-login-reward-demo"
+          "packageId": "micro-economy-login-reward-demo",
+          "template": "Last received: not yet"
         },
         "ReceiveButton": {
           "kind": "buttonAction",
@@ -234,7 +238,8 @@
         "RuleLabel": {
           "kind": "templateLabel",
           "name": "LoginRewardCollection",
-          "packageId": "micro-economy-login-reward-demo"
+          "packageId": "micro-economy-login-reward-demo",
+          "template": "A new day starts at 15:00 UTC (midnight in Japan). Advance one day moves your clock forward 24 hours, so the next day can be received now."
         },
         "StartOverButton": {
           "kind": "buttonAction",

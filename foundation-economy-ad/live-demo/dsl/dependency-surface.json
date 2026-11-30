@@ -56,7 +56,8 @@
         "BalanceLabel": {
           "kind": "templateLabel",
           "name": "AdViewPoint",
-          "packageId": "foundation-economy-ad-demo"
+          "packageId": "foundation-economy-ad-demo",
+          "template": "{value} view(s) banked"
         },
         "SpendButton": {
           "kind": "buttonAction",

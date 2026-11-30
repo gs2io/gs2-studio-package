@@ -41,7 +41,8 @@
         "AmountLabel": {
           "kind": "templateLabel",
           "name": "Gift",
-          "packageId": "foundation-liveops-inbox-demo"
+          "packageId": "foundation-liveops-inbox-demo",
+          "template": "Carries {amount} coins."
         },
         "DeliverButton": {
           "kind": "buttonAction",
@@ -254,7 +255,8 @@
         "OpenedLabel": {
           "kind": "templateLabel",
           "name": "Message",
-          "packageId": "foundation-liveops-inbox-demo"
+          "packageId": "foundation-liveops-inbox-demo",
+          "template": "Opened."
         },
         "PayloadLabel": {
           "kind": "label",

@@ -50,7 +50,8 @@
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Equipment",
-          "packageId": "foundation-economy-equipment"
+          "packageId": "foundation-economy-equipment",
+          "template": "{id}"
         },
         "PropertyIdValue": {
           "kind": "value",
@@ -170,7 +171,8 @@
         "NameLabel": {
           "kind": "templateLabel",
           "name": "EquipmentCatalog",
-          "packageId": "foundation-economy-equipment-demo"
+          "packageId": "foundation-economy-equipment-demo",
+          "template": "{id}"
         },
         "TakeButton": {
           "kind": "buttonAction",
@@ -260,7 +262,8 @@
         "CapacityLabel": {
           "kind": "templateLabel",
           "name": "EquipmentCollection",
-          "packageId": "foundation-economy-equipment"
+          "packageId": "foundation-economy-equipment",
+          "template": "{currentCapacityUsage}/{currentMaximumCapacity}"
         },
         "ExpandButton": {
           "kind": "buttonAction",

@@ -164,7 +164,8 @@
         "CoinsLabel": {
           "kind": "templateLabel",
           "name": "StoreProduct",
-          "packageId": "micro-shop-character-gacha-demo"
+          "packageId": "micro-shop-character-gacha-demo",
+          "template": "{count} coins"
         },
         "CountLabel": {
           "kind": "label",

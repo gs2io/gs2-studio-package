@@ -35,7 +35,8 @@
         "PeriodLabel": {
           "kind": "templateLabel",
           "name": "Schedule",
-          "packageId": "foundation-economy-schedule"
+          "packageId": "foundation-economy-schedule",
+          "template": "{startAt} - {endAt}"
         },
         "RelativeActiveToggle": {
           "kind": "activeToggle",
@@ -50,7 +51,8 @@
         "RelativeWindowLabel": {
           "kind": "templateLabel",
           "name": "Schedule",
-          "packageId": "foundation-economy-schedule"
+          "packageId": "foundation-economy-schedule",
+          "template": "{relativeStartAt} - {relativeEndAt}"
         },
         "StartAtValue": {
           "kind": "value",
@@ -491,7 +493,8 @@
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Trigger",
-          "packageId": "foundation-economy-schedule"
+          "packageId": "foundation-economy-schedule",
+          "template": "{id}"
         },
         "TriggeredActiveToggle": {
           "kind": "activeToggle",
@@ -506,7 +509,8 @@
         "WindowLabel": {
           "kind": "templateLabel",
           "name": "Trigger",
-          "packageId": "foundation-economy-schedule"
+          "packageId": "foundation-economy-schedule",
+          "template": "{triggeredAt} - {expiresAt}"
         }
       },
       "properties": {

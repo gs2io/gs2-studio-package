@@ -30,7 +30,8 @@
         "AcquiredAtLabel": {
           "kind": "templateLabel",
           "name": "Character",
-          "packageId": "foundation-economy-character-dictionary"
+          "packageId": "foundation-economy-character-dictionary",
+          "template": "{acquiredAt}"
         },
         "AcquiredAtValue": {
           "kind": "value",
@@ -65,12 +66,14 @@
         "LevelLabel": {
           "kind": "templateLabel",
           "name": "Character",
-          "packageId": "foundation-economy-character"
+          "packageId": "foundation-economy-character",
+          "template": "{level}/{levelCap}"
         },
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Character",
-          "packageId": "foundation-economy-character-dictionary"
+          "packageId": "foundation-economy-character-dictionary",
+          "template": "{id}"
         },
         "PropertyIdValue": {
           "kind": "value",

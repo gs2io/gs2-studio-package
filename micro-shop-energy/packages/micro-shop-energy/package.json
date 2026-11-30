@@ -1,7 +1,10 @@
 {
   "id": "micro-shop-energy",
   "name": "micro-shop-energy",
-  "version": "0.0.2",
+  "version": "0.0.3",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
   "dependencies": {
     "foundation-economy-energy": "github:gs2io/gs2-studio-package"
   },

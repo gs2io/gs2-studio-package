@@ -52,7 +52,8 @@
         "SaveAreaLabel": {
           "kind": "templateLabel",
           "name": "CharacterFormation",
-          "packageId": "foundation-economy-character-formation-demo"
+          "packageId": "foundation-economy-character-formation-demo",
+          "template": "{currentSaveArea} of {maximumSaveArea} parties"
         }
       },
       "properties": {

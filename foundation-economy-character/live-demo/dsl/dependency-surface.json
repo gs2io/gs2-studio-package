@@ -60,7 +60,8 @@
         "LevelLabel": {
           "kind": "templateLabel",
           "name": "Character",
-          "packageId": "foundation-economy-character"
+          "packageId": "foundation-economy-character",
+          "template": "{level}/{levelCap}"
         },
         "PropertyIdValue": {
           "kind": "value",
@@ -229,7 +230,8 @@
         "SlotsLabel": {
           "kind": "templateLabel",
           "name": "CharacterCollection",
-          "packageId": "foundation-economy-character-demo"
+          "packageId": "foundation-economy-character-demo",
+          "template": "{usage} of {capacity} used"
         }
       },
       "properties": {
@@ -369,7 +371,8 @@
         "CharacterLabel": {
           "kind": "templateLabel",
           "name": "CharacterRecruit",
-          "packageId": "foundation-economy-character-demo"
+          "packageId": "foundation-economy-character-demo",
+          "template": "Recruit {character}"
         },
         "RecruitButton": {
           "kind": "buttonAction",

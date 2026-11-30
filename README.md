@@ -7,6 +7,7 @@ GS2 Studio で利用する公式パッケージ定義とサンプルプロジェ
 - `index.json` - GS2 Studio の Simple Mode が表示・導入する機能の公開インデックス
 - `<package-id>/dsl/index.ts` - パッケージ定義の source of truth
 - `<package-id>/dsl/id-ledger.json` - 構造 token ごとの生成 ID を固定する独立 ledger
+- `<package-id>/dsl/USAGE.md` - パッケージの使い方の説明（あるパッケージだけ）。`definePackage({ usageNotes })` に `?raw` で渡し、生成済みパッケージの `usage.md` と依存側の `surfaces/<package-id>.md` になる。エージェント向けに英語で、短く「何を確かめるか」を書く
 - `<package-id>/project.json` - GS2 Studio で読み込める生成済みプロジェクト
 - `<package-id>/packages/<package-id>/` - 生成済みパッケージデータ
 - `sample-*`, `rename-overlay-sample` - GS2 Studio の回帰検証用プロジェクト

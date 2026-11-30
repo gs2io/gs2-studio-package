@@ -35,7 +35,8 @@
         "StockLabel": {
           "kind": "templateLabel",
           "name": "Item",
-          "packageId": "foundation-economy-inventory"
+          "packageId": "foundation-economy-inventory",
+          "template": "{id} x{count}"
         }
       },
       "properties": {

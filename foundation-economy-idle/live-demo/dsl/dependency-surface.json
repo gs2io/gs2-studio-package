@@ -121,7 +121,8 @@
         "RuleLabel": {
           "kind": "templateLabel",
           "name": "IdleStatus",
-          "packageId": "foundation-economy-idle-demo"
+          "packageId": "foundation-economy-idle-demo",
+          "template": "Every 5 minutes away pays 5 coins, and every 12th interval pays 50 instead, for up to 8 hours. Receive pays what has built up and starts the count again; minutes short of a full 5 are dropped."
         }
       },
       "properties": {

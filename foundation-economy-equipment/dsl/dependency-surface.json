@@ -25,7 +25,8 @@
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Equipment",
-          "packageId": "foundation-economy-equipment"
+          "packageId": "foundation-economy-equipment",
+          "template": "{id}"
         },
         "PropertyIdValue": {
           "kind": "value",
@@ -162,7 +163,8 @@
         "CapacityLabel": {
           "kind": "templateLabel",
           "name": "EquipmentCollection",
-          "packageId": "foundation-economy-equipment"
+          "packageId": "foundation-economy-equipment",
+          "template": "{currentCapacityUsage}/{currentMaximumCapacity}"
         },
         "ExpandableInteractable": {
           "kind": "interactable",

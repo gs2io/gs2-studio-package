@@ -48,7 +48,8 @@
         "OfferLabel": {
           "kind": "templateLabel",
           "name": "EnergyProduct",
-          "packageId": "micro-shop-energy-demo"
+          "packageId": "micro-shop-energy-demo",
+          "template": "+{recovery} stamina for {cost} coins"
         }
       },
       "properties": {

@@ -21,6 +21,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import scheduleSurface from "../../foundation-economy-schedule/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const schedule = dependencyPackage(scheduleSurface);
 
 const Schedule = schedule.type("Schedule");
@@ -288,7 +290,8 @@ const ProgressResource = defineUserDataResource({
 
 export const microEconomyQuest = definePackage({
   id: "micro-economy-quest",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "クエスト",

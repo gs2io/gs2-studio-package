@@ -19,6 +19,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const Wallet = defineDomainType("Wallet", {
   properties: {
     free: PT.int32().userData().required(),
@@ -312,7 +314,8 @@ const VerifyReceiptTransform = defineActionTransform("VerifyReceipt", {
 
 export const foundationEconomyCurrency = definePackage({
   id: "foundation-economy-currency",
-  version: "0.0.2",
+  version: "0.0.3",
+  usageNotes,
   display: {
     ja: {
       label: "通貨",

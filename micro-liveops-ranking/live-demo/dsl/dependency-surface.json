@@ -62,7 +62,8 @@
         "RuleLabel": {
           "kind": "templateLabel",
           "name": "RankingContest",
-          "packageId": "micro-liveops-ranking-demo"
+          "packageId": "micro-liveops-ranking-demo",
+          "template": "Start a contest to get 3 minutes to play. Each play scores 1 to 1000, and your best counts on the board every visitor shares. Once your contest is over, receive coins by your rank: 1st 300, 2nd-3rd 150, 4th-10th 80, anyone else who played 30. You receive once, for the rank you hold at that moment."
         },
         "StartContestButton": {
           "kind": "buttonAction",

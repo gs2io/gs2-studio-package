@@ -329,7 +329,8 @@
         "PeriodLabel": {
           "kind": "templateLabel",
           "name": "Schedule",
-          "packageId": "foundation-economy-schedule"
+          "packageId": "foundation-economy-schedule",
+          "template": "{startAt} - {endAt}"
         },
         "RelativeActiveToggle": {
           "kind": "activeToggle",
@@ -344,7 +345,8 @@
         "RelativeWindowLabel": {
           "kind": "templateLabel",
           "name": "Schedule",
-          "packageId": "foundation-economy-schedule"
+          "packageId": "foundation-economy-schedule",
+          "template": "{relativeStartAt} - {relativeEndAt}"
         },
         "StartAtValue": {
           "kind": "value",

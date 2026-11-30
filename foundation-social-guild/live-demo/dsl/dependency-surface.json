@@ -25,12 +25,14 @@
         "CapacityLabel": {
           "kind": "templateLabel",
           "name": "Guild",
-          "packageId": "foundation-social-guild-demo"
+          "packageId": "foundation-social-guild-demo",
+          "template": "Room for {defaultMaximumMemberCount}, up to {maximumMemberCount}"
         },
         "MembershipLabel": {
           "kind": "templateLabel",
           "name": "Guild",
-          "packageId": "foundation-social-guild-demo"
+          "packageId": "foundation-social-guild-demo",
+          "template": "You are a member. The lobby above shows which guild."
         }
       },
       "properties": {

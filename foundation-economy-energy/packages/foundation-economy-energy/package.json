@@ -1,9 +1,9 @@
 {
   "id": "foundation-economy-energy",
   "name": "foundation-economy-energy",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
-    "gs2studio": ">=2026.11.17"
+    "gs2studio": ">=2026.11.22"
   },
   "display": {
     "en": {

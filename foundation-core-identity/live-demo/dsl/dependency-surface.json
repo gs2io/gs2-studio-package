@@ -21,7 +21,9 @@
         "IdentifierLabel": {
           "kind": "templateLabel",
           "name": "TransferCode",
-          "packageId": "foundation-core-identity-demo"
+          "packageId": "foundation-core-identity-demo",
+          "template": "{userIdentifier}",
+          "fallbackText": "None issued yet"
         }
       },
       "properties": {

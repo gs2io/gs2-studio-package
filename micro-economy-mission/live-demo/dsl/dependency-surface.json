@@ -44,7 +44,8 @@
         "BriefLabel": {
           "kind": "templateLabel",
           "name": "Mission",
-          "packageId": "micro-economy-mission-demo"
+          "packageId": "micro-economy-mission-demo",
+          "template": "Wants {target} on the counter. Pays {reward} coins."
         },
         "CompletedActiveToggle": {
           "kind": "activeToggle",
@@ -75,7 +76,8 @@
         "ReceivedLabel": {
           "kind": "templateLabel",
           "name": "Mission",
-          "packageId": "micro-economy-mission-demo"
+          "packageId": "micro-economy-mission-demo",
+          "template": "Received {reward} coins."
         }
       },
       "properties": {

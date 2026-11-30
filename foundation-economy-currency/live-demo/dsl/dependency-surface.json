@@ -41,7 +41,8 @@
         "CountLabel": {
           "kind": "templateLabel",
           "name": "FreeDeposit",
-          "packageId": "foundation-economy-currency-demo"
+          "packageId": "foundation-economy-currency-demo",
+          "template": "Deposit {count} free coins"
         },
         "DepositButton": {
           "kind": "buttonAction",
@@ -118,7 +119,8 @@
         "CountLabel": {
           "kind": "templateLabel",
           "name": "PaidDeposit",
-          "packageId": "foundation-economy-currency-demo"
+          "packageId": "foundation-economy-currency-demo",
+          "template": "Deposit {count} paid coins"
         },
         "DepositButton": {
           "kind": "buttonAction",

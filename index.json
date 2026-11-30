@@ -93,6 +93,9 @@
         "en": "Manages an in-game currency balance (wallet), such as coins, keeping free currency given as rewards apart from paid currency that players buy. It also handles the store products that sell the currency."
       },
       "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-currency/packages/foundation-economy-currency"
       }
@@ -110,7 +113,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.17"
+        "gs2studio": ">=2026.11.22"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-energy/packages/foundation-economy-energy"
@@ -450,6 +453,9 @@
         "en": "Manages quests players take on, their progress and their clear rewards."
       },
       "dependsOn": ["foundation-economy-schedule"],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-quest/packages/micro-economy-quest"
       }
@@ -519,6 +525,9 @@
         "en": "A shop that sells products to refill stamina."
       },
       "dependsOn": ["foundation-economy-energy"],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-energy/packages/micro-shop-energy"
       }

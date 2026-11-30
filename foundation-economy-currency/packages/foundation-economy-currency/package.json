@@ -1,7 +1,10 @@
 {
   "id": "foundation-economy-currency",
   "name": "foundation-economy-currency",
-  "version": "0.0.2",
+  "version": "0.0.3",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
   "display": {
     "en": {
       "description": "Manages an in-game currency balance (wallet), such as coins, keeping free currency given as rewards apart from paid currency that players buy. It also handles the store products that sell the currency.",

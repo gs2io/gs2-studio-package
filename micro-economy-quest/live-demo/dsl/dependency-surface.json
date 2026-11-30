@@ -83,7 +83,8 @@
         "StaminaLabel": {
           "kind": "templateLabel",
           "name": "Energy",
-          "packageId": "foundation-economy-energy"
+          "packageId": "foundation-economy-energy",
+          "template": "{currentValue}/{currentMaximumValue}"
         }
       },
       "properties": {
@@ -296,7 +297,8 @@
         "IdleLabel": {
           "kind": "templateLabel",
           "name": "Progress",
-          "packageId": "micro-economy-quest-demo"
+          "packageId": "micro-economy-quest-demo",
+          "template": "No quest in progress"
         },
         "RunningActiveToggle": {
           "kind": "activeToggle",
@@ -429,22 +431,26 @@
         "BriefLabel": {
           "kind": "templateLabel",
           "name": "Quest",
-          "packageId": "micro-economy-quest-demo"
+          "packageId": "micro-economy-quest-demo",
+          "template": "Costs {staminaCost} stamina. Pays {reward} coins, plus {firstClearReward} on the first clear."
         },
         "ClearedLabel": {
           "kind": "templateLabel",
           "name": "Quest",
-          "packageId": "micro-economy-quest-demo"
+          "packageId": "micro-economy-quest-demo",
+          "template": "Cleared"
         },
         "NameLabel": {
           "kind": "templateLabel",
           "name": "Quest",
-          "packageId": "micro-economy-quest-demo"
+          "packageId": "micro-economy-quest-demo",
+          "template": "{displayName}"
         },
         "RunningLabel": {
           "kind": "templateLabel",
           "name": "Quest",
-          "packageId": "micro-economy-quest-demo"
+          "packageId": "micro-economy-quest-demo",
+          "template": "Running: {displayName} ({staminaCost} stamina spent)"
         },
         "StartButton": {
           "kind": "buttonAction",

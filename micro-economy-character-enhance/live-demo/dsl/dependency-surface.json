@@ -85,7 +85,8 @@
         "LevelLabel": {
           "kind": "templateLabel",
           "name": "Character",
-          "packageId": "foundation-economy-character"
+          "packageId": "foundation-economy-character",
+          "template": "{level}/{levelCap}"
         },
         "PropertyIdValue": {
           "kind": "value",
@@ -271,7 +272,8 @@
         "StockLabel": {
           "kind": "templateLabel",
           "name": "CharacterEnhanceMaterial",
-          "packageId": "micro-economy-character-enhance-demo"
+          "packageId": "micro-economy-character-enhance-demo",
+          "template": "{id} x{count}"
         }
       },
       "properties": {

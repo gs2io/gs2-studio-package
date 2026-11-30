@@ -60,7 +60,8 @@
         "CoinsLabel": {
           "kind": "templateLabel",
           "name": "StoreProduct",
-          "packageId": "micro-shop-currency-demo"
+          "packageId": "micro-shop-currency-demo",
+          "template": "{count} coins"
         },
         "CountLabel": {
           "kind": "label",

@@ -89,7 +89,8 @@
         "StaminaLabel": {
           "kind": "templateLabel",
           "name": "Energy",
-          "packageId": "foundation-economy-energy"
+          "packageId": "foundation-economy-energy",
+          "template": "{currentValue}/{currentMaximumValue}"
         }
       },
       "properties": {
