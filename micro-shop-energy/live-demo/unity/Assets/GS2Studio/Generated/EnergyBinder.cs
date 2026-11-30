@@ -109,8 +109,8 @@ namespace GS2Studio.Generated.Energy
     public interface IActionableEnergyBinder : IReadOnlyEnergyBinder
     {
         EnergyBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task Recover(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task Recover(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.EnergyProduct.IReadOnlyEnergyProductBinderCollection> GetEnergyProducts(CancellationToken cancellationToken = default);
     }
 
@@ -701,16 +701,16 @@ namespace GS2Studio.Generated.Energy
         }
 
         #region Delegated actions
-        public async Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyConsume", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyConsume", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Recover(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Recover(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

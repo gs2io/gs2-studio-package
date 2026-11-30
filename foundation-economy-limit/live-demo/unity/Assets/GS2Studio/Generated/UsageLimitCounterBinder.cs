@@ -152,9 +152,9 @@ namespace GS2Studio.Generated.UsageLimitCounter
     public interface IActionableUsageLimitCounterBinder : IReadOnlyUsageLimitCounterBinder
     {
         UsageLimitCounterBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task UseFree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task UseWithAd(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task ResetEveryAllowance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task UseFree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task UseWithAd(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task ResetEveryAllowance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -960,22 +960,22 @@ namespace GS2Studio.Generated.UsageLimitCounter
         }
 
         #region Delegated actions
-        public async Task UseFree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task UseFree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitFreeUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitFreeUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task UseWithAd(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task UseWithAd(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitAdUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitAdUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task ResetEveryAllowance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task ResetEveryAllowance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitReset", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitReset", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

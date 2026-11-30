@@ -32,7 +32,7 @@ namespace GS2Studio.Generated.Mission
     public interface IActionableMissionBinder : IReadOnlyMissionBinder
     {
         MissionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Receive(Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null);
+        Task Receive(Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -410,10 +410,10 @@ namespace GS2Studio.Generated.Mission
         }
 
         #region Delegated actions
-        public async Task Receive(Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null)
+        public async Task Receive(Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Mission.MissionTaskModelLoader("Mission", _model.MissionCollection, _model.Id).ReceiveRewards(_gs2, _session, config: config);
+            await new Gs2Bind.Gs2Mission.MissionTaskModelLoader("Mission", _model.MissionCollection, _model.Id).ReceiveRewards(_gs2, _session, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

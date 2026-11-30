@@ -147,9 +147,9 @@ namespace GS2Studio.Generated.Character
     public interface IActionableCharacterBinder : IReadOnlyCharacterBinder
     {
         CharacterBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Train();
-        Task EnhanceWithPotion();
-        Task EnhanceWithElixir();
+        Task Train(string? duplicationAvoider = null);
+        Task EnhanceWithPotion(string? duplicationAvoider = null);
+        Task EnhanceWithElixir(string? duplicationAvoider = null);
         Task<GS2Studio.Generated.CharacterRecruit.IReadOnlyCharacterRecruitBinderCollection> GetCharacterRecruits(CancellationToken cancellationToken = default);
     }
 
@@ -844,22 +844,22 @@ namespace GS2Studio.Generated.Character
         }
 
         #region Delegated actions
-        public async Task Train()
+        public async Task Train(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } });
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task EnhanceWithPotion()
+        public async Task EnhanceWithPotion(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceWithPotion", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } });
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceWithPotion", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task EnhanceWithElixir()
+        public async Task EnhanceWithElixir(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceWithElixir", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } });
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceWithElixir", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

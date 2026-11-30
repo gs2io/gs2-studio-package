@@ -86,7 +86,7 @@ namespace GS2Studio.Generated.MissionCounter
     public interface IActionableMissionCounterBinder : IReadOnlyMissionCounterBinder
     {
         MissionCounterBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Advance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Advance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(MissionCollectionId missionCollection, CancellationToken cancellationToken = default);
     }
 
@@ -545,10 +545,10 @@ namespace GS2Studio.Generated.MissionCounter
         }
 
         #region Delegated actions
-        public async Task Advance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Advance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

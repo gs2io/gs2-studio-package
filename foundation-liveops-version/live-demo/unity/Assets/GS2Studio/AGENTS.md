@@ -94,8 +94,9 @@ fill their lists; do not write scripts that switch panels or buttons.
 
   For TextMeshPro, use `typeof(TMP_Text)` and the `TMP_Text` component.
 - Generated components serialize their events as `_onUpdate` (label, template label, value, countdown),
-  `_onSelect` (value), `_onRemaining` and `_onCounting` (countdown), and `_onCompleted` and `_onFailed`
-  (button action). One persistent call:
+  `_onSelect` (value), `_onRemaining` and `_onCounting` (countdown), and `_onCompleted`, `_onFailed`
+  and, on a button action that keeps an action whose result is unknown, `_onPendingChanged` (button action).
+  One persistent call:
 
   ```yaml
   _onUpdate:
@@ -158,7 +159,13 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
 
 - `RecommendRetry` true (no connection, a time-out, a server error, `ConflictException`, `QuotaLimitExceededException`):
   the result is not known. Show that the operation did not finish and let the player try again: run the retry when it
-  is not null, or let the player press the button again. A button action passes a null retry.
+  is not null (`StartCoroutine(retry())`), or let the player press the button again. A button action whose method
+  grants or spends through GS2 keeps the action and passes a retry that sends it again with the same duplication key,
+  so GS2 carries it out once; pressing the button again does the same. Its `HasPendingRetry` and
+  `OnPendingChanged` (`UnityEvent<bool>`) say while it keeps one, for example to label the button "Retry". It forgets
+  the action when its handler moves to another row, and keeps it when the same row is opened again (even through
+  `SetKeys`) or the button is hidden. It keeps the action only in memory: leaving the scene forgets it. Other button
+  actions pass a null retry.
 - `RecommendRetry` false (`BadRequestException`, `NotFoundException`, `UnauthorizedException`, `UserCancelException`):
   GS2 refused. Go back to the title: call `Gs2ClientHolder.Instance.Gs2.ClearCache()` and
   `Gs2GameSessionHolder.Instance.Logout()`, load the title scene, and sign in again through `Gs2AutoLoginAction`.

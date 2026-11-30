@@ -31,7 +31,7 @@ namespace GS2Studio.Generated.EnergyProduct
     public interface IActionableEnergyProductBinder : IReadOnlyEnergyProductBinder
     {
         EnergyProductBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Buy(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Buy(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -394,10 +394,10 @@ namespace GS2Studio.Generated.EnergyProduct
         }
 
         #region Delegated actions
-        public async Task Buy(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Buy(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyProduct", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyProduct", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

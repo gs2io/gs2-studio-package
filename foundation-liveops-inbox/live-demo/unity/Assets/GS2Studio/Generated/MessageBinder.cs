@@ -50,7 +50,7 @@ namespace GS2Studio.Generated.Message
     public interface IActionableMessageBinder : IReadOnlyMessageBinder
     {
         MessageBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Read();
+        Task Read(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -378,10 +378,10 @@ namespace GS2Studio.Generated.Message
         }
 
         #region Delegated actions
-        public async Task Read()
+        public async Task Read(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Inbox.MessageLoader("Inbox", _model.Id).Read(_gs2, _session);
+            await new Gs2Bind.Gs2Inbox.MessageLoader("Inbox", _model.Id).Read(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

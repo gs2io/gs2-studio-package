@@ -169,9 +169,9 @@ namespace GS2Studio.Generated.Equipment
     public interface IActionableEquipmentBinder : IReadOnlyEquipmentBinder
     {
         EquipmentBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task Reroll();
-        Task AddBonus();
+        Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task Reroll(string? duplicationAvoider = null);
+        Task AddBonus(string? duplicationAvoider = null);
         Task<GS2Studio.Generated.EquipmentCatalog.IReadOnlyEquipmentCatalogBinderCollection> GetEquipmentCatalogs(CancellationToken cancellationToken = default);
     }
 
@@ -989,22 +989,22 @@ namespace GS2Studio.Generated.Equipment
         }
 
         #region Delegated actions
-        public async Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Reroll()
+        public async Task Reroll(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentEnchantReroll", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } });
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentEnchantReroll", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task AddBonus()
+        public async Task AddBonus(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentEnchantAdd", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } });
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentEnchantAdd", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

@@ -6,6 +6,8 @@
 #nullable enable
 
 using System;
+using System.Collections;
+using System.Threading.Tasks;
 
 using UnityEngine;
 using UnityEngine.Events;
@@ -32,14 +34,29 @@ namespace GS2Studio.Generated.FreeDeposit.UI
         /// <summary>The SDK error-event shape lets existing GS2 error handlers receive failures directly.</summary>
         [SerializeField] private ErrorEvent _onFailed = new ErrorEvent();
 
+        /// <summary>Lets the game show that the next click resends an action whose result is unknown, such as by relabeling the button.</summary>
+        [SerializeField] private UnityEvent<bool> _onPendingChanged = new UnityEvent<bool>();
+
         public UnityEvent OnCompleted => _onCompleted;
         public ErrorEvent OnFailed => _onFailed;
+        public UnityEvent<bool> OnPendingChanged => _onPendingChanged;
+
+        /// <summary>An action GS2 did not confirm is held; the next click, or the retry OnFailed passed, resends it with the same duplication key and arguments.</summary>
+        public bool HasPendingRetry => _pending != null;
 
         private bool _wired;
         private bool _warnedMissingHandler;
 
         // Drop overlapping clicks to avoid duplicate actions; an interactable component may own Button.interactable.
         private bool _inFlight;
+
+        // GS2 runs a duplication key once only for the same request, so a resend repeats the first request exactly. It takes the
+        // binder to send through, because reloading the same row replaces the binder and disposes the one the action was sent through.
+        private Func<IActionableFreeDepositBinder, Task>? _pending;
+        // The row the held action was sent for, by its ID, which a reload of that row keeps.
+        private object? _pendingRow;
+        private FreeDepositHandlerBase? _pendingHandler;
+        private bool _destroyed;
 
         private void OnEnable()
         {
@@ -80,28 +97,117 @@ namespace GS2Studio.Generated.FreeDeposit.UI
             // Authored argument expressions read model.X; the actionable binder also supplies that read contract.
             var model = _handler.Binder;
             if (model == null) return;
+            var call = _pending;
+            // The held action is resent only to the row it was sent for.
+            if (call != null && !object.Equals(model.Id, _pendingRow))
+            {
+                Release();
+                call = null;
+            }
+            if (call == null)
+            {
+                var duplicationAvoider = Guid.NewGuid().ToString();
+                call = binder => binder.Deposit(duplicationAvoider: duplicationAvoider);
+            }
+            await Send(call, model);
+        }
+
+        private async Task Send(Func<IActionableFreeDepositBinder, Task> call, IActionableFreeDepositBinder binder)
+        {
+            object row = binder.Id;
             _inFlight = true;
+            Exception? failure = null;
             try
             {
-                await model.Deposit();
-            }
-            catch (Gs2Exception gs2Error)
-            {
-                UnityEngine.Debug.LogError($"FreeDepositDepositButton: Deposit failed: {gs2Error}");
-                // A click has no resumable operation to supply as the SDK retry callback.
-                _onFailed.Invoke(gs2Error, null);
-                return;
+                await call(binder);
             }
             catch (Exception ex)
             {
-                UnityEngine.Debug.LogError($"FreeDepositDepositButton: Deposit failed: {ex}");
+                failure = ex;
+            }
+            // Clear before the events run, so a listener can start the retry at once.
+            _inFlight = false;
+            if (failure == null)
+            {
+                Release();
+                _onCompleted.Invoke();
                 return;
             }
-            finally
+            UnityEngine.Debug.LogError($"FreeDepositDepositButton: Deposit failed: {failure}");
+            if (failure is Gs2Exception gs2Error)
             {
-                _inFlight = false;
+                if (!gs2Error.RecommendRetry)
+                {
+                    // GS2 refused the action, so it is not resent.
+                    Release();
+                    _onFailed.Invoke(gs2Error, null);
+                    return;
+                }
+                // The result is unknown, so the action is held for the retry and the next click.
+                Func<IEnumerator>? retry = Hold(call, row) ? () => Retry(call) : null;
+                _onFailed.Invoke(gs2Error, retry);
+                return;
             }
-            _onCompleted.Invoke();
+            // Like any other button, only log other exceptions; the action may still have reached GS2, so it is held.
+            Hold(call, row);
+        }
+
+        // The retry passed to OnFailed resends only the action it was passed for and, like a click, never while a call runs or
+        // while the handler shows no row; a row other than the held one has already dropped it.
+        private IEnumerator Retry(Func<IActionableFreeDepositBinder, Task> call)
+        {
+            if (_inFlight || !ReferenceEquals(_pending, call) || _handler == null) yield break;
+            var binder = _handler.Binder;
+            if (binder == null || !object.Equals(binder.Id, _pendingRow)) yield break;
+            var sending = Send(call, binder);
+            while (!sending.IsCompleted) yield return null;
+        }
+
+        // A held action belongs to the row it was sent for; it is dropped once the handler shows another row, and kept while the
+        // handler shows none.
+        private bool Hold(Func<IActionableFreeDepositBinder, Task> call, object row)
+        {
+            var handler = _handler;
+            if (_destroyed || handler == null || (handler.Binder != null && !object.Equals(handler.Binder.Id, row)))
+            {
+                Release();
+                return false;
+            }
+            if (ReferenceEquals(_pending, call)) return true;
+            Release();
+            _pending = call;
+            _pendingRow = row;
+            _pendingHandler = handler;
+            _pendingHandler.Bound += OnPendingHandlerBound;
+            _onPendingChanged.Invoke(true);
+            return true;
+        }
+
+        private void Release()
+        {
+            if (_pending == null) return;
+            ForgetPending();
+            _onPendingChanged.Invoke(false);
+        }
+
+        private void ForgetPending()
+        {
+            if (_pendingHandler != null) _pendingHandler.Bound -= OnPendingHandlerBound;
+            _pending = null;
+            _pendingRow = null;
+            _pendingHandler = null;
+        }
+
+        private void OnPendingHandlerBound(IActionableFreeDepositBinder binder)
+        {
+            if (!object.Equals(binder.Id, _pendingRow)) Release();
+        }
+
+        // The held action lives only in this component; disabling keeps it, destruction forgets it without raising events.
+        private void OnDestroy()
+        {
+            _destroyed = true;
+            ForgetPending();
         }
     }
 }

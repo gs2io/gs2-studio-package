@@ -92,9 +92,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
     public interface IActionableLoginRewardCollectionBinder : IReadOnlyLoginRewardCollectionBinder
     {
         LoginRewardCollectionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Receive(Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null);
-        Task MissedReceive(int? stepNumber = null, Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null);
-        Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Receive(Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task MissedReceive(int? stepNumber = null, Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.LoginReward.IReadOnlyLoginRewardBinderCollection> GetLoginRewards(CancellationToken cancellationToken = default);
     }
 
@@ -625,22 +625,22 @@ namespace GS2Studio.Generated.LoginRewardCollection
         }
 
         #region Delegated actions
-        public async Task Receive(Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null)
+        public async Task Receive(Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).Receive(_gs2, _session, config: config);
+            await new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).Receive(_gs2, _session, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task MissedReceive(int? stepNumber = null, Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null)
+        public async Task MissedReceive(int? stepNumber = null, Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).MissedReceive(_gs2, _session, stepNumber: stepNumber, config: config);
+            await new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).MissedReceive(_gs2, _session, stepNumber: stepNumber, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

@@ -86,7 +86,7 @@ namespace GS2Studio.Generated.Equipment
     public interface IActionableEquipmentBinder : IReadOnlyEquipmentBinder
     {
         EquipmentBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.EquipmentCatalog.IReadOnlyEquipmentCatalogBinderCollection> GetEquipmentCatalogs(CancellationToken cancellationToken = default);
     }
 
@@ -540,10 +540,10 @@ namespace GS2Studio.Generated.Equipment
         }
 
         #region Delegated actions
-        public async Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

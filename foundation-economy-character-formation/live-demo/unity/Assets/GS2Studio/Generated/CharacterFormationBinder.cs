@@ -31,7 +31,7 @@ namespace GS2Studio.Generated.CharacterFormation
     public interface IActionableCharacterFormationBinder : IReadOnlyCharacterFormationBinder
     {
         CharacterFormationBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Expand(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Expand(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -385,10 +385,10 @@ namespace GS2Studio.Generated.CharacterFormation
         }
 
         #region Delegated actions
-        public async Task Expand(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Expand(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterFormationExpand", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterFormationExpand", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

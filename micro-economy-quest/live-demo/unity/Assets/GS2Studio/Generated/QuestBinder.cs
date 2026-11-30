@@ -31,7 +31,7 @@ namespace GS2Studio.Generated.Quest
     public interface IActionableQuestBinder : IReadOnlyQuestBinder
     {
         QuestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Start(Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null);
+        Task Start(Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -520,10 +520,10 @@ namespace GS2Studio.Generated.Quest
         }
 
         #region Delegated actions
-        public async Task Start(Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null)
+        public async Task Start(Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, _model.Id).Start(_gs2, _session, force: false, config: config);
+            await new Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, _model.Id).Start(_gs2, _session, force: false, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

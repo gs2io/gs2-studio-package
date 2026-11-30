@@ -30,7 +30,7 @@ namespace GS2Studio.Generated.FreeDeposit
     public interface IActionableFreeDepositBinder : IReadOnlyFreeDepositBinder
     {
         FreeDepositBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Deposit(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Deposit(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -330,10 +330,10 @@ namespace GS2Studio.Generated.FreeDeposit
         }
 
         #region Delegated actions
-        public async Task Deposit(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Deposit(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CurrencyGrant", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("CurrencyGrant", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

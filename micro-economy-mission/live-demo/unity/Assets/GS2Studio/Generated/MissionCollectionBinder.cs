@@ -56,7 +56,7 @@ namespace GS2Studio.Generated.MissionCollection
     public interface IActionableMissionCollectionBinder : IReadOnlyMissionCollectionBinder
     {
         MissionCollectionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Receive(string[] missionTaskNames, Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null);
+        Task Receive(string[] missionTaskNames, Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(CancellationToken cancellationToken = default);
     }
 
@@ -371,10 +371,10 @@ namespace GS2Studio.Generated.MissionCollection
         }
 
         #region Delegated actions
-        public async Task Receive(string[] missionTaskNames, Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null)
+        public async Task Receive(string[] missionTaskNames, Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Mission.MissionGroupModelLoader("Mission", _model.Id).BatchReceiveRewards(_gs2, _session, missionTaskNames: missionTaskNames, config: config);
+            await new Gs2Bind.Gs2Mission.MissionGroupModelLoader("Mission", _model.Id).BatchReceiveRewards(_gs2, _session, missionTaskNames: missionTaskNames, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

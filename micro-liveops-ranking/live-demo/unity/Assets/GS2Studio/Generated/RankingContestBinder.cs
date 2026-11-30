@@ -75,8 +75,8 @@ namespace GS2Studio.Generated.RankingContest
     public interface IActionableRankingContestBinder : IReadOnlyRankingContestBinder
     {
         RankingContestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task StartContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task FinishContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task StartContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task FinishContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -483,16 +483,16 @@ namespace GS2Studio.Generated.RankingContest
         }
 
         #region Delegated actions
-        public async Task StartContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task StartContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestStart", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestStart", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task FinishContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task FinishContest(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestFinish", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestFinish", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

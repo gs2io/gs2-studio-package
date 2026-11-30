@@ -74,7 +74,7 @@ namespace GS2Studio.Generated.Gacha
     public interface IActionableGachaBinder : IReadOnlyGachaBinder
     {
         GachaBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Buy(int? quantity = null, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
+        Task Buy(int? quantity = null, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -429,10 +429,10 @@ namespace GS2Studio.Generated.Gacha
         }
 
         #region Delegated actions
-        public async Task Buy(int? quantity = null, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null)
+        public async Task Buy(int? quantity = null, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", _model.Id).Buy(_gs2, _session, quantity: quantity, config: config);
+            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", _model.Id).Buy(_gs2, _session, quantity: quantity, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

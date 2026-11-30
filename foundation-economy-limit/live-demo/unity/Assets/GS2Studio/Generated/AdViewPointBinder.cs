@@ -77,8 +77,8 @@ namespace GS2Studio.Generated.AdViewPoint
     public interface IActionableAdViewPointBinder : IReadOnlyAdViewPointBinder
     {
         AdViewPointBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Watch(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Watch(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -512,16 +512,16 @@ namespace GS2Studio.Generated.AdViewPoint
         }
 
         #region Delegated actions
-        public async Task Watch(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Watch(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("AdWatch", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("AdWatch", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("AdSpend", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("AdSpend", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

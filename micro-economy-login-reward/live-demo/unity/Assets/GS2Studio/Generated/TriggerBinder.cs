@@ -93,8 +93,8 @@ namespace GS2Studio.Generated.Trigger
     public interface IActionableTriggerBinder : IReadOnlyTriggerBinder
     {
         TriggerBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Extend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task Clear(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task Extend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task Clear(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.TriggerPull.IReadOnlyTriggerPullBinderCollection> GetTriggerPulls(CancellationToken cancellationToken = default);
     }
 
@@ -591,16 +591,16 @@ namespace GS2Studio.Generated.Trigger
         }
 
         #region Delegated actions
-        public async Task Extend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Extend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerExtend", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerExtend", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Clear(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task Clear(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerClear", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerClear", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

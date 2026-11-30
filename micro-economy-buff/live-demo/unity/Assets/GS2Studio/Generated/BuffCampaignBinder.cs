@@ -75,8 +75,8 @@ namespace GS2Studio.Generated.BuffCampaign
     public interface IActionableBuffCampaignBinder : IReadOnlyBuffCampaignBinder
     {
         BuffCampaignBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task StartCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
-        Task EndCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null);
+        Task StartCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task EndCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -483,16 +483,16 @@ namespace GS2Studio.Generated.BuffCampaign
         }
 
         #region Delegated actions
-        public async Task StartCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task StartCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("BuffCampaignStart", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("BuffCampaignStart", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task EndCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null)
+        public async Task EndCampaign(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("BuffCampaignEnd", _model.Id).Exchange(_gs2, _session, count: 1, config: config);
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("BuffCampaignEnd", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
