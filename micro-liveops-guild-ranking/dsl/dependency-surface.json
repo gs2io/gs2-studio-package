@@ -144,6 +144,10 @@
     "GuildRankingReward": {
       "id": "dt_00D033H0GPVEHE0CAY94WAKT63",
       "singleEntry": false,
+      "compositeKey": [
+        "thresholdRank",
+        "ranking"
+      ],
       "shippedRowIds": [],
       "canonicalPackageId": "micro-liveops-guild-ranking",
       "canonicalTypeId": "dt_00D033H0GPVEHE0CAY94WAKT63",

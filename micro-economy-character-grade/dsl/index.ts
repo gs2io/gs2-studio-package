@@ -49,8 +49,8 @@ const CharacterGradeStep = defineDomainType("CharacterGradeStep", {
       rankCapValue: jaEnField(
         "レベル上限",
         "Level cap",
-        "このグレードで到達可能になるレベル上限です。",
-        "Level cap unlocked by this grade.",
+        "このグレードで到達可能になるレベル上限です。グレード 1 は 1 行目、グレード N は N 行目の値を使い、最後の行より上のグレードは最後の行の値を使います。行は ID の昇順（文字ごとの比較）に並ぶので、grade10 は grade2 より前に来ます。grade01、grade02 のように ID の桁をそろえます。",
+        "Level cap unlocked by this grade. Grade 1 uses the first row's value, grade N the N-th row's, and grades above the last row use the last row's. Rows are ordered by ID, compared character by character, so grade10 comes before grade2: give the IDs the same number of digits, such as grade01, grade02.",
         { ja: "レベル", en: "levels" }
       ),
       propertyIdRegex: jaEnField(
@@ -193,7 +193,7 @@ const VerifyCharacterGradeReachedTransform = defineActionTransform("VerifyCharac
 
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "キャラクター限界突破",

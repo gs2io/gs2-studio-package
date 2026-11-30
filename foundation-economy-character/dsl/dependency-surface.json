@@ -373,12 +373,12 @@
           "display": {
             "en": {
               "label": "Experience thresholds",
-              "description": "Cumulative experience required to reach each level.",
+              "description": "Cumulative experience required to reach each level. The first element is the cumulative experience to reach level 2, and the n-th element that of level n+1 ([10, 20] gives level 1 at 0-9 experience, level 2 at 10-19 and level 3 at 20 and above). The highest reachable level is the element count + 1, so list at least maxLevelCap - 1 elements for characters to reach the maximum level cap.",
               "unit": "experience"
             },
             "ja": {
               "label": "必要経験値テーブル",
-              "description": "各レベルへ到達するために必要な累積経験値です。",
+              "description": "各レベルへ到達するために必要な累積経験値です。先頭の要素はレベル 2 に上がるのに必要な累積経験値で、n 番目の要素がレベル n+1 に当たります（[10, 20] なら、経験値 0〜9 でレベル 1、10〜19 でレベル 2、20 以上でレベル 3）。到達できる最大のレベルは要素数 + 1 なので、最大レベル上限まで上げられるようにするには、要素を最大レベル上限 − 1 個以上並べます。",
               "unit": "経験値"
             }
           }
@@ -391,6 +391,7 @@
     "AcquireCharacter": "at_5V44WAAQRF94D51FPBFT5Q2DN2",
     "AcquireCharacterExperience": "at_0TEHD9M5M58SY923NTA3T75DDM",
     "AddCharacterCapacity": "at_2V8JQ64ZTY8F3AQZFZZWW8E0XR",
+    "ConsumeCharacter": "at_3Q82396NMBBF9SAVDE14VTY1Q5",
     "IncreaseCharacterLevelCap": "at_5DM9CS976M9NSA3X7BR25NTPR3"
   },
   "actionTransformSignatures": {
@@ -426,6 +427,21 @@
         "value": {
           "type": "int32",
           "required": true
+        }
+      }
+    },
+    "ConsumeCharacter": {
+      "category": "consume",
+      "parameters": {
+        "character": {
+          "type": "ref<Character>",
+          "required": true,
+          "description": "Kind of character consumed. Fix it in the master data that attaches this transform."
+        },
+        "itemSetName": {
+          "type": "string",
+          "required": true,
+          "description": "Name of the owned character (its item set) to consume: the last segment of the character's propertyId GRN, usually passed in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed."
         }
       }
     },

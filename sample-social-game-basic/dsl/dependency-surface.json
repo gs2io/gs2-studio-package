@@ -5,6 +5,10 @@
     "Gacha": {
       "id": "dt_0Z4MAE826H4PXPD0G2GQPMQ21W",
       "singleEntry": false,
+      "compositeKey": [
+        "series",
+        "drawCount"
+      ],
       "shippedRowIds": [
         "premium.10"
       ],

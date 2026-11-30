@@ -5,11 +5,11 @@
       "id": "prop_00D0WRJ0XVBVDA97KMXC76V58C",
       "localizedDisplay": {
         "en": {
-          "description": "GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:<name>.",
+          "description": "GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:<name>. Create this user beforehand, with no security policy attached.",
           "label": "User after passing"
         },
         "ja": {
-          "description": "バージョン確認を通過したプレイヤーに発行するプロジェクトトークンの GS2-Identifier ユーザーです。grn:gs2::{ownerId}:identifier:user:<名前> の形式で指定します。",
+          "description": "バージョン確認を通過したプレイヤーに発行するプロジェクトトークンの GS2-Identifier ユーザーです。grn:gs2::{ownerId}:identifier:user:<名前> の形式で指定します。このユーザーは、セキュリティポリシーを付けずに事前に作成しておきます。",
           "label": "通過後のユーザー"
         }
       },
@@ -38,11 +38,11 @@
   "kind": "local",
   "localizedDisplay": {
     "en": {
-      "description": "Configures which user a player who passes the version check is signed in as. Without this row, the version namespace and its version models are not deployed.",
+      "description": "Configures which user a player who passes the version check is signed in as. Exactly one row is needed: without it, project check reports an error and this package cannot be deployed.",
       "label": "Version gate"
     },
     "ja": {
-      "description": "バージョン確認を通過したプレイヤーをどのユーザーとして扱うかを設定します。この行が無いと、バージョン管理の名前空間とバージョンモデルはデプロイされません。",
+      "description": "バージョン確認を通過したプレイヤーをどのユーザーとして扱うかを設定します。行は 1 つ必要です。この行が無いと、プロジェクトの検査がエラーを出し、このパッケージはデプロイできません。",
       "label": "バージョン確認"
     }
   },

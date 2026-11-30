@@ -63,6 +63,30 @@
   "locales": [],
   "components": [
     {
+      "className": "CharacterEnhanceMaterialCountLabel",
+      "itemIds": [
+        "uii_3KCSQMW07TBJ5SECA5F5RDV29J"
+      ],
+      "kind": "label",
+      "valueType": "",
+      "reportsFailure": false,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": []
+    },
+    {
+      "className": "CharacterEnhanceMaterialCountValue",
+      "itemIds": [
+        "uii_3HJNM90RDXBJCT4SW8MB2EAT9H"
+      ],
+      "kind": "value",
+      "valueType": "long",
+      "reportsFailure": false,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": []
+    },
+    {
       "className": "CharacterEnhanceMaterialGetButton",
       "itemIds": [
         "uii_0EVAZ6XV15A1RBJ7BN5TP9WK87"

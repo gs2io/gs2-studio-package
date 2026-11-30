@@ -57,10 +57,13 @@
         "en": "Party Formation"
       },
       "description": {
-        "ja": "手持ちのキャラクターを組み合わせて編成を作ります。",
-        "en": "Lets players build formations by combining characters from their collection."
+        "ja": "手持ちのキャラクターを組み合わせて編成を作ります。編成フォームの Save で、プレイヤーがキャラクターを持っているかを GS2 が確かめてから編成を保存します。",
+        "en": "Lets players build formations by combining characters from their collection. The formation form's Save stores a formation after GS2 checks that the player owns each character."
       },
       "dependsOn": ["foundation-economy-character"],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-character-formation/packages/foundation-economy-character-formation"
       }
@@ -223,8 +226,8 @@
         "en": "Version Gate"
       },
       "description": {
-        "ja": "利用規約の同意バージョンと、アプリやアセットのようにクライアントが申告するバージョンを確認します。",
-        "en": "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions."
+        "ja": "利用規約の同意バージョンと、アプリやアセットのようにクライアントが申告するバージョンを確認します。確認を通過したプレイヤーが切り替わる先として、セキュリティポリシーを付けない GS2-Identifier のユーザーを事前に作成し、バージョン確認の行に指定する必要があります。",
+        "en": "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions. Requires a GS2-Identifier user with no security policy, created beforehand and named in the version gate row, for a player who passes the check to be signed in as."
       },
       "dependsOn": [],
       "install": {
@@ -417,8 +420,8 @@
         "en": "Login Rewards"
       },
       "description": {
-        "ja": "毎日・連続ログインなどに応じて報酬を配布します。",
-        "en": "Grants rewards for daily or consecutive-day logins."
+        "ja": "毎日・連続ログインなどに応じて報酬を配布します。受け取りボタン（ReceiveButton）で同じ日に 2 回受け取ろうとすると GS2 が拒否し、ボタンの失敗として届きます。streaming モードで今日の分を受け取り済みかを画面に出すときは、Gs2Bind の Gs2SessionClock.NowUnixMs(session) で今の時刻 now（ミリ秒）を取り、直近の日付の境目 = now − ((now − resetHour × 3600000) mod 86400000) を求め、lastReceivedAt がその境目以降なら受け取り済みとします（resetHour は UTC の時）。",
+        "en": "Grants rewards for daily or consecutive-day logins. GS2 refuses a second claim on the same day, and ReceiveButton reports it as a failure. To show whether today's reward is claimed in streaming mode, take now from Gs2Bind's Gs2SessionClock.NowUnixMs(session) (Unix milliseconds), the latest day boundary = now - ((now - resetHour * 3600000) mod 86400000), and treat the reward as claimed when lastReceivedAt is at or after it (resetHour is a UTC hour)."
       },
       "dependsOn": ["foundation-economy-schedule"],
       "install": {
@@ -505,8 +508,8 @@
         "en": "Currency Shop"
       },
       "description": {
-        "ja": "通貨（コインなど）を購入できる商品と価格を扱います。",
-        "en": "A shop for purchasing currency, such as coins, with configurable products and prices."
+        "ja": "通貨（コインなど）を購入できる商品と価格を扱います。棚は通貨種別ごとに作られるので、同梱の通貨種別（JPY・USD・XXX）のどれにも、価格を 1 件以上付けます。XXX は ISO 4217 で「通貨なし」を表す符号で、ライブデモは偽のレシートを使った試し購入に使っています。使わない通貨種別は overlayInstance(dep.type(\"CurrencyType\"), \"XXX\", { suppressed: true }) のように消します。",
+        "en": "A shop for purchasing currency, such as coins, with configurable products and prices. Each currency type gets its own showcase, so every shipped currency type (JPY, USD, XXX) needs at least one price. XXX is the ISO 4217 code for no currency; the live demos use it for test purchases with fake receipts. Remove a currency type the game does not use, for example with overlayInstance(dep.type(\"CurrencyType\"), \"XXX\", { suppressed: true })."
       },
       "dependsOn": ["foundation-economy-currency"],
       "install": {

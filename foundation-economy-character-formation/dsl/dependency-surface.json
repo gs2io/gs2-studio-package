@@ -102,6 +102,22 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-economy-character-formation",
       "canonicalTypeId": "dt_4QJDBK8QQK6C0CFDNRCG7AF5ZF",
+      "delegatedActions": {
+        "Save": {
+          "targetResource": {
+            "sourcePackageId": "foundation-economy-character-formation",
+            "resourceKind": "userData",
+            "resourceId": "udr_2SQ6KKX9J79N6T007TNJZ17ZTM"
+          },
+          "targetActionKey": "Gs2Formation:Form.SetFormWithVerify",
+          "parameters": {
+            "slots": {
+              "type": "[]formation::Slot",
+              "required": true
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "CharacterFormationFormHandler",
         "CharacterFormationFormListHandler",

@@ -273,6 +273,24 @@
               "required": false
             }
           }
+        },
+        "Fail": {
+          "targetResource": {
+            "sourcePackageId": "micro-economy-quest",
+            "resourceKind": "userData",
+            "resourceId": "udr_4TR60HC6M28STTKPCST9SRAVZA"
+          },
+          "targetActionKey": "Gs2Quest:Progress.End",
+          "parameters": {
+            "rewards": {
+              "type": "[]quest::Reward",
+              "required": false
+            },
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
         }
       },
       "generatedHandlers": [
@@ -288,6 +306,12 @@
           "name": "Progress",
           "packageId": "micro-economy-quest",
           "method": "Complete"
+        },
+        "FailButton": {
+          "kind": "buttonAction",
+          "name": "Progress",
+          "packageId": "micro-economy-quest",
+          "method": "Fail"
         },
         "IdleActiveToggle": {
           "kind": "activeToggle",

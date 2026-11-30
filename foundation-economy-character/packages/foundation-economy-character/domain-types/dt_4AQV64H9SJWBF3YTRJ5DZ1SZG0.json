@@ -5,12 +5,12 @@
       "id": "prop_35HPHKJZ5BQQ2PBY7EX482J65K",
       "localizedDisplay": {
         "en": {
-          "description": "Cumulative experience required to reach each level.",
+          "description": "Cumulative experience required to reach each level. The first element is the cumulative experience to reach level 2, and the n-th element that of level n+1 ([10, 20] gives level 1 at 0-9 experience, level 2 at 10-19 and level 3 at 20 and above). The highest reachable level is the element count + 1, so list at least maxLevelCap - 1 elements for characters to reach the maximum level cap.",
           "label": "Experience thresholds",
           "unit": "experience"
         },
         "ja": {
-          "description": "各レベルへ到達するために必要な累積経験値です。",
+          "description": "各レベルへ到達するために必要な累積経験値です。先頭の要素はレベル 2 に上がるのに必要な累積経験値で、n 番目の要素がレベル n+1 に当たります（[10, 20] なら、経験値 0〜9 でレベル 1、10〜19 でレベル 2、20 以上でレベル 3）。到達できる最大のレベルは要素数 + 1 なので、最大レベル上限まで上げられるようにするには、要素を最大レベル上限 − 1 個以上並べます。",
           "label": "必要経験値テーブル",
           "unit": "経験値"
         }

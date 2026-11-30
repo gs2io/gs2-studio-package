@@ -40,6 +40,23 @@
       ]
     },
     {
+      "className": "ProgressFailButton",
+      "itemIds": [
+        "uii_1KC8FDDDHJAF8RB5M4N6BTA1G9"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
       "className": "ProgressIdleActiveToggle",
       "itemIds": [
         "uii_71GS9B7DJNBG7TXXYEXK1XH899"

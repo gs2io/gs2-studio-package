@@ -208,12 +208,12 @@ const VersionGate = defineDomainType("VersionGate", {
     ja: {
       label: "バージョン確認",
       description:
-        "バージョン確認を通過したプレイヤーをどのユーザーとして扱うかを設定します。この行が無いと、バージョン管理の名前空間とバージョンモデルはデプロイされません。",
+        "バージョン確認を通過したプレイヤーをどのユーザーとして扱うかを設定します。行は 1 つ必要です。この行が無いと、プロジェクトの検査がエラーを出し、このパッケージはデプロイできません。",
     },
     en: {
       label: "Version gate",
       description:
-        "Configures which user a player who passes the version check is signed in as. Without this row, the version namespace and its version models are not deployed.",
+        "Configures which user a player who passes the version check is signed in as. Exactly one row is needed: without it, project check reports an error and this package cannot be deployed.",
     },
   },
   localizedProperties: {
@@ -221,8 +221,8 @@ const VersionGate = defineDomainType("VersionGate", {
       assumeUserId: jaEnField(
         "通過後のユーザー",
         "User after passing",
-        "バージョン確認を通過したプレイヤーに発行するプロジェクトトークンの GS2-Identifier ユーザーです。grn:gs2::{ownerId}:identifier:user:<名前> の形式で指定します。",
-        "GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:<name>."
+        "バージョン確認を通過したプレイヤーに発行するプロジェクトトークンの GS2-Identifier ユーザーです。grn:gs2::{ownerId}:identifier:user:<名前> の形式で指定します。このユーザーは、セキュリティポリシーを付けずに事前に作成しておきます。",
+        "GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:<name>. Create this user beforehand, with no security policy attached."
       ),
     },
 });
@@ -255,17 +255,17 @@ const AgreementVersionModel = defineMasterDataResource({
 
 export const foundationLiveopsVersion = definePackage({
   id: "foundation-liveops-version",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "バージョン管理",
       description:
-        "利用規約の同意バージョンと、アプリやアセットのようにクライアントが申告するバージョンを確認します。",
+        "利用規約の同意バージョンと、アプリやアセットのようにクライアントが申告するバージョンを確認します。確認を通過したプレイヤーが切り替わる先として、セキュリティポリシーを付けない GS2-Identifier のユーザーを事前に作成し、バージョン確認の行に指定する必要があります。",
     },
     en: {
       label: "Version Gate",
       description:
-        "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions.",
+        "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions. Requires a GS2-Identifier user with no security policy, created beforehand and named in the version gate row, for a player who passes the check to be signed in as.",
     },
   },
   domainTypes: [VersionGate, AgreementVersion, EmbeddedVersion],

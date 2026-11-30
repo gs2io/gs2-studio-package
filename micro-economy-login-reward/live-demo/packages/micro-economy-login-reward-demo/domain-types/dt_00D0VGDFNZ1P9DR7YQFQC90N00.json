@@ -28,11 +28,11 @@
   "kind": "overlay",
   "localizedDisplay": {
     "en": {
-      "description": "Gives a demo login reward group its receive and start-over presses and its labels.",
+      "description": "Gives a demo login reward group its start-over press and its labels; the receive button is the package's.",
       "label": "Login reward group"
     },
     "ja": {
-      "description": "デモのログインボーナスグループに、受け取り・やり直しの操作と表示を付けます。",
+      "description": "デモのログインボーナスグループに、やり直しの操作と表示を付けます。受け取りボタンはパッケージのものを使います。",
       "label": "ログインボーナスグループ"
     }
   },

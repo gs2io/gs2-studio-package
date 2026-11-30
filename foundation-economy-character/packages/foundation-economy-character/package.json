@@ -1,7 +1,7 @@
 {
   "id": "foundation-economy-character",
   "name": "foundation-economy-character",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "display": {
     "en": {
       "description": "Handles character ownership, level, and experience.",

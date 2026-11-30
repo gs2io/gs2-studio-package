@@ -3,20 +3,6 @@
   "items": [
     {
       "arguments": [],
-      "componentClassName": "ReceiveButton",
-      "id": "uii_2ZTVMMWPMTA219EG17Q4VY9RZS",
-      "kind": "buttonAction",
-      "name": "LoginRewardCollection",
-      "targetActionKey": "Gs2LoginReward:ReceiveStatus.Receive",
-      "targetResource": {
-        "kind": "external",
-        "resourceId": "udr_1P119645K49QZA8WP1Z2M8DV2J",
-        "resourceKind": "userData",
-        "sourcePackageId": "micro-economy-login-reward"
-      }
-    },
-    {
-      "arguments": [],
       "componentClassName": "StartOverButton",
       "id": "uii_7GVR1GBB5XAEVATS7FN8VZA2MQ",
       "kind": "buttonAction",

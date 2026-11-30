@@ -28,6 +28,7 @@ namespace GS2Studio.Generated.CharacterEnhance
     public interface IActionableCharacterEnhanceBinder : IReadOnlyCharacterEnhanceBinder
     {
         CharacterEnhanceBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task Enhance(string targetItemSetId, Gs2.Unity.Gs2Enhance.Model.EzMaterial[] materials, Gs2.Unity.Gs2Enhance.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -288,6 +289,14 @@ namespace GS2Studio.Generated.CharacterEnhance
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task Enhance(string targetItemSetId, Gs2.Unity.Gs2Enhance.Model.EzMaterial[] materials, Gs2.Unity.Gs2Enhance.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Enhance.RateModelLoader("CharacterEnhance", _model.Id).Enhance(_gs2, _session, targetItemSetId: targetItemSetId, materials: materials, config: config, duplicationAvoider: duplicationAvoider);
+        }
+        #endregion
 
     }
 }

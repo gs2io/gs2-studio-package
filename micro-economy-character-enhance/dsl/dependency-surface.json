@@ -8,6 +8,30 @@
       "shippedRowIds": [],
       "canonicalPackageId": "micro-economy-character-enhance",
       "canonicalTypeId": "dt_00D031YG89PXH0J9RYZKY8NP6R",
+      "delegatedActions": {
+        "Enhance": {
+          "targetResource": {
+            "sourcePackageId": "micro-economy-character-enhance",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_37Y08JJ6B4BX8R2BSZ2E0FSMH8"
+          },
+          "targetActionKey": "Gs2Enhance:RateModel.DirectEnhance",
+          "parameters": {
+            "targetItemSetId": {
+              "type": "grn::inventory::ItemSet",
+              "required": true
+            },
+            "materials": {
+              "type": "[]enhance::Material",
+              "required": true
+            },
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "CharacterEnhanceHandler",
         "CharacterEnhanceListHandler",
@@ -147,7 +171,18 @@
           "inventory.SimpleItem"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "CountLabel": {
+          "kind": "label",
+          "name": "CharacterEnhanceMaterial",
+          "packageId": "micro-economy-character-enhance"
+        },
+        "CountValue": {
+          "kind": "value",
+          "name": "CharacterEnhanceMaterial",
+          "packageId": "micro-economy-character-enhance"
+        }
+      },
       "properties": {
         "count": "prop_00D0TAXWR8X0NVB2HS99J298KV",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",

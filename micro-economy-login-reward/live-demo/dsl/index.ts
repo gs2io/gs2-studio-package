@@ -58,12 +58,12 @@ const LoginRewardCollection = defineOverlayDomainType("LoginRewardCollection", l
   localizedDisplay: {
     ja: {
       label: "ログインボーナスグループ",
-      description: "デモのログインボーナスグループに、受け取り・やり直しの操作と表示を付けます。",
+      description: "デモのログインボーナスグループに、やり直しの操作と表示を付けます。受け取りボタンはパッケージのものを使います。",
     },
     en: {
       label: "Login reward group",
       description:
-        "Gives a demo login reward group its receive and start-over presses and its labels.",
+        "Gives a demo login reward group its start-over press and its labels; the receive button is the package's.",
     },
   },
 });
@@ -135,7 +135,7 @@ const StartOverRateModel = defineMasterDataResource({
 
 export const microEconomyLoginRewardDemo = definePackage({
   id: "micro-economy-login-reward-demo",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "ログインボーナス（デモデータ）",
@@ -196,7 +196,6 @@ export const microEconomyLoginRewardDemo = definePackage({
   uiComponents: [
     defineUiComponent(LoginRewardCollection, {
   items: [
-    UiItem.buttonAction("ReceiveButton", "Receive", undefined, { name: "LoginRewardCollection" }),
     UiItem.buttonAction("StartOverButton", "StartOver", undefined, { name: "LoginRewardCollection" }),
     UiItem.templateLabel("LastReceivedLabel", "Last received: {lastReceivedAt} (UTC)", {
           lastReceivedAt: UiSource.inheritedProp(loginReward.propertyId("LoginRewardCollection", "lastReceivedAt")),

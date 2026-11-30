@@ -309,6 +309,8 @@ export const microEconomyQuest = definePackage({
   delegatedActions: [
     { target: Quest, methodName: "Start", action: { targetActionKey: "Gs2Quest:QuestModel.Start", targetResource: QuestModel, parameterOverrides: [{ parameterName: "force", source: { kind: "static", value: false } }] } },
     { target: Progress, methodName: "Complete", action: { targetActionKey: "Gs2Quest:Progress.End", targetResource: ProgressResource, parameterOverrides: [{ parameterName: "isComplete", source: { kind: "static", value: true } }] } },
+    // Fail ends the same progress as a failed run, so GS2 grants the quest's failure rewards instead of its clear rewards.
+    { target: Progress, methodName: "Fail", action: { targetActionKey: "Gs2Quest:Progress.End", targetResource: ProgressResource, parameterOverrides: [{ parameterName: "isComplete", source: { kind: "static", value: false } }] } },
   ],
   masterDataResources: [
     defineMasterDataResource({
@@ -342,6 +344,7 @@ export const microEconomyQuest = definePackage({
     defineUiComponent(Progress, {
   items: [
     UiItem.buttonAction("CompleteButton", "Complete", undefined, { name: "Progress" }),
+    UiItem.buttonAction("FailButton", "Fail", undefined, { name: "Progress" }),
     // GS2 holds one progress per player, so Start fails with alreadyExists while a quest runs: wire the idle
     // toggle to the quest list (its Start buttons or their container) and the running toggle to what shows the run.
     UiItem.activeToggle("IdleActiveToggle", UiCond.not(UiCond.truthy(UiSource.prop("inProgress"))), {

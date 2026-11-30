@@ -28,6 +28,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
     public interface IActionableCharacterFormationFormBinder : IReadOnlyCharacterFormationFormBinder
     {
         CharacterFormationFormBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task Save(Gs2.Unity.Gs2Formation.Model.EzSlot[] slots);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -329,6 +330,14 @@ namespace GS2Studio.Generated.CharacterFormationForm
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task Save(Gs2.Unity.Gs2Formation.Model.EzSlot[] slots)
+        {
+            EnsureActionContext();
+            await __userdataFormationFormLoader.SetFormWithVerify(_gs2, _session, slots: slots);
+        }
+        #endregion
 
     }
 }

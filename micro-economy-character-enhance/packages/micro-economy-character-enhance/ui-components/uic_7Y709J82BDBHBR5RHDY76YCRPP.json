@@ -1,0 +1,29 @@
+{
+  "id": "uic_7Y709J82BDBHBR5RHDY76YCRPP",
+  "items": [
+    {
+      "componentClassName": "CountLabel",
+      "id": "uii_3KCSQMW07TBJ5SECA5F5RDV29J",
+      "kind": "label",
+      "name": "CharacterEnhanceMaterial",
+      "source": {
+        "kind": "property",
+        "propertyId": "prop_00D0TAXWR8X0NVB2HS99J298KV"
+      }
+    },
+    {
+      "componentClassName": "CountValue",
+      "id": "uii_3HJNM90RDXBJCT4SW8MB2EAT9H",
+      "kind": "value",
+      "name": "CharacterEnhanceMaterial",
+      "source": {
+        "kind": "property",
+        "propertyId": "prop_00D0TAXWR8X0NVB2HS99J298KV"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_00D0TAXWR8T7NFF54JJJA7XJJ6",
+    "propertyPath": []
+  }
+}

@@ -130,7 +130,14 @@
           "loginReward.ReceiveStatus"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "ReceiveButton": {
+          "kind": "buttonAction",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward",
+          "method": "Receive"
+        }
+      },
       "properties": {
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
         "lastReceivedAt": "prop_00D0V3E8RR1XJQ1S7CYS47B9MC",

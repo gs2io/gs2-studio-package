@@ -1,0 +1,22 @@
+{
+  "id": "uic_59EXW9Z5VRABYVKZ2EQ17ASS52",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "ReceiveButton",
+      "id": "uii_4Z7MRRBP20BXMB62W4EQ9S4M4V",
+      "kind": "buttonAction",
+      "name": "LoginRewardCollection",
+      "targetActionKey": "Gs2LoginReward:ReceiveStatus.Receive",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_1P119645K49QZA8WP1Z2M8DV2J",
+        "resourceKind": "userData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_5WGJ7VXTH7B1K3PCWFVK2HRG1D",
+    "propertyPath": []
+  }
+}

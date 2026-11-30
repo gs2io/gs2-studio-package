@@ -43,8 +43,8 @@ const CharacterExperience = defineDomainType("CharacterExperience", {
       threshold: jaEnField(
         "必要経験値テーブル",
         "Experience thresholds",
-        "各レベルへ到達するために必要な累積経験値です。",
-        "Cumulative experience required to reach each level.",
+        "各レベルへ到達するために必要な累積経験値です。先頭の要素はレベル 2 に上がるのに必要な累積経験値で、n 番目の要素がレベル n+1 に当たります（[10, 20] なら、経験値 0〜9 でレベル 1、10〜19 でレベル 2、20 以上でレベル 3）。到達できる最大のレベルは要素数 + 1 なので、最大レベル上限まで上げられるようにするには、要素を最大レベル上限 − 1 個以上並べます。",
+        "Cumulative experience required to reach each level. The first element is the cumulative experience to reach level 2, and the n-th element that of level n+1 ([10, 20] gives level 1 at 0-9 experience, level 2 at 10-19 and level 3 at 20 and above). The highest reachable level is the element count + 1, so list at least maxLevelCap - 1 elements for characters to reach the maximum level cap.",
         { ja: "経験値", en: "experience" }
       ),
       defaultLevelCap: jaEnField(
@@ -253,6 +253,38 @@ const AcquireCharacterTransform = defineActionTransform("AcquireCharacter", {
   ],
 });
 
+// The kind comes from the master data that attaches this transform; only the owned individual comes from outside, so a
+// caller cannot consume a character of another kind.
+const ConsumeCharacterTransform = defineActionTransform("ConsumeCharacter", {
+  category: "consume",
+  parameters: {
+    character: {
+      type: PT.ref(Character),
+      description: "Kind of character consumed. Fix it in the master data that attaches this transform.",
+    },
+    itemSetName: {
+      type: PT.string(),
+      description:
+        "Name of the owned character (its item set) to consume: the last segment of the character's propertyId GRN, usually passed in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Inventory:ConsumeItemSetByUserId",
+    resource: () => ItemModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      inventoryName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      itemName: OutputMap.parameter("character"),
+      consumeCount: OutputMap.static(1),
+      itemSetName: OutputMap.parameter("itemSetName"),
+    },
+  },
+  ],
+});
+
 const AddCharacterCapacityTransform = defineActionTransform("AddCharacterCapacity", {
   category: "acquire",
   parameters: {
@@ -320,7 +352,7 @@ const IncreaseCharacterLevelCapTransform = defineActionTransform("IncreaseCharac
 
 export const foundationEconomyCharacter = definePackage({
   id: "foundation-economy-character",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: { label: "キャラクター", description: "キャラクターの所持・レベル・経験値を扱います。" },
     en: { label: "Characters", description: "Handles character ownership, level, and experience." },
@@ -417,7 +449,7 @@ export const foundationEconomyCharacter = definePackage({
       },
 }),
   ],
-  actionTransforms: [AcquireCharacterTransform, AddCharacterCapacityTransform, AcquireCharacterExperienceTransform, IncreaseCharacterLevelCapTransform],
+  actionTransforms: [AcquireCharacterTransform, AddCharacterCapacityTransform, AcquireCharacterExperienceTransform, IncreaseCharacterLevelCapTransform, ConsumeCharacterTransform],
   uiComponents: [
     defineUiComponent(Character, {
   items: [

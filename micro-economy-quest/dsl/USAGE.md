@@ -23,13 +23,15 @@ player's one quest in progress.
 
 ## In the game
 
-- Use the package's buttons; do not write Start and Complete calls:
+- Use the package's buttons; do not write Start, Complete and Fail calls:
   - `QuestStartButton` (surface key `StartButton` on `Quest`) starts its quest. Put it below a
     `QuestListItemHandler` in the item prefab of a `QuestListHandler` whose Inspector field `_collection` is the
     collection, or below a `QuestHandler` with `_id` and `_collection` set. To switch collections while the game runs,
     call the list's `SetScope(...)`.
   - `ProgressCompleteButton` (surface key `CompleteButton` on `Progress`) clears the quest in progress. Put it below a
     `ProgressHandler`, which needs no row id: `Progress` is single entry and its row is `"progress"`.
+  - `ProgressFailButton` (surface key `FailButton` on `Progress`) ends the quest in progress as failed, so GS2 grants
+    the quest's failure rewards instead of its clear rewards. Put it below the same `ProgressHandler`.
 - GS2 refuses a second start while a quest is in progress (`quest.progress.progress.error.alreadyExists`). Allow
   Start only while none is, in one of two ways:
   - an `interactable` on `Quest` with

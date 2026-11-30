@@ -96,6 +96,10 @@
     "RankingReward": {
       "id": "dt_00D0WDGSP50MVYN1KM5ZHRJG1F",
       "singleEntry": false,
+      "compositeKey": [
+        "thresholdRank",
+        "ranking"
+      ],
       "shippedRowIds": [
         "1.contest",
         "10.contest",

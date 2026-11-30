@@ -18,7 +18,7 @@ namespace GS2Studio.Generated.CharacterExperience
         CharacterExperienceId Id { get; }
 
         /// <summary>
-        /// Cumulative experience required to reach each level.
+        /// Cumulative experience required to reach each level. The first element is the cumulative experience to reach level 2, and the n-th element that of level n+1 ([10, 20] gives level 1 at 0-9 experience, level 2 at 10-19 and level 3 at 20 and above). The highest reachable level is the element count + 1, so list at least maxLevelCap - 1 elements for characters to reach the maximum level cap.
         /// </summary>
         IReadOnlyList<long> Threshold { get; }
 

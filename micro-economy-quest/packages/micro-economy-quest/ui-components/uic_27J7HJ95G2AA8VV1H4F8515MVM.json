@@ -8,6 +8,21 @@
       "kind": "buttonAction",
       "name": "Progress",
       "targetActionKey": "Gs2Quest:Progress.End",
+      "targetMethodName": "Complete",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_4TR60HC6M28STTKPCST9SRAVZA",
+        "resourceKind": "userData"
+      }
+    },
+    {
+      "arguments": [],
+      "componentClassName": "FailButton",
+      "id": "uii_1KC8FDDDHJAF8RB5M4N6BTA1G9",
+      "kind": "buttonAction",
+      "name": "Progress",
+      "targetActionKey": "Gs2Quest:Progress.End",
+      "targetMethodName": "Fail",
       "targetResource": {
         "kind": "local",
         "resourceId": "udr_4TR60HC6M28STTKPCST9SRAVZA",

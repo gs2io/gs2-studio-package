@@ -1,6 +1,17 @@
 {
   "declared": [],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "Enhance",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Enhance:RateModel.DirectEnhance",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_37Y08JJ6B4BX8R2BSZ2E0FSMH8",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
   "id": "dt_00D031YG89PXH0J9RYZKY8NP6R",
   "idLocalizedDisplay": {
     "en": {
@@ -15,11 +26,11 @@
   "kind": "local",
   "localizedDisplay": {
     "en": {
-      "description": "Registers a character enhancement recipe; an enhancement names the recipe by this ID.",
+      "description": "Registers a character enhancement recipe; an enhancement names the recipe by this ID. The Enhance method enhances a character with the target and materials the game's code passes: targetItemSetId is the character's instance ID (propertyId, its item set GRN), and materials lists one { materialItemSetId, count } per material, where materialItemSetId is the GRN of that enhancement material's simple item (the SDK's EzSimpleItem.ItemId) and count how many to spend.",
       "label": "Enhancement recipe"
     },
     "ja": {
-      "description": "キャラクター強化のレシピを登録します。強化を実行するときはこの ID で指定します。",
+      "description": "キャラクター強化のレシピを登録します。強化を実行するときはこの ID で指定します。Enhance メソッドは、ゲームのコードから強化対象と素材を受け取って強化します。targetItemSetId には強化するキャラクターの個体ID（propertyId、アイテムセットの GRN）を渡します。materials には素材ごとに { materialItemSetId, count } を並べます。materialItemSetId は、その強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）、count は使う個数です。",
       "label": "強化レシピ"
     }
   },

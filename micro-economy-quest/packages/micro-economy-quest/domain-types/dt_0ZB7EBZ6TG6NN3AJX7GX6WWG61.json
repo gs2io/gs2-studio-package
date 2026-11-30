@@ -110,6 +110,24 @@
         "resourceId": "udr_4TR60HC6M28STTKPCST9SRAVZA",
         "resourceKind": "userData"
       }
+    },
+    {
+      "methodName": "Fail",
+      "parameterOverrides": [
+        {
+          "parameterName": "isComplete",
+          "source": {
+            "kind": "static",
+            "value": false
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Quest:Progress.End",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_4TR60HC6M28STTKPCST9SRAVZA",
+        "resourceKind": "userData"
+      }
     }
   ],
   "id": "dt_0ZB7EBZ6TG6NN3AJX7GX6WWG61",

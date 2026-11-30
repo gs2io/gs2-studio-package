@@ -2,7 +2,8 @@
   "schemaVersion": 1,
   "retired": {
     "property:LoginRewardCollection.catchUpCost": "prop_00D0VGDFNZ6KD6MWTAMDXZAYXT",
-    "ui:LoginRewardCollection:LoginRewardCollection:item:CatchUpButton": "uii_2B0XPMM7ZDAYVSPQCBDE4E6GHM"
+    "ui:LoginRewardCollection:LoginRewardCollection:item:CatchUpButton": "uii_2B0XPMM7ZDAYVSPQCBDE4E6GHM",
+    "ui:LoginRewardCollection:item:ReceiveButton": "uii_2ZTVMMWPMTA219EG17Q4VY9RZS"
   },
   "random": {
     "property:LoginReward.coins": "prop_00D0VGDFNZ5T15JHGFR00Y73HS",
@@ -28,7 +29,6 @@
     "ui:LoginRewardCollection:item:LastReceivedLabel": "uii_70KV0DW8K8BBVBSPSD0TRD353T",
     "ui:LoginRewardCollection:item:NeverReceivedActiveToggle": "uii_5VZAGW8PGJAG6S350RTDAXQF4J",
     "ui:LoginRewardCollection:item:NeverReceivedLabel": "uii_7X73YYT833AZM88Z5Y4MH855EA",
-    "ui:LoginRewardCollection:item:ReceiveButton": "uii_2ZTVMMWPMTA219EG17Q4VY9RZS",
     "ui:LoginRewardCollection:item:ReceivedOnceActiveToggle": "uii_3W61NJMVTSBT9T86H0KEBSK6DT",
     "ui:LoginRewardCollection:item:RuleLabel": "uii_5PTW9EHF0EBGWTHY7J5K784C30",
     "ui:LoginRewardCollection:item:StartOverButton": "uii_7GVR1GBB5XAEVATS7FN8VZA2MQ"

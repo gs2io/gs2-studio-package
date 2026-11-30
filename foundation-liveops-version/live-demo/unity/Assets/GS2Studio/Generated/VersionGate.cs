@@ -18,7 +18,7 @@ namespace GS2Studio.Generated.VersionGate
         VersionGateId Id { get; }
 
         /// <summary>
-        /// GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:&lt;name&gt;.
+        /// GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:&lt;name&gt;. Create this user beforehand, with no security policy attached.
         /// </summary>
         string AssumeUserId { get; }
     }

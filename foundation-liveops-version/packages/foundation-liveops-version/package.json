@@ -1,14 +1,14 @@
 {
   "id": "foundation-liveops-version",
   "name": "foundation-liveops-version",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "display": {
     "en": {
-      "description": "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions.",
+      "description": "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions. Requires a GS2-Identifier user with no security policy, created beforehand and named in the version gate row, for a player who passes the check to be signed in as.",
       "label": "Version Gate"
     },
     "ja": {
-      "description": "利用規約の同意バージョンと、アプリやアセットのようにクライアントが申告するバージョンを確認します。",
+      "description": "利用規約の同意バージョンと、アプリやアセットのようにクライアントが申告するバージョンを確認します。確認を通過したプレイヤーが切り替わる先として、セキュリティポリシーを付けない GS2-Identifier のユーザーを事前に作成し、バージョン確認の行に指定する必要があります。",
       "label": "バージョン管理"
     }
   }

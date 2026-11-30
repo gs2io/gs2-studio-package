@@ -11,9 +11,9 @@
       }
     },
     "Progress#Your quest in progress": {
-      "rows": ["ProgressIdleLabel", "ProgressCompleteButton"],
+      "rows": ["ProgressIdleLabel", "ProgressCompleteButton", "ProgressFailButton"],
       "toggles": {
-        "ProgressIdleActiveToggle": ["ProgressCompleteButton"],
+        "ProgressIdleActiveToggle": ["ProgressCompleteButton", "ProgressFailButton"],
         "ProgressRunningActiveToggle": ["ProgressIdleLabel"]
       }
     },

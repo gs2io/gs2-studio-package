@@ -227,7 +227,7 @@
         "ReceiveButton": {
           "kind": "buttonAction",
           "name": "LoginRewardCollection",
-          "packageId": "micro-economy-login-reward-demo",
+          "packageId": "micro-economy-login-reward",
           "method": "Receive"
         },
         "ReceivedOnceActiveToggle": {

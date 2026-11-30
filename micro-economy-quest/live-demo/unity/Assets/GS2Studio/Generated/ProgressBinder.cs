@@ -31,6 +31,7 @@ namespace GS2Studio.Generated.Progress
     {
         ProgressBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
         Task Complete(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task Fail(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -361,6 +362,12 @@ namespace GS2Studio.Generated.Progress
         {
             EnsureActionContext();
             await new Gs2Bind.Gs2Quest.ProgressLoader("Quest").End(_gs2, _session, isComplete: true, rewards: rewards, config: config, duplicationAvoider: duplicationAvoider);
+        }
+
+        public async Task Fail(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Quest.ProgressLoader("Quest").End(_gs2, _session, isComplete: false, rewards: rewards, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

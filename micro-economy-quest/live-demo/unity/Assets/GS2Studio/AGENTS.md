@@ -15,6 +15,10 @@ folder of the package DSL directory (`dsl init` writes it).
   gives its key fields (`keyValues`), and each UI component class with its kind and the fields to fill. Read it
   instead of guessing field names.
 - `Runtime/Gs2StudioAccount.cs`: the GS2-Account namespace the project deploys (see "Sign-in").
+- `<Type>OverlayEntry.cs`, `<Type>OverlayLoader.cs` and `Resources/Overlays/<Type>/`: one asset per row of a type
+  with `assetDelivery` properties. Read a row's entry with `<Type>OverlayLoader.Active.Get(rowId)`, passing the row id
+  GS2 receives (the entry's `RawInstanceId`: the id the GS2 Studio project gives the row, composed from its key values
+  for a composite-key type), not the asset's file name: the loader maps the id to the file name itself.
 
 ## Scene
 
@@ -277,7 +281,7 @@ Button actions and condition components (see "Screen states"):
 - `Energy`: button actions `EnergyRecoverButton`, `EnergySpendButton`; active toggles `EnergyFullActiveToggle`
 - `FreeDeposit`: button actions `FreeDepositDepositButton`
 - `PaidDeposit`: button actions `PaidDepositDepositButton`
-- `Progress`: button actions `ProgressCompleteButton`; active toggles `ProgressIdleActiveToggle`, `ProgressRunningActiveToggle`
+- `Progress`: button actions `ProgressCompleteButton`, `ProgressFailButton`; active toggles `ProgressIdleActiveToggle`, `ProgressRunningActiveToggle`
 - `Quest`: button actions `QuestStartButton`; interactables `QuestStartInteractable` (reads `Energy` `stamina`, `Progress` `progress`); active toggles `QuestUnclearedActiveToggle`
 - `Schedule`: active toggles `ScheduleAbsoluteActiveToggle`, `ScheduleRelativeActiveToggle`
 - `Trigger`: button actions `TriggerClearButton`, `TriggerExtendButton`; interactables `TriggerTriggeredInteractable`; active toggles `TriggerTriggeredActiveToggle`

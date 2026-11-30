@@ -1,0 +1,74 @@
+{
+  "category": "consume",
+  "id": "at_3Q82396NMBBF9SAVDE14VTY1Q5",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_3EJ714VYYS8V2SWXMCQTYD32VN",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "ConsumeCharacter",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:ConsumeItemSetByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemName",
+          "sourceParameter": "character"
+        },
+        {
+          "kind": "static",
+          "parameterName": "consumeCount",
+          "value": 1
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemSetName",
+          "sourceParameter": "itemSetName"
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_3EJ714VYYS8V2SWXMCQTYD32VN",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "description": "Kind of character consumed. Fix it in the master data that attaches this transform.",
+      "name": "character",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_64PCJ4KXWQBQ45VF7D5MTQ017H"
+      }
+    },
+    {
+      "description": "Name of the owned character (its item set) to consume: the last segment of the character's propertyId GRN, usually passed in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed.",
+      "name": "itemSetName",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ]
+}

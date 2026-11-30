@@ -263,6 +263,16 @@
         "userData": []
       },
       "uiComponents": {
+        "CountLabel": {
+          "kind": "label",
+          "name": "CharacterEnhanceMaterial",
+          "packageId": "micro-economy-character-enhance"
+        },
+        "CountValue": {
+          "kind": "value",
+          "name": "CharacterEnhanceMaterial",
+          "packageId": "micro-economy-character-enhance"
+        },
         "GetButton": {
           "kind": "buttonAction",
           "name": "CharacterEnhanceMaterial",

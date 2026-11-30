@@ -47,11 +47,13 @@ const CharacterFormationForm = defineDomainType("CharacterFormationForm", {
   localizedDisplay: {
     ja: {
       label: "編成フォーム",
-      description: "プレイヤーが保存した1つの編成と、そのスロット構成を管理します。",
+      description:
+        "プレイヤーが保存した1つの編成と、そのスロット構成を管理します。Save メソッドは、ゲームのコードから受け取った slots でこの編成を保存します。slots には枠ごとに { name, propertyId } を並べます。name は編成スロット（CharacterFormationSlot）の ID、propertyId はその枠に置くキャラクターの個体ID（アイテムセットの GRN）です。propertyId を空にした枠は外れます。GS2 は保存の前に、プレイヤーが置いたキャラクターを持っているかを確かめ、1 体でも持っていなければ保存しません。",
     },
     en: {
       label: "Formation form",
-      description: "Stores one player formation together with its slot assignments.",
+      description:
+        "Stores one player formation together with its slot assignments. The Save method saves this formation with the slots the game's code passes: one { name, propertyId } per slot, where name is the formation slot's ID (CharacterFormationSlot) and propertyId the instance ID of the character to place there (its item set GRN). A slot with an empty propertyId is cleared. Before saving, GS2 checks that the player owns every placed character and saves nothing if one is not owned.",
     },
   },
   localizedProperties: {
@@ -167,6 +169,19 @@ const MoldModel = defineMasterDataResource({
   },
 });
 
+const FormResource = defineUserDataResource({
+  model: GS2.formation.Form,
+  mount: CharacterFormationForm,
+  bindings: {
+    formId: Bind.skip(),
+    index: Bind.domainProperty(Source.direct(CharacterFormationForm, "id")),
+    name: Bind.static("CharacterFormation"),
+  },
+  modelArrayDecodeBindings: [
+    { parameterName: "slots", target: CharacterFormationForm, targetListProperty: "slots", fieldMappings: [{ fieldName: "propertyId", targetProperty: "propertyId" }], idSourceField: "name" },
+  ],
+});
+
 const AcquireToCharacterFormationTransform = defineActionTransform("AcquireToCharacterFormation", {
   category: "acquire",
   parameters: {
@@ -211,15 +226,17 @@ const IncreaseSaveAreaTransform = defineActionTransform("IncreaseSaveArea", {
 
 export const foundationEconomyCharacterFormation = definePackage({
   id: "foundation-economy-character-formation",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "パーティ編成",
-      description: "手持ちのキャラクターを組み合わせて編成を作ります。",
+      description:
+        "手持ちのキャラクターを組み合わせて編成を作ります。編成フォームの Save で、プレイヤーがキャラクターを持っているかを GS2 が確かめてから編成を保存します。",
     },
     en: {
       label: "Party Formation",
-      description: "Lets players build formations by combining characters from their collection.",
+      description:
+        "Lets players build formations by combining characters from their collection. The formation form's Save stores a formation after GS2 checks that the player owns each character.",
     },
   },
   dependencies: {
@@ -244,19 +261,11 @@ export const foundationEconomyCharacterFormation = definePackage({
   ],
 }),
   ],
-  userDataResources: [
-    defineUserDataResource({
-  model: GS2.formation.Form,
-  mount: CharacterFormationForm,
-  bindings: {
-        formId: Bind.skip(),
-        index: Bind.domainProperty(Source.direct(CharacterFormationForm, "id")),
-        name: Bind.static("CharacterFormation"),
-      },
-  modelArrayDecodeBindings: [
-    { parameterName: "slots", target: CharacterFormationForm, targetListProperty: "slots", fieldMappings: [{ fieldName: "propertyId", targetProperty: "propertyId" }], idSourceField: "name" },
+  delegatedActions: [
+    { target: CharacterFormationForm, methodName: "Save", action: { targetActionKey: "Gs2Formation:Form.SetFormWithVerify", targetResource: FormResource } },
   ],
-}),
+  userDataResources: [
+    FormResource,
     defineUserDataResource({
   model: GS2.formation.Mold,
   linkedMaster: MoldModel,

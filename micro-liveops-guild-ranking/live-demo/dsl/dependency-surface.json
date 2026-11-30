@@ -149,6 +149,10 @@
     "GuildRankingReward": {
       "id": "dt_00D0XMTYBP2S6WZJPBNGHGSC4Q",
       "singleEntry": false,
+      "compositeKey": [
+        "thresholdRank",
+        "ranking"
+      ],
       "shippedRowIds": [
         "1.guild",
         "10.guild",

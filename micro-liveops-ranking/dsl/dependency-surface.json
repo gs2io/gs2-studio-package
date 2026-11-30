@@ -144,6 +144,10 @@
     "RankingReward": {
       "id": "dt_00D031DYK08MQ218VMWRT5X90Q",
       "singleEntry": false,
+      "compositeKey": [
+        "thresholdRank",
+        "ranking"
+      ],
       "shippedRowIds": [],
       "canonicalPackageId": "micro-liveops-ranking",
       "canonicalTypeId": "dt_00D031DYK08MQ218VMWRT5X90Q",

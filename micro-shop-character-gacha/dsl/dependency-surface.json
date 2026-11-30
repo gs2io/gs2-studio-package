@@ -5,6 +5,10 @@
     "CharacterRate": {
       "id": "dt_7PX81V3CA4FE94QNH49NDZ8R19",
       "singleEntry": false,
+      "compositeKey": [
+        "rarity",
+        "character"
+      ],
       "shippedRowIds": [],
       "canonicalPackageId": "micro-shop-character-gacha",
       "canonicalTypeId": "dt_7PX81V3CA4FE94QNH49NDZ8R19",
@@ -224,6 +228,10 @@
     "GachaRarityRate": {
       "id": "dt_0RM8RSFWGRCH1J86N5K65VV012",
       "singleEntry": false,
+      "compositeKey": [
+        "gacha",
+        "rarity"
+      ],
       "shippedRowIds": [],
       "canonicalPackageId": "micro-shop-character-gacha",
       "canonicalTypeId": "dt_0RM8RSFWGRCH1J86N5K65VV012",

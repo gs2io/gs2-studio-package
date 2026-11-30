@@ -4,12 +4,15 @@ import {
   defineDomainType,
   defineMasterDataResource,
   definePackage,
+  defineUiComponent,
   defineUserDataResource,
   dependencyPackage,
   OutputMap,
   PT,
   Source,
   transactionSettingV2,
+  UiItem,
+  UiSource,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -43,12 +46,12 @@ const CharacterEnhance = defineDomainType("CharacterEnhance", {
     ja: {
       label: "強化レシピ",
       description:
-        "キャラクター強化のレシピを登録します。強化を実行するときはこの ID で指定します。",
+        "キャラクター強化のレシピを登録します。強化を実行するときはこの ID で指定します。Enhance メソッドは、ゲームのコードから強化対象と素材を受け取って強化します。targetItemSetId には強化するキャラクターの個体ID（propertyId、アイテムセットの GRN）を渡します。materials には素材ごとに { materialItemSetId, count } を並べます。materialItemSetId は、その強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）、count は使う個数です。",
     },
     en: {
       label: "Enhancement recipe",
       description:
-        "Registers a character enhancement recipe; an enhancement names the recipe by this ID.",
+        "Registers a character enhancement recipe; an enhancement names the recipe by this ID. The Enhance method enhances a character with the target and materials the game's code passes: targetItemSetId is the character's instance ID (propertyId, its item set GRN), and materials lists one { materialItemSetId, count } per material, where materialItemSetId is the GRN of that enhancement material's simple item (the SDK's EzSimpleItem.ItemId) and count how many to spend.",
     },
   },
   localizedProperties: {
@@ -226,7 +229,7 @@ const EnhanceCharacterTransform = defineActionTransform("EnhanceCharacter", {
 
 export const microEconomyCharacterEnhance = definePackage({
   id: "micro-economy-character-enhance",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "キャラクター強化",
@@ -243,6 +246,10 @@ export const microEconomyCharacterEnhance = definePackage({
     "foundation-economy-character": "github:gs2io/gs2-studio-package",
   },
   domainTypes: [CharacterEnhance, CharacterEnhanceMaterial, CharacterEnhanceBonus],
+  // The target and the materials stay arguments of the generated method: a recipe row holds neither, so no button can supply them.
+  delegatedActions: [
+    { target: CharacterEnhance, methodName: "Enhance", action: { targetActionKey: "Gs2Enhance:RateModel.DirectEnhance", targetResource: RateModel } },
+  ],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.enhance.Namespace,
@@ -286,4 +293,12 @@ export const microEconomyCharacterEnhance = definePackage({
 }),
   ],
   actionTransforms: [AcquireCharacterEnhanceMaterialTransform, EnhanceCharacterTransform],
+  uiComponents: [
+    defineUiComponent(CharacterEnhanceMaterial, {
+  items: [
+    UiItem.label("CountLabel", UiSource.prop("count"), { name: "CharacterEnhanceMaterial" }),
+    UiItem.value("CountValue", UiSource.prop("count"), { name: "CharacterEnhanceMaterial" }),
+  ],
+}),
+  ],
 });
