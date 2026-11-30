@@ -142,6 +142,12 @@ fill their lists; do not write scripts that switch panels or buttons.
   a sprite made for Sliced, such as the built-in `UISprite`, and blurs.
 - A button action logs its own failures, so its `OnFailed` (the `onError` signature) is for the game's error UI (see
   "When an action fails").
+- A `ref` property holds the id of a row of another type, so a label bound to it shows that id. To show that row's
+  own items instead, such as the display name of the row a player's record points at, put that type's `<Type>Handler` with its
+  generated components where they show, and pass the row's keys to its `SetKeys` from a short script: on enable,
+  read the referring handler's `Model` when `HasValue` is true (it can load first), subscribe to its `Updated`
+  (it passes the row's model), and call `SetKeys` when the referenced keys change (and pass the other keys
+  "This project" lists for that handler). It only passes keys; showing and hiding stay with the generated toggles.
 - Show the time left until a timestamp of a row with the generated countdown (`UiItem.countdown`), not a
   hand-written timer: it counts on the GS2 session's clock. While the timestamp holds no time, it sends the item's
   `fallbackText`, or empty text when the DSL sets none.
@@ -173,6 +179,10 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   "Sign-in".
 - Do not call `Invalidate()` or `Reload()` in either case. Allow a button only while its action can succeed (see
   "Screen states"), so that the refusals the game expects do not happen.
+- To try the failure display and the retry, turn the network off during Play (the computer's Wi-Fi, for example),
+  press the button, then turn the network on and run the retry or press again. The request never reached GS2, so this
+  does not test the duplication key, which needs the reply lost after GS2 received the request. When you cannot change
+  the computer's network yourself, leave this check to the user and write these steps in your report.
 
 ## Sign-in
 
@@ -193,6 +203,10 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   retry it is given, and a retry restores the same saved account. Call the store's `Forget()` first, then retry
   or Play again, and a new account is created. A `NotFoundException` also comes when the project's GS2-Account
   namespace is not deployed, and then `Forget()` does not help: ask the user to deploy the project.
+- A player's data, such as balances and progress, is kept on GS2 under the player's user ID. The device keeps only
+  the saved account (its user ID and password in PlayerPrefs), so signing in with it again brings the data back.
+  `Forget()` removes only the saved account: the data stays on GS2, but that player can no longer sign in from the
+  device.
 - To keep another player side by side (a second test player, for example), use a `Gs2PlayerPrefsAccountStore` with
   another `keyPrefix` (`gs2.account` by default): the saved account of the first stays.
 - Once `Gs2GameSessionHolder.Instance.Initialized` is true, `Gs2GameSessionHolder.Instance.GameSession.UserId` is the
