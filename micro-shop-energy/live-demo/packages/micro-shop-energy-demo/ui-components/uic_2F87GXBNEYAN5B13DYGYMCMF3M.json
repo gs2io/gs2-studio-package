@@ -23,19 +23,6 @@
         }
       ],
       "template": "+{recovery} stamina for {cost} coins"
-    },
-    {
-      "arguments": [],
-      "componentClassName": "BuyButton",
-      "id": "uii_432ZG9G0QNBTTABMTFFQXFM5ED",
-      "kind": "buttonAction",
-      "name": "EnergyProduct",
-      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
-      "targetResource": {
-        "kind": "local",
-        "resourceId": "mdr_316T157DF8AHNBQJVWHABKV8MZ",
-        "resourceKind": "masterData"
-      }
     }
   ],
   "target": {

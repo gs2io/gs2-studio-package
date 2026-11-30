@@ -64,26 +64,7 @@
       }
     }
   ],
-  "delegatedActions": [
-    {
-      "methodName": "Buy",
-      "parameterOverrides": [
-        {
-          "parameterName": "count",
-          "source": {
-            "kind": "static",
-            "value": 1
-          }
-        }
-      ],
-      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
-      "targetResource": {
-        "kind": "local",
-        "resourceId": "mdr_316T157DF8AHNBQJVWHABKV8MZ",
-        "resourceKind": "masterData"
-      }
-    }
-  ],
+  "delegatedActions": [],
   "id": "dt_00D0S4EG72DAP5YJTQFA6F363W",
   "kind": "overlay",
   "localizedDisplay": {

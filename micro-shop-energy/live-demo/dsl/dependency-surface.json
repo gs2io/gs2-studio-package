@@ -15,9 +15,9 @@
       "delegatedActions": {
         "Buy": {
           "targetResource": {
-            "sourcePackageId": "micro-shop-energy-demo",
+            "sourcePackageId": "micro-shop-energy",
             "resourceKind": "masterData",
-            "resourceId": "mdr_316T157DF8AHNBQJVWHABKV8MZ"
+            "resourceId": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B"
           },
           "targetActionKey": "Gs2Exchange:RateModel.Exchange",
           "parameters": {
@@ -35,18 +35,14 @@
         "EnergyProductListByEnergyHandler"
       ],
       "mountedBy": {
-        "masterData": [
-          "exchange.RateModel",
-          "transaction.AcquireAction",
-          "transaction.ConsumeAction"
-        ],
+        "masterData": [],
         "userData": []
       },
       "uiComponents": {
         "BuyButton": {
           "kind": "buttonAction",
           "name": "EnergyProduct",
-          "packageId": "micro-shop-energy-demo",
+          "packageId": "micro-shop-energy",
           "method": "Buy"
         },
         "OfferLabel": {
@@ -148,10 +144,5 @@
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {
-    "exchange.Namespace": "mdr_7KRSZZ8CATAZNRF01MVH1DPMWC",
-    "exchange.RateModel": "mdr_316T157DF8AHNBQJVWHABKV8MZ",
-    "transaction.AcquireAction": "mdr_58RDN52BNSAAM8JT6V7Y7HV07D",
-    "transaction.ConsumeAction": "mdr_35Z00J9NM7AXBTBZM3HFN276G6"
-  }
+  "masterDataResources": {}
 }

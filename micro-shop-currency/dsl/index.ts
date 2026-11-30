@@ -186,12 +186,12 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCurrency = definePackage({
   id: "micro-shop-currency",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
-    ja: { label: "通貨ショップ", description: "通貨を購入できる商品と価格を扱います。" },
+    ja: { label: "通貨ショップ", description: "通貨（コインなど）を購入できる商品と価格を扱います。" },
     en: {
       label: "Currency Shop",
-      description: "A shop for purchasing currency, with configurable products and prices.",
+      description: "A shop for purchasing currency, such as coins, with configurable products and prices.",
     },
   },
   dependencies: {

@@ -312,17 +312,17 @@ const VerifyReceiptTransform = defineActionTransform("VerifyReceipt", {
 
 export const foundationEconomyCurrency = definePackage({
   id: "foundation-economy-currency",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "通貨",
       description:
-        "ゲーム内通貨の残高（ウォレット）を扱います。報酬などで配る無償通貨と、購入した有償通貨を分けて管理します。通貨を購入するストア商品も扱えます。",
+        "ゲーム内通貨（コインなど）の残高（ウォレット）を扱います。報酬などで配る無償通貨と、購入した有償通貨を分けて管理します。通貨を購入するストア商品も扱えます。",
     },
     en: {
       label: "Currency",
       description:
-        "Manages an in-game currency balance (wallet), keeping free currency given as rewards apart from paid currency that players buy. It also handles the store products that sell the currency.",
+        "Manages an in-game currency balance (wallet), such as coins, keeping free currency given as rewards apart from paid currency that players buy. It also handles the store products that sell the currency.",
     },
   },
   domainTypes: [Wallet, StoreProduct, CurrencyStore],

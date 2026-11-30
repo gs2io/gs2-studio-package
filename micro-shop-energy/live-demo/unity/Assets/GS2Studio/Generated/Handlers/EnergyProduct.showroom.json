@@ -20,23 +20,10 @@
   "scopeParameters": [],
   "itemPrefabField": "_itemPrefab",
   "contentParentField": "_contentParent",
-  "listAxisEnumTypeName": "EnergyProductListAxis",
-  "listAxisField": "_axis",
-  "listAxisMembers": [
-    {
-      "name": "ExchangeEnergyShopMaster",
-      "value": -1414594466
-    },
-    {
-      "name": "ExchangeEnergyProductMaster",
-      "value": -2092453671
-    }
-  ],
+  "listAxisEnumTypeName": "",
+  "listAxisField": "",
+  "listAxisMembers": [],
   "listAxes": [
-    {
-      "memberName": "ExchangeEnergyShopMaster",
-      "mountMethodName": "MountFromExchangeEnergyShopMasterDataAsync"
-    },
     {
       "memberName": "ExchangeEnergyProductMaster",
       "mountMethodName": "MountFromExchangeEnergyProductMasterDataAsync"
@@ -58,7 +45,7 @@
     {
       "className": "EnergyProductBuyButton",
       "itemIds": [
-        "uii_432ZG9G0QNBTTABMTFFQXFM5ED"
+        "uii_5T4R51WK05A749X1DARPPHPMJ8"
       ],
       "kind": "buttonAction",
       "valueType": "",

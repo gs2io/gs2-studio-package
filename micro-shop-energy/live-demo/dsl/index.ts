@@ -1,21 +1,13 @@
 import {
-  ActionProgram,
-  Arg,
-  Bind,
-  defineMasterDataResource,
   defineOverlayDomainType,
   definePackage,
   defineUiComponent,
   dependencyPackage,
   instance,
   PT,
-  Source,
-  transactionSettingV2,
   UiItem,
   UiSource,
 } from "gs2-studio-dsl";
-
-import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField } from "../../../dsl/jaEnField";
 import { liveDemoDependencies } from "../../../dsl/liveDemoDependencies";
@@ -79,58 +71,18 @@ const EnergyProduct = defineOverlayDomainType("EnergyProduct", shop.overlay("Ene
     },
 });
 
-const BuyRateModel = defineMasterDataResource({
-  model: GS2.exchange.RateModel,
-  mount: EnergyProduct,
-  bindings: { name: Bind.domainProperty(Source.direct(EnergyProduct, "id")) },
-  arrayChildren: {
-    acquireActions: [
-      defineMasterDataResource({
-  model: GS2.transaction.AcquireAction,
-  mount: EnergyProduct,
-  actionProgram: ActionProgram.transform(energy.packageId, energy.transformId("RecoveryEnergy"), [
-            // Use published ids because these inherited properties are absent from the local overlay declarations.
-            Arg.domainProperty(
-              "energy",
-              Source.parent(
-                Source.direct(EnergyProduct, shop.propertyId("EnergyProduct", "energy"))
-              )
-            ),
-            Arg.domainProperty(
-              "value",
-              Source.parent(
-                Source.direct(EnergyProduct, shop.propertyId("EnergyProduct", "recoveryValue"))
-              )
-            ),
-          ]),
-}),
-    ],
-    consumeActions: [
-      defineMasterDataResource({
-  model: GS2.transaction.ConsumeAction,
-  mount: EnergyProduct,
-  actionProgram: ActionProgram.transform(currency.packageId, currency.transformId("WithdrawCurrency"), [
-            Arg.static("slot", WALLET_SLOT),
-            Arg.static("paidOnly", false),
-            Arg.domainProperty("count", Source.parent(Source.direct(EnergyProduct, "cost"))),
-          ]),
-}),
-    ],
-  },
-});
-
 export const microShopEnergyDemo = definePackage({
   id: "micro-shop-energy-demo",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "スタミナショップ（デモデータ）",
-      description: "ライブデモ用に、スタミナ商品の品揃えと価格、購入の操作を揃えます。",
+      description: "ライブデモ用に、スタミナ商品の品揃えと価格を揃えます。",
     },
     en: {
       label: "Stamina Shop (demo data)",
       description:
-        "Supplies the stamina products the live demo sells, what each charges, and the press that buys one.",
+        "Supplies the stamina products the live demo sells and what each charges.",
     },
   },
   dependencies: liveDemoDependencies(
@@ -159,33 +111,10 @@ export const microShopEnergyDemo = definePackage({
     cost: PRODUCTS[2].cost,
   }),
   ],
-  delegatedActions: [
-    { target: EnergyProduct, methodName: "Buy", action: { targetActionKey: "Gs2Exchange:RateModel.Exchange", targetResource: BuyRateModel, parameterOverrides: [{ parameterName: "count", source: { kind: "static", value: 1 } }] } },
-  ],
-  masterDataResources: [
-    defineMasterDataResource({
-  model: GS2.exchange.Namespace,
-  bindings: {
-        name: Bind.static("EnergyShop"),
-        ...Bind.nulls(
-          "acquireAwaitScript",
-          "exchangeScript",
-          "incrementalExchangeScript",
-          "logSetting"
-        ),
-        // Auto-run avoids a second client request; atomic commit keeps charging and recovery in the same purchase.
-        transactionSettingV2: transactionSettingV2(),
-      },
-  children: [
-    BuyRateModel,
-  ],
-}),
-  ],
   uiComponents: [
     defineUiComponent(EnergyProduct, {
   items: [
     UiItem.templateLabel("OfferLabel", "+{recovery} stamina for {cost} coins", { recovery: UiSource.prop("recoveryValue"), cost: UiSource.prop("cost") }, { name: "EnergyProduct" }),
-    UiItem.buttonAction("BuyButton", "Buy", undefined, { name: "EnergyProduct" }),
   ],
 }),
   ],

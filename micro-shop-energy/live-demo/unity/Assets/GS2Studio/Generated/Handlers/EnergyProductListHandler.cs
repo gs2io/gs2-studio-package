@@ -26,8 +26,6 @@ namespace GS2Studio.Generated.EnergyProduct
     [AddComponentMenu("GS2 Studio/DomainType/EnergyProduct/EnergyProduct List Handler")]
     public sealed class EnergyProductListHandler : MonoBehaviour, IEnergyProductBinderListSource, IGs2ListState
     {
-        // Share the collection axis enum so plain and ref-scoped handlers cannot diverge on axis names.
-        [SerializeField] private EnergyProductListAxis _axis;
         [SerializeField] private EnergyProductListItemHandler? _itemPrefab;
         [SerializeField] private Transform? _contentParent;
         [SerializeField] private bool _autoSubscribe = true;
@@ -164,9 +162,6 @@ namespace GS2Studio.Generated.EnergyProduct
                     throw new InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
                 if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null)
                     throw new InvalidOperationException("GS2 runtime context is not available.");
-                var unusableAxisReason = UnusableAxisReason();
-                if (unusableAxisReason != null)
-                    throw new InvalidOperationException(unusableAxisReason);
 
                 var collection = ResolveBinderFactory().CreateCollection(gs2, session);
                 operationCollection = collection;
@@ -186,16 +181,7 @@ namespace GS2Studio.Generated.EnergyProduct
                 // Mount emits ItemAdded for initial binders, so subscribe first to create their child handlers.
                 AttachCollectionCallbacks(operationGeneration, collection);
 
-                // UnusableAxisReason rejects unset and obsolete values before this switch, so no default axis is needed.
-                switch (_axis)
-                {
-                    case EnergyProductListAxis.ExchangeEnergyShopMaster:
-                        await collection.MountFromExchangeEnergyShopMasterDataAsync(cancellationToken);
-                        break;
-                    case EnergyProductListAxis.ExchangeEnergyProductMaster:
-                        await collection.MountFromExchangeEnergyProductMasterDataAsync(cancellationToken);
-                        break;
-                }
+                await collection.MountFromExchangeEnergyProductMasterDataAsync(cancellationToken);
 
                 if (!IsCurrentOperation(operationGeneration, collection)) return;
                 SyncSiblingOrder(operationGeneration, collection);
@@ -205,15 +191,7 @@ namespace GS2Studio.Generated.EnergyProduct
                     if (!IsCurrentOperation(operationGeneration, collection)) return;
                     Action collectionChanged = () => OnCollectionChanged(operationGeneration, collection);
                     Action<Exception> collectionFailed = ex => OnCollectionFailed(operationGeneration, collection, ex);
-                    switch (_axis)
-                    {
-                        case EnergyProductListAxis.ExchangeEnergyShopMaster:
-                            collection.SubscribeFromExchangeEnergyShopMasterData(collectionChanged, collectionFailed);
-                            break;
-                        case EnergyProductListAxis.ExchangeEnergyProductMaster:
-                            collection.SubscribeFromExchangeEnergyProductMasterData(collectionChanged, collectionFailed);
-                            break;
-                    }
+                    collection.SubscribeFromExchangeEnergyProductMasterData(collectionChanged, collectionFailed);
                 }
 
                 if (!IsCurrentOperation(operationGeneration, collection)) return;
@@ -293,53 +271,12 @@ namespace GS2Studio.Generated.EnergyProduct
             }
         }
 
-        private const string AxisMemberNames = "ExchangeEnergyShopMaster, ExchangeEnergyProductMaster";
-
-        // Readiness is polled each frame; latch invalid-axis warnings to avoid repeating the same error.
-        private bool _warnedAxis;
-
-        /// <summary>
-        /// Reject an unset or obsolete axis rather than silently reading a different GS2 model.
-        /// </summary>
-        private string? UnusableAxisReason()
-        {
-            if (_axis == EnergyProductListAxis.Unset)
-            {
-                return "'_axis' is not set: this list has not been told which axis to read from. " +
-                    "Set it to one of: " + AxisMemberNames + ".";
-            }
-            if (!Enum.IsDefined(typeof(EnergyProductListAxis), _axis))
-            {
-                return "'_axis' names a mount axis this package no longer generates. " +
-                    "Set it to one of: " + AxisMemberNames + ".";
-            }
-            return null;
-        }
-
         private bool IsReadyForReload()
         {
             if (_isDestroyed) return false;
             var provider = ResolveRuntimeProvider();
             if (provider == null) return false;
             if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null) return false;
-            var unusableAxisReason = UnusableAxisReason();
-            if (unusableAxisReason != null)
-            {
-                if (!_warnedAxis)
-                {
-                    _warnedAxis = true;
-                    Debug.LogError(unusableAxisReason, this);
-                }
-                return false;
-            }
-            // Fields from other axes may never be set; waiting on them would block a valid selected axis.
-            switch (_axis)
-            {
-                case EnergyProductListAxis.ExchangeEnergyShopMaster:
-                    break;
-                case EnergyProductListAxis.ExchangeEnergyProductMaster:
-                    break;
-            }
             return true;
         }
 

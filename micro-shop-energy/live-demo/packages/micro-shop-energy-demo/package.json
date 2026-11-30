@@ -1,7 +1,7 @@
 {
   "id": "micro-shop-energy-demo",
   "name": "micro-shop-energy-demo",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "dependencies": {
     "foundation-economy-currency": "file:../../../../foundation-economy-currency/packages/foundation-economy-currency",
     "foundation-economy-currency-demo": "file:../../../../foundation-economy-currency/live-demo/packages/foundation-economy-currency-demo",
@@ -12,11 +12,11 @@
   },
   "display": {
     "en": {
-      "description": "Supplies the stamina products the live demo sells, what each charges, and the press that buys one.",
+      "description": "Supplies the stamina products the live demo sells and what each charges.",
       "label": "Stamina Shop (demo data)"
     },
     "ja": {
-      "description": "ライブデモ用に、スタミナ商品の品揃えと価格、購入の操作を揃えます。",
+      "description": "ライブデモ用に、スタミナ商品の品揃えと価格を揃えます。",
       "label": "スタミナショップ（デモデータ）"
     }
   }

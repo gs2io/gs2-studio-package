@@ -5,10 +5,12 @@ import {
   defineDomainType,
   defineMasterDataResource,
   definePackage,
+  defineUiComponent,
   dependencyPackage,
   PT,
   Source,
   transactionSettingV2,
+  UiItem,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -93,7 +95,7 @@ const RateModel = defineMasterDataResource({
 
 export const microShopEnergy = definePackage({
   id: "micro-shop-energy",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: { label: "スタミナショップ", description: "スタミナを回復する商品を販売します。" },
     en: { label: "Stamina Shop", description: "A shop that sells products to refill stamina." },
@@ -117,6 +119,17 @@ export const microShopEnergy = definePackage({
       },
   children: [
     RateModel,
+  ],
+}),
+  ],
+  delegatedActions: [
+    // Charging and refilling run as one transaction, so a failed purchase changes neither.
+    { target: EnergyProduct, methodName: "Buy", action: { targetActionKey: "Gs2Exchange:RateModel.Exchange", targetResource: RateModel, parameterOverrides: [{ parameterName: "count", source: { kind: "static", value: 1 } }] } },
+  ],
+  uiComponents: [
+    defineUiComponent(EnergyProduct, {
+  items: [
+    UiItem.buttonAction("BuyButton", "Buy", undefined, { name: "EnergyProduct" }),
   ],
 }),
   ],

@@ -8,6 +8,22 @@
       "shippedRowIds": [],
       "canonicalPackageId": "micro-shop-energy",
       "canonicalTypeId": "dt_2SJK4B40HKKNMMEXDSYAGF78QE",
+      "delegatedActions": {
+        "Buy": {
+          "targetResource": {
+            "sourcePackageId": "micro-shop-energy",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "EnergyProductHandler",
         "EnergyProductListHandler",
@@ -22,7 +38,14 @@
         ],
         "userData": []
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "BuyButton": {
+          "kind": "buttonAction",
+          "name": "EnergyProduct",
+          "packageId": "micro-shop-energy",
+          "method": "Buy"
+        }
+      },
       "properties": {
         "consumeActions": "prop_1TVQ7F0MKR9R2QQCXBW07X78X6",
         "energy": "prop_01M3YJ1DNJ3MS5AZDA6EMDZJTA",

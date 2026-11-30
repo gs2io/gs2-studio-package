@@ -1,0 +1,22 @@
+{
+  "id": "uic_0KMYC2RFEGAKEA0QAX75EK0V8F",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "BuyButton",
+      "id": "uii_5T4R51WK05A749X1DARPPHPMJ8",
+      "kind": "buttonAction",
+      "name": "EnergyProduct",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_2SJK4B40HKKNMMEXDSYAGF78QE",
+    "propertyPath": []
+  }
+}

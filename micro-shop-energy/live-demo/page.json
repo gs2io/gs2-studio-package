@@ -29,7 +29,6 @@
       }
     },
     "EnergyProduct#The shelf": {
-      "axis": "ExchangeEnergyShopMaster",
       "rows": [
         {
           "component": "EnergyProductBuyButton",

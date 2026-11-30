@@ -749,8 +749,8 @@ namespace GS2Studio.Generated.Energy
 
         private async Task<GS2Studio.Generated.EnergyProduct.EnergyProductBinderCollection> BuildEnergyProductsRootAsync(CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.EnergyProduct.EnergyProductBinderCollection.CreateFromExchangeEnergyShopMasterDataAsync(_gs2, _session, cancellationToken);
-            try { root.SubscribeFromExchangeEnergyShopMasterData(); }
+            var root = await GS2Studio.Generated.EnergyProduct.EnergyProductBinderCollection.CreateFromExchangeEnergyProductMasterDataAsync(_gs2, _session, cancellationToken);
+            try { root.SubscribeFromExchangeEnergyProductMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
         }

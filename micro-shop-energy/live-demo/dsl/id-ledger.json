@@ -1,6 +1,12 @@
 {
   "schemaVersion": 1,
-  "retired": {},
+  "retired": {
+    "master/exchange:Namespace:unmounted:EnergyShop#0": "mdr_7KRSZZ8CATAZNRF01MVH1DPMWC",
+    "master/exchange:Namespace:unmounted:EnergyShop#0/exchange:RateModel:EnergyProduct:#0": "mdr_316T157DF8AHNBQJVWHABKV8MZ",
+    "master/exchange:Namespace:unmounted:EnergyShop#0/exchange:RateModel:EnergyProduct:#0/transaction:AcquireAction:EnergyProduct:@acquireActions[0]#0": "mdr_58RDN52BNSAAM8JT6V7Y7HV07D",
+    "master/exchange:Namespace:unmounted:EnergyShop#0/exchange:RateModel:EnergyProduct:#0/transaction:ConsumeAction:EnergyProduct:@consumeActions[0]#0": "mdr_35Z00J9NM7AXBTBZM3HFN276G6",
+    "ui:EnergyProduct:item:BuyButton": "uii_432ZG9G0QNBTTABMTFFQXFM5ED"
+  },
   "random": {
     "property:EnergyProduct.cost": "prop_00D0S4EG729BGHQ7R4RK1959TA",
     "row:[\"micro-shop-energy\",\"dt_2SJK4B40HKKNMMEXDSYAGF78QE\",\"refill_large\"]": "row_01M34HT0W983BH74CT6AXQNEZW",
@@ -10,7 +16,6 @@
   },
   "deterministicOverrides": {
     "ui:EnergyProduct:definition": "uic_2F87GXBNEYAN5B13DYGYMCMF3M",
-    "ui:EnergyProduct:item:BuyButton": "uii_432ZG9G0QNBTTABMTFFQXFM5ED",
     "ui:EnergyProduct:item:OfferLabel": "uii_431JA2VKHHATSTDVRJCV7HA1A4"
   }
 }

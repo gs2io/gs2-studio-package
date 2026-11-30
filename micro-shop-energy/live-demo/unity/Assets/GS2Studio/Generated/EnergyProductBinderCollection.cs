@@ -34,8 +34,6 @@ namespace GS2Studio.Generated.EnergyProduct
         event Action<IEnergyProductBinder> ItemAdded;
         event Action<IEnergyProductBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromExchangeEnergyShopMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeEnergyShopMasterData(Action? onChange = null, Action<Exception>? onError = null);
         Task MountFromExchangeEnergyProductMasterDataAsync(CancellationToken cancellationToken = default);
         void SubscribeFromExchangeEnergyProductMasterData(Action? onChange = null, Action<Exception>? onError = null);
     }
@@ -194,7 +192,6 @@ namespace GS2Studio.Generated.EnergyProduct
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyShop").Invalidate(_gs2, _session);
             new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyProduct").Invalidate(_gs2, _session);
         }
 
@@ -253,209 +250,6 @@ namespace GS2Studio.Generated.EnergyProduct
             }
         }
 
-        /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
-        public static async Task<EnergyProductBinderCollection> CreateFromExchangeEnergyShopMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
-        {
-            var coll = new EnergyProductBinderCollection(gs2, session);
-            await coll.MountFromExchangeEnergyShopMasterDataAsync(cancellationToken);
-            return coll;
-        }
-
-        public async Task MountFromExchangeEnergyShopMasterDataAsync(CancellationToken cancellationToken = default)
-        {
-            ThrowIfDisposed();
-            cancellationToken.ThrowIfCancellationRequested();
-            if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeEnergyShopMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
-            if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeEnergyShopMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
-            var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems");
-            _pendingCollectionAxis = "ReconcileFromExchangeEnergyShopMasterItems";
-            _pendingCollectionMounts++;
-            try
-            {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyShop");
-                var loadedItems = await arrayLoader.Load(_gs2, _session);
-                cancellationToken.ThrowIfCancellationRequested();
-                if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems", updateVersion)) return;
-                var items = loadedItems;
-                await ReconcileFromExchangeEnergyShopMasterItems(items, attachChildSubscribe: _subscriptionActive, cancellationToken, updateVersion);
-                if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems", updateVersion)) return;
-                _activeCollectionAxis = "ReconcileFromExchangeEnergyShopMasterItems";
-            }
-            finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
-        }
-
-        public void SubscribeFromExchangeEnergyShopMasterData(Action? onChange = null, Action<Exception>? onError = null)
-        {
-            ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
-            if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeEnergyShopMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
-            _subscriptionActive = true;
-            _subscribedCollectionAxis = "ReconcileFromExchangeEnergyShopMasterItems";
-            try
-            {
-            // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
-            {
-                try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
-            };
-            _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyShop");
-            _unsubscribers.Add(arrayLoader.Subscribe(
-                _gs2,
-                _session,
-                async (_, _, items) =>
-                {
-                    if (_disposed) return;
-                    var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems");
-                    try
-                    {
-                        await ReconcileFromExchangeEnergyShopMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
-                    }
-                    catch (Exception ex)
-                    {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
-                    }
-                },
-                notify
-            ));
-            foreach (var b in _binders) b.Subscribe(notify);
-            }
-            catch
-            {
-                Dispose();
-                throw;
-            }
-        }
-
-        private async Task ReconcileFromExchangeEnergyShopMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
-        {
-            if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems", updateVersion)) return;
-            var seen = new HashSet<string>();
-            foreach (var item in items)
-            {
-                var key = ExtractExchangeEnergyShopMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
-            }
-            foreach (var item in items)
-            {
-                if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems", updateVersion)) return;
-                var rowKey = ExtractExchangeEnergyShopMasterRowKey(item);
-                if (rowKey == null) continue;
-                var nextId = ExtractExchangeEnergyShopMasterIdentity(item);
-                _bindersByRowKey.TryGetValue(rowKey, out var existing);
-                if (existing != null && EqualityComparer<EnergyProductId>.Default.Equals(existing.Id, nextId))
-                {
-                    ApplyExchangeEnergyShopMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-energy-demo\",\"masterData\",\"mdr_316T157DF8AHNBQJVWHABKV8MZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", id)) == 1);
-                    continue;
-                }
-                var binder = await BuildBinderFromExchangeEnergyShopMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
-                if (binder == null) return;
-                if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems", updateVersion)) { binder.Dispose(); return; }
-                _bindersByRowKey.TryGetValue(rowKey, out var raced);
-                if (!ReferenceEquals(existing, raced))
-                {
-                    try
-                    {
-                        if (raced != null && EqualityComparer<EnergyProductId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEnergyShopMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-energy-demo\",\"masterData\",\"mdr_316T157DF8AHNBQJVWHABKV8MZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", id)) == 1); }
-                    }
-                    finally { binder.Dispose(); }
-                    continue;
-                }
-                try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
-                catch { binder.Dispose(); throw; }
-                _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-energy-demo\",\"masterData\",\"mdr_316T157DF8AHNBQJVWHABKV8MZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-energy-demo", "masterData", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "micro-shop-energy-demo", "mdr_316T157DF8AHNBQJVWHABKV8MZ", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
-                if (existing != null)
-                {
-                    _binders.Remove(existing);
-                    _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
-                    if (_disposed) { if (notificationError != null) throw notificationError; return; }
-                }
-                else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
-                if (notificationError != null) throw notificationError;
-            }
-            if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyShopMasterItems", updateVersion)) return;
-            if (_bindersByRowKey.Count > seen.Count)
-            {
-                var toRemove = new List<string>();
-                foreach (var kv in _bindersByRowKey)
-                {
-                    if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
-                }
-                // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
-                foreach (var rowKey in toRemove)
-                {
-                    if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
-                    _bindersByRowKey.Remove(rowKey);
-                    _binders.Remove(binder);
-                    var detachedBinder = binder;
-                    // Notify while the binder is live; the Collection retains disposal ownership.
-                    pendingRemovals.Add(() =>
-                    {
-                        try
-                        {
-                            if (!_disposed) ItemRemoved?.Invoke(detachedBinder);
-                        }
-                        finally
-                        {
-                            detachedBinder.Dispose();
-                        }
-                    });
-                }
-                Exception? removalError = null;
-                foreach (var remove in pendingRemovals)
-                {
-                    try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
-                }
-                if (removalError != null) throw removalError;
-            }
-            if (!_disposed) SortBinders();
-        }
-
-        private async Task<EnergyProductBinder?> BuildBinderFromExchangeEnergyShopMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
-        {
-            var model = EnergyProductBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EnergyProductId) : new EnergyProductId(item.Name)));
-            ApplyExchangeEnergyShopMasterItemTo(model, item);
-            var binder = new EnergyProductBinder(model, _gs2, _session, _mountSurface: EnergyProductMountSurface.ExchangeEnergyShopMaster, __sdk__exchangeEnergyShopNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction_1: item.Name, __sdk__transactionAcquireAction_1: item.Name);
-            try { await binder.MountAsync(cancellationToken); return binder; }
-            catch { binder.Dispose(); throw; }
-        }
-
-        private static void ApplyExchangeEnergyShopMasterItemTo(MutableEnergyProduct model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
-        {
-            // Per-row binders own field subscriptions; this array loader only supplies membership.
-            _ = item;
-            _ = model;
-        }
-
-        private EnergyProductId ExtractExchangeEnergyShopMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
-        {
-            return (string.IsNullOrEmpty(item.Name) ? default(EnergyProductId) : new EnergyProductId(item.Name));
-        }
-
-        private string? ExtractExchangeEnergyShopMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
-        {
-            var id = ExtractExchangeEnergyShopMasterIdentity(item);
-            if (EqualityComparer<EnergyProductId>.Default.Equals(id, default)) return null;
-            var __key0 = item.Name;
-            if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeEnergyShop\",\"micro-shop-energy-demo\",\"mdr_316T157DF8AHNBQJVWHABKV8MZ\",null,null,\"micro-shop-energy-demo\",\"mdr_316T157DF8AHNBQJVWHABKV8MZ\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
-        }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyProductBinderCollection> CreateFromExchangeEnergyProductMasterDataAsync(
             Gs2Domain gs2,
@@ -634,7 +428,7 @@ namespace GS2Studio.Generated.EnergyProduct
         {
             var model = EnergyProductBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EnergyProductId) : new EnergyProductId(item.Name)));
             ApplyExchangeEnergyProductMasterItemTo(model, item);
-            var binder = new EnergyProductBinder(model, _gs2, _session, _mountSurface: EnergyProductMountSurface.ExchangeEnergyProductMaster, __sdk__transactionAcquireAction2_1: item.Name, __sdk__exchangeEnergyProductNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction2_1: item.Name);
+            var binder = new EnergyProductBinder(model, _gs2, _session, __sdk__transactionAcquireAction_1: item.Name, __sdk__exchangeEnergyProductNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction_1: item.Name);
             try { await binder.MountAsync(cancellationToken); return binder; }
             catch { binder.Dispose(); throw; }
         }
