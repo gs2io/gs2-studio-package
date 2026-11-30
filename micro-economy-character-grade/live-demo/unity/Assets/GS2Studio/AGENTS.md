@@ -25,11 +25,14 @@ One GameObject at the scene root (such as `GS2`) holds:
    not its file name. "This project" gives that name, so the asset, which holds the client secret, need not be
    opened. Wire its `onError` (an internal field: in the Inspector, or as a serialized property) to its own
    `DebugErrorHandler(Gs2Exception, Func<IEnumerator>)`, which logs GS2 errors; without a listener they are not logged.
+   It is the only place a failure to start the client (a wrong environment name or client credentials) is reported:
+   `Gs2AutoLoginAction` waits for the client and says nothing. That failure comes with a null retry and is a setting
+   to fix, not one to try again: show it and stop.
 2. `Gs2GameSessionHolder` (GS2/Core).
 3. `Gs2AutoLoginAction` (GS2/Account/AutoLogin), which signs in (see "Sign-in"). For testing, wire its `onError`,
    and any other GS2 UIKit component's, to `Gs2ClientHolder.DebugErrorHandler`, which only logs: it never runs the
-   retry it is given, so sign-in stops at an error. A game's own listener shows the error and can retry with
-   `StartCoroutine(retry())`.
+   retry it is given, so sign-in stops at an error. A game's own listener shows the error and, when the retry it is
+   given is not null, can run it with `StartCoroutine(retry())` (see "Sign-in").
 4. `Gs2HolderRuntimeContextProvider` (GS2 Studio/Runtime), through which the handlers reach the holders.
 
 Then:
@@ -39,7 +42,8 @@ Then:
   on another type's row reads every `<Type>Handler` above it. A single-entry type's handler takes no row id; what
   the others take is under "This project". REFERENCE.md "Rows in the game" and "Another type's row".
 - A list is a `<Type>ListHandler` with `_itemPrefab` (a prefab with a `<Type>ListItemHandler` at its root
-  and the row's components below it) and `_contentParent`; set `_axis` when the type has one.
+  and the row's components below it) and `_contentParent`; set `_axis` when the type has one. Assign the prefab
+  asset (`AssetDatabase.LoadAssetAtPath`), not an object in the scene, and read the field back after saving the scene.
 - A list handler hands over its rows already sorted, in the order of the type's sort setting (ascending id without
   one), and keeps its items as children of `_contentParent` in that order as rows come and go (call its
   `Resort()` after a row's sort property changes). Lay them out with a layout group on `_contentParent` and do
@@ -78,6 +82,17 @@ fill their lists; do not write scripts that switch panels or buttons.
   template label and countdown to the text element's `text`: in the Inspector, with
   `UnityEditor.Events.UnityEventTools.AddPersistentListener` in an editor script, or by setting the event's
   serialized `m_PersistentCalls.m_Calls` with a scene-editing tool.
+- In an editor script, a component's public `OnUpdate` is its serialized event, and a property setter becomes a
+  listener through `Delegate.CreateDelegate`. Mark the component dirty and save the scene; the call is Runtime Only:
+
+  ```csharp
+  var setText = (UnityAction<string>)System.Delegate.CreateDelegate(
+      typeof(UnityAction<string>), text, typeof(Text).GetProperty("text").GetSetMethod());
+  UnityEditor.Events.UnityEventTools.AddPersistentListener(label.OnUpdate, setText);
+  UnityEditor.EditorUtility.SetDirty(label);
+  ```
+
+  For TextMeshPro, use `typeof(TMP_Text)` and the `TMP_Text` component.
 - Generated components serialize their events as `_onUpdate` (label, template label, value, countdown),
   `_onSelect` (value), `_onRemaining` and `_onCounting` (countdown), and `_onCompleted` and `_onFailed`
   (button action). One persistent call:
@@ -105,6 +120,8 @@ fill their lists; do not write scripts that switch panels or buttons.
 - Assembly-qualified names (`Namespace.Type, Assembly`) of the types this guide wires:
   - `Gs2.Unity.Util.Gs2ClientHolder, Gs2.Unity`: method `DebugErrorHandler`; event field `onError`.
   - `Gs2.Unity.Util.Gs2GameSessionHolder, Gs2.Unity`.
+  - `Gs2.Unity.Util.ErrorEvent, Gs2.Unity`: the type of every `onError` and of a button action's `_onFailed`; a
+    listener takes `(Gs2Exception, Func<IEnumerator>)`.
   - `Gs2Bind.Gs2Account.Gs2AutoLoginAction, Gs2Bind.Unity`: event fields `onAccountCreated`,
     `onRestoreAccount`, `onAutoLoginComplete` and `onError`.
   - `Gs2Bind.Gs2Account.Gs2PlayerPrefsAccountStore, Gs2Bind.Unity`: methods `Remember`, `Restore` and
@@ -122,12 +139,33 @@ fill their lists; do not write scripts that switch panels or buttons.
   has a Source Image; otherwise the gauge warns once in the Console. Use a sprite that is white to its edges with no
   border, such as a small white texture imported as Sprite (2D and UI). A fill stretches the border and soft edges of
   a sprite made for Sliced, such as the built-in `UISprite`, and blurs.
-- A button action logs its own failures, so its `OnFailed` (the `onError` signature) is for the game's error UI.
+- A button action logs its own failures, so its `OnFailed` (the `onError` signature) is for the game's error UI (see
+  "When an action fails").
 - Show the time left until a timestamp of a row with the generated countdown (`UiItem.countdown`), not a
   hand-written timer: it counts on the GS2 session's clock. While the timestamp holds no time, it sends the item's
   `fallbackText`, or empty text when the DSL sets none.
-- Do not call `Reload` or `Invalidate` after an action: handlers follow action results through the GS2 SDK
-  cache. REFERENCE.md "Rows in the game".
+- Do not call `Reload` or `Invalidate` after an action, nor after one that failed: handlers follow action results
+  through the GS2 SDK cache, and an `Invalidate` tells a list that its row is gone. Call a `<Type>Handler`'s
+  `Invalidate()` only when a time passes at which GS2 changes the row without an action, such as an event's end or
+  the daily reset: once, when the countdown to that time sends `OnRemaining` zero after counting down. A countdown
+  started on a time already past sends zero at once, so do not call it again for the same time. REFERENCE.md
+  "Rows in the game" and "When an action fails".
+
+## When an action fails
+
+A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failures apart by the exception's
+`RecommendRetry`, not by its message:
+
+- `RecommendRetry` true (no connection, a time-out, a server error, `ConflictException`, `QuotaLimitExceededException`):
+  the result is not known. Show that the operation did not finish and let the player try again: run the retry when it
+  is not null, or let the player press the button again. A button action passes a null retry.
+- `RecommendRetry` false (`BadRequestException`, `NotFoundException`, `UnauthorizedException`, `UserCancelException`):
+  GS2 refused. Go back to the title: call `Gs2ClientHolder.Instance.Gs2.ClearCache()` and
+  `Gs2GameSessionHolder.Instance.Logout()`, load the title scene, and sign in again through `Gs2AutoLoginAction`.
+- A failure of sign-in itself is not sent back to the title, which would sign in again and fail the same way: see
+  "Sign-in".
+- Do not call `Invalidate()` or `Reload()` in either case. Allow a button only while its action can succeed (see
+  "Screen states"), so that the refusals the game expects do not happen.
 
 ## Sign-in
 
@@ -139,10 +177,19 @@ fill their lists; do not write scripts that switch panels or buttons.
   `persistAccount`, add `Gs2PlayerPrefsAccountStore` (GS2/Account/PlayerPrefs Account Store), and wire
   `Gs2AutoLoginAction`'s `onAccountCreated` to its `Remember` and `onRestoreAccount` to its `Restore`
   (`m_Mode` 0). PlayerPrefs keeps the password in plain text, as a save file would.
+- Split `Gs2AutoLoginAction`'s `onError` by the exception's `RecommendRetry`. When it is true, show that sign-in did
+  not finish and run the retry it is given (`StartCoroutine(retry())`), at once or when the player asks. When it is
+  false, do not retry or go back to the title: handle a `NotFoundException` as below, and show any other error and
+  stop.
 - When the saved account no longer exists on the server (its stack was deleted and deployed again), sign-in raises
   a `NotFoundException` through `onError` and stops: nothing retries unless the `onError` listener runs the
   retry it is given, and a retry restores the same saved account. Call the store's `Forget()` first, then retry
-  or Play again, and a new account is created.
+  or Play again, and a new account is created. A `NotFoundException` also comes when the project's GS2-Account
+  namespace is not deployed, and then `Forget()` does not help: ask the user to deploy the project.
+- To keep another player side by side (a second test player, for example), use a `Gs2PlayerPrefsAccountStore` with
+  another `keyPrefix` (`gs2.account` by default): the saved account of the first stays.
+- Once `Gs2GameSessionHolder.Instance.Initialized` is true, `Gs2GameSessionHolder.Instance.GameSession.UserId` is the
+  signed-in player's user ID.
 - The client ID and secret: LLM.md "8. The game's GS2 client credentials".
 
 ## Language
@@ -168,8 +215,9 @@ fill their lists; do not write scripts that switch panels or buttons.
 
 ## Verify
 
-1. After `codegen unity`, let Unity import and compile (focus the Editor, or Assets > Refresh), and check that the
-   Console shows no compile error.
+1. After `codegen unity`, let Unity import and compile (focus the Editor, or Assets > Refresh; from an editor
+   script, call `AssetDatabase.Refresh()` and wait until `EditorApplication.isCompiling` is false), and check that
+   the Console shows no compile error.
 2. Enter Play mode and wait for sign-in: the `Initialized` property of the scene's `Gs2GameSessionHolder` (also
    `Gs2GameSessionHolder.Instance`) turns true when it has finished, just before `Gs2AutoLoginAction` invokes
    `onAutoLoginComplete` (the C# event `OnAuthenticationComplete`). A handler has loaded its row

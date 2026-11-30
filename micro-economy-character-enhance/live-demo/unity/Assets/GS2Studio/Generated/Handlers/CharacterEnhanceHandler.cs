@@ -68,10 +68,10 @@ namespace GS2Studio.Generated.CharacterEnhance
 
 
         /// <summary>
-        /// Not needed after an action: the bound row already follows the GS2 SDK cache, which applies action results.
+        /// Not needed after an action, nor after one that failed: the bound row already follows the GS2 SDK cache, which applies action results.
         /// Reload replaces the binder with one that reads that cache again; GS2 is asked only for a missing or expired entry.
         /// Use it after changing the runtime provider, its session or the binder factory, or to retry after Failed.
-        /// For changes this client cannot observe, call <see cref="Invalidate"/> instead.
+        /// When a time passes at which GS2 changes the row without an action, call <see cref="Invalidate"/> instead.
         /// </summary>
         public void Reload()
         {
@@ -157,7 +157,7 @@ namespace GS2Studio.Generated.CharacterEnhance
             Attach(binder, subscribe, generation);
         }
 
-        /// <summary>Drop this row from the GS2 SDK cache so GS2 is asked again and the bound row updates; only for changes this client cannot observe, such as another device's or a server script's.</summary>
+        /// <summary>Drop this row from the GS2 SDK cache so GS2 is asked again, which tells a list holding the row that it is gone; only once a time passes at which GS2 changes the row without an action, such as an event's end or the daily reset, never after an action.</summary>
         public void Invalidate()
         {
             _binder?.Invalidate();
