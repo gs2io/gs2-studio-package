@@ -23,8 +23,8 @@ Stamina that recovers over time. Each `Energy` row is one stamina; its id is the
   - `EnergyStaminaGauge` fills by `currentValue` out of `currentMaximumValue`.
 - Do not call `Invalidate` or `Reload`, and do not write a timer, to make a recovery show. The handler predicts each
   recovery on the session's GS2 clock and updates the row, and every item below it, when it happens; a value an
-  action returns replaces the prediction. Stamina recovery is not one of the time boundaries the Unity project's
-  `Assets/GS2Studio/AGENTS.md` asks you to `Invalidate` at.
+  action returns replaces the prediction. This is the handler the Unity project's `Assets/GS2Studio/AGENTS.md` means
+  by one that predicts a change itself: its time-boundary `Invalidate` rule does not apply to stamina recovery.
 - Allow a button that spends stamina only while the player has enough, with an `interactable` that reads this row:
   `UiCond.gte(UiSource.rowProp(energy.type("Energy"), "<id>", "currentValue"), UiSource.prop("<cost>"))`. GS2 refuses
   to consume more than the current value, and the whole transaction fails.

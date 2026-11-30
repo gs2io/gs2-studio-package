@@ -153,8 +153,9 @@ fill their lists; do not write scripts that switch panels or buttons.
   through the GS2 SDK cache, and an `Invalidate` tells a list that its row is gone. Call a `<Type>Handler`'s
   `Invalidate()` only when a time passes at which GS2 changes the row without an action, such as an event's end or
   the daily reset: once, when the countdown to that time sends `OnRemaining` zero after counting down. A countdown
-  started on a time already past sends zero at once, so do not call it again for the same time. REFERENCE.md
-  "Rows in the game" and "When an action fails".
+  started on a time already past sends zero at once, so do not call it again for the same time. A handler that predicts
+  such a change itself needs no call: a package's usage notes (`surfaces/<packageId>.md` in the DSL folder) say
+  when one does. REFERENCE.md "Rows in the game" and "When an action fails".
 
 ## When an action fails
 
