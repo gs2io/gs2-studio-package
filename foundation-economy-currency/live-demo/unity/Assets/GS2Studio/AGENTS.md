@@ -76,8 +76,6 @@ fill their lists; do not write scripts that switch panels or buttons.
 
 ## Wiring
 
-- When a type has labels for the parts of one amount and one for their total, show the total unless the user asks
-  for a part.
 - No component writes to a `Text` by itself. Wire the `OnUpdate` (`UnityEvent<string>`) of each label,
   template label and countdown to the text element's `text`: in the Inspector, with
   `UnityEditor.Events.UnityEventTools.AddPersistentListener` in an editor script, or by setting the event's
@@ -173,16 +171,13 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   `SetKeys`) or the button is hidden. It keeps the action only in memory: leaving the scene forgets it. Other button
   actions pass a null retry.
 - `RecommendRetry` false (`BadRequestException`, `NotFoundException`, `UnauthorizedException`, `UserCancelException`):
-  GS2 refused. Go back to the title: call `Gs2ClientHolder.Instance.Gs2.ClearCache()` and
-  `Gs2GameSessionHolder.Instance.Logout()`, load the title scene, and sign in again through `Gs2AutoLoginAction`.
-- A failure of sign-in itself is not sent back to the title, which would sign in again and fail the same way: see
+  GS2 refused. One way to recover: return to where the game signs in (its title screen, for example), call
+  `Gs2ClientHolder.Instance.Gs2.ClearCache()` and `Gs2GameSessionHolder.Instance.Logout()`, and sign in again
+  through `Gs2AutoLoginAction`.
+- A failure of sign-in itself is not sent back to sign-in, which would sign in again and fail the same way: see
   "Sign-in".
 - Do not call `Invalidate()` or `Reload()` in either case. Allow a button only while its action can succeed (see
   "Screen states"), so that the refusals the game expects do not happen.
-- To try the failure display and the retry, turn the network off during Play (the computer's Wi-Fi, for example),
-  press the button, then turn the network on and run the retry or press again. The request never reached GS2, so this
-  does not test the duplication key, which needs the reply lost after GS2 received the request. When you cannot change
-  the computer's network yourself, leave this check to the user and write these steps in your report.
 
 ## Sign-in
 
@@ -196,7 +191,7 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   (`m_Mode` 0). PlayerPrefs keeps the password in plain text, as a save file would.
 - Split `Gs2AutoLoginAction`'s `onError` by the exception's `RecommendRetry`. When it is true, show that sign-in did
   not finish and run the retry it is given (`StartCoroutine(retry())`), at once or when the player asks. When it is
-  false, do not retry or go back to the title: handle a `NotFoundException` as below, and show any other error and
+  false, do not retry or sign in again: handle a `NotFoundException` as below, and show any other error and
   stop.
 - When the saved account no longer exists on the server (its stack was deleted and deployed again), sign-in raises
   a `NotFoundException` through `onError` and stops: nothing retries unless the `onError` listener runs the
@@ -207,7 +202,7 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   the saved account (its user ID and password in PlayerPrefs), so signing in with it again brings the data back.
   `Forget()` removes only the saved account: the data stays on GS2, but that player can no longer sign in from the
   device.
-- To keep another player side by side (a second test player, for example), use a `Gs2PlayerPrefsAccountStore` with
+- To keep several accounts on one device (save slots, or a second player while testing), use a `Gs2PlayerPrefsAccountStore` with
   another `keyPrefix` (`gs2.account` by default): the saved account of the first stays.
 - Once `Gs2GameSessionHolder.Instance.Initialized` is true, `Gs2GameSessionHolder.Instance.GameSession.UserId` is the
   signed-in player's user ID.
