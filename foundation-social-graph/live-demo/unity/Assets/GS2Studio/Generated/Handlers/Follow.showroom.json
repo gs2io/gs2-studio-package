@@ -42,6 +42,23 @@
   "locales": [],
   "components": [
     {
+      "className": "FollowFollowButton",
+      "itemIds": [
+        "uii_16FWQ7Q0K4ACHRZ384PY23ANSP"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
       "className": "FollowFollowerProfileLabel",
       "itemIds": [
         "uii_752N78K0A6B6XSK3G4X9YJEQP8"
@@ -64,6 +81,23 @@
       "fixedText": false,
       "reads": [],
       "serializedFields": []
+    },
+    {
+      "className": "FollowUnfollowButton",
+      "itemIds": [
+        "uii_0VRS24165KB9KT5376DGY289B9"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
     }
   ]
 }

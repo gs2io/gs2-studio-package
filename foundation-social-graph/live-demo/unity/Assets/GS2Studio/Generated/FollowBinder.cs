@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Follow
         FollowMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Friend.FollowUserLoader</c> load on <c>__userdataFriendFollowUserLoader</c> or its composition from a list item. False means this path does not supply <c>FollowerProfile</c>, <c>PublicProfile</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>Gs2Bind.Gs2Friend.FollowUserLoader</c> load on <c>__userdataFriendFollowUserLoader</c> or its composition from a list item. False means this path does not supply <c>FollowerProfile</c>, <c>PublicProfile</c>, <c>Following</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataFriendFollowUser { get; }
     }
@@ -50,6 +50,8 @@ namespace GS2Studio.Generated.Follow
     public interface IActionableFollowBinder : IReadOnlyFollowBinder
     {
         FollowBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task Follow();
+        Task Unfollow();
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -71,6 +73,8 @@ namespace GS2Studio.Generated.Follow
         internal MutableFollow MutableModel => _model;
         /// <inheritdoc cref="Follow.Id" />
         public FollowId Id => _model.Id;
+        /// <inheritdoc cref="Follow.Following" />
+        public bool Following => _model.Following;
         /// <inheritdoc cref="Follow.PublicProfile" />
         public string? PublicProfile => _model.PublicProfile;
         /// <inheritdoc cref="Follow.FollowerProfile" />
@@ -158,6 +162,13 @@ namespace GS2Studio.Generated.Follow
                     get => __setId ? __valueId : __scopeOwner.Value.Id;
                     set { __setId = true; __valueId = value; }
                 }
+                internal bool __setFollowing;
+                internal bool __valueFollowing = default!;
+                public bool Following
+                {
+                    get => __setFollowing ? __valueFollowing : __scopeOwner.Value.Following;
+                    set { __setFollowing = true; __valueFollowing = value; }
+                }
                 internal bool __setPublicProfile;
                 internal string? __valuePublicProfile = default!;
                 public string? PublicProfile
@@ -183,6 +194,7 @@ namespace GS2Studio.Generated.Follow
                 if (changes == null || !ReferenceEquals(changes.__scopeOwner, this) || !IsCurrent) return false;
                 if (changes.__setId && !EqualityComparer<FollowId>.Default.Equals(changes.__valueId, _owner._model.Id)) return false;
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
+                if (changes.__setFollowing) { _owner._model.Following = changes.__valueFollowing; changes.__setFollowing = false; }
                 if (changes.__setPublicProfile) { _owner._model.PublicProfile = changes.__valuePublicProfile; changes.__setPublicProfile = false; }
                 if (changes.__setFollowerProfile) { _owner._model.FollowerProfile = changes.__valueFollowerProfile; changes.__setFollowerProfile = false; }
                 return true;
@@ -279,7 +291,7 @@ namespace GS2Studio.Generated.Follow
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            var _userdataFriendFollowUser = Runs__userdataFriendFollowUserLoader ? await __userdataFriendFollowUserLoader.Load(_gs2, _session) : null;
+            var _userdataFriendFollowUser = Runs__userdataFriendFollowUserLoader ? await __userdataFriendFollowUserLoader.LoadOrNull(_gs2, _session) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataFriendFollowUserLoader)
             {
@@ -356,10 +368,25 @@ namespace GS2Studio.Generated.Follow
             GC.SuppressFinalize(this);
         }
 
+        #region Delegated actions
+        public async Task Follow()
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Friend.FollowUserLoader("Friend", _model.Id, withProfile: true).Follow(_gs2, _session);
+        }
+
+        public async Task Unfollow()
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Friend.FollowUserLoader("Friend", _model.Id, withProfile: true).Unfollow(_gs2, _session);
+        }
+        #endregion
+
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
         public static void ApplyUserdataFriendFollowUser(IMutableFollow model, Gs2.Unity.Gs2Friend.Model.EzFollowUser? source)
         {
+            model.Following = source != null;
             if (source != null)
             {
                 model.FollowerProfile = source.FollowerProfile;

@@ -8,6 +8,26 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_08K3FC7FE5YXMPX2JEW2PM0A9C",
+      "delegatedActions": {
+        "Follow": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X"
+          },
+          "targetActionKey": "Gs2Friend:FollowUser.Follow",
+          "parameters": {}
+        },
+        "Unfollow": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X"
+          },
+          "targetActionKey": "Gs2Friend:FollowUser.Unfollow",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "FollowHandler",
         "FollowListHandler",
@@ -19,9 +39,23 @@
           "friend.FollowUser"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "FollowButton": {
+          "kind": "buttonAction",
+          "name": "Follow",
+          "packageId": "foundation-social-graph",
+          "method": "Follow"
+        },
+        "UnfollowButton": {
+          "kind": "buttonAction",
+          "name": "Follow",
+          "packageId": "foundation-social-graph",
+          "method": "Unfollow"
+        }
+      },
       "properties": {
         "followerProfile": "prop_73QSS5XZ6NRSZZM9W4XV4JB0F2",
+        "following": "prop_5THAET7PX5BSP9AA5G0ADGYQ20",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
         "publicProfile": "prop_0037P8GKD1Y37HERP8N6DHZM9F"
       },
@@ -38,6 +72,21 @@
             "ja": {
               "label": "フォロワー向けプロフィール",
               "description": "フォロワーとして閲覧できるプロフィール情報です。"
+            }
+          }
+        },
+        "following": {
+          "type": "bool",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Following",
+              "description": "Whether the player follows this player."
+            },
+            "ja": {
+              "label": "フォロー中",
+              "description": "プレイヤーがこの相手をフォローしているかを示します。"
             }
           }
         },
@@ -79,6 +128,17 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_0ND11HVN4RSZ2NPFM61WMM6ZJ7",
+      "delegatedActions": {
+        "DeleteFriend": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_7SV5A20HAS8SKRFXZG8T3FXX14"
+          },
+          "targetActionKey": "Gs2Friend:FriendUser.DeleteFriend",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "FriendHandler",
         "FriendListHandler",
@@ -90,10 +150,18 @@
           "friend.FriendUser"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "DeleteFriendButton": {
+          "kind": "buttonAction",
+          "name": "Friend",
+          "packageId": "foundation-social-graph",
+          "method": "DeleteFriend"
+        }
+      },
       "properties": {
         "friendProfile": "prop_24MC6NM8NQ2X1W8TPT2T1V69RK",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "isFriend": "prop_3MYGHKWRAEB098MZ20CP1E7AQM",
         "publicProfile": "prop_2W4YWVQAX34Q9GNRA5PBY282CF"
       },
       "propertyDetails": {
@@ -127,6 +195,21 @@
             }
           }
         },
+        "isFriend": {
+          "type": "bool",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Friend",
+              "description": "Whether this player is the player's friend."
+            },
+            "ja": {
+              "label": "フレンド",
+              "description": "この相手がプレイヤーのフレンドかを示します。"
+            }
+          }
+        },
         "publicProfile": {
           "type": "string",
           "requirement": "never",
@@ -150,6 +233,30 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_7MCV69YC0XGRMERDF32JPH1TKT",
+      "delegatedActions": {
+        "UpdateProfile": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_6E9G8JBJMQ86P99Y31WMKTY0D9"
+          },
+          "targetActionKey": "Gs2Friend:Profile.UpdateProfile",
+          "parameters": {
+            "publicProfile": {
+              "type": "string",
+              "required": false
+            },
+            "followerProfile": {
+              "type": "string",
+              "required": false
+            },
+            "friendProfile": {
+              "type": "string",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "ProfileHandler"
       ],
@@ -235,6 +342,26 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_0KJDB006NY2GQTXMYTCJ3XKERK",
+      "delegatedActions": {
+        "Accept": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_1SFSPFWZFE9P6R9HCVSHVVEF3M"
+          },
+          "targetActionKey": "Gs2Friend:ReceiveFriendRequest.AcceptRequest",
+          "parameters": {}
+        },
+        "Reject": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_1SFSPFWZFE9P6R9HCVSHVVEF3M"
+          },
+          "targetActionKey": "Gs2Friend:ReceiveFriendRequest.RejectRequest",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "ReceiveFriendRequestHandler",
         "ReceiveFriendRequestListHandler",
@@ -246,7 +373,20 @@
           "friend.ReceiveFriendRequest"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "AcceptButton": {
+          "kind": "buttonAction",
+          "name": "ReceiveFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "Accept"
+        },
+        "RejectButton": {
+          "kind": "buttonAction",
+          "name": "ReceiveFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "Reject"
+        }
+      },
       "properties": {
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
       },
@@ -274,6 +414,31 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_6JV3Y0KG2J3C3460P6WD93NW62",
+      "delegatedActions": {
+        "CancelRequest": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_7VZH8YJ5HH9JHRZDK0YEJAAA9B"
+          },
+          "targetActionKey": "Gs2Friend:SendFriendRequest.DeleteRequest",
+          "parameters": {}
+        },
+        "SendRequest": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_7VZH8YJ5HH9JHRZDK0YEJAAA9B"
+          },
+          "targetActionKey": "Gs2Friend:SendFriendRequest.SendRequest",
+          "parameters": {
+            "withProfile": {
+              "type": "bool",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "SendFriendRequestHandler",
         "SendFriendRequestListHandler",
@@ -285,7 +450,20 @@
           "friend.SendFriendRequest"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "CancelRequestButton": {
+          "kind": "buttonAction",
+          "name": "SendFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "CancelRequest"
+        },
+        "SendRequestButton": {
+          "kind": "buttonAction",
+          "name": "SendFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "SendRequest"
+        }
+      },
       "properties": {
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
       },
@@ -314,5 +492,5 @@
   "masterDataResources": {
     "friend.Namespace": "mdr_3WPABP0TF884V9QJJ0V4HAJYK3"
   },
-  "usageNotes": "# foundation-social-graph\n\nConnections between players, kept by GS2-Friend in the namespace `Friend`. Every type is the signed-in player's user\ndata:\n\n- `Profile`: the player's own profile, in three texts: `publicProfile` (shown to every player), `followerProfile`\n  (shown to followers) and `friendProfile` (shown to friends).\n- `Friend`: one row per friend. Its `id` is the friend's user ID.\n- `Follow`: one row per player the player follows. Its `id` is that player's user ID.\n- `SendFriendRequest`: one row per friend request the player has sent. Its `id` is the recipient's user ID.\n- `ReceiveFriendRequest`: one row per friend request the player has received. Its `id` is the sender's user ID.\n\n## In the DSL\n\n- The package ships no row and needs none: there is no master data to author.\n- The types have no generated methods and no buttons. Change the connections from the game's code (below).\n\n## In the game\n\n- Show the rows with the generated handlers, such as a `FriendListHandler` or a `ReceiveFriendRequestListHandler`.\n  A row's user ID is `Id.Value` of its binder.\n- Follow, send friend requests, answer them and update the profile by calling GS2-Friend through the GS2 SDK, with\n  the namespace name `Friend`:\n\n  ```csharp\n  var gs2 = Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2;\n  var me = gs2.Friend.Namespace(\"Friend\").Me(Gs2.Unity.Util.Gs2GameSessionHolder.Instance.GameSession);\n\n  // Follow a player, and stop following them.\n  await me.Follow(withProfile: true).FollowAsync(targetUserId);\n  await me.Follow(withProfile: true).FollowUser(targetUserId).UnfollowAsync();\n\n  // Send a friend request, and cancel it while it is pending.\n  await me.SendRequestAsync(targetUserId);\n  await me.SendFriendRequest(targetUserId).DeleteRequestAsync();\n\n  // Accept or reject a friend request received from fromUserId.\n  await me.ReceiveFriendRequest(fromUserId).AcceptAsync();\n  await me.ReceiveFriendRequest(fromUserId).RejectAsync();\n\n  // Remove a friend.\n  await me.Friend(withProfile: true).DeleteFriendAsync(targetUserId);\n\n  // Update the player's profile.\n  await me.Profile().UpdateProfileAsync(\n      publicProfile: publicProfile,\n      followerProfile: followerProfile,\n      friendProfile: friendProfile);\n  ```\n\n  - `targetUserId` of `FollowUser`, `SendFriendRequest` and `DeleteFriendAsync` is the `Id.Value` of the `Follow`,\n    `SendFriendRequest` or `Friend` row; `fromUserId` is the `Id.Value` of the `ReceiveFriendRequest` row. The user\n    ID of a player to follow or to send a request to comes from elsewhere in the game, such as a ranking.\n  - `UpdateProfileAsync` replaces all three texts: one you leave out is cleared. To change one, pass the other two\n    as they are, from `PublicProfile`, `FollowerProfile` and `FriendProfile` of the `Profile` binder (the `Binder`\n    of a `ProfileHandler`).\n  - Without UniTask (`GS2_ENABLE_UNITASK`), call the `...Future` methods instead, such as `FollowFuture` and\n    `AcceptFuture`.\n"
+  "usageNotes": "# foundation-social-graph\n\nConnections between players, kept by GS2-Friend in the namespace `Friend`. Every type is the signed-in player's user\ndata:\n\n- `Profile`: the player's own profile, in three texts: `publicProfile` (shown to every player), `followerProfile`\n  (shown to followers) and `friendProfile` (shown to friends).\n- `Friend`: one row per friend. Its `id` is the friend's user ID. `isFriend` is true on every row of the friend list;\n  a handler keyed to another player loads a row with `isFriend` false.\n- `Follow`: one row per player the player follows. Its `id` is that player's user ID. `following` is true on every row\n  of the follow list; a handler keyed to a player not followed loads a row with `following` false.\n- `SendFriendRequest`: one row per friend request the player has sent. Its `id` is the recipient's user ID.\n- `ReceiveFriendRequest`: one row per friend request the player has received. Its `id` is the sender's user ID.\n\n## In the DSL\n\n- The package ships no row and needs none: there is no master data to author.\n- Each type has generated methods that call GS2-Friend for its row:\n\n  | Type | Method | What it does |\n  | --- | --- | --- |\n  | `ReceiveFriendRequest` | `Accept()`, `Reject()` | Accepts or rejects the request. Accepting makes the sender a friend. |\n  | `SendFriendRequest` | `SendRequest(withProfile)` | Sends a friend request to the row's player. |\n  | `SendFriendRequest` | `CancelRequest()` | Withdraws the request while it is pending. |\n  | `Friend` | `DeleteFriend()` | Removes the friend. |\n  | `Follow` | `Unfollow()` | Stops following the row's player. |\n  | `Follow` | `Follow()` | Follows the row's player. |\n  | `Profile` | `UpdateProfile(publicProfile, followerProfile, friendProfile)` | Replaces the player's profile. |\n\n- The package ships these buttons, which call the method for their row: `AcceptButton` and `RejectButton` on\n  `ReceiveFriendRequest`, `SendRequestButton` and `CancelRequestButton` on `SendFriendRequest`, `DeleteFriendButton`\n  on `Friend` and `FollowButton` and `UnfollowButton` on `Follow`. Reuse them instead of adding your own.\n- There is no button for `UpdateProfile`: a button without arguments would clear all three texts. Call it from the\n  game's code, or add a `UiItem.buttonAction` on `Profile` that binds all three arguments.\n\n## In the game\n\n- Show the rows with the generated handlers, such as a `FriendListHandler` or a `ReceiveFriendRequestListHandler`.\n  A row's user ID is `Id.Value` of its binder.\n- Put a button, such as `ReceiveFriendRequestAcceptButton`, under a row of a list. From code, call the method on the\n  row's binder (`Binder` of the row's handler), such as `await binder.Accept()`. The lists follow the result by\n  themselves: do not call `Reload` or `Invalidate` after an action.\n- To follow a player who is in no list (found through a ranking, say), place a `FollowHandler` and give it that\n  player's user ID twice: `SetKeys(targetUserId)` and `SetSdkKeys(targetUserId)`. Its row loads even while the player\n  is not followed, with `following` false; then a `FollowFollowButton` under it, or\n  `await handler.Binder.Follow()` once the handler has raised `Bound`, follows the player. The row and the follow list\n  pick up the result by themselves. A `FollowUnfollowButton` under the same handler stops following; to show only the\n  button that applies, add a `UiItem.activeToggle` on `following` in your own package.\n- To send a friend request the same way, place a `SendFriendRequestHandler` and give it the player's user ID with\n  `SetKeys` and `SetSdkKeys`. Its row loads even while no request is pending; then a\n  `SendFriendRequestSendRequestButton` under it, or `await handler.Binder.SendRequest()` once the handler has raised\n  `Bound`, sends the request, and a `SendFriendRequestCancelRequestButton` withdraws it.\n- A `FriendHandler` keyed the same way tells whether a player is a friend (`isFriend`), and a\n  `FriendDeleteFriendButton` under it removes the friend.\n- `SendRequest`'s `withProfile` only asks GS2 to return the recipient's public profile with the request. No type of\n  this package reads it, and the sent-request list shows the request either way: leave it out.\n- `UpdateProfile` replaces all three texts: one you leave out is cleared. To change one, pass the other two as they\n  are, from `PublicProfile`, `FollowerProfile` and `FriendProfile` of the `Profile` binder (the `Binder` of a\n  `ProfileHandler`):\n\n  ```csharp\n  await profile.UpdateProfile(\n      publicProfile: newPublicProfile,\n      followerProfile: profile.FollowerProfile,\n      friendProfile: profile.FriendProfile);\n  ```\n"
 }

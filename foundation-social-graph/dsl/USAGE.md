@@ -5,54 +5,62 @@ data:
 
 - `Profile`: the player's own profile, in three texts: `publicProfile` (shown to every player), `followerProfile`
   (shown to followers) and `friendProfile` (shown to friends).
-- `Friend`: one row per friend. Its `id` is the friend's user ID.
-- `Follow`: one row per player the player follows. Its `id` is that player's user ID.
+- `Friend`: one row per friend. Its `id` is the friend's user ID. `isFriend` is true on every row of the friend list;
+  a handler keyed to another player loads a row with `isFriend` false.
+- `Follow`: one row per player the player follows. Its `id` is that player's user ID. `following` is true on every row
+  of the follow list; a handler keyed to a player not followed loads a row with `following` false.
 - `SendFriendRequest`: one row per friend request the player has sent. Its `id` is the recipient's user ID.
 - `ReceiveFriendRequest`: one row per friend request the player has received. Its `id` is the sender's user ID.
 
 ## In the DSL
 
 - The package ships no row and needs none: there is no master data to author.
-- The types have no generated methods and no buttons. Change the connections from the game's code (below).
+- Each type has generated methods that call GS2-Friend for its row:
+
+  | Type | Method | What it does |
+  | --- | --- | --- |
+  | `ReceiveFriendRequest` | `Accept()`, `Reject()` | Accepts or rejects the request. Accepting makes the sender a friend. |
+  | `SendFriendRequest` | `SendRequest(withProfile)` | Sends a friend request to the row's player. |
+  | `SendFriendRequest` | `CancelRequest()` | Withdraws the request while it is pending. |
+  | `Friend` | `DeleteFriend()` | Removes the friend. |
+  | `Follow` | `Unfollow()` | Stops following the row's player. |
+  | `Follow` | `Follow()` | Follows the row's player. |
+  | `Profile` | `UpdateProfile(publicProfile, followerProfile, friendProfile)` | Replaces the player's profile. |
+
+- The package ships these buttons, which call the method for their row: `AcceptButton` and `RejectButton` on
+  `ReceiveFriendRequest`, `SendRequestButton` and `CancelRequestButton` on `SendFriendRequest`, `DeleteFriendButton`
+  on `Friend` and `FollowButton` and `UnfollowButton` on `Follow`. Reuse them instead of adding your own.
+- There is no button for `UpdateProfile`: a button without arguments would clear all three texts. Call it from the
+  game's code, or add a `UiItem.buttonAction` on `Profile` that binds all three arguments.
 
 ## In the game
 
 - Show the rows with the generated handlers, such as a `FriendListHandler` or a `ReceiveFriendRequestListHandler`.
   A row's user ID is `Id.Value` of its binder.
-- Follow, send friend requests, answer them and update the profile by calling GS2-Friend through the GS2 SDK, with
-  the namespace name `Friend`:
+- Put a button, such as `ReceiveFriendRequestAcceptButton`, under a row of a list. From code, call the method on the
+  row's binder (`Binder` of the row's handler), such as `await binder.Accept()`. The lists follow the result by
+  themselves: do not call `Reload` or `Invalidate` after an action.
+- To follow a player who is in no list (found through a ranking, say), place a `FollowHandler` and give it that
+  player's user ID twice: `SetKeys(targetUserId)` and `SetSdkKeys(targetUserId)`. Its row loads even while the player
+  is not followed, with `following` false; then a `FollowFollowButton` under it, or
+  `await handler.Binder.Follow()` once the handler has raised `Bound`, follows the player. The row and the follow list
+  pick up the result by themselves. A `FollowUnfollowButton` under the same handler stops following; to show only the
+  button that applies, add a `UiItem.activeToggle` on `following` in your own package.
+- To send a friend request the same way, place a `SendFriendRequestHandler` and give it the player's user ID with
+  `SetKeys` and `SetSdkKeys`. Its row loads even while no request is pending; then a
+  `SendFriendRequestSendRequestButton` under it, or `await handler.Binder.SendRequest()` once the handler has raised
+  `Bound`, sends the request, and a `SendFriendRequestCancelRequestButton` withdraws it.
+- A `FriendHandler` keyed the same way tells whether a player is a friend (`isFriend`), and a
+  `FriendDeleteFriendButton` under it removes the friend.
+- `SendRequest`'s `withProfile` only asks GS2 to return the recipient's public profile with the request. No type of
+  this package reads it, and the sent-request list shows the request either way: leave it out.
+- `UpdateProfile` replaces all three texts: one you leave out is cleared. To change one, pass the other two as they
+  are, from `PublicProfile`, `FollowerProfile` and `FriendProfile` of the `Profile` binder (the `Binder` of a
+  `ProfileHandler`):
 
   ```csharp
-  var gs2 = Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2;
-  var me = gs2.Friend.Namespace("Friend").Me(Gs2.Unity.Util.Gs2GameSessionHolder.Instance.GameSession);
-
-  // Follow a player, and stop following them.
-  await me.Follow(withProfile: true).FollowAsync(targetUserId);
-  await me.Follow(withProfile: true).FollowUser(targetUserId).UnfollowAsync();
-
-  // Send a friend request, and cancel it while it is pending.
-  await me.SendRequestAsync(targetUserId);
-  await me.SendFriendRequest(targetUserId).DeleteRequestAsync();
-
-  // Accept or reject a friend request received from fromUserId.
-  await me.ReceiveFriendRequest(fromUserId).AcceptAsync();
-  await me.ReceiveFriendRequest(fromUserId).RejectAsync();
-
-  // Remove a friend.
-  await me.Friend(withProfile: true).DeleteFriendAsync(targetUserId);
-
-  // Update the player's profile.
-  await me.Profile().UpdateProfileAsync(
-      publicProfile: publicProfile,
-      followerProfile: followerProfile,
-      friendProfile: friendProfile);
+  await profile.UpdateProfile(
+      publicProfile: newPublicProfile,
+      followerProfile: profile.FollowerProfile,
+      friendProfile: profile.FriendProfile);
   ```
-
-  - `targetUserId` of `FollowUser`, `SendFriendRequest` and `DeleteFriendAsync` is the `Id.Value` of the `Follow`,
-    `SendFriendRequest` or `Friend` row; `fromUserId` is the `Id.Value` of the `ReceiveFriendRequest` row. The user
-    ID of a player to follow or to send a request to comes from elsewhere in the game, such as a ranking.
-  - `UpdateProfileAsync` replaces all three texts: one you leave out is cleared. To change one, pass the other two
-    as they are, from `PublicProfile`, `FollowerProfile` and `FriendProfile` of the `Profile` binder (the `Binder`
-    of a `ProfileHandler`).
-  - Without UniTask (`GS2_ENABLE_UNITASK`), call the `...Future` methods instead, such as `FollowFuture` and
-    `AcceptFuture`.

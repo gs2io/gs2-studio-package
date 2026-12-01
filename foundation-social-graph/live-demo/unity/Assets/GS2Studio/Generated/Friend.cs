@@ -18,6 +18,11 @@ namespace GS2Studio.Generated.Friend
         FriendId Id { get; }
 
         /// <summary>
+        /// Whether this player is the player's friend.
+        /// </summary>
+        bool IsFriend { get; }
+
+        /// <summary>
         /// Public profile information of the friend.
         /// </summary>
         string? PublicProfile { get; }
@@ -32,6 +37,7 @@ namespace GS2Studio.Generated.Friend
     public interface IMutableFriend : Friend
     {
         new FriendId Id { get; set; }
+        new bool IsFriend { get; set; }
         new string? PublicProfile { get; set; }
         new string? FriendProfile { get; set; }
     }
@@ -39,6 +45,8 @@ namespace GS2Studio.Generated.Friend
     internal sealed class MutableFriend : IMutableFriend
     {
         public FriendId Id { get; set; }
+
+        public bool IsFriend { get; set; }
 
         public string? PublicProfile { get; set; }
 

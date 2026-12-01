@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Friend
         FriendMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Friend.FriendUserLoader</c> load on <c>__userdataFriendFriendUserLoader</c> or its composition from a list item. False means this path does not supply <c>FriendProfile</c>, <c>PublicProfile</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>Gs2Bind.Gs2Friend.FriendUserLoader</c> load on <c>__userdataFriendFriendUserLoader</c> or its composition from a list item. False means this path does not supply <c>FriendProfile</c>, <c>PublicProfile</c>, <c>IsFriend</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataFriendFriendUser { get; }
     }
@@ -50,6 +50,7 @@ namespace GS2Studio.Generated.Friend
     public interface IActionableFriendBinder : IReadOnlyFriendBinder
     {
         FriendBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task DeleteFriend();
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -71,6 +72,8 @@ namespace GS2Studio.Generated.Friend
         internal MutableFriend MutableModel => _model;
         /// <inheritdoc cref="Friend.Id" />
         public FriendId Id => _model.Id;
+        /// <inheritdoc cref="Friend.IsFriend" />
+        public bool IsFriend => _model.IsFriend;
         /// <inheritdoc cref="Friend.PublicProfile" />
         public string? PublicProfile => _model.PublicProfile;
         /// <inheritdoc cref="Friend.FriendProfile" />
@@ -158,6 +161,13 @@ namespace GS2Studio.Generated.Friend
                     get => __setId ? __valueId : __scopeOwner.Value.Id;
                     set { __setId = true; __valueId = value; }
                 }
+                internal bool __setIsFriend;
+                internal bool __valueIsFriend = default!;
+                public bool IsFriend
+                {
+                    get => __setIsFriend ? __valueIsFriend : __scopeOwner.Value.IsFriend;
+                    set { __setIsFriend = true; __valueIsFriend = value; }
+                }
                 internal bool __setPublicProfile;
                 internal string? __valuePublicProfile = default!;
                 public string? PublicProfile
@@ -183,6 +193,7 @@ namespace GS2Studio.Generated.Friend
                 if (changes == null || !ReferenceEquals(changes.__scopeOwner, this) || !IsCurrent) return false;
                 if (changes.__setId && !EqualityComparer<FriendId>.Default.Equals(changes.__valueId, _owner._model.Id)) return false;
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
+                if (changes.__setIsFriend) { _owner._model.IsFriend = changes.__valueIsFriend; changes.__setIsFriend = false; }
                 if (changes.__setPublicProfile) { _owner._model.PublicProfile = changes.__valuePublicProfile; changes.__setPublicProfile = false; }
                 if (changes.__setFriendProfile) { _owner._model.FriendProfile = changes.__valueFriendProfile; changes.__setFriendProfile = false; }
                 return true;
@@ -279,7 +290,7 @@ namespace GS2Studio.Generated.Friend
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            var _userdataFriendFriendUser = Runs__userdataFriendFriendUserLoader ? await __userdataFriendFriendUserLoader.Load(_gs2, _session) : null;
+            var _userdataFriendFriendUser = Runs__userdataFriendFriendUserLoader ? await __userdataFriendFriendUserLoader.LoadOrNull(_gs2, _session) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataFriendFriendUserLoader)
             {
@@ -356,10 +367,19 @@ namespace GS2Studio.Generated.Friend
             GC.SuppressFinalize(this);
         }
 
+        #region Delegated actions
+        public async Task DeleteFriend()
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Friend.FriendUserLoader("Friend", _model.Id, withProfile: true).DeleteFriend(_gs2, _session);
+        }
+        #endregion
+
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
         public static void ApplyUserdataFriendFriendUser(IMutableFriend model, Gs2.Unity.Gs2Friend.Model.EzFriendUser? source)
         {
+            model.IsFriend = source != null;
             if (source != null)
             {
                 model.FriendProfile = source.FriendProfile;

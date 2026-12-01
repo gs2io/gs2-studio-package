@@ -1,0 +1,35 @@
+{
+  "id": "uic_5TTP4C6QVNBG39P4P0CJAYPBAS",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "AcceptButton",
+      "id": "uii_294P4Y687HBRWT4QJC3RAQ2HZM",
+      "kind": "buttonAction",
+      "name": "ReceiveFriendRequest",
+      "targetActionKey": "Gs2Friend:ReceiveFriendRequest.AcceptRequest",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_1SFSPFWZFE9P6R9HCVSHVVEF3M",
+        "resourceKind": "userData"
+      }
+    },
+    {
+      "arguments": [],
+      "componentClassName": "RejectButton",
+      "id": "uii_6TRNB0F9W2BHCBZNX15CC36GJS",
+      "kind": "buttonAction",
+      "name": "ReceiveFriendRequest",
+      "targetActionKey": "Gs2Friend:ReceiveFriendRequest.RejectRequest",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_1SFSPFWZFE9P6R9HCVSHVVEF3M",
+        "resourceKind": "userData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_0KJDB006NY2GQTXMYTCJ3XKERK",
+    "propertyPath": []
+  }
+}

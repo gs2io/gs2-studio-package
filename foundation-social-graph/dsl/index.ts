@@ -3,10 +3,12 @@ import {
   defineDomainType,
   defineMasterDataResource,
   definePackage,
+  defineUiComponent,
   defineUserDataResource,
   PT,
   Source,
   transactionSettingV2,
+  UiItem,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -56,6 +58,7 @@ const Profile = defineDomainType("Profile", {
 
 const Follow = defineDomainType("Follow", {
   properties: {
+    following: PT.bool().userData().required(),
     publicProfile: PT.string().userData(),
     followerProfile: PT.string().userData(),
   },
@@ -73,6 +76,12 @@ const Follow = defineDomainType("Follow", {
   },
   localizedProperties: {
       id: jaEnId("フォロー関係", "follow relationship"),
+      following: jaEnField(
+        "フォロー中",
+        "Following",
+        "プレイヤーがこの相手をフォローしているかを示します。",
+        "Whether the player follows this player."
+      ),
       publicProfile: jaEnField(
         "公開プロフィール",
         "Public profile",
@@ -90,6 +99,7 @@ const Follow = defineDomainType("Follow", {
 
 const Friend = defineDomainType("Friend", {
   properties: {
+    isFriend: PT.bool().userData().required(),
     publicProfile: PT.string().userData(),
     friendProfile: PT.string().userData(),
   },
@@ -106,6 +116,12 @@ const Friend = defineDomainType("Friend", {
   },
   localizedProperties: {
       id: jaEnId("フレンド関係", "friend relationship"),
+      isFriend: jaEnField(
+        "フレンド",
+        "Friend",
+        "この相手がプレイヤーのフレンドかを示します。",
+        "Whether this player is the player's friend."
+      ),
       publicProfile: jaEnField(
         "公開プロフィール",
         "Public profile",
@@ -164,6 +180,66 @@ const notificationConfig = {
   sound: Bind.static(""),
 };
 
+const ProfileResource = defineUserDataResource({
+  model: GS2.friend.Profile,
+  mount: Profile,
+  bindings: {
+        followerProfile: Bind.domainProperties([Source.direct(Profile, "followerProfile")]),
+        friendProfile: Bind.domainProperties([Source.direct(Profile, "friendProfile")]),
+        profileId: Bind.skip(),
+        publicProfile: Bind.domainProperties([Source.direct(Profile, "publicProfile")]),
+        userId: Bind.skip(),
+      },
+});
+
+const FriendUserResource = defineUserDataResource({
+  model: GS2.friend.FriendUser,
+  mount: Friend,
+  // A FriendHandler keyed to a player who is not a friend loads with isFriend false instead of failing on NotFound.
+  existenceProperty: "isFriend",
+  bindings: {
+        friendProfile: Bind.domainProperties([Source.direct(Friend, "friendProfile")]),
+        publicProfile: Bind.domainProperties([Source.direct(Friend, "publicProfile")]),
+        userId: Bind.domainProperty(Source.direct(Friend, "id")),
+        // The bound profile fields require profiles to be included in loader results.
+        withProfile: Bind.static(true),
+      },
+});
+
+const FollowUserResource = defineUserDataResource({
+  model: GS2.friend.FollowUser,
+  mount: Follow,
+  // A FollowHandler keyed to a player not yet followed loads with following false instead of failing on NotFound.
+  existenceProperty: "following",
+  bindings: {
+        followerProfile: Bind.domainProperties([Source.direct(Follow, "followerProfile")]),
+        publicProfile: Bind.domainProperties([Source.direct(Follow, "publicProfile")]),
+        userId: Bind.domainProperty(Source.direct(Follow, "id")),
+        // The bound profile fields require profiles to be included in loader results.
+        withProfile: Bind.static(true),
+      },
+});
+
+const SendFriendRequestResource = defineUserDataResource({
+  model: GS2.friend.SendFriendRequest,
+  mount: SendFriendRequest,
+  bindings: {
+        publicProfile: Bind.skip(),
+        targetUserId: Bind.domainProperty(Source.direct(SendFriendRequest, "id")),
+        userId: Bind.skip(),
+      },
+});
+
+const ReceiveFriendRequestResource = defineUserDataResource({
+  model: GS2.friend.ReceiveFriendRequest,
+  mount: ReceiveFriendRequest,
+  bindings: {
+        publicProfile: Bind.skip(),
+        targetUserId: Bind.skip(),
+        userId: Bind.domainProperty(Source.direct(ReceiveFriendRequest, "id")),
+      },
+});
+
 export const foundationSocialGraph = definePackage({
   id: "foundation-social-graph",
   version: "0.0.2",
@@ -180,6 +256,17 @@ export const foundationSocialGraph = definePackage({
     },
   },
   domainTypes: [Profile, Follow, Friend, SendFriendRequest, ReceiveFriendRequest],
+  delegatedActions: [
+    // UpdateProfile replaces all three texts, so it gets no argumentless button: a text the caller leaves out is cleared.
+    { target: Profile, methodName: "UpdateProfile", action: { targetActionKey: "Gs2Friend:Profile.UpdateProfile", targetResource: ProfileResource } },
+    { target: Follow, methodName: "Follow", action: { targetActionKey: "Gs2Friend:FollowUser.Follow", targetResource: FollowUserResource } },
+    { target: Follow, methodName: "Unfollow", action: { targetActionKey: "Gs2Friend:FollowUser.Unfollow", targetResource: FollowUserResource } },
+    { target: Friend, methodName: "DeleteFriend", action: { targetActionKey: "Gs2Friend:FriendUser.DeleteFriend", targetResource: FriendUserResource } },
+    { target: SendFriendRequest, methodName: "SendRequest", action: { targetActionKey: "Gs2Friend:SendFriendRequest.SendRequest", targetResource: SendFriendRequestResource } },
+    { target: SendFriendRequest, methodName: "CancelRequest", action: { targetActionKey: "Gs2Friend:SendFriendRequest.DeleteRequest", targetResource: SendFriendRequestResource } },
+    { target: ReceiveFriendRequest, methodName: "Accept", action: { targetActionKey: "Gs2Friend:ReceiveFriendRequest.AcceptRequest", targetResource: ReceiveFriendRequestResource } },
+    { target: ReceiveFriendRequest, methodName: "Reject", action: { targetActionKey: "Gs2Friend:ReceiveFriendRequest.RejectRequest", targetResource: ReceiveFriendRequestResource } },
+  ],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.friend.Namespace,
@@ -207,56 +294,36 @@ export const foundationSocialGraph = definePackage({
 }),
   ],
   userDataResources: [
-    defineUserDataResource({
-  model: GS2.friend.Profile,
-  mount: Profile,
-  bindings: {
-        followerProfile: Bind.domainProperties([Source.direct(Profile, "followerProfile")]),
-        friendProfile: Bind.domainProperties([Source.direct(Profile, "friendProfile")]),
-        profileId: Bind.skip(),
-        publicProfile: Bind.domainProperties([Source.direct(Profile, "publicProfile")]),
-        userId: Bind.skip(),
-      },
+    ProfileResource,
+    FriendUserResource,
+    FollowUserResource,
+    SendFriendRequestResource,
+    ReceiveFriendRequestResource,
+  ],
+  uiComponents: [
+    defineUiComponent(Follow, {
+  items: [
+    UiItem.buttonAction("FollowButton", "Follow", undefined, { name: "Follow" }),
+    UiItem.buttonAction("UnfollowButton", "Unfollow", undefined, { name: "Follow" }),
+  ],
 }),
-    defineUserDataResource({
-  model: GS2.friend.FriendUser,
-  mount: Friend,
-  bindings: {
-        friendProfile: Bind.domainProperties([Source.direct(Friend, "friendProfile")]),
-        publicProfile: Bind.domainProperties([Source.direct(Friend, "publicProfile")]),
-        userId: Bind.domainProperty(Source.direct(Friend, "id")),
-        // The bound profile fields require profiles to be included in loader results.
-        withProfile: Bind.static(true),
-      },
+    defineUiComponent(Friend, {
+  items: [
+    UiItem.buttonAction("DeleteFriendButton", "DeleteFriend", undefined, { name: "Friend" }),
+  ],
 }),
-    defineUserDataResource({
-  model: GS2.friend.FollowUser,
-  mount: Follow,
-  bindings: {
-        followerProfile: Bind.domainProperties([Source.direct(Follow, "followerProfile")]),
-        publicProfile: Bind.domainProperties([Source.direct(Follow, "publicProfile")]),
-        userId: Bind.domainProperty(Source.direct(Follow, "id")),
-        // The bound profile fields require profiles to be included in loader results.
-        withProfile: Bind.static(true),
-      },
+    defineUiComponent(SendFriendRequest, {
+  items: [
+    // A SendFriendRequestHandler keyed to a player without a pending request still loads, so this button can send one.
+    UiItem.buttonAction("SendRequestButton", "SendRequest", undefined, { name: "SendFriendRequest" }),
+    UiItem.buttonAction("CancelRequestButton", "CancelRequest", undefined, { name: "SendFriendRequest" }),
+  ],
 }),
-    defineUserDataResource({
-  model: GS2.friend.SendFriendRequest,
-  mount: SendFriendRequest,
-  bindings: {
-        publicProfile: Bind.skip(),
-        targetUserId: Bind.domainProperty(Source.direct(SendFriendRequest, "id")),
-        userId: Bind.skip(),
-      },
-}),
-    defineUserDataResource({
-  model: GS2.friend.ReceiveFriendRequest,
-  mount: ReceiveFriendRequest,
-  bindings: {
-        publicProfile: Bind.skip(),
-        targetUserId: Bind.skip(),
-        userId: Bind.domainProperty(Source.direct(ReceiveFriendRequest, "id")),
-      },
+    defineUiComponent(ReceiveFriendRequest, {
+  items: [
+    UiItem.buttonAction("AcceptButton", "Accept", undefined, { name: "ReceiveFriendRequest" }),
+    UiItem.buttonAction("RejectButton", "Reject", undefined, { name: "ReceiveFriendRequest" }),
+  ],
 }),
   ],
 });

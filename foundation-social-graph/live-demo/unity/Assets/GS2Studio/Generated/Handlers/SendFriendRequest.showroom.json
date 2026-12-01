@@ -42,6 +42,23 @@
   "locales": [],
   "components": [
     {
+      "className": "SendFriendRequestCancelRequestButton",
+      "itemIds": [
+        "uii_634TAZ1ED5A0NT7KVEJ07NRR1H"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
       "className": "SendFriendRequestIdLabel",
       "itemIds": [
         "uii_5DX74SV61ABH1BK5ZD93BP6XTY"
@@ -52,6 +69,23 @@
       "fixedText": false,
       "reads": [],
       "serializedFields": []
+    },
+    {
+      "className": "SendFriendRequestSendRequestButton",
+      "itemIds": [
+        "uii_6YE7WWED9JAHX90FJRKX4F2HRC"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "id": "uic_099ASRQRAJBCRTEE4CHH3M7WDF",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "DeleteFriendButton",
+      "id": "uii_2DJ9VACW6GBSHVDCYYFP8G5QFH",
+      "kind": "buttonAction",
+      "name": "Friend",
+      "targetActionKey": "Gs2Friend:FriendUser.DeleteFriend",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_7SV5A20HAS8SKRFXZG8T3FXX14",
+        "resourceKind": "userData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_0ND11HVN4RSZ2NPFM61WMM6ZJ7",
+    "propertyPath": []
+  }
+}

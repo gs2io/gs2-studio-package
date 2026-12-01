@@ -28,6 +28,8 @@ namespace GS2Studio.Generated.SendFriendRequest
     public interface IActionableSendFriendRequestBinder : IReadOnlySendFriendRequestBinder
     {
         SendFriendRequestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task SendRequest(bool? withProfile = null);
+        Task CancelRequest();
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -290,6 +292,20 @@ namespace GS2Studio.Generated.SendFriendRequest
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task SendRequest(bool? withProfile = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).SendRequest(_gs2, _session, withProfile: withProfile);
+        }
+
+        public async Task CancelRequest()
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).DeleteRequest(_gs2, _session);
+        }
+        #endregion
 
     }
 }

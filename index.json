@@ -259,7 +259,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.4"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-social-graph/packages/foundation-social-graph"

@@ -42,6 +42,23 @@
   "locales": [],
   "components": [
     {
+      "className": "ReceiveFriendRequestAcceptButton",
+      "itemIds": [
+        "uii_294P4Y687HBRWT4QJC3RAQ2HZM"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
       "className": "ReceiveFriendRequestIdLabel",
       "itemIds": [
         "uii_1F020Q74BVBA5SFMV047VFDP9G"
@@ -52,6 +69,23 @@
       "fixedText": false,
       "reads": [],
       "serializedFields": []
+    },
+    {
+      "className": "ReceiveFriendRequestRejectButton",
+      "itemIds": [
+        "uii_6TRNB0F9W2BHCBZNX15CC36GJS"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
     }
   ]
 }

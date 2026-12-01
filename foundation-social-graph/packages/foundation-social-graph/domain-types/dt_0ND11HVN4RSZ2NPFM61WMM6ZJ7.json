@@ -2,6 +2,28 @@
   "declared": [
     {
       "bindingHint": "userData",
+      "id": "prop_3MYGHKWRAEB098MZ20CP1E7AQM",
+      "localizedDisplay": {
+        "en": {
+          "description": "Whether this player is the player's friend.",
+          "label": "Friend"
+        },
+        "ja": {
+          "description": "この相手がプレイヤーのフレンドかを示します。",
+          "label": "フレンド"
+        }
+      },
+      "name": "isFriend",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    },
+    {
+      "bindingHint": "userData",
       "id": "prop_2W4YWVQAX34Q9GNRA5PBY282CF",
       "localizedDisplay": {
         "en": {
@@ -45,7 +67,18 @@
       }
     }
   ],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "DeleteFriend",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Friend:FriendUser.DeleteFriend",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_7SV5A20HAS8SKRFXZG8T3FXX14",
+        "resourceKind": "userData"
+      }
+    }
+  ],
   "id": "dt_0ND11HVN4RSZ2NPFM61WMM6ZJ7",
   "idLocalizedDisplay": {
     "en": {

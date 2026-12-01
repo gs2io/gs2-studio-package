@@ -18,6 +18,11 @@ namespace GS2Studio.Generated.Follow
         FollowId Id { get; }
 
         /// <summary>
+        /// Whether the player follows this player.
+        /// </summary>
+        bool Following { get; }
+
+        /// <summary>
         /// Public profile information of the followed player.
         /// </summary>
         string? PublicProfile { get; }
@@ -32,6 +37,7 @@ namespace GS2Studio.Generated.Follow
     public interface IMutableFollow : Follow
     {
         new FollowId Id { get; set; }
+        new bool Following { get; set; }
         new string? PublicProfile { get; set; }
         new string? FollowerProfile { get; set; }
     }
@@ -39,6 +45,8 @@ namespace GS2Studio.Generated.Follow
     internal sealed class MutableFollow : IMutableFollow
     {
         public FollowId Id { get; set; }
+
+        public bool Following { get; set; }
 
         public string? PublicProfile { get; set; }
 

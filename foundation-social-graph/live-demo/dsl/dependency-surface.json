@@ -8,6 +8,26 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_08K3FC7FE5YXMPX2JEW2PM0A9C",
+      "delegatedActions": {
+        "Follow": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X"
+          },
+          "targetActionKey": "Gs2Friend:FollowUser.Follow",
+          "parameters": {}
+        },
+        "Unfollow": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X"
+          },
+          "targetActionKey": "Gs2Friend:FollowUser.Unfollow",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "FollowHandler",
         "FollowListHandler",
@@ -18,6 +38,12 @@
         "userData": []
       },
       "uiComponents": {
+        "FollowButton": {
+          "kind": "buttonAction",
+          "name": "Follow",
+          "packageId": "foundation-social-graph",
+          "method": "Follow"
+        },
         "FollowerProfileLabel": {
           "kind": "templateLabel",
           "name": "Follow",
@@ -29,10 +55,17 @@
           "name": "Follow",
           "packageId": "foundation-social-graph-demo",
           "template": "{publicProfile}"
+        },
+        "UnfollowButton": {
+          "kind": "buttonAction",
+          "name": "Follow",
+          "packageId": "foundation-social-graph",
+          "method": "Unfollow"
         }
       },
       "properties": {
         "followerProfile": "prop_73QSS5XZ6NRSZZM9W4XV4JB0F2",
+        "following": "prop_5THAET7PX5BSP9AA5G0ADGYQ20",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
         "publicProfile": "prop_0037P8GKD1Y37HERP8N6DHZM9F"
       },
@@ -49,6 +82,21 @@
             "ja": {
               "label": "フォロワー向けプロフィール",
               "description": "フォロワーとして閲覧できるプロフィール情報です。"
+            }
+          }
+        },
+        "following": {
+          "type": "bool",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Following",
+              "description": "Whether the player follows this player."
+            },
+            "ja": {
+              "label": "フォロー中",
+              "description": "プレイヤーがこの相手をフォローしているかを示します。"
             }
           }
         },
@@ -90,6 +138,17 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_0ND11HVN4RSZ2NPFM61WMM6ZJ7",
+      "delegatedActions": {
+        "DeleteFriend": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_7SV5A20HAS8SKRFXZG8T3FXX14"
+          },
+          "targetActionKey": "Gs2Friend:FriendUser.DeleteFriend",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "FriendHandler",
         "FriendListHandler",
@@ -100,6 +159,12 @@
         "userData": []
       },
       "uiComponents": {
+        "DeleteFriendButton": {
+          "kind": "buttonAction",
+          "name": "Friend",
+          "packageId": "foundation-social-graph",
+          "method": "DeleteFriend"
+        },
         "FriendProfileLabel": {
           "kind": "templateLabel",
           "name": "Friend",
@@ -116,6 +181,7 @@
       "properties": {
         "friendProfile": "prop_24MC6NM8NQ2X1W8TPT2T1V69RK",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "isFriend": "prop_3MYGHKWRAEB098MZ20CP1E7AQM",
         "publicProfile": "prop_2W4YWVQAX34Q9GNRA5PBY282CF"
       },
       "propertyDetails": {
@@ -149,6 +215,21 @@
             }
           }
         },
+        "isFriend": {
+          "type": "bool",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Friend",
+              "description": "Whether this player is the player's friend."
+            },
+            "ja": {
+              "label": "フレンド",
+              "description": "この相手がプレイヤーのフレンドかを示します。"
+            }
+          }
+        },
         "publicProfile": {
           "type": "string",
           "requirement": "never",
@@ -172,6 +253,30 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_7MCV69YC0XGRMERDF32JPH1TKT",
+      "delegatedActions": {
+        "UpdateProfile": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_6E9G8JBJMQ86P99Y31WMKTY0D9"
+          },
+          "targetActionKey": "Gs2Friend:Profile.UpdateProfile",
+          "parameters": {
+            "publicProfile": {
+              "type": "string",
+              "required": false
+            },
+            "followerProfile": {
+              "type": "string",
+              "required": false
+            },
+            "friendProfile": {
+              "type": "string",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "ProfileHandler"
       ],
@@ -274,6 +379,26 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_0KJDB006NY2GQTXMYTCJ3XKERK",
+      "delegatedActions": {
+        "Accept": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_1SFSPFWZFE9P6R9HCVSHVVEF3M"
+          },
+          "targetActionKey": "Gs2Friend:ReceiveFriendRequest.AcceptRequest",
+          "parameters": {}
+        },
+        "Reject": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_1SFSPFWZFE9P6R9HCVSHVVEF3M"
+          },
+          "targetActionKey": "Gs2Friend:ReceiveFriendRequest.RejectRequest",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "ReceiveFriendRequestHandler",
         "ReceiveFriendRequestListHandler",
@@ -284,11 +409,23 @@
         "userData": []
       },
       "uiComponents": {
+        "AcceptButton": {
+          "kind": "buttonAction",
+          "name": "ReceiveFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "Accept"
+        },
         "IdLabel": {
           "kind": "templateLabel",
           "name": "ReceiveFriendRequest",
           "packageId": "foundation-social-graph-demo",
           "template": "{id}"
+        },
+        "RejectButton": {
+          "kind": "buttonAction",
+          "name": "ReceiveFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "Reject"
         }
       },
       "properties": {
@@ -318,6 +455,31 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-social-graph",
       "canonicalTypeId": "dt_6JV3Y0KG2J3C3460P6WD93NW62",
+      "delegatedActions": {
+        "CancelRequest": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_7VZH8YJ5HH9JHRZDK0YEJAAA9B"
+          },
+          "targetActionKey": "Gs2Friend:SendFriendRequest.DeleteRequest",
+          "parameters": {}
+        },
+        "SendRequest": {
+          "targetResource": {
+            "sourcePackageId": "foundation-social-graph",
+            "resourceKind": "userData",
+            "resourceId": "udr_7VZH8YJ5HH9JHRZDK0YEJAAA9B"
+          },
+          "targetActionKey": "Gs2Friend:SendFriendRequest.SendRequest",
+          "parameters": {
+            "withProfile": {
+              "type": "bool",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "SendFriendRequestHandler",
         "SendFriendRequestListHandler",
@@ -328,11 +490,23 @@
         "userData": []
       },
       "uiComponents": {
+        "CancelRequestButton": {
+          "kind": "buttonAction",
+          "name": "SendFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "CancelRequest"
+        },
         "IdLabel": {
           "kind": "templateLabel",
           "name": "SendFriendRequest",
           "packageId": "foundation-social-graph-demo",
           "template": "{id}"
+        },
+        "SendRequestButton": {
+          "kind": "buttonAction",
+          "name": "SendFriendRequest",
+          "packageId": "foundation-social-graph",
+          "method": "SendRequest"
         }
       },
       "properties": {

@@ -1,6 +1,27 @@
 {
   "declared": [],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "SendRequest",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Friend:SendFriendRequest.SendRequest",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_7VZH8YJ5HH9JHRZDK0YEJAAA9B",
+        "resourceKind": "userData"
+      }
+    },
+    {
+      "methodName": "CancelRequest",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Friend:SendFriendRequest.DeleteRequest",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_7VZH8YJ5HH9JHRZDK0YEJAAA9B",
+        "resourceKind": "userData"
+      }
+    }
+  ],
   "id": "dt_6JV3Y0KG2J3C3460P6WD93NW62",
   "idLocalizedDisplay": {
     "en": {

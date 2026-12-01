@@ -2,6 +2,28 @@
   "declared": [
     {
       "bindingHint": "userData",
+      "id": "prop_5THAET7PX5BSP9AA5G0ADGYQ20",
+      "localizedDisplay": {
+        "en": {
+          "description": "Whether the player follows this player.",
+          "label": "Following"
+        },
+        "ja": {
+          "description": "プレイヤーがこの相手をフォローしているかを示します。",
+          "label": "フォロー中"
+        }
+      },
+      "name": "following",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    },
+    {
+      "bindingHint": "userData",
       "id": "prop_0037P8GKD1Y37HERP8N6DHZM9F",
       "localizedDisplay": {
         "en": {
@@ -45,7 +67,28 @@
       }
     }
   ],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "Follow",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Friend:FollowUser.Follow",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X",
+        "resourceKind": "userData"
+      }
+    },
+    {
+      "methodName": "Unfollow",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Friend:FollowUser.Unfollow",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X",
+        "resourceKind": "userData"
+      }
+    }
+  ],
   "id": "dt_08K3FC7FE5YXMPX2JEW2PM0A9C",
   "idLocalizedDisplay": {
     "en": {

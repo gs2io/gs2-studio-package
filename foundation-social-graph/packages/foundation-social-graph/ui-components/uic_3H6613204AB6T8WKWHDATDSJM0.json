@@ -1,0 +1,35 @@
+{
+  "id": "uic_3H6613204AB6T8WKWHDATDSJM0",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "FollowButton",
+      "id": "uii_16FWQ7Q0K4ACHRZ384PY23ANSP",
+      "kind": "buttonAction",
+      "name": "Follow",
+      "targetActionKey": "Gs2Friend:FollowUser.Follow",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X",
+        "resourceKind": "userData"
+      }
+    },
+    {
+      "arguments": [],
+      "componentClassName": "UnfollowButton",
+      "id": "uii_0VRS24165KB9KT5376DGY289B9",
+      "kind": "buttonAction",
+      "name": "Follow",
+      "targetActionKey": "Gs2Friend:FollowUser.Unfollow",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_4DXQVXM8MA8HFTDRT0KJT81D6X",
+        "resourceKind": "userData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_08K3FC7FE5YXMPX2JEW2PM0A9C",
+    "propertyPath": []
+  }
+}

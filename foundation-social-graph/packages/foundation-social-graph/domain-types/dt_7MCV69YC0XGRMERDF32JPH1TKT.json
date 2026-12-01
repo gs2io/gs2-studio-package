@@ -67,7 +67,18 @@
       }
     }
   ],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "UpdateProfile",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Friend:Profile.UpdateProfile",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_6E9G8JBJMQ86P99Y31WMKTY0D9",
+        "resourceKind": "userData"
+      }
+    }
+  ],
   "id": "dt_7MCV69YC0XGRMERDF32JPH1TKT",
   "idLocalizedDisplay": {
     "en": {

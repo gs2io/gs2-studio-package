@@ -28,6 +28,7 @@ namespace GS2Studio.Generated.Profile
     public interface IActionableProfileBinder : IReadOnlyProfileBinder
     {
         ProfileBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task UpdateProfile(string? publicProfile = null, string? followerProfile = null, string? friendProfile = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -312,6 +313,14 @@ namespace GS2Studio.Generated.Profile
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task UpdateProfile(string? publicProfile = null, string? followerProfile = null, string? friendProfile = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Friend.ProfileLoader("Friend").UpdateProfile(_gs2, _session, publicProfile: publicProfile, followerProfile: followerProfile, friendProfile: friendProfile);
+        }
+        #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>

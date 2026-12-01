@@ -290,7 +290,12 @@ handler loads nothing and logs a warning that names the missing keys.
 - `ReceiveFriendRequestHandler`: call `SetSdkKeys(...)` with the `fromUserId` of the GS2 friend `ReceiveFriendRequest`
 - `SendFriendRequestHandler`: call `SetSdkKeys(...)` with the `targetUserId` of the GS2 friend `SendFriendRequest`
 
-No type of this project has a button action or a condition component (see "Screen states").
+Button actions and condition components (see "Screen states"):
+
+- `Follow`: button actions `FollowFollowButton`, `FollowUnfollowButton`
+- `Friend`: button actions `FriendDeleteFriendButton`
+- `ReceiveFriendRequest`: button actions `ReceiveFriendRequestAcceptButton`, `ReceiveFriendRequestRejectButton`
+- `SendFriendRequest`: button actions `SendFriendRequestCancelRequestButton`, `SendFriendRequestSendRequestButton`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.
 

@@ -42,6 +42,23 @@
   "locales": [],
   "components": [
     {
+      "className": "FriendDeleteFriendButton",
+      "itemIds": [
+        "uii_2DJ9VACW6GBSHVDCYYFP8G5QFH"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
       "className": "FriendFriendProfileLabel",
       "itemIds": [
         "uii_2MHPEAC8XDBCT8NT5T0P321XCZ"
