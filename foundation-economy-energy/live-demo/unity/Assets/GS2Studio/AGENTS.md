@@ -35,7 +35,7 @@ One GameObject at the scene root (such as `GS2`) holds:
    to fix, not one to try again: show it and stop.
 2. `Gs2GameSessionHolder` (GS2/Core).
 3. `Gs2AutoLoginAction` (GS2/Account/AutoLogin), which signs in (see "Sign-in"). For testing, wire its `onError`,
-   and any other GS2 UIKit component's, to `Gs2ClientHolder.DebugErrorHandler`, which only logs: it never runs the
+   and any other GS2 component's, to `Gs2ClientHolder.DebugErrorHandler`, which only logs: it never runs the
    retry it is given, so sign-in stops at an error. A game's own listener shows the error and, when the retry it is
    given is not null, can run it with `StartCoroutine(retry())` (see "Sign-in").
 4. `Gs2HolderRuntimeContextProvider` (GS2 Studio/Runtime), through which the handlers reach the holders.
