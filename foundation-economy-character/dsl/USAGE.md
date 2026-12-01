@@ -14,8 +14,9 @@ each character a player owns is one item set of that kind, and its `propertyId` 
   in the action's `config` (key `propertyId`).
 - `ConsumeCharacter` consumes one owned character, for example as the cost in an exchange that promotes another one.
   Fix `character` (the kind) in the master data, and pass `itemSetName` as a placeholder such as `#{itemSetName}`
-  that the game sends in the action's `config`. Nothing excludes the character being promoted: the game must not
-  pass that character's own item set.
+  that the game sends in the action's `config`. The game gets the name with
+  `Gs2.Gs2Inventory.Model.ItemSet.GetItemSetNameFromGrn(character.PropertyId)`. Nothing excludes the character being
+  promoted: the game must not pass that character's own item set.
 
 ## In the game
 

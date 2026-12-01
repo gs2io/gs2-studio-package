@@ -267,7 +267,7 @@ const ConsumeCharacterTransform = defineActionTransform("ConsumeCharacter", {
     itemSetName: {
       type: PT.string(),
       description:
-        "Name of the owned character (its item set) to consume: the last segment of the character's propertyId GRN, usually passed in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed.",
+        "Name of the owned character (its item set) to consume: in the game, get it with `Gs2.Gs2Inventory.Model.ItemSet.GetItemSetNameFromGrn(character.PropertyId)` and pass it in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed.",
     },
   },
   outputs: [
@@ -354,7 +354,7 @@ const IncreaseCharacterLevelCapTransform = defineActionTransform("IncreaseCharac
 
 export const foundationEconomyCharacter = definePackage({
   id: "foundation-economy-character",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: { label: "キャラクター", description: "キャラクターの所持・レベル・経験値を扱います。" },

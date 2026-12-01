@@ -54,7 +54,7 @@ namespace GS2Studio.Generated.Character
         ExchangeCharacterGradeTrainMaster,
 
         /// <summary>Built by the InventoryCharacter user-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel", "UserdataGradeCharacterGradeGradeModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel")]
         InventoryCharacterUser,
     }
 
@@ -134,7 +134,6 @@ namespace GS2Studio.Generated.Character
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterLimitBreakMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterGradeTrainMaster: no per-row value for _model.PropertyId.</remarks>
-        /// <remarks>InventoryCharacterUser: does not supply SDK backing key propertyId.</remarks>
         bool LoadedUserdataGradeCharacterGradeGradeModel { get; }
 
         /// <summary>
@@ -486,8 +485,7 @@ namespace GS2Studio.Generated.Character
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterLimitBreakMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterGradeTrainMaster: no per-row value for _model.PropertyId.</remarks>
-        /// <remarks>InventoryCharacterUser: does not supply SDK backing key propertyId.</remarks>
-        private bool Runs__userdataGradeCharacterGradeGradeModelLoader => _mountSurfaceValue is CharacterMountSurface.Full;
+        private bool Runs__userdataGradeCharacterGradeGradeModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataExperienceCharacterExperienceExperienceModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>

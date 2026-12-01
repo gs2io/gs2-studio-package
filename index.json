@@ -498,6 +498,9 @@
         "foundation-economy-schedule",
         "foundation-economy-currency"
       ],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-character-gacha/packages/micro-shop-character-gacha"
       }

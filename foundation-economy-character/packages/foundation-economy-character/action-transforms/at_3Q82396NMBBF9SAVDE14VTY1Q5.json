@@ -62,7 +62,7 @@
       }
     },
     {
-      "description": "Name of the owned character (its item set) to consume: the last segment of the character's propertyId GRN, usually passed in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed.",
+      "description": "Name of the owned character (its item set) to consume: in the game, get it with `Gs2.Gs2Inventory.Model.ItemSet.GetItemSetNameFromGrn(character.PropertyId)` and pass it in at run time through a placeholder. Only a character of the given kind can be consumed, but nothing excludes the character being enhanced or promoted, so the caller must not pass that character's own item set. Its experience status stays in GS2-Experience after it is consumed.",
       "name": "itemSetName",
       "required": true,
       "type": {

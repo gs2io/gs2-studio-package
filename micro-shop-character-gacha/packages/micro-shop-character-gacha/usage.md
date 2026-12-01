@@ -1,0 +1,35 @@
+# micro-shop-character-gacha
+
+A gacha that draws characters of `foundation-economy-character`. A `Gacha` row is one gacha (a GS2 showcase display
+item and lottery model); `GachaRarityRate` rows weight its rarities and `CharacterRate` rows weight the characters
+within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
+
+## In the DSL
+
+- The package ships no gacha. Author the `GachaRarity` rows, a `Gacha` row, one `GachaRarityRate` row per rarity of
+  the gacha and one `CharacterRate` row per character of a rarity.
+- A draw costs what the gacha's `consumeActions` consume. To charge coins, append
+  `foundation-economy-currency`'s `WithdrawCurrency` in an overlay of `Gacha`.
+
+## In the game
+
+- Draw with the generated `Buy` method of the gacha's binder, or a button of your own that calls it.
+- `Buy` returns nothing. To show what was drawn, read the drawn prizes the GS2 SDK keeps for the lottery namespace:
+
+  ```csharp
+  gs2.Lottery.ClearDrawnResult("CharacterGacha");
+  await gachaHandler.Binder!.Buy(quantity: 1);
+  await foreach (var prize in gs2.Lottery.Namespace("CharacterGacha").DrawnPrizesAsync())
+  {
+      // prize.PrizeId is the CharacterRate row id of the drawn character, such as "rare.mage".
+  }
+  gs2.Lottery.ClearDrawnResult("CharacterGacha");
+  ```
+
+  - `gs2` is `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`; `gachaHandler` is a `GachaHandler` whose `_id` is the
+    gacha's row id.
+  - Pass the lottery namespace `CharacterGacha`; no session is needed to read.
+  - The list keeps every draw until it is cleared: clear it before each draw.
+  - `PrizeId` is the `CharacterRate` row id, whose `character` is the drawn kind. Each prize's `AcquireActions` are the
+    grants GS2 ran for it.
+  - Without UniTask (`GS2_ENABLE_UNITASK`), read `DrawnPrizes()` instead of `DrawnPrizesAsync()`.

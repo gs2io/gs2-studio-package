@@ -21,6 +21,8 @@ import scheduleSurface from "../../foundation-economy-schedule/dsl/dependency-su
 
 import dictionarySurface from "../../foundation-economy-character-dictionary/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const character = dependencyPackage(characterSurface);
 
 const dictionary = dependencyPackage(dictionarySurface);
@@ -312,7 +314,8 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCharacterGacha = definePackage({
   id: "micro-shop-character-gacha",
-  version: "0.0.2",
+  version: "0.0.3",
+  usageNotes,
   display: {
     ja: {
       label: "キャラクターガチャ",

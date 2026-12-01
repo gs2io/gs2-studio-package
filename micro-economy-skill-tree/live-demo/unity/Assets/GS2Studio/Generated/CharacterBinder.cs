@@ -46,7 +46,7 @@ namespace GS2Studio.Generated.Character
         ExchangeCharacterTrainMaster,
 
         /// <summary>Built by the InventoryCharacter user-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "UserdataSkillTreeSkillTreeNodeModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel")]
         InventoryCharacterUser,
     }
 
@@ -82,7 +82,6 @@ namespace GS2Studio.Generated.Character
         /// </summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
-        /// <remarks>InventoryCharacterUser: does not supply SDK backing key propertyId.</remarks>
         bool LoadedUserdataSkillTreeSkillTreeNodeModel { get; }
 
         /// <summary>
@@ -376,8 +375,7 @@ namespace GS2Studio.Generated.Character
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataSkillTreeSkillTreeNodeModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
-        /// <remarks>InventoryCharacterUser: does not supply SDK backing key propertyId.</remarks>
-        private bool Runs__userdataSkillTreeSkillTreeNodeModelLoader => _mountSurfaceValue is CharacterMountSurface.Full;
+        private bool Runs__userdataSkillTreeSkillTreeNodeModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataExperienceCharacterExperienceExperienceModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
