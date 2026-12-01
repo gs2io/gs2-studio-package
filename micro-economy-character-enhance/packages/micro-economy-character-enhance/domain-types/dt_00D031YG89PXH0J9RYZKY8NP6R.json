@@ -26,11 +26,11 @@
   "kind": "local",
   "localizedDisplay": {
     "en": {
-      "description": "Registers a character enhancement recipe; an enhancement names the recipe by this ID. The Enhance method enhances a character with the target and materials the game's code passes: targetItemSetId is the character's instance ID (propertyId, its item set GRN), and materials lists one { materialItemSetId, count } per material, where materialItemSetId is the GRN of that enhancement material's simple item (the SDK's EzSimpleItem.ItemId) and count how many to spend.",
+      "description": "Registers a character enhancement recipe. An enhancement, which spends materials to give a character experience, names the recipe by this ID.",
       "label": "Enhancement recipe"
     },
     "ja": {
-      "description": "キャラクター強化のレシピを登録します。強化を実行するときはこの ID で指定します。Enhance メソッドは、ゲームのコードから強化対象と素材を受け取って強化します。targetItemSetId には強化するキャラクターの個体ID（propertyId、アイテムセットの GRN）を渡します。materials には素材ごとに { materialItemSetId, count } を並べます。materialItemSetId は、その強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）、count は使う個数です。",
+      "description": "キャラクター強化のレシピを登録します。素材を使ってキャラクターに経験値を与える強化は、このレシピの ID を指定して実行します。",
       "label": "強化レシピ"
     }
   },

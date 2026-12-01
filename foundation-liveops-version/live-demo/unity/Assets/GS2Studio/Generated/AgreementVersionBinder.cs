@@ -31,7 +31,6 @@ namespace GS2Studio.Generated.AgreementVersion
         Full,
 
         /// <summary>Built by the VersionVersion master-data list axis.</summary>
-        [Gs2SkipsLoaders("UserdataVersionVersionVersionModel")]
         VersionVersionMaster,
 
         /// <summary>Built by the VersionVersion user-data list axis.</summary>
@@ -47,7 +46,6 @@ namespace GS2Studio.Generated.AgreementVersion
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Version.AcceptVersionLoader</c> load on <c>__userdataVersionVersionVersionModelLoader</c> or its composition from a list item. False means this path does not supply <c>Status</c>, <c>AcceptedMajor</c>, <c>AcceptedMicro</c>, <c>AcceptedMinor</c>, <c>Exists</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>VersionVersionMaster: does not supply SDK backing key versionName.</remarks>
         bool LoadedUserdataVersionVersionVersionModel { get; }
     }
 
@@ -368,14 +366,13 @@ namespace GS2Studio.Generated.AgreementVersion
         private readonly AgreementVersionMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataVersionVersionVersionModelLoader</c> reads.</summary>
-        /// <remarks>VersionVersionMaster: does not supply SDK backing key versionName.</remarks>
-        private bool Runs__userdataVersionVersionVersionModelLoader => _mountSurfaceValue is AgreementVersionMountSurface.Full;
+        private bool Runs__userdataVersionVersionVersionModelLoader => _mountSurfaceValue is AgreementVersionMountSurface.Full or AgreementVersionMountSurface.VersionVersionMaster;
 
         /// <inheritdoc />
         public override AgreementVersionMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataVersionVersionVersionModel => _mountSurfaceValue is AgreementVersionMountSurface.Full or AgreementVersionMountSurface.VersionVersionUser;
+        public override bool LoadedUserdataVersionVersionVersionModel => _mountSurfaceValue is AgreementVersionMountSurface.Full or AgreementVersionMountSurface.VersionVersionMaster or AgreementVersionMountSurface.VersionVersionUser;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal AgreementVersionBinder(

@@ -18,6 +18,8 @@ import {
 
 import { GS2 } from "gs2-studio-dsl/gs2";
 
+import usageNotes from "./USAGE.md?raw";
+
 import characterSurface from "../../foundation-economy-character/dsl/dependency-surface.json";
 
 import { jaEnField } from "../../dsl/jaEnField";
@@ -85,7 +87,8 @@ const MarkCharacterDictionaryTransform = defineActionTransform("MarkCharacterDic
 
 export const foundationEconomyCharacterDictionary = definePackage({
   id: "foundation-economy-character-dictionary",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "キャラクター図鑑",

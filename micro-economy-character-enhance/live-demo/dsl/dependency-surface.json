@@ -289,6 +289,7 @@
       "properties": {
         "count": "prop_00D0TAXWR8X0NVB2HS99J298KV",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "itemId": "prop_749M0KATD4A3BAD19ETPB3YQQ0",
         "metadata": "prop_00D0TAXWR8ZNBCPP520RH8KRHD"
       },
       "propertyDetails": {
@@ -321,6 +322,21 @@
             "ja": {
               "label": "ID",
               "description": "強化素材を一意に識別します。"
+            }
+          }
+        },
+        "itemId": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Material item GRN",
+              "description": "GRN of the player's simple item of this enhancement material (the SDK's EzSimpleItem.ItemId); pass it as materialItemSetId to the Enhance method."
+            },
+            "ja": {
+              "label": "素材アイテムGRN",
+              "description": "プレイヤーが所持するこの強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）です。Enhance メソッドの materialItemSetId に渡します。"
             }
           }
         },

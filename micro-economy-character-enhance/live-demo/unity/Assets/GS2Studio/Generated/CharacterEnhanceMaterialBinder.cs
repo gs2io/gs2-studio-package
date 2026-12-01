@@ -68,7 +68,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         bool LoadedExchangeCharacterEnhanceMaterialGetNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Count</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Count</c>, <c>ItemId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key itemName.</remarks>
         /// <remarks>ExchangeCharacterEnhanceMaterialGetMaster: does not supply SDK backing key itemName.</remarks>
@@ -111,6 +111,8 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public string Metadata => _model.Metadata;
         /// <inheritdoc cref="CharacterEnhanceMaterial.Count" />
         public long Count => _model.Count;
+        /// <inheritdoc cref="CharacterEnhanceMaterial.ItemId" />
+        public string ItemId => _model.ItemId;
 
         /// <inheritdoc />
         public abstract CharacterEnhanceMaterialMountSurface MountSurface { get; }
@@ -217,6 +219,13 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     get => __setCount ? __valueCount : __scopeOwner.Value.Count;
                     set { __setCount = true; __valueCount = value; }
                 }
+                internal bool __setItemId;
+                internal string __valueItemId = default!;
+                public string ItemId
+                {
+                    get => __setItemId ? __valueItemId : __scopeOwner.Value.ItemId;
+                    set { __setItemId = true; __valueItemId = value; }
+                }
             }
             public Changes CreateChanges()
             {
@@ -230,6 +239,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setMetadata) { _owner._model.Metadata = changes.__valueMetadata; changes.__setMetadata = false; }
                 if (changes.__setCount) { _owner._model.Count = changes.__valueCount; changes.__setCount = false; }
+                if (changes.__setItemId) { _owner._model.ItemId = changes.__valueItemId; changes.__setItemId = false; }
                 return true;
             }
         }
@@ -545,10 +555,12 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             if (source != null)
             {
                 model.Count = source.Count;
+                model.ItemId = source.ItemId;
             }
             else
             {
                 model.Count = default;
+                model.ItemId = string.Empty;
             }
         }
 

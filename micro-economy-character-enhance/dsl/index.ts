@@ -48,12 +48,12 @@ const CharacterEnhance = defineDomainType("CharacterEnhance", {
     ja: {
       label: "強化レシピ",
       description:
-        "キャラクター強化のレシピを登録します。強化を実行するときはこの ID で指定します。Enhance メソッドは、ゲームのコードから強化対象と素材を受け取って強化します。targetItemSetId には強化するキャラクターの個体ID（propertyId、アイテムセットの GRN）を渡します。materials には素材ごとに { materialItemSetId, count } を並べます。materialItemSetId は、その強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）、count は使う個数です。",
+        "キャラクター強化のレシピを登録します。素材を使ってキャラクターに経験値を与える強化は、このレシピの ID を指定して実行します。",
     },
     en: {
       label: "Enhancement recipe",
       description:
-        "Registers a character enhancement recipe; an enhancement names the recipe by this ID. The Enhance method enhances a character with the target and materials the game's code passes: targetItemSetId is the character's instance ID (propertyId, its item set GRN), and materials lists one { materialItemSetId, count } per material, where materialItemSetId is the GRN of that enhancement material's simple item (the SDK's EzSimpleItem.ItemId) and count how many to spend.",
+        "Registers a character enhancement recipe. An enhancement, which spends materials to give a character experience, names the recipe by this ID.",
     },
   },
   localizedProperties: {
@@ -65,6 +65,7 @@ const CharacterEnhanceMaterial = defineDomainType("CharacterEnhanceMaterial", {
   properties: {
     metadata: PT.string().masterData().required(),
     count: PT.int64().userData().required(),
+    itemId: PT.string().userData().required(),
   },
   localizedDisplay: {
     ja: {
@@ -91,6 +92,12 @@ const CharacterEnhanceMaterial = defineDomainType("CharacterEnhanceMaterial", {
         "プレイヤーが所持している強化素材の数量です。",
         "Quantity of the enhancement material owned by the player.",
         { ja: "個", en: "items" }
+      ),
+      itemId: jaEnField(
+        "素材アイテムGRN",
+        "Material item GRN",
+        "プレイヤーが所持するこの強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）です。Enhance メソッドの materialItemSetId に渡します。",
+        "GRN of the player's simple item of this enhancement material (the SDK's EzSimpleItem.ItemId); pass it as materialItemSetId to the Enhance method."
       ),
     },
 });
@@ -290,6 +297,7 @@ export const microEconomyCharacterEnhance = definePackage({
   linkedMaster: MaterialItemModel,
   bindings: {
         count: Bind.domainProperties([Source.direct(CharacterEnhanceMaterial, "count")]),
+        itemId: Bind.domainProperties([Source.direct(CharacterEnhanceMaterial, "itemId")]),
         itemName: Bind.skip(),
         userId: Bind.skip(),
       },

@@ -45,6 +45,9 @@
         "en": "Keeps a dex of every character species the player has ever obtained."
       },
       "dependsOn": ["foundation-economy-character"],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-character-dictionary/packages/foundation-economy-character-dictionary"
       }
@@ -255,6 +258,9 @@
         "en": "Handles friend requests, follows, and profiles: the connections between players."
       },
       "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-social-graph/packages/foundation-social-graph"
       }

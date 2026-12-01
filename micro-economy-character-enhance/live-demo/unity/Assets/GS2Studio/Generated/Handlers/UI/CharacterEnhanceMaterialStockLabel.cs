@@ -28,7 +28,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial.UI
         public UnityEvent<string> OnUpdate => _onUpdate;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
-        public static readonly string[] RequiredLoaders = { "TransactionAcquireAction", "UserdataInventoryCharacterEnhanceMaterialSimpleItemModel" };
+        public static readonly string[] RequiredLoaders = { "UserdataInventoryCharacterEnhanceMaterialSimpleItemModel" };
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -81,10 +81,10 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial.UI
             if (_warnedUnloadedLoaders) return;
             var binder = _handler?.Binder;
             if (binder == null) return;
-            if (binder.LoadedTransactionAcquireAction && binder.LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel) return;
+            if (binder.LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel) return;
             _warnedUnloadedLoaders = true;
             Debug.LogWarning(
-                $"{nameof(CharacterEnhanceMaterialStockLabel)} on '{name}': this row's mount surface did not run TransactionAcquireAction, UserdataInventoryCharacterEnhanceMaterialSimpleItemModel, which fills what this component reads (Id, Count); those readings render as their default, not as an absent value.", this);
+                $"{nameof(CharacterEnhanceMaterialStockLabel)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterEnhanceMaterialSimpleItemModel, which fills what this component reads (Count); those readings render as their default, not as an absent value.", this);
         }
     }
 }

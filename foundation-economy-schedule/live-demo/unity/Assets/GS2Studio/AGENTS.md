@@ -15,6 +15,7 @@ folder of the package DSL directory (`dsl init` writes it).
   gives its key fields (`keyValues`), and each UI component class with its kind and the fields to fill. Read it
   instead of guessing field names.
 - `Runtime/Gs2StudioAccount.cs`: the GS2-Account namespace the project deploys (see "Sign-in").
+- `Runtime/Gs2StudioNamespaces.json`: the GS2 namespaces the project deploys, which "This project" lists.
 - `<Type>OverlayEntry.cs`, `<Type>OverlayLoader.cs` and `Resources/Overlays/<Type>/`: one asset per row of a type
   with `assetDelivery` properties, in the type's namespace with its handlers ("This project" names it). Read a row's
   entry with `<Type>OverlayLoader.Active.Get(rowId)`, passing the row id
@@ -238,11 +239,23 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   that covers it (its default font falls back to an OS font, which differs by device). When the font has no bold face,
   Bold makes Unity draw a faux bold, which blurs small text in such a script: leave it off.
 
+## Scripts that call the GS2 SDK
+
+- `codegen unity` adds UniTask (`com.cysharp.unitask`) to `Packages/manifest.json` when it is missing, so a script
+  can `await` the GS2 SDK's `...Async` methods as they are.
+- The SDK and GS2-Bind assemblies define `GS2_ENABLE_UNITASK` for themselves when UniTask is installed, so the game
+  needs no scripting define. The game's own assemblies do not get that define: do not wrap the game's code in
+  `#if GS2_ENABLE_UNITASK`, which leaves it out.
+- The name of a GS2 namespace a script passes to the SDK is the one the project deploys, which "This project" lists by
+  package.
+
 ## Verify
 
-1. After `codegen unity`, let Unity import and compile (focus the Editor, or Assets > Refresh; from an editor
-   script, call `AssetDatabase.Refresh()` and wait until `EditorApplication.isCompiling` is false), and check that
-   the Console shows no compile error. An editor script also calls `UnityEditor.PackageManager.Client.Resolve()` after
+1. If the Editor is in Play mode, exit it before `codegen unity`: scripts that change while playing may not
+   be imported until Play mode ends (Preferences > General > Script Changes While Playing). After
+   `codegen unity`, let Unity import and compile (focus the Editor, or Assets > Refresh; from an editor script,
+   call `AssetDatabase.Refresh()` and wait until `EditorApplication.isCompiling` is false), and check that the
+   Console shows no compile error. An editor script also calls `UnityEditor.PackageManager.Client.Resolve()` after
    each `codegen unity`, which can change `Packages/manifest.json`: `AssetDatabase.Refresh()` does not install
    packages, and until they are installed, the generated code fails to compile with missing GS2 types.
 2. Enter Play mode and wait for sign-in: the `Initialized` property of the scene's `Gs2GameSessionHolder` (also
@@ -280,6 +293,13 @@ Button actions and condition components (see "Screen states"):
 - `TriggerPull`: button actions `TriggerPullPullButton`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.
+
+GS2 namespaces this project deploys, by package: the names a script passes when it calls the GS2 SDK directly. A
+script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2Friend` namespace `Friend` is
+`gs2.Friend.Namespace("Friend")`.
+
+- `foundation-economy-schedule`: `Gs2Schedule` namespace `Schedule`
+- `foundation-economy-schedule-demo`: `Gs2Exchange` namespace `TriggerClear`, `Gs2Exchange` namespace `TriggerExtend`, `Gs2Exchange` namespace `TriggerPull`
 
 No template label of this project is fixed text, so the game supplies its headings (see "Language").
 

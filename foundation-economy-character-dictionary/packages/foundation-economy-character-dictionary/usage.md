@@ -1,0 +1,21 @@
+# foundation-economy-character-dictionary
+
+A collection book of `foundation-economy-character`'s characters. Its overlay of `Character` adds `acquired` (whether
+the player has registered the character) and `acquiredAt`, read from the GS2-Dictionary namespace
+`CharacterDictionary`; an entry's name is the character's row id.
+
+## In the game
+
+- To list every character with whether the player has it, use a `CharacterListHandler` whose `_axis` is
+  `InventoryCharacterMaster` (every character the inventory defines). Each row reads its dictionary entry, so
+  `acquired`, `acquiredAt` and the UI items on them (`CharacterAcquiredActiveToggle`, `CharacterAcquiredLabel`, ...) show the player's
+  state, and the rows carry the character's `sort`, so a list sorted by `sort` keeps that order. An entry the player
+  has not registered reads as `acquired` false.
+- A `DictionaryCharacterDictionaryMaster` list also reads each row's entry, but its rows do not carry `sort`: a list
+  sorted by `sort` falls back to row id order there. Prefer `InventoryCharacterMaster` for the collection book.
+- To list only the characters the player has registered, use a `CharacterListHandler` whose `_axis` is
+  `DictionaryCharacterDictionaryUser`. Its rows come from the player's dictionary entries, which do not carry a
+  character's `propertyId`, so values read by `propertyId` (level, experience, grade) stay unloaded there; show them
+  from a list of the characters the player owns (`InventoryCharacterUser`) instead.
+- To call GS2-Dictionary from your own code, use the namespace name `CharacterDictionary`, for example
+  `gs2.Dictionary.Namespace("CharacterDictionary").Me(gameSession).EntriesAsync()` for the entries the player has.

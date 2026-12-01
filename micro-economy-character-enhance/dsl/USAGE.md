@@ -104,14 +104,19 @@ recipe (a GS2 enhance rate model); `CharacterEnhanceMaterial` rows are the mater
   ```csharp
   await recipeHandler.Binder!.Enhance(
       targetItemSetId: character.PropertyId,
-      materials: new[] { new Gs2.Unity.Gs2Enhance.Model.EzMaterial { MaterialItemSetId = materialItemId, Count = 3 } });
+      materials: new[] { new Gs2.Unity.Gs2Enhance.Model.EzMaterial { MaterialItemSetId = material.ItemId, Count = 3 } });
   ```
 
   - `recipeHandler` is a `CharacterEnhanceHandler` whose `_id` is the recipe's row id; its `Binder` is null until
     the row has loaded.
   - `targetItemSetId` is the character's `propertyId` (its item set GRN).
-  - Each material's `MaterialItemSetId` is the GRN of the player's simple item of that material (the SDK's
-    `EzSimpleItem.ItemId`), and `Count` how many to spend.
+  - Each material's `MaterialItemSetId` is the `ItemId` of the `CharacterEnhanceMaterial` binder of that material
+    (`material` above), the GRN of the player's simple item of it; `Count` is how many to spend.
+  - `ItemId` is read by the same load as `Count`, so it has a value wherever `Count` does: on the `Binder` of a
+    `CharacterEnhanceMaterialHandler` whose `_id` is the material's row id, and on the binders of a
+    `CharacterEnhanceMaterialListHandler` whose `_axis` is `InventoryCharacterEnhanceMaterialUser` (the materials the
+    player owns). A binder whose `LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel` is false did not
+    read it, and its `ItemId` is empty.
 - Show how many of a material the player owns with `CharacterEnhanceMaterialCountLabel` or
   `CharacterEnhanceMaterialCountValue`, below a `CharacterEnhanceMaterialHandler` whose `_id` is the material's row id.
 - The gained experience goes to the character's `:level` key, the one whose level and experience

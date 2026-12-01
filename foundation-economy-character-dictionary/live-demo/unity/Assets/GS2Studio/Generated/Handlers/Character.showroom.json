@@ -37,13 +37,7 @@
   "listHandler": "CharacterListHandler",
   "listItemHandler": "CharacterListItemHandler",
   "binderListSource": "ICharacterBinderListSource",
-  "scopeParameters": [
-    {
-      "name": "propertyId",
-      "fieldName": "_propertyId",
-      "serializedType": "string"
-    }
-  ],
+  "scopeParameters": [],
   "itemPrefabField": "_itemPrefab",
   "contentParentField": "_contentParent",
   "listAxisEnumTypeName": "CharacterListAxis",
@@ -100,12 +94,7 @@
       "mountMethodName": "MountFromDictionaryCharacterDictionaryUserDataAsync"
     }
   ],
-  "mountFields": [
-    {
-      "fieldName": "_propertyId",
-      "serializedType": "string"
-    }
-  ],
+  "mountFields": [],
   "keyValues": [
     {
       "fieldName": "_id",

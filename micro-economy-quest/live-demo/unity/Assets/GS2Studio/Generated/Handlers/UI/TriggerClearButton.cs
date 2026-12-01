@@ -44,9 +44,6 @@ namespace GS2Studio.Generated.Trigger.UI
         /// <summary>An action GS2 did not confirm is held; the next click, or the retry OnFailed passed, resends it with the same duplication key and arguments.</summary>
         public bool HasPendingRetry => _pending != null;
 
-        /// <summary>Scene baking compares these names with Gs2SkipsLoaders before skipped loaders can leave action arguments at their defaults.</summary>
-        public static readonly string[] RequiredLoaders = { "TransactionAcquireAction", "TransactionConsumeAction" };
-
         private bool _wired;
         private bool _warnedMissingHandler;
 
@@ -60,7 +57,6 @@ namespace GS2Studio.Generated.Trigger.UI
         private object? _pendingRow;
         private TriggerHandlerBase? _pendingHandler;
         private bool _destroyed;
-        private bool _warnedUnloadedLoaders;
 
         private void OnEnable()
         {
@@ -101,7 +97,6 @@ namespace GS2Studio.Generated.Trigger.UI
             // Authored argument expressions read model.X; the actionable binder also supplies that read contract.
             var model = _handler.Binder;
             if (model == null) return;
-            WarnUnloadedLoadersOnce(model);
             var call = _pending;
             // The held action is resent only to the row it was sent for.
             if (call != null && !object.Equals(model.Id, _pendingRow))
@@ -213,16 +208,6 @@ namespace GS2Studio.Generated.Trigger.UI
         {
             _destroyed = true;
             ForgetPending();
-        }
-
-        // Missing-loader diagnostics must not change whether an otherwise callable action is sent.
-        private void WarnUnloadedLoadersOnce(IActionableTriggerBinder binder)
-        {
-            if (_warnedUnloadedLoaders) return;
-            if ((binder.LoadedTransactionAcquireAction || binder.LoadedTransactionConsumeAction)) return;
-            _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
-                $"{nameof(TriggerClearButton)} on '{name}': this row's mount surface did not run TransactionAcquireAction, TransactionConsumeAction, which fills what this component reads (Id); those readings render as their default, not as an absent value.", this);
         }
     }
 }

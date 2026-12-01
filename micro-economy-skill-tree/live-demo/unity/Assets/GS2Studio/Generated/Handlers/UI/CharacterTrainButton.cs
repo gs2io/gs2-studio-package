@@ -222,7 +222,7 @@ namespace GS2Studio.Generated.Character.UI
             if ((binder.LoadedUserdataInventoryCharacterItemModel || binder.LoadedUserdataSkillTreeSkillTreeNodeModel)) return;
             _warnedUnloadedLoaders = true;
             Debug.LogWarning(
-                $"{nameof(CharacterTrainButton)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, UserdataSkillTreeSkillTreeNodeModel, which fills what this component reads (PropertyId, Id); those readings render as their default, not as an absent value.", this);
+                $"{nameof(CharacterTrainButton)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, UserdataSkillTreeSkillTreeNodeModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
         }
     }
 }

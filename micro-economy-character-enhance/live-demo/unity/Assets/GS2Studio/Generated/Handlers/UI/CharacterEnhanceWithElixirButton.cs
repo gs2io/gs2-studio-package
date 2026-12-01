@@ -222,7 +222,7 @@ namespace GS2Studio.Generated.Character.UI
             if (binder.LoadedUserdataInventoryCharacterItemModel) return;
             _warnedUnloadedLoaders = true;
             Debug.LogWarning(
-                $"{nameof(CharacterEnhanceWithElixirButton)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, which fills what this component reads (PropertyId, Id); those readings render as their default, not as an absent value.", this);
+                $"{nameof(CharacterEnhanceWithElixirButton)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
         }
     }
 }

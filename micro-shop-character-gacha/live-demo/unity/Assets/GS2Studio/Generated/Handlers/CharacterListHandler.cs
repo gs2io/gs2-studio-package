@@ -33,7 +33,6 @@ namespace GS2Studio.Generated.Character
     {
         // Share the collection axis enum so plain and ref-scoped handlers cannot diverge on axis names.
         [SerializeField] private CharacterListAxis _axis;
-        [SerializeField] private string? _propertyId;
         [SerializeField] private CharacterListItemHandler? _itemPrefab;
         [SerializeField] private Transform? _contentParent;
         [SerializeField] private bool _autoSubscribe = true;
@@ -125,19 +124,6 @@ namespace GS2Studio.Generated.Character
 
 
         /// <summary>
-        /// Scope values discovered at runtime cannot be fixed in the authored scene. Reload is fire-and-forget;
-        /// await <see cref="ReloadAsync"/> directly when completion must be observed.
-        /// </summary>
-        public void SetScope(string propertyId)
-        {
-            // Invalidate the old scope even if the new scope is not ready to start a replacement reload.
-            _reloadGeneration++;
-            _propertyId = propertyId;
-            if (IsReadyForReload())
-                _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
-        }
-
-        /// <summary>
         /// Per-item sort-key changes do not trigger collection sorting; call this to refresh their order.
         /// </summary>
         public void Resort()
@@ -187,7 +173,7 @@ namespace GS2Studio.Generated.Character
                 if (unusableAxisReason != null)
                     throw new InvalidOperationException(unusableAxisReason);
 
-                var collection = ResolveBinderFactory().CreateCollection(gs2, session, (string.IsNullOrEmpty(_propertyId) ? null : _propertyId));
+                var collection = ResolveBinderFactory().CreateCollection(gs2, session);
                 operationCollection = collection;
                 if (!IsCurrentOperation(operationGeneration, null))
                 {
@@ -381,7 +367,6 @@ namespace GS2Studio.Generated.Character
                 case CharacterListAxis.InventoryCharacterUser:
                     break;
                 case CharacterListAxis.DictionaryCharacterDictionaryUser:
-                    if (string.IsNullOrEmpty(_propertyId)) return false;
                     break;
             }
             return true;

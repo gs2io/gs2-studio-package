@@ -45,6 +45,28 @@
         "kind": "primitive",
         "primitiveType": "int64"
       }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_749M0KATD4A3BAD19ETPB3YQQ0",
+      "localizedDisplay": {
+        "en": {
+          "description": "GRN of the player's simple item of this enhancement material (the SDK's EzSimpleItem.ItemId); pass it as materialItemSetId to the Enhance method.",
+          "label": "Material item GRN"
+        },
+        "ja": {
+          "description": "プレイヤーが所持するこの強化素材のシンプルアイテムの GRN（SDK の EzSimpleItem.ItemId）です。Enhance メソッドの materialItemSetId に渡します。",
+          "label": "素材アイテムGRN"
+        }
+      },
+      "name": "itemId",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
     }
   ],
   "delegatedActions": [],

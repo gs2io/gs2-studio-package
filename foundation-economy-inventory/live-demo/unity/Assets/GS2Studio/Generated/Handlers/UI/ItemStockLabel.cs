@@ -28,7 +28,7 @@ namespace GS2Studio.Generated.Item.UI
         public UnityEvent<string> OnUpdate => _onUpdate;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
-        public static readonly string[] RequiredLoaders = { "TransactionAcquireAction", "TransactionConsumeAction", "UserdataInventoryInventorySimpleItemModel" };
+        public static readonly string[] RequiredLoaders = { "UserdataInventoryInventorySimpleItemModel" };
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -81,10 +81,10 @@ namespace GS2Studio.Generated.Item.UI
             if (_warnedUnloadedLoaders) return;
             var binder = _handler?.Binder;
             if (binder == null) return;
-            if ((binder.LoadedTransactionAcquireAction || binder.LoadedTransactionConsumeAction) && binder.LoadedUserdataInventoryInventorySimpleItemModel) return;
+            if (binder.LoadedUserdataInventoryInventorySimpleItemModel) return;
             _warnedUnloadedLoaders = true;
             Debug.LogWarning(
-                $"{nameof(ItemStockLabel)} on '{name}': this row's mount surface did not run TransactionAcquireAction, TransactionConsumeAction, UserdataInventoryInventorySimpleItemModel, which fills what this component reads (Id, Count); those readings render as their default, not as an absent value.", this);
+                $"{nameof(ItemStockLabel)} on '{name}': this row's mount surface did not run UserdataInventoryInventorySimpleItemModel, which fills what this component reads (Count); those readings render as their default, not as an absent value.", this);
         }
     }
 }

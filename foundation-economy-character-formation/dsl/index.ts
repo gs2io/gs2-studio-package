@@ -50,12 +50,12 @@ const CharacterFormationForm = defineDomainType("CharacterFormationForm", {
     ja: {
       label: "編成フォーム",
       description:
-        "プレイヤーが保存した1つの編成と、そのスロット構成を管理します。Save メソッドは、ゲームのコードから受け取った slots でこの編成を保存します。slots には枠ごとに { name, propertyId } を並べます。name は編成スロット（CharacterFormationSlot）の ID、propertyId はその枠に置くキャラクターの個体ID（アイテムセットの GRN）です。propertyId を空にした枠は外れます。GS2 は保存の前に、プレイヤーが置いたキャラクターを持っているかを確かめ、1 体でも持っていなければ保存しません。",
+        "プレイヤーが保存した1つの編成と、そのスロット構成を管理します。保存するときは、置いたキャラクターをプレイヤーが持っているかを GS2 が確かめます。",
     },
     en: {
       label: "Formation form",
       description:
-        "Stores one player formation together with its slot assignments. The Save method saves this formation with the slots the game's code passes: one { name, propertyId } per slot, where name is the formation slot's ID (CharacterFormationSlot) and propertyId the instance ID of the character to place there (its item set GRN). A slot with an empty propertyId is cleared. Before saving, GS2 checks that the player owns every placed character and saves nothing if one is not owned.",
+        "Stores one player formation together with its slot assignments. When the formation is saved, GS2 checks that the player owns every character placed in it.",
     },
   },
   localizedProperties: {

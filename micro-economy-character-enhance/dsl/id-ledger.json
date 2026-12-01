@@ -16,6 +16,7 @@
     "property:CharacterEnhanceBonus.rate": "prop_00D031YG89J65RAXGD0XK0JGDC",
     "property:CharacterEnhanceBonus.weight": "prop_00D031YG89HJ35D4WH1RHDYSN0",
     "property:CharacterEnhanceMaterial.count": "prop_00D0TAXWR8X0NVB2HS99J298KV",
+    "property:CharacterEnhanceMaterial.itemId": "prop_749M0KATD4A3BAD19ETPB3YQQ0",
     "property:CharacterEnhanceMaterial.metadata": "prop_00D0TAXWR8ZNBCPP520RH8KRHD",
     "transform:AcquireCharacterEnhanceMaterial": "at_1N85Q9X5J29M9BXPXJYV8V4Q5Z",
     "transform:EnhanceCharacter": "at_7A632P7NEB88WT2T9JAAWMTK45",

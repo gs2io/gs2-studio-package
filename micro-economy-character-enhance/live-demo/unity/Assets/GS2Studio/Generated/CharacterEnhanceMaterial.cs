@@ -26,6 +26,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         /// Quantity of the enhancement material owned by the player.
         /// </summary>
         long Count { get; }
+
+        /// <summary>
+        /// GRN of the player's simple item of this enhancement material (the SDK's EzSimpleItem.ItemId); pass it as materialItemSetId to the Enhance method.
+        /// </summary>
+        string ItemId { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -34,6 +39,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         new CharacterEnhanceMaterialId Id { get; set; }
         new string Metadata { get; set; }
         new long Count { get; set; }
+        new string ItemId { get; set; }
     }
 
     internal sealed class MutableCharacterEnhanceMaterial : IMutableCharacterEnhanceMaterial
@@ -43,5 +49,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public string Metadata { get; set; } = string.Empty;
 
         public long Count { get; set; }
+
+        public string ItemId { get; set; } = string.Empty;
     }
 }

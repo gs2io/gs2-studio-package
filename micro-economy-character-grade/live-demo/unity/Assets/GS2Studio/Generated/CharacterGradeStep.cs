@@ -18,7 +18,7 @@ namespace GS2Studio.Generated.CharacterGradeStep
         CharacterGradeStepId Id { get; }
 
         /// <summary>
-        /// Level cap unlocked by this grade. Grade 1 uses the first row's value, grade N the N-th row's, and grades above the last row use the last row's. Rows are ordered by ID, compared character by character, so grade10 comes before grade2: give the IDs the same number of digits, such as grade01, grade02.
+        /// Level cap at this grade. A character is at grade 1 when obtained, so the first row is the cap of grade 1 (a character just obtained), the N-th row that of grade N, and grades above the last row use the last row's. Until a row is first applied, a character has its experience's initial level cap (defaultLevelCap): give the first row that value. Rows are ordered by ID, compared character by character, so grade10 comes before grade2: give the IDs the same number of digits, such as grade01, grade02.
         /// </summary>
         long RankCapValue { get; }
 
