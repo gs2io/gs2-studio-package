@@ -150,6 +150,9 @@ fill their lists; do not write scripts that switch panels or buttons.
   read the referring handler's `Model` when `HasValue` is true (it can load first), subscribe to its `Updated`
   (it passes the row's model), and call `SetKeys` when the referenced keys change (and pass the other keys
   "This project" lists for that handler). It only passes keys; showing and hiding stay with the generated toggles.
+  Leave that handler's text key fields empty in the Inspector: it loads nothing until `SetKeys` gives them, so it
+  never shows another row's items first. A number or bool key is never empty: the handler loads the row with that
+  value until `SetKeys` changes it.
 - Show the time left until a timestamp of a row with the generated countdown (`UiItem.countdown`), not a
   hand-written timer: it counts on the GS2 session's clock. While the timestamp holds no time, it sends the item's
   `fallbackText`, or empty text when the DSL sets none.
