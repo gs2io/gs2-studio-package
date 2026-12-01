@@ -2,6 +2,9 @@
   "id": "foundation-liveops-version",
   "name": "foundation-liveops-version",
   "version": "0.0.2",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
   "display": {
     "en": {
       "description": "Checks the agreement (terms of service) versions a player accepted, and the versions a client reports, such as its app and asset versions. Requires a GS2-Identifier user with no security policy, created beforehand and named in the version gate row, for a player who passes the check to be signed in as.",

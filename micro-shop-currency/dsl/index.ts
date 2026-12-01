@@ -25,6 +25,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import currencySurface from "../../foundation-economy-currency/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const currency = dependencyPackage(currencySurface);
 
 const CurrencyType = defineDomainType("CurrencyType", {
@@ -186,12 +188,13 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCurrency = definePackage({
   id: "micro-shop-currency",
-  version: "0.0.2",
+  version: "0.0.3",
+  usageNotes,
   display: {
-    ja: { label: "通貨ショップ", description: "通貨（コインなど）を購入できる商品と価格を扱います。棚は通貨種別ごとに作られるので、同梱の通貨種別（JPY・USD・XXX）のどれにも、価格を 1 件以上付けます。XXX は ISO 4217 で「通貨なし」を表す符号で、ライブデモは偽のレシートを使った試し購入に使っています。使わない通貨種別は overlayInstance(dep.type(\"CurrencyType\"), \"XXX\", { suppressed: true }) のように消します。" },
+    ja: { label: "通貨ショップ", description: "通貨（コインなど）を購入できる商品と価格を扱います。棚は通貨種別ごとに作られるので、同梱の通貨種別（JPY・USD・XXX）のどれにも価格を 1 件以上付けるか、使わない通貨種別を消します。" },
     en: {
       label: "Currency Shop",
-      description: "A shop for purchasing currency, such as coins, with configurable products and prices. Each currency type gets its own showcase, so every shipped currency type (JPY, USD, XXX) needs at least one price. XXX is the ISO 4217 code for no currency; the live demos use it for test purchases with fake receipts. Remove a currency type the game does not use, for example with overlayInstance(dep.type(\"CurrencyType\"), \"XXX\", { suppressed: true }).",
+      description: "A shop for purchasing currency, such as coins, with configurable products and prices. Each currency type gets its own showcase, so give every shipped currency type (JPY, USD, XXX) at least one price, or remove the ones the game does not use.",
     },
   },
   dependencies: {

@@ -2,6 +2,9 @@
   "id": "micro-economy-character-grade",
   "name": "micro-economy-character-grade",
   "version": "0.0.2",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
   "dependencies": {
     "foundation-economy-character": "github:gs2io/gs2-studio-package"
   },

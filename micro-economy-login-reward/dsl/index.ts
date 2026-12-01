@@ -23,6 +23,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import scheduleSurface from "../../foundation-economy-schedule/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const schedule = dependencyPackage(scheduleSurface);
 
 const LoginRewardCollection = defineDomainType("LoginRewardCollection", {
@@ -224,14 +226,15 @@ const ResetReceiveStatusTransform = defineActionTransform("ResetReceiveStatus", 
 export const microEconomyLoginReward = definePackage({
   id: "micro-economy-login-reward",
   version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "ログインボーナス",
-      description: "毎日・連続ログインなどに応じて報酬を配布します。受け取りボタン（ReceiveButton）で同じ日に 2 回受け取ろうとすると GS2 が拒否し、ボタンの失敗として届きます。streaming モードで今日の分を受け取り済みかを画面に出すときは、Gs2Bind の Gs2SessionClock.NowUnixMs(session) で今の時刻 now（ミリ秒）を取り、直近の日付の境目 = now − ((now − resetHour × 3600000) mod 86400000) を求め、lastReceivedAt がその境目以降なら受け取り済みとします（resetHour は UTC の時）。",
+      description: "毎日・連続ログインなどに応じて報酬を配布します。",
     },
     en: {
       label: "Login Rewards",
-      description: "Grants rewards for daily or consecutive-day logins. GS2 refuses a second claim on the same day, and ReceiveButton reports it as a failure. To show whether today's reward is claimed in streaming mode, take now from Gs2Bind's Gs2SessionClock.NowUnixMs(session) (Unix milliseconds), the latest day boundary = now - ((now - resetHour * 3600000) mod 86400000), and treat the reward as claimed when lastReceivedAt is at or after it (resetHour is a UTC hour).",
+      description: "Grants rewards for daily or consecutive-day logins.",
     },
   },
   dependencies: {

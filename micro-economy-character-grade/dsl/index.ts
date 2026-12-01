@@ -21,6 +21,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import characterSurface from "../../foundation-economy-character/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const character = dependencyPackage(characterSurface);
 
 const CHARACTER_PROPERTY_ID = character.propertyId("Character", "propertyId");
@@ -194,6 +196,7 @@ const VerifyCharacterGradeReachedTransform = defineActionTransform("VerifyCharac
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
   version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "キャラクター限界突破",

@@ -23,6 +23,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import characterSurface from "../../foundation-economy-character/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const character = dependencyPackage(characterSurface);
 
 const CHARACTER_INVENTORY_MODEL_RESOURCE_ID = character.resourceId("inventory.InventoryModel");
@@ -230,6 +232,7 @@ const EnhanceCharacterTransform = defineActionTransform("EnhanceCharacter", {
 export const microEconomyCharacterEnhance = definePackage({
   id: "micro-economy-character-enhance",
   version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "キャラクター強化",

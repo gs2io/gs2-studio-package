@@ -1,7 +1,10 @@
 {
   "id": "foundation-economy-inventory",
   "name": "foundation-economy-inventory",
-  "version": "0.0.1",
+  "version": "0.0.2",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
   "display": {
     "en": {
       "description": "Basic inventory management for items the player owns.",

@@ -21,6 +21,8 @@ import { CHARACTER_LEVEL_KEY_SUFFIX } from "../../dsl/characterLevelKey";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const CharacterExperience = defineDomainType("CharacterExperience", {
   singleEntry: true,
   properties: {
@@ -353,6 +355,7 @@ const IncreaseCharacterLevelCapTransform = defineActionTransform("IncreaseCharac
 export const foundationEconomyCharacter = definePackage({
   id: "foundation-economy-character",
   version: "0.0.2",
+  usageNotes,
   display: {
     ja: { label: "キャラクター", description: "キャラクターの所持・レベル・経験値を扱います。" },
     en: { label: "Characters", description: "Handles character ownership, level, and experience." },

@@ -1,0 +1,27 @@
+# foundation-economy-character
+
+Characters a player owns, with a level and experience. A `Character` row is a kind of character (a GS2 item model);
+each character a player owns is one item set of that kind, and its `propertyId` is that item set's GRN.
+`CharacterExperience` holds the level table and `CharacterCollection` how many characters a player can own.
+
+## In the DSL
+
+- The package ships no character. Author the `CharacterExperience` and `CharacterCollection` rows and one `Character`
+  row per kind. Read `threshold`'s description before you fill it: its first element is level 2's.
+- Give a character with `AcquireCharacter`. Experience, the level cap and the level shown all live under the
+  character's `propertyId` with `:level` appended: pass `#{propertyId}:level` as the `propertyId` of
+  `AcquireCharacterExperience` and `IncreaseCharacterLevelCap`, and have the game send the character's `propertyId`
+  in the action's `config` (key `propertyId`).
+- `ConsumeCharacter` consumes one owned character, for example as the cost in an exchange that promotes another one.
+  Fix `character` (the kind) in the master data, and pass `itemSetName` as a placeholder such as `#{itemSetName}`
+  that the game sends in the action's `config`. Nothing excludes the character being promoted: the game must not
+  pass that character's own item set.
+
+## In the game
+
+- Show the player's characters with a `CharacterListHandler` whose `_axis` is `InventoryCharacterUser`, and put the
+  package's items in its item prefab, below the `CharacterListItemHandler`: `CharacterLevelLabel` shows
+  `{level}/{levelCap}`, `CharacterExperienceGauge` the experience toward the next level, and
+  `CharacterLevelActiveToggle` and `CharacterLevelInteractable` are true while the level is at its cap.
+- A config entry is an `EzConfig` of the service that runs the action, such as
+  `new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = character.PropertyId }` for an exchange.

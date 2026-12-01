@@ -18,6 +18,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const Item = defineDomainType("Item", {
   properties: {
     count: PT.int64().userData().required(),
@@ -92,7 +94,8 @@ const ConsumeItemTransform = defineActionTransform("ConsumeItem", {
 
 export const foundationEconomyInventory = definePackage({
   id: "foundation-economy-inventory",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: { label: "アイテム", description: "プレイヤーが所持するアイテムの在庫を管理します。" },
     en: { label: "Items", description: "Basic inventory management for items the player owns." },

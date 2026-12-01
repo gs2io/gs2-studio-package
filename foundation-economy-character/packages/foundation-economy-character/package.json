@@ -2,6 +2,9 @@
   "id": "foundation-economy-character",
   "name": "foundation-economy-character",
   "version": "0.0.2",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
   "display": {
     "en": {
       "description": "Handles character ownership, level, and experience.",

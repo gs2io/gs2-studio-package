@@ -15,6 +15,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const CharacterFormationFormSlot = defineDomainType("CharacterFormationFormSlot", {
   properties: {
     propertyId: PT.string().userData().required(),
@@ -227,6 +229,7 @@ const IncreaseSaveAreaTransform = defineActionTransform("IncreaseSaveArea", {
 export const foundationEconomyCharacterFormation = definePackage({
   id: "foundation-economy-character-formation",
   version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "パーティ編成",

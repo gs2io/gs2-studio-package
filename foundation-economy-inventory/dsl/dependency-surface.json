@@ -116,5 +116,6 @@
     "inventory.Namespace": "mdr_09W5HV054N82491HH6HA6CS2JQ",
     "inventory.SimpleInventoryModel": "mdr_5FVCJFNG0N9MFTSN24Q5SJ2C0G",
     "inventory.SimpleItemModel": "mdr_2MZFS2Y6618P68QQHD5XJHVFV5"
-  }
+  },
+  "usageNotes": "# foundation-economy-inventory\n\nItems a player owns, counted per kind, in one GS2 simple inventory. Each `Item` row is a kind of item; its id is the\nGS2 item name.\n\n## In the DSL\n\n- The package ships no item. Author at least one `Item` row, such as `instance(inventory.type(\"Item\"), \"potion\", {})`,\n  or an overlay of `Item` when you add properties to it (a display name, a price): GS2 refuses an inventory with no\n  item, and the build stops with an error until one exists.\n- Give items with the transform `AcquireItem` and spend them with `ConsumeItem`; their `itemName` is the row id. GS2\n  refuses to consume more than the player owns, and the whole transaction fails.\n\n## In the game\n\n- Place an `ItemHandler` whose Inspector field `_id` is the row id, and put the package's items below it:\n  `ItemStockLabel` shows `{id} x{count}`, `ItemCountValue` the count alone, and `ItemOwnedInteractable` enables its\n  target while the player owns at least one.\n"
 }

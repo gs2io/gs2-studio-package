@@ -330,5 +330,6 @@
     "grade.GradeEntryModel": "mdr_6FMYQBP94FAQRRQNCBHDWRD8NM",
     "grade.GradeModel": "mdr_4VW2Y080DTBNAT9646NSMK434Q",
     "grade.Namespace": "mdr_6HEASWW74XBBWBSC4X7S8CRBJ6"
-  }
+  },
+  "usageNotes": "# micro-economy-character-grade\n\nGrades that raise the level cap of a character of `foundation-economy-character`. Each `CharacterGradeStep` row is\none grade and the level cap it unlocks; the overlay of `Character` adds the character's current `grade`.\n\n## In the DSL\n\n- The package ships no grade. Author one `CharacterGradeStep` row per grade, with ids of the same number of digits\n  (`grade01`, `grade02`, ...) when there are ten grades or more: `rankCapValue`'s description says why.\n- Promote with the transform `PromoteCharacterGrade`, from an action of your own such as a GS2-Exchange rate model's\n  `acquireActions`. Pass `propertyId` as `#{propertyId}:level`, the key whose level `foundation-economy-character`\n  shows, and have the game send the character's `propertyId` in the action's `config` (key `propertyId`). Put the\n  cost of a promotion, such as materials, in the same rate model's `consumeActions`.\n- Do not use GS2-Enhance's limit break (unleash) with this package: it writes the grade under the character's\n  `propertyId` without `:level`, so the level cap the package shows does not rise.\n"
 }

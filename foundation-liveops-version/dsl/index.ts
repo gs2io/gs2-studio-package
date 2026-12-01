@@ -13,6 +13,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const AgreementVersion = defineDomainType("AgreementVersion", {
   properties: {
     required: PT.enum("required", "optional").masterData().required(),
@@ -256,6 +258,7 @@ const AgreementVersionModel = defineMasterDataResource({
 export const foundationLiveopsVersion = definePackage({
   id: "foundation-liveops-version",
   version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "バージョン管理",
