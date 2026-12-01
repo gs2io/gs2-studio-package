@@ -16,7 +16,8 @@ folder of the package DSL directory (`dsl init` writes it).
   instead of guessing field names.
 - `Runtime/Gs2StudioAccount.cs`: the GS2-Account namespace the project deploys (see "Sign-in").
 - `<Type>OverlayEntry.cs`, `<Type>OverlayLoader.cs` and `Resources/Overlays/<Type>/`: one asset per row of a type
-  with `assetDelivery` properties. Read a row's entry with `<Type>OverlayLoader.Active.Get(rowId)`, passing the row id
+  with `assetDelivery` properties, in the type's namespace with its handlers ("This project" names it). Read a row's
+  entry with `<Type>OverlayLoader.Active.Get(rowId)`, passing the row id
   GS2 receives (the entry's `RawInstanceId`: the id the GS2 Studio project gives the row, composed from its key values
   for a composite-key type), not the asset's file name: the loader maps the id to the file name itself.
 
@@ -241,7 +242,9 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
 
 1. After `codegen unity`, let Unity import and compile (focus the Editor, or Assets > Refresh; from an editor
    script, call `AssetDatabase.Refresh()` and wait until `EditorApplication.isCompiling` is false), and check that
-   the Console shows no compile error.
+   the Console shows no compile error. An editor script also calls `UnityEditor.PackageManager.Client.Resolve()` after
+   each `codegen unity`, which can change `Packages/manifest.json`: `AssetDatabase.Refresh()` does not install
+   packages, and until they are installed, the generated code fails to compile with missing GS2 types.
 2. Enter Play mode and wait for sign-in: the `Initialized` property of the scene's `Gs2GameSessionHolder` (also
    `Gs2GameSessionHolder.Instance`) turns true when it has finished, just before `Gs2AutoLoginAction` invokes
    `onAutoLoginComplete` (the C# event `OnAuthenticationComplete`). A handler has loaded its row
@@ -270,7 +273,7 @@ handler loads nothing and logs a warning that names the missing keys.
 
 No type of this project has a button action or a condition component (see "Screen states").
 
-Generated namespaces: `GS2Studio.Generated.<Type>` for a type's handlers, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.
+Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.
 
 No template label of this project is fixed text, so the game supplies its headings (see "Language").
 
