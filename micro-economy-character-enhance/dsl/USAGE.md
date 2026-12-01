@@ -16,6 +16,86 @@ recipe (a GS2 enhance rate model); `CharacterEnhanceMaterial` rows are the mater
   `grn:gs2:{region}:{ownerId}:inventory:CharacterEnhanceMaterial:user:{userId}:simple:inventory:Material:item:<material row id>`
   and `count`.
 
+  A rate model mounted on `foundation-economy-character`'s `Character` (this package has no `Character`, so read that
+  package's surface too), and an `EnhanceWithPotion` button action on the character that sends the character's
+  `propertyId` as `config` (from the package's live demo, with the recipe row `Basic` and the material row `potion`):
+
+  ```ts
+  import {
+    ActionProgram, Arg, Bind, defineMasterDataResource, definePackage, dependencyPackage, Source,
+    transactionSettingV2,
+  } from "gs2-studio-dsl";
+  import { GS2 } from "gs2-studio-dsl/gs2";
+  import characterSurface from "./surfaces/foundation-economy-character.json";
+  import enhanceSurface from "./surfaces/micro-economy-character-enhance.json";
+
+  const character = dependencyPackage(characterSurface);
+  const enhance = dependencyPackage(enhanceSurface);
+  const Character = character.type("Character");
+
+  const EnhanceWithPotionRateModel = defineMasterDataResource({
+    model: GS2.exchange.RateModel,
+    mount: Character,
+    bindings: { name: Bind.domainProperty(Source.direct(Character, "id")) },
+    arrayChildren: {
+      acquireActions: [
+        defineMasterDataResource({
+          model: GS2.transaction.AcquireAction,
+          mount: Character,
+          actionProgram: ActionProgram.transform(enhance.packageId, enhance.transformId("EnhanceCharacter"), [
+            Arg.static("enhance", "Basic"),
+            Arg.placeholder("targetItemSetId", "#{propertyId}"),
+            Arg.static(
+              "materialItemSetId",
+              "grn:gs2:{region}:{ownerId}:inventory:CharacterEnhanceMaterial:user:{userId}:simple:inventory:Material:item:potion"
+            ),
+            Arg.static("count", 1),
+          ]),
+        }),
+      ],
+    },
+  });
+
+  const PROPERTY_ID_CONFIG = {
+    parameterName: "config",
+    source: {
+      kind: "listEntries",
+      entries: [
+        {
+          kind: "fields",
+          fields: [
+            { name: "key", source: { kind: "static", value: "propertyId" } },
+            { name: "value", source: { kind: "domainProperty", propertyName: character.propertyId("Character", "propertyId") } },
+          ],
+        },
+      ],
+    },
+  } as const;
+
+  // In definePackage({ ... }), with foundation-economy-character and micro-economy-character-enhance among the
+  // dependencies:
+  delegatedActions: [
+    { target: Character, methodName: "EnhanceWithPotion", action: {
+      targetActionKey: "Gs2Exchange:RateModel.Exchange",
+      targetResource: EnhanceWithPotionRateModel,
+      parameterOverrides: [{ parameterName: "count", source: { kind: "static", value: 1 } }, PROPERTY_ID_CONFIG],
+    } },
+  ],
+  masterDataResources: [
+    defineMasterDataResource({
+      model: GS2.exchange.Namespace,
+      bindings: {
+        name: Bind.static("CharacterEnhanceWithPotion"),
+        ...Bind.nulls("acquireAwaitScript", "exchangeScript", "incrementalExchangeScript", "logSetting"),
+        transactionSettingV2: transactionSettingV2(),
+      },
+      children: [EnhanceWithPotionRateModel],
+    }),
+  ],
+  ```
+
+  For details, see "Passing a row's values to a dependency's rate model" in the REFERENCE.md of `gs2-studio-dsl`.
+
 ## In the game
 
 - To let the player choose the materials, call the generated method `Enhance` on the recipe's binder from your own

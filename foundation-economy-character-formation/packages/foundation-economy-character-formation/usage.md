@@ -18,13 +18,14 @@ formations a player can save; each `CharacterFormationSlot` row is one place in 
   ```csharp
   await formHandler.Binder!.Save(new[] {
       new Gs2.Unity.Gs2Formation.Model.EzSlot { Name = "<slot row id>", PropertyId = character.PropertyId },
-      // ... one entry per place
+      // ... one entry per place to change
   });
   ```
 
   - `formHandler` is a `CharacterFormationFormHandler` whose Inspector field `_index` is the save area index (an
     int, `0` for the first); `SetKeys(index)` changes it at run time. Its `Binder` is null until the form has loaded.
-  - Pass every place of the formation, not only the ones that changed: the call saves the whole form.
+  - Only the places you pass change: a place you leave out keeps the character it has. To empty a place, pass it
+    with an empty `PropertyId` (`PropertyId = ""`); GS2 then removes the place without checking ownership.
   - `Name` is a `CharacterFormationSlot` row id; `PropertyId` is the character's `propertyId` (its item set GRN).
   - GS2 checks that the player owns every character placed and refuses the save when one is not owned; `Save` then
     throws.

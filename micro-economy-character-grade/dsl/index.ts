@@ -51,8 +51,8 @@ const CharacterGradeStep = defineDomainType("CharacterGradeStep", {
       rankCapValue: jaEnField(
         "レベル上限",
         "Level cap",
-        "このグレードで到達可能になるレベル上限です。グレード 1 は 1 行目、グレード N は N 行目の値を使い、最後の行より上のグレードは最後の行の値を使います。行は ID の昇順（文字ごとの比較）に並ぶので、grade10 は grade2 より前に来ます。grade01、grade02 のように ID の桁をそろえます。",
-        "Level cap unlocked by this grade. Grade 1 uses the first row's value, grade N the N-th row's, and grades above the last row use the last row's. Rows are ordered by ID, compared character by character, so grade10 comes before grade2: give the IDs the same number of digits, such as grade01, grade02.",
+        "このグレードのレベル上限です。キャラクターは入手直後にグレード 1 なので、1 行目がグレード 1（入手直後）、N 行目がグレード N の上限で、最後の行より上のグレードは最後の行の値を使います。最初に行が適用されるまでは、キャラクターの経験値の初期レベル上限（defaultLevelCap）が使われるので、1 行目はその値とそろえます。行は ID の昇順（文字ごとの比較）に並ぶので、grade10 は grade2 より前に来ます。grade01、grade02 のように ID の桁をそろえます。",
+        "Level cap at this grade. A character is at grade 1 when obtained, so the first row is the cap of grade 1 (a character just obtained), the N-th row that of grade N, and grades above the last row use the last row's. Until a row is first applied, a character has its experience's initial level cap (defaultLevelCap): give the first row that value. Rows are ordered by ID, compared character by character, so grade10 comes before grade2: give the IDs the same number of digits, such as grade01, grade02.",
         { ja: "レベル", en: "levels" }
       ),
       propertyIdRegex: jaEnField(
@@ -195,7 +195,7 @@ const VerifyCharacterGradeReachedTransform = defineActionTransform("VerifyCharac
 
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
