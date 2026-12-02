@@ -6,7 +6,7 @@
           "parameterName": "propertyId",
           "source": {
             "kind": "placeholder",
-            "value": "#{propertyId}:level"
+            "value": "#{propertyId}"
           }
         },
         {

@@ -47,25 +47,25 @@ Resources:
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
-                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}:level\",\"userId\":\"#{userId}\"}"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
           - name: "healer"
             verifyActions: []
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
-                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}:level\",\"userId\":\"#{userId}\"}"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
           - name: "knight"
             verifyActions: []
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
-                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}:level\",\"userId\":\"#{userId}\"}"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
           - name: "mage"
             verifyActions: []
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
-                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}:level\",\"userId\":\"#{userId}\"}"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
         incrementalRateModels: []
       Mode: "direct"
     DependsOn:

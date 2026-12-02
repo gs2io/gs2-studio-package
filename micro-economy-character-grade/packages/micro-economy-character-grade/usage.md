@@ -15,9 +15,10 @@ one grade and the level cap it unlocks; the overlay of `Character` adds the char
   its `CharacterExperience` row). Give the first row the same value as `defaultLevelCap`, or the cap of a grade 1
   character changes when `ApplyCharacterGradeRankCap` runs.
 - Promote with the transform `PromoteCharacterGrade`, from an action of your own such as a GS2-Exchange rate model's
-  `acquireActions`. Pass `propertyId` as `#{propertyId}:level`, the key whose level `foundation-economy-character`
-  shows, and have the game send the character's `propertyId` in the action's `config` (key `propertyId`). Put the
-  cost of a promotion, such as materials, in the same rate model's `consumeActions`.
+  `acquireActions`. Pass `propertyId` as `#{propertyId}`, the character's `propertyId` as it is, and have the game send
+  the character's `propertyId` in the action's `config` (key `propertyId`). The grade model's `acquireExperienceSuffix`
+  (`:level`) sends the level cap to the key whose level `foundation-economy-character` shows. Put the cost of a
+  promotion, such as materials, in the same rate model's `consumeActions`.
 
   A rate model mounted on this package's `Character`, and a `LimitBreak` button action on the character that sends
   the character's `propertyId` as `config` (from the package's live demo):
@@ -43,7 +44,7 @@ one grade and the level cap it unlocks; the overlay of `Character` adds the char
           model: GS2.transaction.AcquireAction,
           mount: Character,
           actionProgram: ActionProgram.transform(grade.packageId, grade.transformId("PromoteCharacterGrade"), [
-            Arg.placeholder("propertyId", "#{propertyId}:level"),
+            Arg.placeholder("propertyId", "#{propertyId}"),
             Arg.static("gradeValue", 1),
           ]),
         }),
@@ -89,5 +90,10 @@ one grade and the level cap it unlocks; the overlay of `Character` adds the char
   ```
 
   For details, see "Passing a row's values to a dependency's rate model" in the REFERENCE.md of `gs2-studio-dsl`.
-- Do not use GS2-Enhance's limit break (unleash) with this package: it writes the grade under the character's
-  `propertyId` without `:level`, so the level cap the package shows does not rise.
+- GS2-Enhance's limit break (unleash) can raise these grades: it keys a grade by the character's `propertyId`, as this
+  package does, and the grade model sends the level cap to the `:level` key.
+- Up to 0.0.3 the package kept a grade under the character's `propertyId` with `:level` appended. From 0.0.4,
+  `PromoteCharacterGrade`, `ApplyCharacterGradeRankCap` and `VerifyCharacterGradeReached` all take the character's
+  `propertyId` as it is: drop `:level` from what you pass them, or the grade goes under the `:level` key and the level
+  cap under `:level:level`. A grade raised before 0.0.4 stays under the old key, so the character's grade starts again
+  at 1; the level cap it raised stays until the grade changes or `ApplyCharacterGradeRankCap` runs.

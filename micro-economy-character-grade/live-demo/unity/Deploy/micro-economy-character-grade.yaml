@@ -7,7 +7,8 @@ Resources:
       Settings:
         version: "2023-12-25"
         gradeModels:
-          - metadata: ""
+          - acquireExperienceSuffix: ":level"
+            metadata: ""
             name: "CharacterGrade"
             experienceModelId: "grn:gs2:{region}:{ownerId}:experience:CharacterExperience:model:Experience"
             defaultGrades: []

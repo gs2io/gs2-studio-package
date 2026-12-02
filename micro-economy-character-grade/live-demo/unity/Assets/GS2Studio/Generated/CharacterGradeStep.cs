@@ -23,12 +23,12 @@ namespace GS2Studio.Generated.CharacterGradeStep
         long RankCapValue { get; }
 
         /// <summary>
-        /// Regular expression matching characters eligible for this grade. It is matched against the character instance ID (its item set GRN) with the level suffix `:level` appended.
+        /// Regular expression matching characters eligible for this grade. It is matched against the character instance ID (its item set GRN).
         /// </summary>
         string PropertyIdRegex { get; }
 
         /// <summary>
-        /// Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN) with the level suffix `:level` appended.
+        /// Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN).
         /// </summary>
         string GradeUpPropertyIdRegex { get; }
     }

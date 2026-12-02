@@ -58,14 +58,14 @@ const CharacterGradeStep = defineDomainType("CharacterGradeStep", {
       propertyIdRegex: jaEnField(
         "対象キャラクター条件",
         "Target character pattern",
-        "このグレード段階を適用できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）にレベル用の接尾辞 `:level` を付けた値です。",
-        "Regular expression matching characters eligible for this grade. It is matched against the character instance ID (its item set GRN) with the level suffix `:level` appended."
+        "このグレード段階を適用できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）です。",
+        "Regular expression matching characters eligible for this grade. It is matched against the character instance ID (its item set GRN)."
       ),
       gradeUpPropertyIdRegex: jaEnField(
         "素材キャラクター条件",
         "Material character pattern",
-        "グレードアップ素材として消費できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）にレベル用の接尾辞 `:level` を付けた値です。",
-        "Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN) with the level suffix `:level` appended."
+        "グレードアップ素材として消費できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）です。",
+        "Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN)."
       ),
     },
 });
@@ -100,6 +100,8 @@ const GradeModel = defineMasterDataResource({
   bindings: {
       name: Bind.static("CharacterGrade"),
       metadata: Bind.static(""),
+      // The rank cap goes to the level key that enhancement and foundation-economy-character use.
+      acquireExperienceSuffix: Bind.static(CHARACTER_LEVEL_KEY_SUFFIX),
     },
   grnFieldMounts: [
     { parameterName: "experienceModelId", mountedResource: CHARACTER_EXPERIENCE_MODEL_RESOURCE_ID, keyMappings: [
@@ -195,7 +197,7 @@ const VerifyCharacterGradeReachedTransform = defineActionTransform("VerifyCharac
 
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {
@@ -233,11 +235,9 @@ export const microEconomyCharacterGrade = definePackage({
   linkedMaster: GradeModel,
   bindings: {
         gradeValue: Bind.domainProperties([Source.direct(Character, "grade")]),
-        // Preserve the inherited PropertyId and level suffix so grade updates and character experience reads use the same status key.
-        propertyId: Bind.domainPropertyKey(
-          Source.direct(Character, CHARACTER_PROPERTY_ID),
-          CHARACTER_LEVEL_KEY_SUFFIX
-        ),
+        // Use the dependency's PropertyId to preserve inherited identity in this overlay. GS2-Enhance's limit break keys the
+        // grade the same way, and the grade model's acquireExperienceSuffix carries the rank cap to the level key.
+        propertyId: Bind.domainProperty(Source.direct(Character, CHARACTER_PROPERTY_ID)),
         statusId: Bind.skip(),
         gradeName: Bind.skip(),
         userId: Bind.skip(),

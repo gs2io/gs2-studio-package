@@ -45,7 +45,7 @@ namespace GS2Studio.Generated.Character.UI
         public bool HasPendingRetry => _pending != null;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before skipped loaders can leave action arguments at their defaults.</summary>
-        public static readonly string[] RequiredLoaders = { "UserdataInventoryCharacterItemModel" };
+        public static readonly string[] RequiredLoaders = { "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel" };
 
         private bool _wired;
         private bool _warnedMissingHandler;
@@ -221,10 +221,10 @@ namespace GS2Studio.Generated.Character.UI
         private void WarnUnloadedLoadersOnce(IActionableCharacterBinder binder)
         {
             if (_warnedUnloadedLoaders) return;
-            if (binder.LoadedUserdataInventoryCharacterItemModel) return;
+            if ((binder.LoadedUserdataInventoryCharacterItemModel || binder.LoadedUserdataGradeCharacterGradeGradeModel)) return;
             _warnedUnloadedLoaders = true;
             Debug.LogWarning(
-                $"{nameof(CharacterLimitBreakButton)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
+                $"{nameof(CharacterLimitBreakButton)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, UserdataGradeCharacterGradeGradeModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
         }
     }
 }

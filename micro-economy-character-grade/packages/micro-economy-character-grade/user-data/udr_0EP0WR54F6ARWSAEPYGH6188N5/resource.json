@@ -22,7 +22,7 @@
       ]
     },
     {
-      "kind": "domainPropertyKey",
+      "kind": "domainProperty",
       "parameterName": "propertyId",
       "source": {
         "scopes": [],
@@ -34,8 +34,7 @@
           },
           "propertyId": "prop_0SWMGSVKA475QW8AGC95HVCHCV"
         }
-      },
-      "suffix": ":level"
+      }
     },
     {
       "kind": "skip",

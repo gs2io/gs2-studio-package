@@ -30,7 +30,7 @@ namespace GS2Studio.Generated.Character.UI
         public UnityEvent<string> OnSelect => _onSelect;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
-        public static readonly string[] RequiredLoaders = { "UserdataInventoryCharacterItemModel" };
+        public static readonly string[] RequiredLoaders = { "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel" };
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -83,10 +83,10 @@ namespace GS2Studio.Generated.Character.UI
             if (_warnedUnloadedLoaders) return;
             var binder = _handler?.Binder;
             if (binder == null) return;
-            if (binder.LoadedUserdataInventoryCharacterItemModel) return;
+            if ((binder.LoadedUserdataInventoryCharacterItemModel || binder.LoadedUserdataGradeCharacterGradeGradeModel)) return;
             _warnedUnloadedLoaders = true;
             Debug.LogWarning(
-                $"{nameof(CharacterPropertyIdValue)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
+                $"{nameof(CharacterPropertyIdValue)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterItemModel, UserdataGradeCharacterGradeGradeModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
         }
 
         /// <summary>Selection consumers own persistence; publishing a choice does not mutate the displayed model.</summary>
