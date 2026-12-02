@@ -106,8 +106,8 @@ const LoginRewardCollection = defineDomainType("LoginRewardCollection", {
       receivable: jaEnField(
         "受け取り可能",
         "Receivable",
-        "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。受け取り済み・最後の段階まで受け取り済み・開催スケジュールの期間外のときは false です。",
-        "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step, and outside the schedule's period."
+        "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。今日の段階を受け取り済みのとき、最後の段階まで受け取ったとき（streaming で繰り返しが有効なら最初の段階に戻るので当たりません）、開催スケジュールの期間外のときは false です。",
+        "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step is claimed (unless streaming mode repeats, which starts over at the first step), and outside the schedule's period."
       ),
       nextReceivableAt: jaEnField(
         "次に受け取れる日時",

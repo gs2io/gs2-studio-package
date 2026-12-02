@@ -19,7 +19,9 @@ the player has registered the character) and `acquiredAt`, read from the GS2-Dic
   from a list of the characters the player owns (`InventoryCharacterUser`) instead.
 - `CharacterNameLabel` (surface key `NameLabel`) shows the character's row id, such as `knight`: the package's
   `Character` has no display name. To show a name, add a property for it on `Character` in the game's own package
-  and a label of its own on it, under another name such as `DisplayNameLabel`. A label named `NameLabel` there would
-  generate the same class name, `CharacterNameLabel`, and replace this one.
+  and a label of its own on it, under another class name such as `DisplayNameLabel`. Code generation writes one file
+  per class name on the type: a `NameLabel` of your own replaces this one when you overlay `Character` from this
+  package's surface, and otherwise makes `dsl build` warn and, as its code differs, `project check` and
+  `codegen unity` fail (REFERENCE.md "Which surface to overlay from").
 - To call GS2-Dictionary from your own code, use the namespace name `CharacterDictionary`, for example
   `gs2.Dictionary.Namespace("CharacterDictionary").Me(gameSession).EntriesAsync()` for the entries the player has.

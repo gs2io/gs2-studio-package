@@ -16,8 +16,9 @@ each character a player owns is one item set of that kind, and its `propertyId` 
   `AcquireCharacterExperience`, `IncreaseCharacterLevelCap` and `VerifyCharacterLevelReached`, and have the game send
   the character's `propertyId` in the action's `config` (key `propertyId`).
 - `VerifyCharacterLevelReached` passes while the character's level is at least `level`, for example as a condition of
-  an exchange. `level` is the number `Character.level` shows (GS2-Experience's rank, which starts at 1), not an index
-  into `threshold`.
+  an exchange. `level` is the number `Character.level` shows, in the same numbers as `defaultLevelCap`, `maxLevelCap`
+  and `IncreaseCharacterLevelCap`: all of them are GS2-Experience's rank and rank cap, unchanged. GS2 counts the rank
+  from 1 (level 1 at 0 experience, as `threshold`'s description says), so `level` is not an index into `threshold`.
 - `ConsumeCharacter` consumes one owned character, for example as the cost in an exchange that promotes another one.
   Fix `character` (the kind) in the master data, and pass `itemSetName` as a placeholder such as `#{itemSetName}`
   that the game sends in the action's `config`. The game gets the name with

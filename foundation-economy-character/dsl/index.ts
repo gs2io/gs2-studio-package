@@ -363,7 +363,7 @@ const VerifyCharacterLevelReachedTransform = defineActionTransform("VerifyCharac
     level: {
       type: PT.int64(),
       description:
-        "Lowest level that passes. It is the level `Character.level` shows, which is GS2-Experience's rank value itself: a character starts at level 1.",
+        "Lowest level that passes, in the numbers `Character.level` shows: `level` reads GS2-Experience's rank value unchanged, and `defaultLevelCap`, `maxLevelCap` and `IncreaseCharacterLevelCap` use the same numbers. GS2 counts the rank from 1 at 0 experience, so 1 always passes.",
     },
   },
   outputs: [
