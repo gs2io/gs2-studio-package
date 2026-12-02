@@ -229,8 +229,9 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   stop.
 - When the saved account no longer exists on the server (its stack was deleted and deployed again, or the account
   was saved by another Unity project with the same company and product name, which share PlayerPrefs, while it
-  signed in to another GS2 project), sign-in raises a `NotFoundException` through `onError` and stops: nothing
-  retries unless the `onError` listener runs the retry it is given, and a retry restores the same saved account. Call the store's `Forget()` first, then retry
+  signed in to another GS2 project), sign-in raises a `NotFoundException` through `onError` and stops:
+  nothing retries unless the `onError` listener runs the retry it is given, and a retry restores the same saved
+  account. Call the store's `Forget()` first, then retry
   or Play again, and a new account is created. A `NotFoundException` also comes when the project's GS2-Account
   namespace is not deployed, and then `Forget()` does not help: ask the user to deploy the project.
 - Before the first Play after the game moves to another GS2 project (new credentials in `Gs2Environment.asset`),
