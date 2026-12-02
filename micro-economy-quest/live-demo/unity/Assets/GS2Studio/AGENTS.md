@@ -139,7 +139,9 @@ fill their lists; do not write scripts that switch panels or buttons.
   - `Gs2.Unity.Util.ErrorEvent, Gs2.Unity`: the type of every `onError` and of a button action's `_onFailed`; a
     listener takes `(Gs2Exception, Func<IEnumerator>)`.
   - `Gs2Bind.Gs2Account.Gs2AutoLoginAction, Gs2Bind.Unity`: event fields `onAccountCreated`,
-    `onRestoreAccount`, `onAutoLoginComplete` and `onError`.
+    `onRestoreAccount`, `onAutoLoginComplete` and `onError`. From io.gs2.bind 2026.12.3, the properties
+    `OnAccountCreatedEvent`, `OnRestoreAccountEvent`, `OnAutoLoginCompleteEvent` and `OnErrorEvent` return them for
+    `AddPersistentListener`.
   - `Gs2Bind.Gs2Account.Gs2PlayerPrefsAccountStore, Gs2Bind.Unity`: methods `Remember`, `Restore` and
     `Forget`.
   - `UnityEngine.UI.Text, UnityEngine.UI`: method `set_text`.
@@ -204,7 +206,8 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
 - `RecommendRetry` false (`BadRequestException`, `NotFoundException`, `UnauthorizedException`, `UserCancelException`):
   GS2 refused. One way to recover: return to where the game signs in (its title screen, for example), call
   `Gs2ClientHolder.Instance.Gs2.ClearCache()` and `Gs2GameSessionHolder.Instance.Logout()`, and sign in again
-  through `Gs2AutoLoginAction`.
+  through `Gs2AutoLoginAction`. Signing in again in the same scene needs io.gs2.bind 2026.12.3 or later: with an
+  earlier one, `Gs2GameSessionHolder` stops its dispatch loop at `Logout()`, so load the sign-in scene again.
 - A failure of sign-in itself is not sent back to sign-in, which would sign in again and fail the same way: see
   "Sign-in".
 - Do not call `Invalidate()` or `Reload()` in either case. Allow a button only while its action can succeed (see
