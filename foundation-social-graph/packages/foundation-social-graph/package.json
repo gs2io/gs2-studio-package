@@ -3,7 +3,7 @@
   "name": "foundation-social-graph",
   "version": "0.0.2",
   "engines": {
-    "gs2studio": ">=2026.12.4"
+    "gs2studio": ">=2026.12.5"
   },
   "display": {
     "en": {
