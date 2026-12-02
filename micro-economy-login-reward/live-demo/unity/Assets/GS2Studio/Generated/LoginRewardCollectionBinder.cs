@@ -69,7 +69,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         bool LoadedExchangeLoginRewardStartOverNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2LoginReward.ReceiveStatusLoader</c> load on <c>__userdataLoginRewardLoginRewardBonusModelLoader</c> or its composition from a list item. False means this path does not supply <c>LastReceivedAt</c>, <c>ReceivedSteps</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>Gs2Bind.Gs2LoginReward.ReceiveStatusLoader</c> load on <c>__userdataLoginRewardLoginRewardBonusModelLoader</c> or its composition from a list item. False means this path does not supply <c>LastReceivedAt</c>, <c>NextReceivableAt</c>, <c>Receivable</c>, <c>ReceivedSteps</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key bonusModelName.</remarks>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key bonusModelName.</remarks>
@@ -131,6 +131,10 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public IReadOnlyList<bool>? ReceivedSteps => _model.ReceivedSteps;
         /// <inheritdoc cref="LoginRewardCollection.LastReceivedAt" />
         public DateTime? LastReceivedAt => _model.LastReceivedAt;
+        /// <inheritdoc cref="LoginRewardCollection.Receivable" />
+        public bool? Receivable => _model.Receivable;
+        /// <inheritdoc cref="LoginRewardCollection.NextReceivableAt" />
+        public DateTime? NextReceivableAt => _model.NextReceivableAt;
 
         /// <inheritdoc />
         public abstract LoginRewardCollectionMountSurface MountSurface { get; }
@@ -275,6 +279,20 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     get => __setLastReceivedAt ? __valueLastReceivedAt : __scopeOwner.Value.LastReceivedAt;
                     set { __setLastReceivedAt = true; __valueLastReceivedAt = value; }
                 }
+                internal bool __setReceivable;
+                internal bool? __valueReceivable = default!;
+                public bool? Receivable
+                {
+                    get => __setReceivable ? __valueReceivable : __scopeOwner.Value.Receivable;
+                    set { __setReceivable = true; __valueReceivable = value; }
+                }
+                internal bool __setNextReceivableAt;
+                internal DateTime? __valueNextReceivableAt = default!;
+                public DateTime? NextReceivableAt
+                {
+                    get => __setNextReceivableAt ? __valueNextReceivableAt : __scopeOwner.Value.NextReceivableAt;
+                    set { __setNextReceivableAt = true; __valueNextReceivableAt = value; }
+                }
             }
             public Changes CreateChanges()
             {
@@ -293,6 +311,8 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 if (changes.__setMissedReceiveRelief) { _owner._model.MissedReceiveRelief = changes.__valueMissedReceiveRelief; changes.__setMissedReceiveRelief = false; }
                 if (changes.__setReceivedSteps) { _owner._model.ReceivedSteps = changes.__valueReceivedSteps; changes.__setReceivedSteps = false; }
                 if (changes.__setLastReceivedAt) { _owner._model.LastReceivedAt = changes.__valueLastReceivedAt; changes.__setLastReceivedAt = false; }
+                if (changes.__setReceivable) { _owner._model.Receivable = changes.__valueReceivable; changes.__setReceivable = false; }
+                if (changes.__setNextReceivableAt) { _owner._model.NextReceivableAt = changes.__valueNextReceivableAt; changes.__setNextReceivableAt = false; }
                 return true;
             }
         }
@@ -713,11 +733,15 @@ namespace GS2Studio.Generated.LoginRewardCollection
             {
                 // CreateModel owns identity; applying SDK fields must not replace it.
                 model.LastReceivedAt = source.LastReceivedAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.LastReceivedAt).UtcDateTime;
+                model.NextReceivableAt = source.NextReceivableAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.NextReceivableAt).UtcDateTime;
+                model.Receivable = source.Receivable;
                 model.ReceivedSteps = source.ReceivedSteps == null ? null : source.ReceivedSteps;
             }
             else
             {
                 model.LastReceivedAt = default;
+                model.NextReceivableAt = default;
+                model.Receivable = default;
                 model.ReceivedSteps = default;
             }
         }

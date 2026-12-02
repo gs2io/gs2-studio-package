@@ -52,6 +52,16 @@ namespace GS2Studio.Generated.LoginRewardCollection
         /// When the player last claimed a reward.
         /// </summary>
         DateTime? LastReceivedAt { get; }
+
+        /// <summary>
+        /// Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step is claimed (unless streaming mode repeats, which starts over at the first step), and outside the schedule's period.
+        /// </summary>
+        bool? Receivable { get; }
+
+        /// <summary>
+        /// When the next step becomes claimable: the next daily reset in streaming mode, the start of the next step in schedule mode. It has no value when no further step can be claimed.
+        /// </summary>
+        DateTime? NextReceivableAt { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -65,6 +75,8 @@ namespace GS2Studio.Generated.LoginRewardCollection
         new string? MissedReceiveRelief { get; set; }
         new IReadOnlyList<bool>? ReceivedSteps { get; set; }
         new DateTime? LastReceivedAt { get; set; }
+        new bool? Receivable { get; set; }
+        new DateTime? NextReceivableAt { get; set; }
     }
 
     internal sealed class MutableLoginRewardCollection : IMutableLoginRewardCollection
@@ -84,5 +96,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public IReadOnlyList<bool>? ReceivedSteps { get; set; }
 
         public DateTime? LastReceivedAt { get; set; }
+
+        public bool? Receivable { get; set; }
+
+        public DateTime? NextReceivableAt { get; set; }
     }
 }

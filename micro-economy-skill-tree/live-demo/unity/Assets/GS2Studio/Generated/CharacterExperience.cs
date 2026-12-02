@@ -23,7 +23,7 @@ namespace GS2Studio.Generated.CharacterExperience
         IReadOnlyList<long> Threshold { get; }
 
         /// <summary>
-        /// Initial level cap applied to a character.
+        /// Initial level cap applied to a character when it is created. Changing it does not reach characters already created: raise theirs with IncreaseCharacterLevelCap (ApplyCharacterGradeRankCap when grades are used).
         /// </summary>
         int DefaultLevelCap { get; }
 

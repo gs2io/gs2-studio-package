@@ -107,6 +107,60 @@
       "serializedFields": []
     },
     {
+      "className": "LoginRewardCollectionNextReceivableCountdown",
+      "itemIds": [
+        "uii_17FNS8EG1VAAET2SZRYFGJ96W1"
+      ],
+      "kind": "countdown",
+      "valueType": "",
+      "reportsFailure": false,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": []
+    },
+    {
+      "className": "LoginRewardCollectionReceivableActiveToggle",
+      "itemIds": [
+        "uii_49ZWGMTNBGA22S5NWDA1YZ7BVX"
+      ],
+      "kind": "activeToggle",
+      "valueType": "",
+      "reportsFailure": false,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "activeWhenTrue",
+          "name": "_activeWhenTrue"
+        },
+        {
+          "role": "activeWhenFalse",
+          "name": "_activeWhenFalse"
+        }
+      ]
+    },
+    {
+      "className": "LoginRewardCollectionReceivableInteractable",
+      "itemIds": [
+        "uii_63A61RX3KKBSJ8K9H0H5BKSN4K"
+      ],
+      "kind": "interactable",
+      "valueType": "",
+      "reportsFailure": false,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "interactableWhenTrue",
+          "name": "_interactableWhenTrue"
+        },
+        {
+          "role": "interactableWhenFalse",
+          "name": "_interactableWhenFalse"
+        }
+      ]
+    },
+    {
       "className": "LoginRewardCollectionReceiveButton",
       "itemIds": [
         "uii_4Z7MRRBP20BXMB62W4EQ9S4M4V"

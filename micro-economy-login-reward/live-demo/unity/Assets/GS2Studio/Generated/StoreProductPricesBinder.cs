@@ -32,6 +32,12 @@ namespace GS2Studio.Generated.StoreProductPrices
     {
         StoreProductPricesBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
         Task Buy(string storeProductId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
+        /// <summary>
+        /// Runs <see cref="Buy"/> with a fake store receipt instead of a purchase through Unity IAP, to test it without the store.
+        /// GS2-Money2 accepts the receipt only while its namespace's <c>acceptFakeReceipt</c> is <c>Accept</c> (<c>enableFakeReceipt</c> of the currency package's store).
+        /// Set it back to <c>Reject</c> before the game is released: while it is <c>Accept</c>, anyone can buy for free.
+        /// </summary>
+        Task BuyWithFakeReceipt(Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -349,6 +355,17 @@ namespace GS2Studio.Generated.StoreProductPrices
         {
             EnsureActionContext();
             await new Gs2Bind.Gs2Showcase.DisplayItemLoader("ShopCurrency", _model.CurrencyType, _model.Id).BuyIncludePaidProduct(_gs2, _session, storeProductId: storeProductId, quantity: 1, config: config);
+        }
+
+        /// <summary>
+        /// Runs <see cref="Buy"/> with a fake store receipt instead of a purchase through Unity IAP, to test it without the store.
+        /// GS2-Money2 accepts the receipt only while its namespace's <c>acceptFakeReceipt</c> is <c>Accept</c> (<c>enableFakeReceipt</c> of the currency package's store).
+        /// Set it back to <c>Reject</c> before the game is released: while it is <c>Accept</c>, anyone can buy for free.
+        /// </summary>
+        public async Task BuyWithFakeReceipt(Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("ShopCurrency", _model.CurrencyType, _model.Id).BuyWithFakeReceipt(_gs2, _session, quantity: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

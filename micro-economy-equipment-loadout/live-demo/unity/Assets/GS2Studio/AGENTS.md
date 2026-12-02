@@ -227,11 +227,15 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   not finish and run the retry it is given (`StartCoroutine(retry())`), at once or when the player asks. When it is
   false, do not retry or sign in again: handle a `NotFoundException` as below, and show any other error and
   stop.
-- When the saved account no longer exists on the server (its stack was deleted and deployed again), sign-in raises
-  a `NotFoundException` through `onError` and stops: nothing retries unless the `onError` listener runs the
-  retry it is given, and a retry restores the same saved account. Call the store's `Forget()` first, then retry
+- When the saved account no longer exists on the server (its stack was deleted and deployed again, or the account
+  was saved by another Unity project with the same company and product name, which share PlayerPrefs, while it
+  signed in to another GS2 project), sign-in raises a `NotFoundException` through `onError` and stops: nothing
+  retries unless the `onError` listener runs the retry it is given, and a retry restores the same saved account. Call the store's `Forget()` first, then retry
   or Play again, and a new account is created. A `NotFoundException` also comes when the project's GS2-Account
   namespace is not deployed, and then `Forget()` does not help: ask the user to deploy the project.
+- Before the first Play after the game moves to another GS2 project (new credentials in `Gs2Environment.asset`),
+  call the store's `Forget()` once, or give the `Gs2PlayerPrefsAccountStore` another `keyPrefix`: the saved
+  account belongs to the project it was created in.
 - A player's data, such as balances and progress, is kept on GS2 under the player's user ID. The device keeps only
   the saved account (its user ID and password in PlayerPrefs), so signing in with it again brings the data back.
   `Forget()` removes only the saved account: the data stays on GS2, but that player can no longer sign in from the
@@ -289,6 +293,12 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
    Console shows no compile error. An editor script also calls `UnityEditor.PackageManager.Client.Resolve()` after
    each `codegen unity`, which can change `Packages/manifest.json`: `AssetDatabase.Refresh()` does not install
    packages, and until they are installed, the generated code fails to compile with missing GS2 types.
+   Code that runs in the same call as the refresh, or before the domain reload that follows the compile, still runs
+   the old assemblies, with no error: an editor method that uses what `codegen unity` or you just added runs as it
+   was before. Refresh in one call and end it (the reload can drop the connection that made the call). In a later
+   call, check that `EditorApplication.isCompiling` is false and that a type or method you added is found by
+   reflection, and only then run code that uses it; check its result (a prefab or scene it should write), not only
+   the absence of errors.
 2. Enter Play mode and wait for sign-in: the `Initialized` property of the scene's `Gs2GameSessionHolder` (also
    `Gs2GameSessionHolder.Instance`) turns true when it has finished, just before `Gs2AutoLoginAction` invokes
    `onAutoLoginComplete` (the C# event `OnAuthenticationComplete`). A handler has loaded its row
