@@ -15,6 +15,8 @@ folder of the package DSL directory (`dsl init` writes it).
   gives its key fields (`keyValues`), and each UI component class with its kind and the fields to fill. Read it
   instead of guessing field names.
 - `Runtime/Gs2StudioAccount.cs`: the GS2-Account namespace the project deploys (see "Sign-in").
+- `Runtime/Gs2StudioActionFailures.cs`: the static event every button action also sends its failures to
+  (see "When an action fails").
 - `Runtime/Gs2StudioNamespaces.json`: the GS2 namespaces the project deploys, which "This project" lists.
 - `<Type>OverlayEntry.cs`, `<Type>OverlayLoader.cs` and `Resources/Overlays/<Type>/`: one asset per row of a type
   with `assetDelivery` properties, in the type's namespace with its handlers ("This project" names it). Read a row's
@@ -47,9 +49,18 @@ Then:
   uses the nearest `<Type>HandlerBase` above it, and without one it logs a warning and does nothing. A condition
   on another type's row reads every `<Type>Handler` above it. A single-entry type's handler takes no row id; what
   the others take is under "This project". REFERENCE.md "Rows in the game" and "Another type's row".
+- To show two rows of one type on a page, give each row its own `<Type>Handler`: put the second one on a child
+  GameObject and the components that show its row below that child, since a component reads the nearest handler.
+  A page may hold several handlers of one type, even for the same row.
+- A handler starts loading by itself in its `Start`, so one whose GameObject has never been active loads nothing
+  until a script calls it (`SetKeys` or `Reload`, for example); one hidden after it started keeps following its
+  rows. Put handlers on GameObjects that stay active, and hide only what shows the rows, such as a child of the
+  handler, with `SetActive` or a `CanvasGroup`.
 - A list is a `<Type>ListHandler` with `_itemPrefab` (a prefab with a `<Type>ListItemHandler` at its root
   and the row's components below it) and `_contentParent`; set `_axis` when the type has one. Assign the prefab
   asset (`AssetDatabase.LoadAssetAtPath`), not an object in the scene, and read the field back after saving the scene.
+  A list whose rows only a script reads needs no item UI: leave both `_itemPrefab` and `_contentParent` empty,
+  and the handler holds the rows without creating items.
 - A list handler hands over its rows already sorted, in the order of the type's sort setting (ascending id without
   one), and keeps its items as children of `_contentParent` in that order as rows come and go (call its
   `Resort()` after a row's sort property changes). Lay them out with a layout group on `_contentParent` and do
@@ -145,7 +156,8 @@ fill their lists; do not write scripts that switch panels or buttons.
   border, such as a small white texture imported as Sprite (2D and UI). A fill stretches the border and soft edges of
   a sprite made for Sliced, such as the built-in `UISprite`, and blurs.
 - A button action logs its own failures, so its `OnFailed` (the `onError` signature) is for the game's error UI (see
-  "When an action fails").
+  "When an action fails"). A button inside a prefab, such as a list item, cannot point `OnFailed` at the scene: the
+  scene's error UI receives its failures through `Gs2StudioActionFailures.Failed`.
 - A `ref` property holds the id of a row of another type, so a label bound to it shows that id. To show that row's
   own items instead, such as the display name of the row a player's record points at, put that type's `<Type>Handler` with its
   generated components where they show, and pass the row's keys to its `SetKeys` from a short script: on enable,
@@ -155,6 +167,11 @@ fill their lists; do not write scripts that switch panels or buttons.
   Leave that handler's text key fields empty in the Inspector: it loads nothing until `SetKeys` gives them, so it
   never shows another row's items first. A number or bool key is never empty: the handler loads the row with that
   value until `SetKeys` changes it.
+- When a row has already loaded, the generated code calls back at once, in the same frame: a generated component
+  sends `OnUpdate` from inside its own `OnEnable`, and a handler raises `Bound` and `Updated` as soon as it gets
+  the row (a list item handler while the list creates the item from its prefab). This can come before the game's own
+  scripts, even on the children, have run `Awake` or `Start`, so a listener must not rely on them being set up:
+  do such work in `Start` or later, or wait one frame.
 - Show the time left until a timestamp of a row with the generated countdown (`UiItem.countdown`), not a
   hand-written timer: it counts on the GS2 session's clock. While the timestamp holds no time, it sends the item's
   `fallbackText`, or empty text when the DSL sets none.
@@ -168,8 +185,12 @@ fill their lists; do not write scripts that switch panels or buttons.
 
 ## When an action fails
 
-A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failures apart by the exception's
-`RecommendRetry`, not by its message:
+A button action's `OnFailed` receives a `Gs2Exception` and a retry. After `OnFailed`, every button action also
+sends the button, the same exception and the same retry to the static event `Gs2StudioActionFailures.Failed` (in
+`Generated/Runtime/Gs2StudioActionFailures.cs`, in the namespace that file declares, `GS2Studio.Generated.Runtime` by
+default). Receive the failures of buttons inside prefabs there, from a script in the scene that shows the error UI:
+subscribe in its `OnEnable` and unsubscribe in its `OnDisable`. Handle a failure in one of the two places, not both,
+or the player sees it twice. Tell failures apart by the exception's `RecommendRetry`, not by its message:
 
 - `RecommendRetry` true (no connection, a time-out, a server error, `ConflictException`, `QuotaLimitExceededException`):
   the result is not known. Show that the operation did not finish and let the player try again: run the retry when it
@@ -238,6 +259,13 @@ A button action's `OnFailed` receives a `Gs2Exception` and a retry. Tell failure
   Chinese or Korean, use TextMeshPro with a font asset made from a font that covers it, or legacy `Text` with a font
   that covers it (its default font falls back to an OS font, which differs by device). When the font has no bold face,
   Bold makes Unity draw a faux bold, which blurs small text in such a script: leave it off.
+- GS2 Studio ships no font: the user chooses one and its license, such as Noto Sans JP. To make a TextMeshPro font
+  asset from it in an editor script, import the font file (.ttf or .otf), load it as a `Font`, and call
+  `TMP_FontAsset.CreateFontAsset(font)`, which makes a dynamic font asset that adds the font's glyphs as text needs
+  them. Save it with `AssetDatabase.CreateAsset`, and add its `material` and each of its `atlasTextures` to the
+  same asset with `AssetDatabase.AddObjectToAsset`, or they are lost when the project is opened again. Then set it as
+  the `font` of each `TMP_Text`, or add it to Fallback Font Assets of the TMP Settings asset so that every text
+  falls back to it for the glyphs its own font lacks.
 
 ## Scripts that call the GS2 SDK
 
@@ -297,7 +325,7 @@ Button actions and condition components (see "Screen states"):
 - `Message`: button actions `MessageOpenButton`; active toggles `MessageReadActiveToggle`, `MessageUnreadActiveToggle`
 - `PaidDeposit`: button actions `PaidDepositDepositButton`
 
-Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider` and `Gs2StudioAccount`.
+Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
 
 GS2 namespaces this project deploys, by package: the names a script passes when it calls the GS2 SDK directly. A
 script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2Friend` namespace `Friend` is

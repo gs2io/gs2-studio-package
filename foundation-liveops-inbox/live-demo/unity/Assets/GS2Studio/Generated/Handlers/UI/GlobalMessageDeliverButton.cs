@@ -141,11 +141,13 @@ namespace GS2Studio.Generated.GlobalMessage.UI
                     // GS2 refused the action, so it is not resent.
                     Release();
                     _onFailed.Invoke(gs2Error, null);
+                    Gs2StudioActionFailures.Report(this, gs2Error, null);
                     return;
                 }
                 // The result is unknown, so the action is held for the retry and the next click.
                 Func<IEnumerator>? retry = Hold(call, row) ? () => Retry(call) : null;
                 _onFailed.Invoke(gs2Error, retry);
+                Gs2StudioActionFailures.Report(this, gs2Error, retry);
                 return;
             }
             // Like any other button, only log other exceptions; the action may still have reached GS2, so it is held.

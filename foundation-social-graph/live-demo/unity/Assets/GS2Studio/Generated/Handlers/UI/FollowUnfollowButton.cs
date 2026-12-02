@@ -90,6 +90,7 @@ namespace GS2Studio.Generated.Follow.UI
                 UnityEngine.Debug.LogError($"FollowUnfollowButton: Unfollow failed: {gs2Error}");
                 // A click has no resumable operation to supply as the SDK retry callback.
                 _onFailed.Invoke(gs2Error, null);
+                Gs2StudioActionFailures.Report(this, gs2Error, null);
                 return;
             }
             catch (Exception ex)
