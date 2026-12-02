@@ -30,7 +30,7 @@ showcase, listing the products priced in that currency.
   `overlayInstance(currency.type("CurrencyStore"), "currencystore", { overrides: { enableFakeReceipt: "Accept" } })`,
   and buy at the `XXX` price (see "In the game").
 - With `Accept`, anyone can buy every product for free. Set it back to `Reject` (remove the overlay) before the game is
-  released; `project check` warns while it is `Accept`.
+  released; `dsl build` and `project check` warn while it is `Accept`.
 
 ## In the game
 
@@ -43,5 +43,6 @@ showcase, listing the products priced in that currency.
 - A test purchase buys a product's `XXX` price while `CurrencyStore` accepts fake receipts (see "In the DSL"). With
   Unity IAP installed, call `Buy` as for a real purchase, as the live demo's
   `micro-shop-currency/live-demo/unity/Assets/Showroom/StoreProductBuyButton.cs` in `github:gs2io/gs2-studio-package`
-  does. Without it, call the generated `BuyWithFakeReceipt(config)` of the same binder instead, with the same `config`;
-  it needs io.gs2.bind 2026.12.1 or later.
+  does. Without it, call the generated `BuyWithFakeReceipt(config)` of the same binder instead, with the same `config`
+  and no store product id; it needs io.gs2.bind 2026.12.1 or later, which `codegen unity` asks for when it generates
+  the method.
