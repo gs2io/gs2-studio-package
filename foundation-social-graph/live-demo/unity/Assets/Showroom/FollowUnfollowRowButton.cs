@@ -13,7 +13,7 @@ using VisitorDomain = Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain;
 namespace GS2Studio.Showroom.Demo
 {
     [AddComponentMenu("GS2 Studio/Showroom/Unfollow This Player")]
-    public sealed class FollowUnfollowButton : FriendRowButton
+    public sealed class FollowUnfollowRowButton : FriendRowButton
     {
         protected override FriendPress Kind => FriendPress.Unfollow;
 

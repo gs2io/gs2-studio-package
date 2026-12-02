@@ -13,7 +13,7 @@ using VisitorDomain = Gs2.Gs2Friend.Domain.Model.UserAccessTokenDomain;
 namespace GS2Studio.Showroom.Demo
 {
     [AddComponentMenu("GS2 Studio/Showroom/Accept This Friend Request")]
-    public sealed class ReceiveFriendRequestAcceptButton : FriendRowButton
+    public sealed class ReceiveFriendRequestAcceptRowButton : FriendRowButton
     {
         protected override FriendPress Kind => FriendPress.Accept;
 

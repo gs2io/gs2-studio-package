@@ -16,7 +16,7 @@
       "rows": [
         "ReceiveFriendRequestNameLabel",
         "ReceiveFriendRequestIdLabel",
-        "ReceiveFriendRequestAcceptButton",
+        "ReceiveFriendRequestAcceptRowButton",
         "ReceiveFriendRequestDeclineButton"
       ]
     },
@@ -34,7 +34,7 @@
     },
     "Follow#Players you follow": {
       "empty": "Nothing here yet.",
-      "rows": ["FollowNameLabel", "FollowFollowerProfileLabel", "FollowUnfollowButton"]
+      "rows": ["FollowNameLabel", "FollowFollowerProfileLabel", "FollowUnfollowRowButton"]
     }
   }
 }

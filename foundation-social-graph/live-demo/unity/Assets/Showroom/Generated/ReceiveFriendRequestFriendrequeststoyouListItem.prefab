@@ -563,7 +563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3873511907111261612, guid: 6b43bb595c3094b18b76bb5f9165d308, type: 3}
       propertyPath: m_Name
-      value: ReceiveFriendRequestAcceptButton
+      value: ReceiveFriendRequestAcceptRowButton
       objectReference: {fileID: 0}
     - target: {fileID: 7820905330807624221, guid: 6b43bb595c3094b18b76bb5f9165d308, type: 3}
       propertyPath: m_Pivot.x
@@ -673,7 +673,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 17dc22ccb24b3414a8bee081306c972f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GS2Studio.Showroom.Demo.ReceiveFriendRequestAcceptButton
+  m_EditorClassIdentifier: Assembly-CSharp::GS2Studio.Showroom.Demo.ReceiveFriendRequestAcceptRowButton
   _button: {fileID: 7668262742901927433}
   _onCompleted:
     m_PersistentCalls:
