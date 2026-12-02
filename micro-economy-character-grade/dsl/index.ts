@@ -197,7 +197,7 @@ const VerifyCharacterGradeReachedTransform = defineActionTransform("VerifyCharac
 
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

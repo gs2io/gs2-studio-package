@@ -3,7 +3,7 @@
   "name": "micro-economy-login-reward",
   "version": "0.0.3",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.7"
   },
   "dependencies": {
     "foundation-economy-schedule": "github:gs2io/gs2-studio-package"
