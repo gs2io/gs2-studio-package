@@ -87,7 +87,7 @@ const MarkCharacterDictionaryTransform = defineActionTransform("MarkCharacterDic
 
 export const foundationEconomyCharacterDictionary = definePackage({
   id: "foundation-economy-character-dictionary",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {

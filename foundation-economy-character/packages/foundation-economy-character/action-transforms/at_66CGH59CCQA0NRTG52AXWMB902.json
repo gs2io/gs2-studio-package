@@ -1,0 +1,79 @@
+{
+  "category": "verify",
+  "id": "at_66CGH59CCQA0NRTG52AXWMB902",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_4D3TBCYQKS94GAV9WSFVNJEXQY",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "VerifyCharacterLevelReached",
+  "outputs": [
+    {
+      "actionName": "Gs2Experience:VerifyRankByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "experienceName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "verifyType",
+          "value": "greaterEqual"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "propertyId",
+          "sourceParameter": "propertyId"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "rankValue",
+          "sourceParameter": "level"
+        },
+        {
+          "kind": "static",
+          "parameterName": "multiplyValueSpecifyingQuantity",
+          "value": false
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_4D3TBCYQKS94GAV9WSFVNJEXQY",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "description": "Experience key of the character to check: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`.",
+      "name": "propertyId",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "description": "Lowest level that passes. It is the level `Character.level` shows, which is GS2-Experience's rank value itself: a character starts at level 1.",
+      "name": "level",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ]
+}

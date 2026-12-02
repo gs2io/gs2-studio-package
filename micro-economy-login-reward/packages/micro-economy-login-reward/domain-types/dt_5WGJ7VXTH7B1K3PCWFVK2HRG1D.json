@@ -209,6 +209,50 @@
         "kind": "primitive",
         "primitiveType": "timestamp"
       }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_1E94YCWV8KA9NSVADDWH68QPZB",
+      "localizedDisplay": {
+        "en": {
+          "description": "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step, and outside the schedule's period.",
+          "label": "Receivable"
+        },
+        "ja": {
+          "description": "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。受け取り済み・最後の段階まで受け取り済み・開催スケジュールの期間外のときは false です。",
+          "label": "受け取り可能"
+        }
+      },
+      "name": "receivable",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_13HA33RARKBEZRP4WEEYZQSQV6",
+      "localizedDisplay": {
+        "en": {
+          "description": "When the next step becomes claimable: the next daily reset in streaming mode, the start of the next step in schedule mode. It has no value when no further step can be claimed.",
+          "label": "Next receivable at"
+        },
+        "ja": {
+          "description": "次の段階を受け取れるようになる日時です。streaming では次の日付更新時刻、schedule では次の段階が始まる時刻です。これ以上受け取れないときは値がありません。",
+          "label": "次に受け取れる日時"
+        }
+      },
+      "name": "nextReceivableAt",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "timestamp"
+      }
     }
   ],
   "delegatedActions": [

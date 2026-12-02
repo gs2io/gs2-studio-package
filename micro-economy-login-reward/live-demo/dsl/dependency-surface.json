@@ -224,6 +224,21 @@
           "packageId": "micro-economy-login-reward-demo",
           "template": "Last received: not yet"
         },
+        "NextReceivableCountdown": {
+          "kind": "countdown",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward"
+        },
+        "ReceivableActiveToggle": {
+          "kind": "activeToggle",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward"
+        },
+        "ReceivableInteractable": {
+          "kind": "interactable",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward"
+        },
         "ReceiveButton": {
           "kind": "buttonAction",
           "name": "LoginRewardCollection",
@@ -254,6 +269,8 @@
         "missedReceiveRelief": "prop_00D0V3E8RR5VJ1PXB3RJT9T21J",
         "missedReceiveReliefConsumeActions": "prop_00D0V3E8RR2GKRQNX7JBXAGYHX",
         "mode": "prop_00D0V3E8RR357Z98YP7VMDXPP7",
+        "nextReceivableAt": "prop_13HA33RARKBEZRP4WEEYZQSQV6",
+        "receivable": "prop_1E94YCWV8KA9NSVADDWH68QPZB",
         "receivedSteps": "prop_00D0V3E8RR0S3JWWDZ37H09BS2",
         "repeat": "prop_00D0V3E8RR3GSCNAW1JAKAQRRD",
         "resetHour": "prop_5BWDJGV41VX2E7914HXAQ5PGBP",
@@ -332,6 +349,36 @@
             "ja": {
               "label": "進行モード",
               "description": "schedule は開催開始からの日数で、streaming は受け取った日数で段階を決めます。"
+            }
+          }
+        },
+        "nextReceivableAt": {
+          "type": "timestamp",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Next receivable at",
+              "description": "When the next step becomes claimable: the next daily reset in streaming mode, the start of the next step in schedule mode. It has no value when no further step can be claimed."
+            },
+            "ja": {
+              "label": "次に受け取れる日時",
+              "description": "次の段階を受け取れるようになる日時です。streaming では次の日付更新時刻、schedule では次の段階が始まる時刻です。これ以上受け取れないときは値がありません。"
+            }
+          }
+        },
+        "receivable": {
+          "type": "bool",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Receivable",
+              "description": "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step, and outside the schedule's period."
+            },
+            "ja": {
+              "label": "受け取り可能",
+              "description": "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。受け取り済み・最後の段階まで受け取り済み・開催スケジュールの期間外のときは false です。"
             }
           }
         },

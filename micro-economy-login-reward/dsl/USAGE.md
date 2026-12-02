@@ -21,21 +21,18 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
 - Use the package's `LoginRewardCollectionReceiveButton` (surface key `ReceiveButton` on `LoginRewardCollection`) to
   claim today's step; do not write the call. Put it below a `LoginRewardCollectionHandler` whose Inspector field `_id`
   is the collection's row id.
-- GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice,
-  so the button needs no check of its own before the press.
-- To show whether today's step is claimed in `streaming` mode, compare `LastReceivedAt` (UTC; null before the first
-  claim) with the latest day boundary, on the session's GS2 clock:
-
-  ```csharp
-  var nowMs = Gs2Bind.Clock.Gs2SessionClock.NowUnixMs(session);
-  const long dayMs = 86_400_000;
-  var resetMs = (long)collection.ResetHour.Value * 3_600_000;
-  var boundaryMs = nowMs - ((nowMs - resetMs) % dayMs + dayMs) % dayMs;
-  var claimedToday = collection.LastReceivedAt is { } last
-      && new DateTimeOffset(last).ToUnixTimeMilliseconds() >= boundaryMs;
-  ```
-
-  `session` is `Gs2.Unity.Util.Gs2GameSessionHolder.Instance.GameSession` and `collection` the handler's `Model`.
-  Run it again when the handler's row updates and when the clock passes `boundaryMs + dayMs`: crossing the boundary
-  changes no row. This holds only for `streaming`; the boundary of `schedule` mode is not covered here.
+- Whether today's step can be claimed is the row's `receivable`, and when the next one can be is its
+  `nextReceivableAt` (no value when no further step can be claimed). Put the package's items below the same handler:
+  - `LoginRewardCollectionReceivableInteractable` on the Receive button allows it only while `receivable` is true.
+  - `LoginRewardCollectionReceivableActiveToggle` is true while `receivable` is true, for example to show a badge.
+  - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it
+    has no value.
+- GS2 works both values out when it returns the row and does not store them, so they are the values of the time the
+  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero after counting
+  down, call the `LoginRewardCollectionHandler`'s `Invalidate()` once, so that the handler reads the row again. Do not
+  call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.
+- In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of
+  the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period
+  `receivable` is false and `nextReceivableAt` has no value.
+- GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice.
 - `LoginRewardCollection` also has a generated `MissedReceive` method for `missedReceiveRelief`; it has no button.

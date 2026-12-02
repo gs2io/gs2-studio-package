@@ -8,15 +8,24 @@ each character a player owns is one item set of that kind, and its `propertyId` 
 
 - The package ships no character. Author the `CharacterExperience` and `CharacterCollection` rows and one `Character`
   row per kind. Read `threshold`'s description before you fill it: its first element is level 2's.
+- `defaultLevelCap` is the level cap a character gets when it is created. Changing it does not reach the characters
+  players already have: raise theirs with `IncreaseCharacterLevelCap` (with `micro-economy-character-grade`,
+  `ApplyCharacterGradeRankCap`).
 - Give a character with `AcquireCharacter`. Experience, the level cap and the level shown all live under the
   character's `propertyId` with `:level` appended: pass `#{propertyId}:level` as the `propertyId` of
-  `AcquireCharacterExperience` and `IncreaseCharacterLevelCap`, and have the game send the character's `propertyId`
-  in the action's `config` (key `propertyId`).
+  `AcquireCharacterExperience`, `IncreaseCharacterLevelCap` and `VerifyCharacterLevelReached`, and have the game send
+  the character's `propertyId` in the action's `config` (key `propertyId`).
+- `VerifyCharacterLevelReached` passes while the character's level is at least `level`, for example as a condition of
+  an exchange. `level` is the number `Character.level` shows (GS2-Experience's rank, which starts at 1), not an index
+  into `threshold`.
 - `ConsumeCharacter` consumes one owned character, for example as the cost in an exchange that promotes another one.
   Fix `character` (the kind) in the master data, and pass `itemSetName` as a placeholder such as `#{itemSetName}`
   that the game sends in the action's `config`. The game gets the name with
   `Gs2.Gs2Inventory.Model.ItemSet.GetItemSetNameFromGrn(character.PropertyId)`. Nothing excludes the character being
   promoted: the game must not pass that character's own item set.
+- A consumed character stays in the formations of `foundation-economy-character-formation`: consuming it does not
+  touch them. Before the game saves such a formation again, it empties that place by passing it with
+  `PropertyId = ""` (GS2 does not check the ownership of an empty place). See that package's usage notes.
 
 ## In the game
 

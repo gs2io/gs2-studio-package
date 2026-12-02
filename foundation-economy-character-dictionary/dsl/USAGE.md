@@ -17,5 +17,9 @@ the player has registered the character) and `acquiredAt`, read from the GS2-Dic
   `DictionaryCharacterDictionaryUser`. Its rows come from the player's dictionary entries, which do not carry a
   character's `propertyId`, so values read by `propertyId` (level, experience, grade) stay unloaded there; show them
   from a list of the characters the player owns (`InventoryCharacterUser`) instead.
+- `CharacterNameLabel` (surface key `NameLabel`) shows the character's row id, such as `knight`: the package's
+  `Character` has no display name. To show a name, add a property for it on `Character` in the game's own package
+  and a label of its own on it, under another name such as `DisplayNameLabel`. A label named `NameLabel` there would
+  generate the same class name, `CharacterNameLabel`, and replace this one.
 - To call GS2-Dictionary from your own code, use the namespace name `CharacterDictionary`, for example
   `gs2.Dictionary.Namespace("CharacterDictionary").Me(gameSession).EntriesAsync()` for the entries the player has.

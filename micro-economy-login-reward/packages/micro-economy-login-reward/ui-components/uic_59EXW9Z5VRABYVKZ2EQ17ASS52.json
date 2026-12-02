@@ -13,6 +13,42 @@
         "resourceId": "udr_1P119645K49QZA8WP1Z2M8DV2J",
         "resourceKind": "userData"
       }
+    },
+    {
+      "componentClassName": "ReceivableActiveToggle",
+      "condition": {
+        "kind": "truthy",
+        "source": {
+          "kind": "property",
+          "propertyId": "prop_1E94YCWV8KA9NSVADDWH68QPZB"
+        }
+      },
+      "id": "uii_49ZWGMTNBGA22S5NWDA1YZ7BVX",
+      "kind": "activeToggle",
+      "name": "LoginRewardCollection"
+    },
+    {
+      "componentClassName": "ReceivableInteractable",
+      "condition": {
+        "kind": "truthy",
+        "source": {
+          "kind": "property",
+          "propertyId": "prop_1E94YCWV8KA9NSVADDWH68QPZB"
+        }
+      },
+      "id": "uii_63A61RX3KKBSJ8K9H0H5BKSN4K",
+      "kind": "interactable",
+      "name": "LoginRewardCollection"
+    },
+    {
+      "componentClassName": "NextReceivableCountdown",
+      "id": "uii_17FNS8EG1VAAET2SZRYFGJ96W1",
+      "kind": "countdown",
+      "name": "LoginRewardCollection",
+      "source": {
+        "kind": "property",
+        "propertyId": "prop_13HA33RARKBEZRP4WEEYZQSQV6"
+      }
     }
   ],
   "target": {

@@ -29,3 +29,6 @@ formations a player can save; each `CharacterFormationSlot` row is one place in 
   - `Name` is a `CharacterFormationSlot` row id; `PropertyId` is the character's `propertyId` (its item set GRN).
   - GS2 checks that the player owns every character placed and refuses the save when one is not owned; `Save` then
     throws.
+  - A character consumed with `foundation-economy-character`'s `ConsumeCharacter` (for example as the cost of a
+    promotion) stays in every formation it was placed in. Before saving such a formation again, pass its place with
+    `PropertyId = ""` to empty it.

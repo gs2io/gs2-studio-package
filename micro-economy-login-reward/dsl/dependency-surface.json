@@ -131,6 +131,21 @@
         ]
       },
       "uiComponents": {
+        "NextReceivableCountdown": {
+          "kind": "countdown",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward"
+        },
+        "ReceivableActiveToggle": {
+          "kind": "activeToggle",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward"
+        },
+        "ReceivableInteractable": {
+          "kind": "interactable",
+          "name": "LoginRewardCollection",
+          "packageId": "micro-economy-login-reward"
+        },
         "ReceiveButton": {
           "kind": "buttonAction",
           "name": "LoginRewardCollection",
@@ -144,6 +159,8 @@
         "missedReceiveRelief": "prop_00D0V3E8RR5VJ1PXB3RJT9T21J",
         "missedReceiveReliefConsumeActions": "prop_00D0V3E8RR2GKRQNX7JBXAGYHX",
         "mode": "prop_00D0V3E8RR357Z98YP7VMDXPP7",
+        "nextReceivableAt": "prop_13HA33RARKBEZRP4WEEYZQSQV6",
+        "receivable": "prop_1E94YCWV8KA9NSVADDWH68QPZB",
         "receivedSteps": "prop_00D0V3E8RR0S3JWWDZ37H09BS2",
         "repeat": "prop_00D0V3E8RR3GSCNAW1JAKAQRRD",
         "resetHour": "prop_5BWDJGV41VX2E7914HXAQ5PGBP",
@@ -222,6 +239,36 @@
             "ja": {
               "label": "進行モード",
               "description": "schedule は開催開始からの日数で、streaming は受け取った日数で段階を決めます。"
+            }
+          }
+        },
+        "nextReceivableAt": {
+          "type": "timestamp",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Next receivable at",
+              "description": "When the next step becomes claimable: the next daily reset in streaming mode, the start of the next step in schedule mode. It has no value when no further step can be claimed."
+            },
+            "ja": {
+              "label": "次に受け取れる日時",
+              "description": "次の段階を受け取れるようになる日時です。streaming では次の日付更新時刻、schedule では次の段階が始まる時刻です。これ以上受け取れないときは値がありません。"
+            }
+          }
+        },
+        "receivable": {
+          "type": "bool",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Receivable",
+              "description": "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step, and outside the schedule's period."
+            },
+            "ja": {
+              "label": "受け取り可能",
+              "description": "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。受け取り済み・最後の段階まで受け取り済み・開催スケジュールの期間外のときは false です。"
             }
           }
         },
@@ -791,5 +838,5 @@
     "transaction.AcquireAction": "mdr_1WM5V8FY05AECB0ZZ2EZPW8NGH",
     "transaction.ConsumeAction": "mdr_04ZDPGWP70AXK81VHHG4QF4C3F"
   },
-  "usageNotes": "# micro-economy-login-reward\n\nLogin rewards a player claims day by day. A `LoginRewardCollection` row is one login bonus (a GS2 bonus model);\nits `LoginReward` rows are its steps, each with the rewards one claim grants.\n\n## In the DSL\n\n- The package ships no bonus. Author a `LoginRewardCollection` row and its `LoginReward` rows, with\n  `instance(loginReward.type(\"LoginRewardCollection\"), \"<id>\", values)` and\n  `instance(loginReward.type(\"LoginReward\"), \"<id>\", { loginRewardCollection: \"<collection id>\", acquireActions: [] })`,\n  or with an overlay of `LoginReward` when you add properties to it (a display name, the coins a step pays) and\n  append the rewards to `acquireActions`.\n- `mode: \"streaming\"` moves on one step per day claimed and needs `resetHour` (a UTC hour) and `repeat`.\n  `mode: \"schedule\"` picks the step by the days since a `foundation-economy-schedule` `Schedule` row started and needs\n  `schedule`.\n- The steps follow the `LoginReward` row ids in character order, not the order you author them: `day10` comes before\n  `day2`. Give the ids the same number of digits (`day01`, `day02`, ...) when there are ten steps or more.\n\n## In the game\n\n- Use the package's `LoginRewardCollectionReceiveButton` (surface key `ReceiveButton` on `LoginRewardCollection`) to\n  claim today's step; do not write the call. Put it below a `LoginRewardCollectionHandler` whose Inspector field `_id`\n  is the collection's row id.\n- GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice,\n  so the button needs no check of its own before the press.\n- To show whether today's step is claimed in `streaming` mode, compare `LastReceivedAt` (UTC; null before the first\n  claim) with the latest day boundary, on the session's GS2 clock:\n\n  ```csharp\n  var nowMs = Gs2Bind.Clock.Gs2SessionClock.NowUnixMs(session);\n  const long dayMs = 86_400_000;\n  var resetMs = (long)collection.ResetHour.Value * 3_600_000;\n  var boundaryMs = nowMs - ((nowMs - resetMs) % dayMs + dayMs) % dayMs;\n  var claimedToday = collection.LastReceivedAt is { } last\n      && new DateTimeOffset(last).ToUnixTimeMilliseconds() >= boundaryMs;\n  ```\n\n  `session` is `Gs2.Unity.Util.Gs2GameSessionHolder.Instance.GameSession` and `collection` the handler's `Model`.\n  Run it again when the handler's row updates and when the clock passes `boundaryMs + dayMs`: crossing the boundary\n  changes no row. This holds only for `streaming`; the boundary of `schedule` mode is not covered here.\n- `LoginRewardCollection` also has a generated `MissedReceive` method for `missedReceiveRelief`; it has no button.\n"
+  "usageNotes": "# micro-economy-login-reward\n\nLogin rewards a player claims day by day. A `LoginRewardCollection` row is one login bonus (a GS2 bonus model);\nits `LoginReward` rows are its steps, each with the rewards one claim grants.\n\n## In the DSL\n\n- The package ships no bonus. Author a `LoginRewardCollection` row and its `LoginReward` rows, with\n  `instance(loginReward.type(\"LoginRewardCollection\"), \"<id>\", values)` and\n  `instance(loginReward.type(\"LoginReward\"), \"<id>\", { loginRewardCollection: \"<collection id>\", acquireActions: [] })`,\n  or with an overlay of `LoginReward` when you add properties to it (a display name, the coins a step pays) and\n  append the rewards to `acquireActions`.\n- `mode: \"streaming\"` moves on one step per day claimed and needs `resetHour` (a UTC hour) and `repeat`.\n  `mode: \"schedule\"` picks the step by the days since a `foundation-economy-schedule` `Schedule` row started and needs\n  `schedule`.\n- The steps follow the `LoginReward` row ids in character order, not the order you author them: `day10` comes before\n  `day2`. Give the ids the same number of digits (`day01`, `day02`, ...) when there are ten steps or more.\n\n## In the game\n\n- Use the package's `LoginRewardCollectionReceiveButton` (surface key `ReceiveButton` on `LoginRewardCollection`) to\n  claim today's step; do not write the call. Put it below a `LoginRewardCollectionHandler` whose Inspector field `_id`\n  is the collection's row id.\n- Whether today's step can be claimed is the row's `receivable`, and when the next one can be is its\n  `nextReceivableAt` (no value when no further step can be claimed). Put the package's items below the same handler:\n  - `LoginRewardCollectionReceivableInteractable` on the Receive button allows it only while `receivable` is true.\n  - `LoginRewardCollectionReceivableActiveToggle` is true while `receivable` is true, for example to show a badge.\n  - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it\n    has no value.\n- GS2 works both values out when it returns the row and does not store them, so they are the values of the time the\n  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero after counting\n  down, call the `LoginRewardCollectionHandler`'s `Invalidate()` once, so that the handler reads the row again. Do not\n  call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.\n- In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of\n  the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period\n  `receivable` is false and `nextReceivableAt` has no value.\n- GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice.\n- `LoginRewardCollection` also has a generated `MissedReceive` method for `missedReceiveRelief`; it has no button.\n"
 }

@@ -26,6 +26,11 @@ showcase, listing the products priced in that currency.
   `overlayInstance(shop.type("CurrencyType"), "XXX", { suppressed: true })` removes its showcase too.
 - `XXX` is the ISO 4217 code for no currency. The package's live demos use it for test purchases with fake receipts;
   a game that sells only in real currencies removes it.
+- To try purchases in the Unity editor, accept fake receipts in the game's package:
+  `overlayInstance(currency.type("CurrencyStore"), "currencystore", { overrides: { enableFakeReceipt: "Accept" } })`,
+  and buy at the `XXX` price (see "In the game").
+- With `Accept`, anyone can buy every product for free. Set it back to `Reject` (remove the overlay) before the game is
+  released; `project check` warns while it is `Accept`.
 
 ## In the game
 
@@ -33,5 +38,10 @@ showcase, listing the products priced in that currency.
   `StoreProductPricesBinder` (the product's price in one currency type). Its `config` must carry `slot`, the wallet
   slot of `foundation-economy-currency` that receives the coins:
   `new Gs2.Unity.Gs2Showcase.Model.EzConfig { Key = "slot", Value = "0" }`.
-- The live demo's `micro-shop-currency/live-demo/unity/Assets/Showroom/StoreProductBuyButton.cs` in
-  `github:gs2io/gs2-studio-package` shows a test purchase this way.
+- `Buy` pays through Unity IAP (`com.unity.purchasing`). Without that package in the Unity project, `Buy` throws
+  `NotSupportedException`; a real-money purchase always needs it.
+- A test purchase buys a product's `XXX` price while `CurrencyStore` accepts fake receipts (see "In the DSL"). With
+  Unity IAP installed, call `Buy` as for a real purchase, as the live demo's
+  `micro-shop-currency/live-demo/unity/Assets/Showroom/StoreProductBuyButton.cs` in `github:gs2io/gs2-studio-package`
+  does. Without it, call the generated `BuyWithFakeReceipt(config)` of the same binder instead, with the same `config`;
+  it needs io.gs2.bind 2026.12.1 or later.

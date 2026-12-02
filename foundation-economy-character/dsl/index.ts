@@ -52,8 +52,8 @@ const CharacterExperience = defineDomainType("CharacterExperience", {
       defaultLevelCap: jaEnField(
         "初期レベル上限",
         "Initial level cap",
-        "キャラクターに最初に適用するレベル上限です。",
-        "Initial level cap applied to a character.",
+        "キャラクターに最初に適用するレベル上限です。作成済みのキャラクターには反映されません。上げるには IncreaseCharacterLevelCap（グレードを使うなら ApplyCharacterGradeRankCap）を使います。",
+        "Initial level cap applied to a character when it is created. Changing it does not reach characters already created: raise theirs with IncreaseCharacterLevelCap (ApplyCharacterGradeRankCap when grades are used).",
         { ja: "レベル", en: "levels" }
       ),
       maxLevelCap: jaEnField(
@@ -352,9 +352,41 @@ const IncreaseCharacterLevelCapTransform = defineActionTransform("IncreaseCharac
   ],
 });
 
+const VerifyCharacterLevelReachedTransform = defineActionTransform("VerifyCharacterLevelReached", {
+  category: "verify",
+  parameters: {
+    propertyId: {
+      type: PT.string(),
+      description:
+        "Experience key of the character to check: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`.",
+    },
+    level: {
+      type: PT.int64(),
+      description:
+        "Lowest level that passes. It is the level `Character.level` shows, which is GS2-Experience's rank value itself: a character starts at level 1.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Experience:VerifyRankByUserId",
+    resource: () => ExperienceModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      experienceName: OutputMap.resourceKey(),
+      verifyType: OutputMap.static("greaterEqual"),
+      propertyId: OutputMap.parameter("propertyId"),
+      rankValue: OutputMap.parameter("level"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
 export const foundationEconomyCharacter = definePackage({
   id: "foundation-economy-character",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: { label: "キャラクター", description: "キャラクターの所持・レベル・経験値を扱います。" },
@@ -452,7 +484,7 @@ export const foundationEconomyCharacter = definePackage({
       },
 }),
   ],
-  actionTransforms: [AcquireCharacterTransform, AddCharacterCapacityTransform, AcquireCharacterExperienceTransform, IncreaseCharacterLevelCapTransform, ConsumeCharacterTransform],
+  actionTransforms: [AcquireCharacterTransform, AddCharacterCapacityTransform, AcquireCharacterExperienceTransform, IncreaseCharacterLevelCapTransform, ConsumeCharacterTransform, VerifyCharacterLevelReachedTransform],
   uiComponents: [
     defineUiComponent(Character, {
   items: [

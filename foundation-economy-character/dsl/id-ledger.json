@@ -37,6 +37,7 @@
     "transform:AddCharacterCapacity": "at_2V8JQ64ZTY8F3AQZFZZWW8E0XR",
     "transform:ConsumeCharacter": "at_3Q82396NMBBF9SAVDE14VTY1Q5",
     "transform:IncreaseCharacterLevelCap": "at_5DM9CS976M9NSA3X7BR25NTPR3",
+    "transform:VerifyCharacterLevelReached": "at_66CGH59CCQA0NRTG52AXWMB902",
     "type:Character": "dt_64PCJ4KXWQBQ45VF7D5MTQ017H",
     "type:CharacterCollection": "dt_7Y1XJG71J0MF9ZVZC2VH2Y3RSW",
     "type:CharacterExperience": "dt_4AQV64H9SJWBF3YTRJ5DZ1SZG0"

@@ -14,7 +14,9 @@ import {
   PT,
   Source,
   transactionSettingV2,
+  UiCond,
   UiItem,
+  UiSource,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -37,6 +39,8 @@ const LoginRewardCollection = defineDomainType("LoginRewardCollection", {
     missedReceiveReliefConsumeActions: PT.listOf(PT.consumeAction()).masterData(),
     receivedSteps: PT.listOf(PT.bool()).userData(),
     lastReceivedAt: PT.timestamp().userData(),
+    receivable: PT.bool().userData(),
+    nextReceivableAt: PT.timestamp().userData(),
   },
   localizedDisplay: {
     ja: {
@@ -98,6 +102,18 @@ const LoginRewardCollection = defineDomainType("LoginRewardCollection", {
         "Last received at",
         "プレイヤーが最後に報酬を受け取った日時です。",
         "When the player last claimed a reward."
+      ),
+      receivable: jaEnField(
+        "受け取り可能",
+        "Receivable",
+        "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。受け取り済み・最後の段階まで受け取り済み・開催スケジュールの期間外のときは false です。",
+        "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step, and outside the schedule's period."
+      ),
+      nextReceivableAt: jaEnField(
+        "次に受け取れる日時",
+        "Next receivable at",
+        "次の段階を受け取れるようになる日時です。streaming では次の日付更新時刻、schedule では次の段階が始まる時刻です。これ以上受け取れないときは値がありません。",
+        "When the next step becomes claimable: the next daily reset in streaming mode, the start of the next step in schedule mode. It has no value when no further step can be claimed."
       ),
     },
 });
@@ -199,6 +215,8 @@ const ReceiveStatus = defineUserDataResource({
       bonusModelName: Bind.domainProperty(Source.direct(LoginRewardCollection, "id")),
       receiveStatusId: Bind.skip(),
       lastReceivedAt: Bind.domainProperty(Source.direct(LoginRewardCollection, "lastReceivedAt")),
+      receivable: Bind.domainProperty(Source.direct(LoginRewardCollection, "receivable")),
+      nextReceivableAt: Bind.domainProperty(Source.direct(LoginRewardCollection, "nextReceivableAt")),
       receivedSteps: Bind.domainProperties([Source.direct(LoginRewardCollection, "receivedSteps")]),
       userId: Bind.skip(),
     },
@@ -225,7 +243,7 @@ const ResetReceiveStatusTransform = defineActionTransform("ResetReceiveStatus", 
 
 export const microEconomyLoginReward = definePackage({
   id: "micro-economy-login-reward",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -267,6 +285,13 @@ export const microEconomyLoginReward = definePackage({
     defineUiComponent(LoginRewardCollection, {
   items: [
     UiItem.buttonAction("ReceiveButton", "Receive", undefined, { name: "LoginRewardCollection" }),
+    UiItem.activeToggle("ReceivableActiveToggle", UiCond.truthy(UiSource.prop("receivable")), {
+        name: "LoginRewardCollection",
+      }),
+    UiItem.interactable("ReceivableInteractable", UiCond.truthy(UiSource.prop("receivable")), {
+        name: "LoginRewardCollection",
+      }),
+    UiItem.countdown("NextReceivableCountdown", UiSource.prop("nextReceivableAt"), { name: "LoginRewardCollection" }),
   ],
 }),
   ],

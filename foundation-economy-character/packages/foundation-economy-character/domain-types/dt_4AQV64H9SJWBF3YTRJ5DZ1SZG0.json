@@ -32,12 +32,12 @@
       "id": "prop_2RQX4HDJCJDYTZYM4B9J09JZ9Z",
       "localizedDisplay": {
         "en": {
-          "description": "Initial level cap applied to a character.",
+          "description": "Initial level cap applied to a character when it is created. Changing it does not reach characters already created: raise theirs with IncreaseCharacterLevelCap (ApplyCharacterGradeRankCap when grades are used).",
           "label": "Initial level cap",
           "unit": "levels"
         },
         "ja": {
-          "description": "キャラクターに最初に適用するレベル上限です。",
+          "description": "キャラクターに最初に適用するレベル上限です。作成済みのキャラクターには反映されません。上げるには IncreaseCharacterLevelCap（グレードを使うなら ApplyCharacterGradeRankCap）を使います。",
           "label": "初期レベル上限",
           "unit": "レベル"
         }
