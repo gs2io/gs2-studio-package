@@ -60,7 +60,7 @@ const LimitBreakRateModel = defineMasterDataResource({
   model: GS2.transaction.AcquireAction,
   mount: Character,
   actionProgram: ActionProgram.transform(grade.packageId, grade.transformId("PromoteCharacterGrade"), [
-            Arg.placeholder("propertyId", CHARACTER_LEVEL_KEY_PLACEHOLDER),
+            Arg.placeholder("propertyId", "#{propertyId}"),
             Arg.static("gradeValue", 1),
           ]),
 }),

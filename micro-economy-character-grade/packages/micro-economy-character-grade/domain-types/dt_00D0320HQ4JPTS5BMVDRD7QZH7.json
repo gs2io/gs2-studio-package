@@ -29,11 +29,11 @@
       "id": "prop_00D0320HQ4HKJ6EW5M3Z8QS8PG",
       "localizedDisplay": {
         "en": {
-          "description": "Regular expression matching characters eligible for this grade. It is matched against the character instance ID (its item set GRN) with the level suffix `:level` appended.",
+          "description": "Regular expression matching characters eligible for this grade. It is matched against the character instance ID (its item set GRN).",
           "label": "Target character pattern"
         },
         "ja": {
-          "description": "このグレード段階を適用できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）にレベル用の接尾辞 `:level` を付けた値です。",
+          "description": "このグレード段階を適用できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）です。",
           "label": "対象キャラクター条件"
         }
       },
@@ -51,11 +51,11 @@
       "id": "prop_00D0320HQ4N8QC4SDN75PFNFSF",
       "localizedDisplay": {
         "en": {
-          "description": "Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN) with the level suffix `:level` appended.",
+          "description": "Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN).",
           "label": "Material character pattern"
         },
         "ja": {
-          "description": "グレードアップ素材として消費できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）にレベル用の接尾辞 `:level` を付けた値です。",
+          "description": "グレードアップ素材として消費できるキャラクターの正規表現です。照合対象はキャラクター個体ID（アイテムセットの GRN）です。",
           "label": "素材キャラクター条件"
         }
       },

@@ -128,7 +128,7 @@ namespace GS2Studio.Generated.Character
         bool LoadedUserdataInventoryCharacterItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Grade.StatusLoader</c> load on <c>__userdataGradeCharacterGradeGradeModelLoader</c>. False means this path does not supply <c>Grade</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>Gs2Bind.Gs2Grade.StatusLoader</c> load on <c>__userdataGradeCharacterGradeGradeModelLoader</c>. False means this path does not supply <c>Grade</c>, <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
@@ -565,7 +565,7 @@ namespace GS2Studio.Generated.Character
             __exchangeCharacterGradeTrainNamespaceRateModelLoader = Runs__exchangeCharacterGradeTrainNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterGradeTrain", (string.IsNullOrEmpty(__sdk__exchangeCharacterGradeTrainNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1!)) : null!;
             __inventoryCharacterNamespaceInventoryModelItemModelLoader = Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemModelLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__inventoryCharacterNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2!)) : null!;
             __userdataInventoryCharacterItemModelLoader = Runs__userdataInventoryCharacterItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemSetLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_2) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_3) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_3!)) : null!;
-            __userdataGradeCharacterGradeGradeModelLoader = Runs__userdataGradeCharacterGradeGradeModelLoader ? new Gs2Bind.Gs2Grade.StatusLoader("CharacterGrade", (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_1) ? "CharacterGrade" : __sdk__userdataGradeCharacterGradeGradeModel_1!), (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_2) ? ((string.IsNullOrEmpty(_model.PropertyId) ? null : _model.PropertyId + ":level") ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataGradeCharacterGradeGradeModel_2!)) : null!;
+            __userdataGradeCharacterGradeGradeModelLoader = Runs__userdataGradeCharacterGradeGradeModelLoader ? new Gs2Bind.Gs2Grade.StatusLoader("CharacterGrade", (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_1) ? "CharacterGrade" : __sdk__userdataGradeCharacterGradeGradeModel_1!), (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_2) ? (_model.PropertyId ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataGradeCharacterGradeGradeModel_2!)) : null!;
             __userdataExperienceCharacterExperienceExperienceModelLoader = Runs__userdataExperienceCharacterExperienceExperienceModelLoader ? new Gs2Bind.Gs2Experience.StatusLoader("CharacterExperience", (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_1) ? "Experience" : __sdk__userdataExperienceCharacterExperienceExperienceModel_1!), (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_2) ? ((string.IsNullOrEmpty(_model.PropertyId) ? null : _model.PropertyId + ":level") ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataExperienceCharacterExperienceExperienceModel_2!)) : null!;
         }
 
@@ -1002,6 +1002,7 @@ namespace GS2Studio.Generated.Character
             if (source != null)
             {
                 model.Grade = source.GradeValue;
+                model.PropertyId = source.PropertyId;
             }
             else
             {
