@@ -52,6 +52,7 @@
       }
     },
     {
+      "description": "Node to mark locked again. GS2 refunds none of the node's unlock costs here: use it for an operation of your own, such as a reset you grant.",
       "name": "node",
       "required": true,
       "type": {

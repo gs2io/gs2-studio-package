@@ -52,6 +52,7 @@
       }
     },
     {
+      "description": "Node to mark unlocked. GS2 runs neither the node's unlock costs nor its verify actions here, only the prerequisite check: use it to unlock a node for free, such as a reward. A player pays to unlock a node with the SkillNode method Release.",
       "name": "node",
       "required": true,
       "type": {

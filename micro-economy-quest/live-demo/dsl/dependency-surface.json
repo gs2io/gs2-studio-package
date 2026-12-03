@@ -503,6 +503,7 @@
         "firstClearReward": "prop_00D0TT9XC90NGHJ1JGHG67DHY2",
         "firstCompleteAcquireActions": "prop_49CWPE451G4S2NWECN50J39WNY",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "premiseQuests": "prop_1YB966J8VSBEWSAGCBTGV443E8",
         "reward": "prop_00D0TT9XC90ZNF8NCGHP5RHNBR",
         "staminaCost": "prop_00D0TT9XC92MQXXRTF4D7JBY0V"
       },
@@ -641,6 +642,21 @@
             "ja": {
               "label": "ID",
               "description": "クエストを一意に識別します。"
+            }
+          }
+        },
+        "premiseQuests": {
+          "type": "list<string>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Prerequisite quests",
+              "description": "Names (row IDs) of quests in the same quest group that must be completed first. GS2 refuses to start the quest while any of them is not completed."
+            },
+            "ja": {
+              "label": "前提クエスト",
+              "description": "先にクリアしておく必要がある、同じクエストグループ内のクエストの名前（行 ID）の一覧です。1 つでも未クリアなら、GS2 がクエストの開始を拒否します。"
             }
           }
         },

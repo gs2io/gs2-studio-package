@@ -13,6 +13,17 @@
       ],
       "canonicalPackageId": "micro-economy-skill-tree",
       "canonicalTypeId": "dt_00D0321TWK66MR7GWMWA3MCTP1",
+      "delegatedActions": {
+        "Release": {
+          "targetResource": {
+            "sourcePackageId": "micro-economy-skill-tree",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_3CVJH2052ABYFVDDRM7WE3A8HD"
+          },
+          "targetActionKey": "Gs2SkillTree:NodeModel.Release",
+          "parameters": {}
+        }
+      },
       "generatedHandlers": [
         "SkillNodeHandler",
         "SkillNodeListHandler",
@@ -23,6 +34,12 @@
         "userData": []
       },
       "uiComponents": {
+        "ReleaseButton": {
+          "kind": "buttonAction",
+          "name": "SkillNode",
+          "packageId": "micro-economy-skill-tree",
+          "method": "Release"
+        },
         "ReleasedActiveToggle": {
           "kind": "activeToggle",
           "name": "SkillNode",

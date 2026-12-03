@@ -1,0 +1,22 @@
+{
+  "id": "uic_0Q1YBQ2PECBGDR7G4J7RH64Q5N",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "ReleaseButton",
+      "id": "uii_3XF8XQW004BN8S48TQ5AW1T5QG",
+      "kind": "buttonAction",
+      "name": "SkillNode",
+      "targetActionKey": "Gs2SkillTree:NodeModel.Release",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_3CVJH2052ABYFVDDRM7WE3A8HD",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_00D0321TWK66MR7GWMWA3MCTP1",
+    "propertyPath": []
+  }
+}

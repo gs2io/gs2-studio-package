@@ -195,9 +195,38 @@ const VerifyCharacterGradeReachedTransform = defineActionTransform("VerifyCharac
   ],
 });
 
+// GS2 adds a grade without stopping at the last grade step, so a promotion's exchange verifies the grade is below the last one.
+const VerifyCharacterGradeBelowTransform = defineActionTransform("VerifyCharacterGradeBelow", {
+  category: "verify",
+  parameters: {
+    propertyId: { type: PT.string() },
+    gradeValue: {
+      type: PT.int64(),
+      description:
+        "Passes while the character's grade is less than this value. Give the highest grade, the number of CharacterGradeStep rows, to refuse a promotion past it.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Grade:VerifyGradeByUserId",
+    resource: () => GradeModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      gradeName: OutputMap.resourceKey(),
+      verifyType: OutputMap.static("less"),
+      propertyId: OutputMap.parameter("propertyId"),
+      gradeValue: OutputMap.parameter("gradeValue"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {
@@ -244,5 +273,10 @@ export const microEconomyCharacterGrade = definePackage({
       },
 }),
   ],
-  actionTransforms: [PromoteCharacterGradeTransform, ApplyCharacterGradeRankCapTransform, VerifyCharacterGradeReachedTransform],
+  actionTransforms: [
+    PromoteCharacterGradeTransform,
+    ApplyCharacterGradeRankCapTransform,
+    VerifyCharacterGradeReachedTransform,
+    VerifyCharacterGradeBelowTransform,
+  ],
 });

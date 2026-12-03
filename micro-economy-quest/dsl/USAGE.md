@@ -14,6 +14,11 @@ player's one quest in progress.
     little stamina), the quest does not start. A stamina cost is `foundation-economy-energy`'s `ConsumeEnergy`.
   - `completeAcquireActions` run on every clear, the first one included; `firstCompleteAcquireActions` run only on the
     first clear, in addition. Coins are `foundation-economy-currency`'s `DepositFreeCurrency`.
+- A quest that opens after others: list their row ids in `premiseQuests`, such as `premiseQuests: ["quest1"]` on
+  `quest2`. They must be quests of the same `QuestCollection`. GS2 refuses to start the quest (a `BadRequest` on
+  `premiseQuestNames`) while any of them is not completed, so a player cannot skip one by calling Start from a
+  modified client. Without `premiseQuests`, hiding the quest in the game until the others are cleared does not stop
+  such a start. The refusal reaches the Start button's `OnFailed`.
 - A limited-time quest: the period belongs to the collection (`QuestCollection.schedule`,
   `ref<foundation-economy-schedule:Schedule>`), not to `Quest`, and holds for every quest in it. Give the quest a
   collection of its own: declare `foundation-economy-schedule`, author a `Schedule` row, such as

@@ -14,6 +14,7 @@
     "property:Quest.consumeActions": "prop_6KRKPN3YWC7M677JZT7MQZFW16",
     "property:Quest.failedAcquireActions": "prop_5FQSXKRKJNEMGY0SBCNZ9QF7CC",
     "property:Quest.firstCompleteAcquireActions": "prop_49CWPE451G4S2NWECN50J39WNY",
+    "property:Quest.premiseQuests": "prop_1YB966J8VSBEWSAGCBTGV443E8",
     "property:QuestCollection.schedule": "prop_1VTB4EWHTR7ZVYPG5X71RQVCDN",
     "type:Progress": "dt_0ZB7EBZ6TG6NN3AJX7GX6WWG61",
     "type:ProgressReward": "dt_0DG28CJ0D7BAHETYKX56H5NG65",

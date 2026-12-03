@@ -6,12 +6,14 @@ import {
   defineMasterDataResource,
   defineOverlayDomainType,
   definePackage,
+  defineUiComponent,
   defineUserDataResource,
   dependencyPackage,
   OutputMap,
   PT,
   Source,
   transactionSettingV2,
+  UiItem,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -19,6 +21,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import characterSurface from "../../foundation-economy-character/dsl/dependency-surface.json";
+
+import usageNotes from "./USAGE.md?raw";
 
 const character = dependencyPackage(characterSurface);
 
@@ -126,7 +130,11 @@ const ReleaseSkillNodeTransform = defineActionTransform("ReleaseSkillNode", {
   category: "acquire",
   parameters: {
     propertyId: { type: PT.string() },
-    node: { type: PT.ref(SkillNode) },
+    node: {
+      type: PT.ref(SkillNode),
+      description:
+        "Node to mark unlocked. GS2 runs neither the node's unlock costs nor its verify actions here, only the prerequisite check: use it to unlock a node for free, such as a reward. A player pays to unlock a node with the SkillNode method Release.",
+    },
   },
   outputs: [
     {
@@ -147,7 +155,11 @@ const RestrainSkillNodeTransform = defineActionTransform("RestrainSkillNode", {
   category: "consume",
   parameters: {
     propertyId: { type: PT.string() },
-    node: { type: PT.ref(SkillNode) },
+    node: {
+      type: PT.ref(SkillNode),
+      description:
+        "Node to mark locked again. GS2 refunds none of the node's unlock costs here: use it for an operation of your own, such as a reset you grant.",
+    },
   },
   outputs: [
     {
@@ -166,7 +178,8 @@ const RestrainSkillNodeTransform = defineActionTransform("RestrainSkillNode", {
 
 export const microEconomySkillTree = definePackage({
   id: "micro-economy-skill-tree",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "スキルツリー",
@@ -183,6 +196,18 @@ export const microEconomySkillTree = definePackage({
     "foundation-economy-character": "github:gs2io/gs2-studio-package",
   },
   domainTypes: [SkillNode, Character],
+  // Release runs the node's unlock costs in one GS2 transaction. The row supplies both arguments: the
+  // node is the row itself, and owner is the propertyId the row's unlock state is read under.
+  delegatedActions: [
+    { target: SkillNode, methodName: "Release", action: {
+      targetActionKey: "Gs2SkillTree:NodeModel.Release",
+      targetResource: NodeModel,
+      parameterOverrides: [
+        { parameterName: "propertyId", source: { kind: "domainProperty", propertyName: "owner" } },
+        { parameterName: "nodeModelNames", source: { kind: "listEntries", entries: [{ kind: "value", source: { kind: "domainProperty", propertyName: "id" } }] } },
+      ],
+    } },
+  ],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.skillTree.Namespace,
@@ -223,4 +248,11 @@ export const microEconomySkillTree = definePackage({
 }),
   ],
   actionTransforms: [ReleaseSkillNodeTransform, RestrainSkillNodeTransform],
+  uiComponents: [
+    defineUiComponent(SkillNode, {
+  items: [
+    UiItem.buttonAction("ReleaseButton", "Release", undefined, { name: "SkillNode" }),
+  ],
+}),
+  ],
 });

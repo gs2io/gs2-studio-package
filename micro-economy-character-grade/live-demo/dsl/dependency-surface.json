@@ -36,7 +36,8 @@
       "mountedBy": {
         "masterData": [
           "exchange.RateModel",
-          "transaction.AcquireAction"
+          "transaction.AcquireAction",
+          "transaction.VerifyAction"
         ],
         "userData": []
       },
@@ -249,5 +250,7 @@
   },
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {
+    "transaction.VerifyAction": "mdr_702Z2VR368A3N99ZDQBZYSQHRQ"
+  }
 }

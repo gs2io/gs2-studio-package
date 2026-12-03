@@ -17,6 +17,7 @@
     "property:CharacterGradeStep.rankCapValue": "prop_00D0320HQ4H7XNC4RCNDDV9W35",
     "transform:ApplyCharacterGradeRankCap": "at_41T41XDEZE59HSDY1D8HV4F32X",
     "transform:PromoteCharacterGrade": "at_0AV65RY3CPHDE6VDR8XQ9MH72H",
+    "transform:VerifyCharacterGradeBelow": "at_4BYYJN582SA87RMMJPTMVKHF47",
     "transform:VerifyCharacterGradeReached": "at_0ZS4W918W38968ZST9EBSZJWTH",
     "type:Character": "dt_00D0320HQ4G4BENW1GSJMERS0D",
     "type:CharacterGradeStep": "dt_00D0320HQ4JPTS5BMVDRD7QZH7"

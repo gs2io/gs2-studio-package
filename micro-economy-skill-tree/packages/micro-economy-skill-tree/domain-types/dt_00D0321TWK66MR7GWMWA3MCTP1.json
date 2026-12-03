@@ -118,7 +118,41 @@
       }
     }
   ],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "Release",
+      "parameterOverrides": [
+        {
+          "parameterName": "propertyId",
+          "source": {
+            "kind": "domainProperty",
+            "propertyId": "prop_00D0RCHP2Q26RVYQM9TZ89PN0E"
+          }
+        },
+        {
+          "parameterName": "nodeModelNames",
+          "source": {
+            "entries": [
+              {
+                "kind": "value",
+                "source": {
+                  "kind": "domainProperty",
+                  "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+                }
+              }
+            ],
+            "kind": "listEntries"
+          }
+        }
+      ],
+      "targetActionKey": "Gs2SkillTree:NodeModel.Release",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_3CVJH2052ABYFVDDRM7WE3A8HD",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
   "id": "dt_00D0321TWK66MR7GWMWA3MCTP1",
   "idLocalizedDisplay": {
     "en": {

@@ -55,6 +55,17 @@ const LimitBreakRateModel = defineMasterDataResource({
   mount: Character,
   bindings: { name: Bind.domainProperty(Source.direct(Character, "id")) },
   arrayChildren: {
+    // The button's interactable only hides the promotion in the game; GS2 itself refuses one past the highest grade here.
+    verifyActions: [
+      defineMasterDataResource({
+  model: GS2.transaction.VerifyAction,
+  mount: Character,
+  actionProgram: ActionProgram.transform(grade.packageId, grade.transformId("VerifyCharacterGradeBelow"), [
+            Arg.placeholder("propertyId", "#{propertyId}"),
+            Arg.static("gradeValue", MAX_GRADE),
+          ]),
+}),
+    ],
     acquireActions: [
       defineMasterDataResource({
   model: GS2.transaction.AcquireAction,

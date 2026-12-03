@@ -119,6 +119,31 @@
       }
     },
     {
+      "bindingHint": "masterData",
+      "id": "prop_1YB966J8VSBEWSAGCBTGV443E8",
+      "localizedDisplay": {
+        "en": {
+          "description": "Names (row IDs) of quests in the same quest group that must be completed first. GS2 refuses to start the quest while any of them is not completed.",
+          "label": "Prerequisite quests"
+        },
+        "ja": {
+          "description": "先にクリアしておく必要がある、同じクエストグループ内のクエストの名前（行 ID）の一覧です。1 つでも未クリアなら、GS2 がクエストの開始を拒否します。",
+          "label": "前提クエスト"
+        }
+      },
+      "name": "premiseQuests",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "primitive",
+          "primitiveType": "string"
+        },
+        "kind": "list"
+      }
+    },
+    {
       "bindingHint": "userData",
       "id": "prop_6VDGEC28BS22A8B64VXJQP14VQ",
       "localizedDisplay": {

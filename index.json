@@ -413,6 +413,9 @@
       "dependsOn": [
         "foundation-economy-character"
       ],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-skill-tree/packages/micro-economy-skill-tree"
       }

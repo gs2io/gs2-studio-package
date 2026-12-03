@@ -140,6 +140,7 @@ const Quest = defineDomainType("Quest", {
     firstCompleteAcquireActions: PT.listOf(PT.acquireAction()).masterData().required(),
     completeAcquireActions: PT.listOf(PT.acquireAction()).masterData().required(),
     failedAcquireActions: PT.listOf(PT.acquireAction()).masterData().required(),
+    premiseQuests: PT.listOf(PT.string()).masterData(),
     completed: PT.bool().userData().required(),
   },
   localizedDisplay: {
@@ -185,6 +186,12 @@ const Quest = defineDomainType("Quest", {
         "クエスト失敗時に実行する獲得アクションです。",
         "Acquire actions executed when the quest fails."
       ),
+      premiseQuests: jaEnField(
+        "前提クエスト",
+        "Prerequisite quests",
+        "先にクリアしておく必要がある、同じクエストグループ内のクエストの名前（行 ID）の一覧です。1 つでも未クリアなら、GS2 がクエストの開始を拒否します。",
+        "Names (row IDs) of quests in the same quest group that must be completed first. GS2 refuses to start the quest while any of them is not completed."
+      ),
       completed: jaEnField(
         "クリア済み",
         "Completed",
@@ -200,6 +207,7 @@ const QuestModel = defineMasterDataResource({
   bindings: {
       name: Bind.domainProperty(Source.direct(Quest, "id")),
       challengePeriodEventId: Bind.null(),
+      premiseQuestNames: Bind.domainProperty(Source.direct(Quest, "premiseQuests")),
     },
   arrayChildren: {
     contents: [
@@ -290,7 +298,7 @@ const ProgressResource = defineUserDataResource({
 
 export const microEconomyQuest = definePackage({
   id: "micro-economy-quest",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {

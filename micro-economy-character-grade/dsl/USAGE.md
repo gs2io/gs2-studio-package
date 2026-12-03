@@ -19,9 +19,18 @@ one grade and the level cap it unlocks; the overlay of `Character` adds the char
   the character's `propertyId` in the action's `config` (key `propertyId`). The grade model's `acquireExperienceSuffix`
   (`:level`) sends the level cap to the key whose level `foundation-economy-character` shows. Put the cost of a
   promotion, such as materials, in the same rate model's `consumeActions`.
+- Always put the transform `VerifyCharacterGradeBelow` in the same rate model's `verifyActions`, with `propertyId`
+  `#{propertyId}` and `gradeValue` the highest grade, the number of `CharacterGradeStep` rows. GS2 adds a grade without
+  stopping at the last row, so without it a character at the highest grade can still be promoted: the promotion spends
+  its cost and raises nothing the player can see. The verify passes while the grade is less than `gradeValue`, so with
+  five rows a character at grade 4 can be promoted to 5 and one at grade 5 is refused before anything is spent. Raise
+  `gradeValue` when you add a row.
+- Keep the exchange's `count` at 1, as the button below does: the verify reads the grade before the exchange, so a
+  larger count at the grade below the highest would pass it and go past the highest grade.
 
-  A rate model mounted on this package's `Character`, and a `LimitBreak` button action on the character that sends
-  the character's `propertyId` as `config` (from the package's live demo):
+  A rate model mounted on this package's `Character` for five grades, and a `LimitBreak` button action on the
+  character that sends the character's `propertyId` as `config` (the package's live demo has the same shape with three
+  grades):
 
   ```ts
   import {
@@ -39,6 +48,16 @@ one grade and the level cap it unlocks; the overlay of `Character` adds the char
     mount: Character,
     bindings: { name: Bind.domainProperty(Source.direct(Character, "id")) },
     arrayChildren: {
+      verifyActions: [
+        defineMasterDataResource({
+          model: GS2.transaction.VerifyAction,
+          mount: Character,
+          actionProgram: ActionProgram.transform(grade.packageId, grade.transformId("VerifyCharacterGradeBelow"), [
+            Arg.placeholder("propertyId", "#{propertyId}"),
+            Arg.static("gradeValue", 5),
+          ]),
+        }),
+      ],
       acquireActions: [
         defineMasterDataResource({
           model: GS2.transaction.AcquireAction,
