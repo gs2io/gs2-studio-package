@@ -88,8 +88,9 @@ fill their lists; do not write scripts that switch panels or buttons.
   the state to show before data arrives (for example a Button not interactable). While a row of another type that its
   condition reads cannot be read (not loaded, or no handler above holds it), an interactable makes both lists not
   interactable, and an active toggle leaves its targets as they are.
-- "This project" lists each type's button actions and condition components, and the rows of other types each one
-  reads: put a `<Type>Handler` holding each of those rows above the component.
+- "This project" lists each type's button actions and condition components, and its other components (labels, values,
+  gauges and the like) that read a row of another type, with the rows of other types each one reads: put a
+  `<Type>Handler` holding each of those rows above the component, as well as the handler of the component's own type.
 
 ## Wiring
 
@@ -180,10 +181,15 @@ fill their lists; do not write scripts that switch panels or buttons.
 - Do not call `Reload` or `Invalidate` after an action, nor after one that failed: handlers follow action results
   through the GS2 SDK cache, and an `Invalidate` tells a list that its row is gone. Call a `<Type>Handler`'s
   `Invalidate()` only when a time passes at which GS2 changes the row without an action, such as an event's end or
-  the daily reset: once, when the countdown to that time sends `OnRemaining` zero after counting down. A countdown
-  started on a time already past sends zero at once, so do not call it again for the same time. A handler that predicts
-  such a change itself needs no call: a package's usage notes (`surfaces/<packageId>.md` in the DSL folder) say
-  when one does. REFERENCE.md "Rows in the game" and "When an action fails".
+  the daily reset, and only once for each such time: when the countdown to that time sends `OnRemaining` zero.
+  A countdown counts in its `Update`, so it stops while its GameObject is inactive; shown again after the time has
+  passed, it sends zero at once, and that zero reports a change it missed: handle it the same way. It sends zero again
+  each time the row updates while the time is still past (after the reload, for an event that has ended), so remember
+  the time you invalidated for, read from the handler's `Model`, and do not invalidate again for the same time.
+  To catch the change when it happens even while a panel is hidden, put the countdown that triggers it on a
+  GameObject that stays active. A handler that predicts such a change itself needs no call: a package's usage notes
+  (`surfaces/<packageId>.md` in the DSL folder) say when one does. REFERENCE.md "Rows in the game" and
+  "When an action fails".
 
 ## When an action fails
 
@@ -274,6 +280,13 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   same asset with `AssetDatabase.AddObjectToAsset`, or they are lost when the project is opened again. Then set it as
   the `font` of each `TMP_Text`, or add it to Fallback Font Assets of the TMP Settings asset so that every text
   falls back to it for the glyphs its own font lacks.
+- A TextMeshPro text whose Overflow is Truncate or Ellipsis shows nothing at all when one line of its font, from the
+  font's ascender to its descender, is taller than the text's box less its margins: even the first line does not fit.
+  Fonts for Japanese, Chinese or Korean, such as Noto Sans JP, have tall lines. Make such a box taller than a line,
+  or keep Overflow at Overflow (or Masking).
+- Make font assets from static font files of the weights the game shows (a Regular and a Bold file) rather than from a
+  variable font file (one with `[wght]` in its name): `TMP_FontAsset.CreateFontAsset` loads a face of the file by its
+  index and takes no weight, so a variable font gives only the weight it starts at.
 
 ## Scripts that call the GS2 SDK
 
@@ -282,6 +295,9 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
 - The SDK and GS2-Bind assemblies define `GS2_ENABLE_UNITASK` for themselves when UniTask is installed, so the game
   needs no scripting define. The game's own assemblies do not get that define: do not wrap the game's code in
   `#if GS2_ENABLE_UNITASK`, which leaves it out.
+- Call the SDK from the main thread: from a MonoBehaviour's coroutine or `async` method, or after
+  `await UniTask.SwitchToMainThread()`. Do not call it inside `Task.Run` or on another thread: in Unity the SDK
+  sends its HTTP requests with `UnityWebRequest`, which Unity allows only on the main thread, so such a call fails.
 - The name of a GS2 namespace a script passes to the SDK is the one the project deploys, which "This project" lists by
   package.
 
@@ -326,7 +342,13 @@ handler loads nothing and logs a warning that names the missing keys.
 
 - `GuildHandler`: call `SetSdkKeys(...)` with the `guildModelName` of the GS2 guild `JoinedGuild`
 
-No type of this project has a button action or a condition component (see "Screen states").
+No type of this project has a button action, a condition component or a component that reads a row of another type (see "Screen states").
+
+Properties no generated code writes: GS2 does not return them to the game, or nothing reads them back, so a script that
+reads them from a handler's `Model` or a list item always gets their default values. Do not show them or make the game
+depend on them; read such a value through the GS2 SDK where the SDK returns it.
+
+- `GuildRole`: `PolicyDocument`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
 

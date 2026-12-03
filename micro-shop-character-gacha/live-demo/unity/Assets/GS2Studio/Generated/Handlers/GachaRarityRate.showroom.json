@@ -32,5 +32,9 @@
   "mountFields": [],
   "keyValues": [],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "Weight"
+  ],
   "components": []
 }

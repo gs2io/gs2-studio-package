@@ -21,6 +21,8 @@
   "mountFields": [],
   "keyValues": [],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "PaidDepositCountLabel",

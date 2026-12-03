@@ -35,5 +35,9 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "PolicyDocument"
+  ],
   "components": []
 }

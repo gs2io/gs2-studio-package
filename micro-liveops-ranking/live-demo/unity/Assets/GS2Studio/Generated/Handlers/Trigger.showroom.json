@@ -69,6 +69,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "TriggerClearButton",

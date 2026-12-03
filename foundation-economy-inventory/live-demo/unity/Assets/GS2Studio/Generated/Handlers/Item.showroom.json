@@ -70,6 +70,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "ItemCountValue",

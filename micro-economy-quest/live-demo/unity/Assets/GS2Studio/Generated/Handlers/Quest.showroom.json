@@ -63,6 +63,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "QuestBriefLabel",

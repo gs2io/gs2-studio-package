@@ -61,6 +61,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "CharacterEnhanceMaterialCountLabel",

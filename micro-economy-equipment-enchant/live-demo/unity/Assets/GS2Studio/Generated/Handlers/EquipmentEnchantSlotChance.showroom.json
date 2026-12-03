@@ -36,5 +36,10 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "Count",
+    "Weight"
+  ],
   "components": []
 }

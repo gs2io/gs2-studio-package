@@ -633,15 +633,14 @@ namespace GS2Studio.Generated.MissionCollection
         {
             var model = MissionCollectionBinder.CreateModel((string.IsNullOrEmpty(item.MissionGroupName) ? default(MissionCollectionId) : new MissionCollectionId(item.MissionGroupName)));
             ApplyMissionMissionUserItemTo(model, item);
-            var binder = new MissionCollectionBinder(model, _gs2, _session, _mountSurface: MissionCollectionMountSurface.MissionMissionUser);
+            var binder = new MissionCollectionBinder(model, _gs2, _session, _mountSurface: MissionCollectionMountSurface.MissionMissionUser, __sdk__missionMissionNamespaceMissionGroupModel_1: item.MissionGroupName, __sdk__userdataMissionMissionMissionGroupModel_1: item.MissionGroupName);
             try { await binder.MountAsync(cancellationToken); return binder; }
             catch { binder.Dispose(); throw; }
         }
 
         private static void ApplyMissionMissionUserItemTo(MutableMissionCollection model, Gs2.Unity.Gs2Mission.Model.EzComplete item)
         {
-            _ = item;
-            _ = model;
+            MissionCollectionBinder.ApplyUserdataMissionMissionMissionGroupModel(model, item);
         }
 
         private MissionCollectionId ExtractMissionMissionUserIdentity(Gs2.Unity.Gs2Mission.Model.EzComplete item)

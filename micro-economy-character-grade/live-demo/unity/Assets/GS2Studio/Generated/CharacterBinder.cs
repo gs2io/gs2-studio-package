@@ -38,11 +38,11 @@ namespace GS2Studio.Generated.Character
         Full,
 
         /// <summary>Built by the InventoryCharacter master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel", "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel", "UserdataExperienceCharacterExperienceExperienceModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel", "TransactionVerifyAction", "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel", "UserdataExperienceCharacterExperienceExperienceModel")]
         InventoryCharacterMaster,
 
         /// <summary>Built by the ExchangeCharacterTrain master-data list axis.</summary>
-        [Gs2SkipsLoaders("ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel", "InventoryCharacterNamespaceInventoryModelItemModel", "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel", "UserdataExperienceCharacterExperienceExperienceModel")]
+        [Gs2SkipsLoaders("ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel", "TransactionVerifyAction", "InventoryCharacterNamespaceInventoryModelItemModel", "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel", "UserdataExperienceCharacterExperienceExperienceModel")]
         ExchangeCharacterTrainMaster,
 
         /// <summary>Built by the ExchangeCharacterLimitBreak master-data list axis.</summary>
@@ -50,11 +50,11 @@ namespace GS2Studio.Generated.Character
         ExchangeCharacterLimitBreakMaster,
 
         /// <summary>Built by the ExchangeCharacterGradeTrain master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "InventoryCharacterNamespaceInventoryModelItemModel", "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel", "UserdataExperienceCharacterExperienceExperienceModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionVerifyAction", "InventoryCharacterNamespaceInventoryModelItemModel", "UserdataInventoryCharacterItemModel", "UserdataGradeCharacterGradeGradeModel", "UserdataExperienceCharacterExperienceExperienceModel")]
         ExchangeCharacterGradeTrainMaster,
 
         /// <summary>Built by the InventoryCharacter user-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterTrainNamespaceRateModel", "ExchangeCharacterLimitBreakNamespaceRateModel", "TransactionAcquireAction2", "TransactionAcquireAction3", "ExchangeCharacterGradeTrainNamespaceRateModel", "TransactionVerifyAction")]
         InventoryCharacterUser,
     }
 
@@ -117,6 +117,15 @@ namespace GS2Studio.Generated.Character
         /// <remarks>ExchangeCharacterLimitBreakMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeCharacterGradeTrainNamespaceRateModel { get; }
+
+        /// <summary>
+        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader</c> load on <c>__transactionVerifyActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// </summary>
+        /// <remarks>InventoryCharacterMaster: does not supply SDK backing key name.</remarks>
+        /// <remarks>ExchangeCharacterTrainMaster: does not supply SDK backing key name.</remarks>
+        /// <remarks>ExchangeCharacterGradeTrainMaster: does not supply SDK backing key name.</remarks>
+        /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
+        bool LoadedTransactionVerifyAction { get; }
 
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryCharacterItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
@@ -218,6 +227,9 @@ namespace GS2Studio.Generated.Character
 
         /// <inheritdoc />
         public abstract bool LoadedExchangeCharacterGradeTrainNamespaceRateModel { get; }
+
+        /// <inheritdoc />
+        public abstract bool LoadedTransactionVerifyAction { get; }
 
         /// <inheritdoc />
         public abstract bool LoadedUserdataInventoryCharacterItemModel { get; }
@@ -424,6 +436,7 @@ namespace GS2Studio.Generated.Character
         private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
         private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
         private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCharacterGradeTrainNamespaceRateModelLoader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader __transactionVerifyActionLoader;
         private readonly Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryCharacterNamespaceInventoryModelItemModelLoader;
         private readonly Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryCharacterItemModelLoader;
         private readonly Gs2Bind.Gs2Grade.StatusLoader __userdataGradeCharacterGradeGradeModelLoader;
@@ -472,6 +485,13 @@ namespace GS2Studio.Generated.Character
         /// <remarks>ExchangeCharacterLimitBreakMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
         private bool Runs__exchangeCharacterGradeTrainNamespaceRateModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.ExchangeCharacterGradeTrainMaster;
+
+        /// <summary>Avoid loading unless this path supplies every key <c>__transactionVerifyActionLoader</c> reads.</summary>
+        /// <remarks>InventoryCharacterMaster: does not supply SDK backing key name.</remarks>
+        /// <remarks>ExchangeCharacterTrainMaster: does not supply SDK backing key name.</remarks>
+        /// <remarks>ExchangeCharacterGradeTrainMaster: does not supply SDK backing key name.</remarks>
+        /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
+        private bool Runs__transactionVerifyActionLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.ExchangeCharacterLimitBreakMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCharacterItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: passes no itemSetName constructor argument.</remarks>
@@ -522,6 +542,9 @@ namespace GS2Studio.Generated.Character
         public override bool LoadedExchangeCharacterGradeTrainNamespaceRateModel => Runs__exchangeCharacterGradeTrainNamespaceRateModelLoader;
 
         /// <inheritdoc />
+        public override bool LoadedTransactionVerifyAction => Runs__transactionVerifyActionLoader;
+
+        /// <inheritdoc />
         public override bool LoadedUserdataInventoryCharacterItemModel => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterUser;
 
         /// <inheritdoc />
@@ -546,6 +569,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__transactionAcquireAction2_1 = null,
             string? __sdk__transactionAcquireAction3_1 = null,
             string? __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1 = null,
+            string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_3 = null,
@@ -563,6 +587,7 @@ namespace GS2Studio.Generated.Character
             __transactionAcquireAction2Loader = Runs__transactionAcquireAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterLimitBreak", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 0) : null!;
             __transactionAcquireAction3Loader = Runs__transactionAcquireAction3Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterGradeTrain", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? _model.Id : __sdk__transactionAcquireAction3_1!), 0) : null!;
             __exchangeCharacterGradeTrainNamespaceRateModelLoader = Runs__exchangeCharacterGradeTrainNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterGradeTrain", (string.IsNullOrEmpty(__sdk__exchangeCharacterGradeTrainNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1!)) : null!;
+            __transactionVerifyActionLoader = Runs__transactionVerifyActionLoader ? new Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader("CharacterLimitBreak", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!), 0) : null!;
             __inventoryCharacterNamespaceInventoryModelItemModelLoader = Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemModelLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__inventoryCharacterNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2!)) : null!;
             __userdataInventoryCharacterItemModelLoader = Runs__userdataInventoryCharacterItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemSetLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_2) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_3) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_3!)) : null!;
             __userdataGradeCharacterGradeGradeModelLoader = Runs__userdataGradeCharacterGradeGradeModelLoader ? new Gs2Bind.Gs2Grade.StatusLoader("CharacterGrade", (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_1) ? "CharacterGrade" : __sdk__userdataGradeCharacterGradeGradeModel_1!), (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_2) ? (_model.PropertyId ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataGradeCharacterGradeGradeModel_2!)) : null!;
@@ -590,6 +615,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__transactionAcquireAction2_1 = null,
             string? __sdk__transactionAcquireAction3_1 = null,
             string? __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1 = null,
+            string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_3 = null,
@@ -599,7 +625,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__userdataExperienceCharacterExperienceExperienceModel_2 = null)
         {
             var model = CreateModel(id, propertyId);
-            var binder = new CharacterBinder(model, gs2, session, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__exchangeCharacterTrainNamespaceRateModel_1: __sdk__exchangeCharacterTrainNamespaceRateModel_1, __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1: __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1, __sdk__transactionAcquireAction2_1: __sdk__transactionAcquireAction2_1, __sdk__transactionAcquireAction3_1: __sdk__transactionAcquireAction3_1, __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1: __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1, __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2: __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2, __sdk__userdataInventoryCharacterItemModel_2: __sdk__userdataInventoryCharacterItemModel_2, __sdk__userdataInventoryCharacterItemModel_3: __sdk__userdataInventoryCharacterItemModel_3, __sdk__userdataGradeCharacterGradeGradeModel_1: __sdk__userdataGradeCharacterGradeGradeModel_1, __sdk__userdataGradeCharacterGradeGradeModel_2: __sdk__userdataGradeCharacterGradeGradeModel_2, __sdk__userdataExperienceCharacterExperienceExperienceModel_1: __sdk__userdataExperienceCharacterExperienceExperienceModel_1, __sdk__userdataExperienceCharacterExperienceExperienceModel_2: __sdk__userdataExperienceCharacterExperienceExperienceModel_2);
+            var binder = new CharacterBinder(model, gs2, session, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__exchangeCharacterTrainNamespaceRateModel_1: __sdk__exchangeCharacterTrainNamespaceRateModel_1, __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1: __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1, __sdk__transactionAcquireAction2_1: __sdk__transactionAcquireAction2_1, __sdk__transactionAcquireAction3_1: __sdk__transactionAcquireAction3_1, __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1: __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1, __sdk__transactionVerifyAction_1: __sdk__transactionVerifyAction_1, __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2: __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2, __sdk__userdataInventoryCharacterItemModel_2: __sdk__userdataInventoryCharacterItemModel_2, __sdk__userdataInventoryCharacterItemModel_3: __sdk__userdataInventoryCharacterItemModel_3, __sdk__userdataGradeCharacterGradeGradeModel_1: __sdk__userdataGradeCharacterGradeGradeModel_1, __sdk__userdataGradeCharacterGradeGradeModel_2: __sdk__userdataGradeCharacterGradeGradeModel_2, __sdk__userdataExperienceCharacterExperienceExperienceModel_1: __sdk__userdataExperienceCharacterExperienceExperienceModel_1, __sdk__userdataExperienceCharacterExperienceExperienceModel_2: __sdk__userdataExperienceCharacterExperienceExperienceModel_2);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -635,6 +661,11 @@ namespace GS2Studio.Generated.Character
             var _exchangeCharacterGradeTrainNamespaceRateModel = Runs__exchangeCharacterGradeTrainNamespaceRateModelLoader ? await __exchangeCharacterGradeTrainNamespaceRateModelLoader.Load(_gs2, _session) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (_exchangeCharacterGradeTrainNamespaceRateModel != null)
+            {
+            }
+            var _transactionVerifyAction = Runs__transactionVerifyActionLoader ? await __transactionVerifyActionLoader.Load(_gs2, _session) : null;
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_transactionVerifyAction != null)
             {
             }
             var _inventoryCharacterNamespaceInventoryModelItemModel = Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader ? await __inventoryCharacterNamespaceInventoryModelItemModelLoader.Load(_gs2, _session) : null;
@@ -763,6 +794,22 @@ namespace GS2Studio.Generated.Character
                     () => onChange?.Invoke()
                 ));
             }
+            if (Runs__transactionVerifyActionLoader)
+            {
+                _unsubscribers.Add(__transactionVerifyActionLoader.Subscribe(
+                    _gs2,
+                    _session,
+                    (_, _, value) =>
+                    {
+                        if (_disposed) return Task.CompletedTask;
+                        if (value != null)
+                        {
+                        }
+                        return Task.CompletedTask;
+                    },
+                    () => onChange?.Invoke()
+                ));
+            }
             if (Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader)
             {
                 _unsubscribers.Add(__inventoryCharacterNamespaceInventoryModelItemModelLoader.Subscribe(
@@ -847,6 +894,10 @@ namespace GS2Studio.Generated.Character
             if (Runs__exchangeCharacterGradeTrainNamespaceRateModelLoader)
             {
                 __exchangeCharacterGradeTrainNamespaceRateModelLoader.Invalidate(_gs2, _session);
+            }
+            if (Runs__transactionVerifyActionLoader)
+            {
+                __transactionVerifyActionLoader.Invalidate(_gs2, _session);
             }
             if (Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader)
             {

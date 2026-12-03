@@ -3,7 +3,7 @@
   "schemaVersion": 2,
   "model": "MissionCollection",
   "namespace": "GS2Studio.Generated.MissionCollection",
-  "componentNamespace": "",
+  "componentNamespace": "GS2Studio.Generated.MissionCollection.UI",
   "handler": "MissionCollectionHandler",
   "keyed": true,
   "identityKeys": [
@@ -53,5 +53,20 @@
     }
   ],
   "locales": [],
-  "components": []
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
+  "components": [
+    {
+      "className": "MissionCollectionNextResetCountdown",
+      "itemIds": [
+        "uii_7Z4A24FEFTAT58CW56JGP3YHDR"
+      ],
+      "kind": "countdown",
+      "valueType": "",
+      "reportsFailure": false,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": []
+    }
+  ]
 }

@@ -102,6 +102,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "UsageLimitCounterAdUsesUnavailableActiveToggle",

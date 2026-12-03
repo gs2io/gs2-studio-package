@@ -39,6 +39,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "EquipmentEnchantRuleLabel",

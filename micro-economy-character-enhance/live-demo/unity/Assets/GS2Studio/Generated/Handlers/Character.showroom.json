@@ -99,6 +99,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "CharacterEnhanceWithElixirButton",

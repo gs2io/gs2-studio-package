@@ -39,5 +39,11 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "ResourceName",
+    "ResourceValue",
+    "Weight"
+  ],
   "components": []
 }

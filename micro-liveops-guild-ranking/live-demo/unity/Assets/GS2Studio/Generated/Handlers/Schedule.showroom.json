@@ -63,6 +63,12 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "AnchorTimestamp",
+    "ActiveDays",
+    "InactiveDays"
+  ],
   "components": [
     {
       "className": "ScheduleAbsoluteActiveToggle",

@@ -40,6 +40,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "UsageLimitNotWeeklyActiveToggle",

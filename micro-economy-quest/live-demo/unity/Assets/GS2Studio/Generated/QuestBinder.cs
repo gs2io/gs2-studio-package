@@ -55,6 +55,8 @@ namespace GS2Studio.Generated.Quest
         public QuestId Id => _model.Id;
         /// <inheritdoc cref="Quest.Collection" />
         public QuestCollectionId Collection => _model.Collection;
+        /// <inheritdoc cref="Quest.PremiseQuests" />
+        public IReadOnlyList<string>? PremiseQuests => _model.PremiseQuests;
         /// <inheritdoc cref="Quest.Completed" />
         public bool Completed => _model.Completed;
         /// <inheritdoc cref="Quest.DisplayName" />
@@ -148,6 +150,13 @@ namespace GS2Studio.Generated.Quest
                     get => __setCollection ? __valueCollection : __scopeOwner.Value.Collection;
                     set { __setCollection = true; __valueCollection = value; }
                 }
+                internal bool __setPremiseQuests;
+                internal IReadOnlyList<string>? __valuePremiseQuests = default!;
+                public IReadOnlyList<string>? PremiseQuests
+                {
+                    get => __setPremiseQuests ? __valuePremiseQuests : __scopeOwner.Value.PremiseQuests;
+                    set { __setPremiseQuests = true; __valuePremiseQuests = value; }
+                }
                 internal bool __setCompleted;
                 internal bool __valueCompleted = default!;
                 public bool Completed
@@ -195,6 +204,7 @@ namespace GS2Studio.Generated.Quest
                 if (changes.__setId && !EqualityComparer<QuestId>.Default.Equals(changes.__valueId, _owner._model.Id)) return false;
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setCollection) { _owner._model.Collection = changes.__valueCollection; changes.__setCollection = false; }
+                if (changes.__setPremiseQuests) { _owner._model.PremiseQuests = changes.__valuePremiseQuests; changes.__setPremiseQuests = false; }
                 if (changes.__setCompleted) { _owner._model.Completed = changes.__valueCompleted; changes.__setCompleted = false; }
                 if (changes.__setDisplayName) { _owner._model.DisplayName = changes.__valueDisplayName; changes.__setDisplayName = false; }
                 if (changes.__setStaminaCost) { _owner._model.StaminaCost = changes.__valueStaminaCost; changes.__setStaminaCost = false; }
@@ -304,9 +314,7 @@ namespace GS2Studio.Generated.Quest
             cancellationToken.ThrowIfCancellationRequested();
             var _questQuestQuestModel = await __questQuestQuestModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
-            if (_questQuestQuestModel != null)
-            {
-            }
+            ApplyQuestQuestQuestModel(_model, _questQuestQuestModel);
             var _transactionAcquireAction = await __transactionAcquireActionLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             if (_transactionAcquireAction != null)
@@ -367,9 +375,7 @@ namespace GS2Studio.Generated.Quest
                 (_, _, value) =>
                 {
                     if (_disposed) return Task.CompletedTask;
-                    if (value != null)
-                    {
-                    }
+                    ApplyQuestQuestQuestModel(_model, value);
                     QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                     return Task.CompletedTask;
                 },
@@ -529,6 +535,19 @@ namespace GS2Studio.Generated.Quest
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
+        public static void ApplyQuestQuestQuestModel(IMutableQuest model, Gs2.Unity.Gs2Quest.Model.EzQuestModel? source)
+        {
+            if (source != null)
+            {
+                model.PremiseQuests = source.PremiseQuestNames == null ? null : source.PremiseQuestNames;
+            }
+            else
+            {
+                model.PremiseQuests = default;
+            }
+        }
+
+        /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
         public static void ApplyMembershipQuestCompletedQuestList(IMutableQuest model, Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList? source)
         {
             if (source != null)
@@ -539,6 +558,12 @@ namespace GS2Studio.Generated.Quest
             {
                 model.Completed = default;
             }
+        }
+
+        /// <summary>Collection construction, reconciliation and external stubs share the same master-item mapping.</summary>
+        public static void ApplyQuestQuestMasterItem(IMutableQuest model, Gs2.Unity.Gs2Quest.Model.EzQuestModel item)
+        {
+            model.PremiseQuests = item.PremiseQuestNames == null ? null : item.PremiseQuestNames;
         }
 
         #endregion

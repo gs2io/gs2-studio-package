@@ -32,10 +32,10 @@ namespace GS2Studio.Generated.MissionCollection
         Full,
 
         /// <summary>Built by the MissionMission master-data list axis.</summary>
+        [Gs2SkipsLoaders("UserdataMissionMissionMissionGroupModel")]
         MissionMissionMaster,
 
         /// <summary>Built by the MissionMission user-data list axis.</summary>
-        [Gs2SkipsLoaders("MissionMissionNamespaceMissionGroupModel")]
         MissionMissionUser,
     }
 
@@ -46,10 +46,10 @@ namespace GS2Studio.Generated.MissionCollection
         MissionCollectionMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Mission.MissionGroupModelLoader</c> load on <c>__missionMissionNamespaceMissionGroupModelLoader</c>. False means this path does not supply <c>Scope</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>Gs2Bind.Gs2Mission.CompleteLoader</c> load on <c>__userdataMissionMissionMissionGroupModelLoader</c> or its composition from a list item. False means this path does not supply <c>NextResetAt</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>MissionMissionUser: does not supply SDK backing key name.</remarks>
-        bool LoadedMissionMissionNamespaceMissionGroupModel { get; }
+        /// <remarks>MissionMissionMaster: does not supply SDK backing key missionGroupName.</remarks>
+        bool LoadedUserdataMissionMissionMissionGroupModel { get; }
     }
 
     /// <summary>Collection consumers can dispatch actions without taking over subscription or disposal.</summary>
@@ -83,12 +83,14 @@ namespace GS2Studio.Generated.MissionCollection
         public ScheduleId? Schedule => _model.Schedule;
         /// <inheritdoc cref="MissionCollection.Scope" />
         public string Scope => _model.Scope;
+        /// <inheritdoc cref="MissionCollection.NextResetAt" />
+        public DateTime? NextResetAt => _model.NextResetAt;
 
         /// <inheritdoc />
         public abstract MissionCollectionMountSurface MountSurface { get; }
 
         /// <inheritdoc />
-        public abstract bool LoadedMissionMissionNamespaceMissionGroupModel { get; }
+        public abstract bool LoadedUserdataMissionMissionMissionGroupModel { get; }
 
 
         private protected ReadOnlyMissionCollectionBinder(MutableMissionCollection model, Gs2Domain gs2, IGameSession session)
@@ -180,6 +182,13 @@ namespace GS2Studio.Generated.MissionCollection
                     get => __setScope ? __valueScope : __scopeOwner.Value.Scope;
                     set { __setScope = true; __valueScope = value; }
                 }
+                internal bool __setNextResetAt;
+                internal DateTime? __valueNextResetAt = default!;
+                public DateTime? NextResetAt
+                {
+                    get => __setNextResetAt ? __valueNextResetAt : __scopeOwner.Value.NextResetAt;
+                    set { __setNextResetAt = true; __valueNextResetAt = value; }
+                }
             }
             public Changes CreateChanges()
             {
@@ -193,6 +202,7 @@ namespace GS2Studio.Generated.MissionCollection
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setSchedule) { _owner._model.Schedule = changes.__valueSchedule; changes.__setSchedule = false; }
                 if (changes.__setScope) { _owner._model.Scope = changes.__valueScope; changes.__setScope = false; }
+                if (changes.__setNextResetAt) { _owner._model.NextResetAt = changes.__valueNextResetAt; changes.__setNextResetAt = false; }
                 return true;
             }
         }
@@ -238,18 +248,19 @@ namespace GS2Studio.Generated.MissionCollection
         private Task<GS2Studio.Generated.Mission.MissionBinderCollection>? _missionsRootTask;
 
         private readonly Gs2Bind.Gs2Mission.MissionGroupModelLoader __missionMissionNamespaceMissionGroupModelLoader;
+        private readonly Gs2Bind.Gs2Mission.CompleteLoader __userdataMissionMissionMissionGroupModelLoader;
 
         private readonly MissionCollectionMountSurface _mountSurfaceValue;
 
-        /// <summary>Avoid loading unless this path supplies every key <c>__missionMissionNamespaceMissionGroupModelLoader</c> reads.</summary>
-        /// <remarks>MissionMissionUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__missionMissionNamespaceMissionGroupModelLoader => _mountSurfaceValue is MissionCollectionMountSurface.Full or MissionCollectionMountSurface.MissionMissionMaster;
+        /// <summary>Avoid loading unless this path supplies every key <c>__userdataMissionMissionMissionGroupModelLoader</c> reads.</summary>
+        /// <remarks>MissionMissionMaster: does not supply SDK backing key missionGroupName.</remarks>
+        private bool Runs__userdataMissionMissionMissionGroupModelLoader => _mountSurfaceValue is MissionCollectionMountSurface.Full;
 
         /// <inheritdoc />
         public override MissionCollectionMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedMissionMissionNamespaceMissionGroupModel => Runs__missionMissionNamespaceMissionGroupModelLoader;
+        public override bool LoadedUserdataMissionMissionMissionGroupModel => _mountSurfaceValue is MissionCollectionMountSurface.Full or MissionCollectionMountSurface.MissionMissionUser;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal MissionCollectionBinder(
@@ -257,12 +268,14 @@ namespace GS2Studio.Generated.MissionCollection
             Gs2Domain gs2,
             IGameSession session,
             MissionCollectionMountSurface _mountSurface = MissionCollectionMountSurface.Full,
-            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null
+            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null,
+            string? __sdk__userdataMissionMissionMissionGroupModel_1 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __missionMissionNamespaceMissionGroupModelLoader = Runs__missionMissionNamespaceMissionGroupModelLoader ? new Gs2Bind.Gs2Mission.MissionGroupModelLoader("Mission", (string.IsNullOrEmpty(__sdk__missionMissionNamespaceMissionGroupModel_1) ? _model.Id : __sdk__missionMissionNamespaceMissionGroupModel_1!)) : null!;
+            __missionMissionNamespaceMissionGroupModelLoader = new Gs2Bind.Gs2Mission.MissionGroupModelLoader("Mission", (string.IsNullOrEmpty(__sdk__missionMissionNamespaceMissionGroupModel_1) ? _model.Id : __sdk__missionMissionNamespaceMissionGroupModel_1!));
+            __userdataMissionMissionMissionGroupModelLoader = Runs__userdataMissionMissionMissionGroupModelLoader ? new Gs2Bind.Gs2Mission.CompleteLoader("Mission", (string.IsNullOrEmpty(__sdk__userdataMissionMissionMissionGroupModel_1) ? _model.Id : __sdk__userdataMissionMissionMissionGroupModel_1!)) : null!;
         }
 
 
@@ -279,10 +292,11 @@ namespace GS2Studio.Generated.MissionCollection
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
-            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null)
+            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null,
+            string? __sdk__userdataMissionMissionMissionGroupModel_1 = null)
         {
             var model = CreateModel(id);
-            var binder = new MissionCollectionBinder(model, gs2, session, __sdk__missionMissionNamespaceMissionGroupModel_1: __sdk__missionMissionNamespaceMissionGroupModel_1);
+            var binder = new MissionCollectionBinder(model, gs2, session, __sdk__missionMissionNamespaceMissionGroupModel_1: __sdk__missionMissionNamespaceMissionGroupModel_1, __sdk__userdataMissionMissionMissionGroupModel_1: __sdk__userdataMissionMissionMissionGroupModel_1);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -290,11 +304,14 @@ namespace GS2Studio.Generated.MissionCollection
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            var _missionMissionNamespaceMissionGroupModel = Runs__missionMissionNamespaceMissionGroupModelLoader ? await __missionMissionNamespaceMissionGroupModelLoader.Load(_gs2, _session) : null;
+            var _missionMissionNamespaceMissionGroupModel = await __missionMissionNamespaceMissionGroupModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
-            if (Runs__missionMissionNamespaceMissionGroupModelLoader)
+            ApplyMissionMissionNamespaceMissionGroupModel(_model, _missionMissionNamespaceMissionGroupModel);
+            var _userdataMissionMissionMissionGroupModel = Runs__userdataMissionMissionMissionGroupModelLoader ? await __userdataMissionMissionMissionGroupModelLoader.Load(_gs2, _session) : null;
+            cancellationToken.ThrowIfCancellationRequested();
+            if (Runs__userdataMissionMissionMissionGroupModelLoader)
             {
-                ApplyMissionMissionNamespaceMissionGroupModel(_model, _missionMissionNamespaceMissionGroupModel);
+                ApplyUserdataMissionMissionMissionGroupModel(_model, _userdataMissionMissionMissionGroupModel);
             }
             MissionCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
@@ -303,16 +320,27 @@ namespace GS2Studio.Generated.MissionCollection
         public void Subscribe(Action? onChange = null)
         {
             ThrowIfDisposed();
-            if (Runs__missionMissionNamespaceMissionGroupModelLoader)
+            _unsubscribers.Add(__missionMissionNamespaceMissionGroupModelLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    ApplyMissionMissionNamespaceMissionGroupModel(_model, value);
+                    MissionCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            if (Runs__userdataMissionMissionMissionGroupModelLoader)
             {
-                _unsubscribers.Add(__missionMissionNamespaceMissionGroupModelLoader.Subscribe(
+                _unsubscribers.Add(__userdataMissionMissionMissionGroupModelLoader.Subscribe(
                     _gs2,
                     _session,
                     (_, _, value) =>
                     {
                         if (_disposed) return Task.CompletedTask;
-                        ApplyMissionMissionNamespaceMissionGroupModel(_model, value);
-                        MissionCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyUserdataMissionMissionMissionGroupModel(_model, value);
                         return Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -323,9 +351,10 @@ namespace GS2Studio.Generated.MissionCollection
         public void Invalidate()
         {
             ThrowIfDisposed();
-            if (Runs__missionMissionNamespaceMissionGroupModelLoader)
+            __missionMissionNamespaceMissionGroupModelLoader.Invalidate(_gs2, _session);
+            if (Runs__userdataMissionMissionMissionGroupModelLoader)
             {
-                __missionMissionNamespaceMissionGroupModelLoader.Invalidate(_gs2, _session);
+                __userdataMissionMissionMissionGroupModelLoader.Invalidate(_gs2, _session);
             }
         }
 
@@ -431,6 +460,19 @@ namespace GS2Studio.Generated.MissionCollection
             else
             {
                 model.Scope = string.Empty;
+            }
+        }
+
+        /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
+        public static void ApplyUserdataMissionMissionMissionGroupModel(IMutableMissionCollection model, Gs2.Unity.Gs2Mission.Model.EzComplete? source)
+        {
+            if (source != null)
+            {
+                model.NextResetAt = source.NextResetAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.NextResetAt).UtcDateTime;
+            }
+            else
+            {
+                model.NextResetAt = default;
             }
         }
 

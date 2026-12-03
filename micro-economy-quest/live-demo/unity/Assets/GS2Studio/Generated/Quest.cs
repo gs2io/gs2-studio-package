@@ -24,6 +24,11 @@ namespace GS2Studio.Generated.Quest
         QuestCollectionId Collection { get; }
 
         /// <summary>
+        /// Names (row IDs) of quests in the same quest group that must be completed first. GS2 refuses to start the quest while any of them is not completed.
+        /// </summary>
+        IReadOnlyList<string>? PremiseQuests { get; }
+
+        /// <summary>
         /// Whether the player has completed this quest.
         /// </summary>
         bool Completed { get; }
@@ -54,6 +59,7 @@ namespace GS2Studio.Generated.Quest
     {
         new QuestId Id { get; set; }
         new QuestCollectionId Collection { get; set; }
+        new IReadOnlyList<string>? PremiseQuests { get; set; }
         new bool Completed { get; set; }
         new string DisplayName { get; set; }
         new int StaminaCost { get; set; }
@@ -66,6 +72,8 @@ namespace GS2Studio.Generated.Quest
         public QuestId Id { get; set; }
 
         public QuestCollectionId Collection { get; set; }
+
+        public IReadOnlyList<string>? PremiseQuests { get; set; }
 
         public bool Completed { get; set; }
 

@@ -832,7 +832,7 @@ namespace GS2Studio.Generated.Character
         {
             var model = CharacterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(CharacterId) : new CharacterId(item.Name)), string.Empty);
             ApplyExchangeCharacterLimitBreakMasterItemTo(model, item);
-            var binder = new CharacterBinder(model, _gs2, _session, _mountSurface: CharacterMountSurface.ExchangeCharacterLimitBreakMaster, __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1: item.Name, __sdk__transactionAcquireAction2_1: item.Name);
+            var binder = new CharacterBinder(model, _gs2, _session, _mountSurface: CharacterMountSurface.ExchangeCharacterLimitBreakMaster, __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1: item.Name, __sdk__transactionAcquireAction2_1: item.Name, __sdk__transactionVerifyAction_1: item.Name);
             try { await binder.MountAsync(cancellationToken); return binder; }
             catch { binder.Dispose(); throw; }
         }

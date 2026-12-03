@@ -18,7 +18,7 @@ namespace GS2Studio.Generated.CharacterFormationSlot
         CharacterFormationSlotId Id { get; }
 
         /// <summary>
-        /// Regular expression matching character instance IDs eligible for this slot.
+        /// Regular expression matching the character instance IDs (item set GRNs) eligible for this slot. Empty means no restriction (GS2 reads it as .*). A match anywhere in the ID is enough, so wrap the whole pattern in ^ and $ to narrow it. GS2 replaces {region}, {ownerId} and {userId} with their values.
         /// </summary>
         string? PropertyRegex { get; }
     }

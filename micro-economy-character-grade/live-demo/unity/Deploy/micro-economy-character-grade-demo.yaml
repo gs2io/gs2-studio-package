@@ -43,25 +43,33 @@ Resources:
         version: "2019-08-19"
         rateModels:
           - name: "archer"
-            verifyActions: []
+            verifyActions:
+              - action: "Gs2Grade:VerifyGradeByUserId"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":3,\"multiplyValueSpecifyingQuantity\":false,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\",\"verifyType\":\"less\"}"
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
                 request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
           - name: "healer"
-            verifyActions: []
+            verifyActions:
+              - action: "Gs2Grade:VerifyGradeByUserId"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":3,\"multiplyValueSpecifyingQuantity\":false,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\",\"verifyType\":\"less\"}"
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
                 request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
           - name: "knight"
-            verifyActions: []
+            verifyActions:
+              - action: "Gs2Grade:VerifyGradeByUserId"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":3,\"multiplyValueSpecifyingQuantity\":false,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\",\"verifyType\":\"less\"}"
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"
                 request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":1,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\"}"
           - name: "mage"
-            verifyActions: []
+            verifyActions:
+              - action: "Gs2Grade:VerifyGradeByUserId"
+                request: "{\"gradeName\":\"CharacterGrade\",\"gradeValue\":3,\"multiplyValueSpecifyingQuantity\":false,\"namespaceName\":\"CharacterGrade\",\"propertyId\":\"#{propertyId}\",\"userId\":\"#{userId}\",\"verifyType\":\"less\"}"
             consumeActions: []
             acquireActions:
               - action: "Gs2Grade:AddGradeByUserId"

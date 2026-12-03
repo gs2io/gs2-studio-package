@@ -40,5 +40,15 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "ConfigurationPath",
+    "ClientId",
+    "ClientSecret",
+    "DoneEndpointUrl",
+    "AppleTeamId",
+    "AppleKeyId",
+    "ApplePrivateKeyPem"
+  ],
   "components": []
 }

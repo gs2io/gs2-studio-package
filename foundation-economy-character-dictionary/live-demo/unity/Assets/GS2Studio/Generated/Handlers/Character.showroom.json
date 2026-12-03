@@ -107,6 +107,8 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "CharacterAcquiredActiveToggle",

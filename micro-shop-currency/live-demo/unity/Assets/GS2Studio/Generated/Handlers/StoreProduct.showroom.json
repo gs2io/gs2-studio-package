@@ -65,6 +65,15 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [
+    {
+      "property": "Count",
+      "listAxes": [
+        "ShowcaseShopCurrencyMaster"
+      ]
+    }
+  ],
+  "unwrittenProperties": [],
   "components": [
     {
       "className": "StoreProductAppleAppStoreProductIdValue",

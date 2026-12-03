@@ -439,9 +439,7 @@ namespace GS2Studio.Generated.Quest
 
         private static void ApplyQuestQuestMasterItemTo(MutableQuest model, Gs2.Unity.Gs2Quest.Model.EzQuestModel item)
         {
-            // Per-row binders own field subscriptions; this array loader only supplies membership.
-            _ = item;
-            _ = model;
+            QuestBinder.ApplyQuestQuestMasterItem(model, item);
         }
 
         private QuestId ExtractQuestQuestMasterIdentity(Gs2.Unity.Gs2Quest.Model.EzQuestModel item)

@@ -30,6 +30,7 @@ namespace GS2Studio.Generated.SkillNode
     public interface IActionableSkillNodeBinder : IReadOnlySkillNodeBinder
     {
         SkillNodeBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task Release(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -395,6 +396,14 @@ namespace GS2Studio.Generated.SkillNode
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task Release(string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2SkillTree.NodeModelLoader("SkillTree", _model.Id).Release(_gs2, _session, propertyId: _model.Owner, nodeModelNames: new string[] { _model.Id }, duplicationAvoider: duplicationAvoider);
+        }
+        #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>

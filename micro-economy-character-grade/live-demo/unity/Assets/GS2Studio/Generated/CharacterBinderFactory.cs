@@ -37,6 +37,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__transactionAcquireAction2_1 = null,
             string? __sdk__transactionAcquireAction3_1 = null,
             string? __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1 = null,
+            string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_3 = null,
@@ -62,6 +63,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__transactionAcquireAction2_1 = null,
             string? __sdk__transactionAcquireAction3_1 = null,
             string? __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1 = null,
+            string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterItemModel_3 = null,
@@ -70,7 +72,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__userdataExperienceCharacterExperienceExperienceModel_1 = null,
             string? __sdk__userdataExperienceCharacterExperienceExperienceModel_2 = null)
         {
-            return await CharacterBinder.CreateAsync(id, propertyId, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__exchangeCharacterTrainNamespaceRateModel_1, __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1, __sdk__transactionAcquireAction2_1, __sdk__transactionAcquireAction3_1, __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1, __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2, __sdk__userdataInventoryCharacterItemModel_2, __sdk__userdataInventoryCharacterItemModel_3, __sdk__userdataGradeCharacterGradeGradeModel_1, __sdk__userdataGradeCharacterGradeGradeModel_2, __sdk__userdataExperienceCharacterExperienceExperienceModel_1, __sdk__userdataExperienceCharacterExperienceExperienceModel_2);
+            return await CharacterBinder.CreateAsync(id, propertyId, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__exchangeCharacterTrainNamespaceRateModel_1, __sdk__exchangeCharacterLimitBreakNamespaceRateModel_1, __sdk__transactionAcquireAction2_1, __sdk__transactionAcquireAction3_1, __sdk__exchangeCharacterGradeTrainNamespaceRateModel_1, __sdk__transactionVerifyAction_1, __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2, __sdk__userdataInventoryCharacterItemModel_2, __sdk__userdataInventoryCharacterItemModel_3, __sdk__userdataGradeCharacterGradeGradeModel_1, __sdk__userdataGradeCharacterGradeGradeModel_2, __sdk__userdataExperienceCharacterExperienceExperienceModel_1, __sdk__userdataExperienceCharacterExperienceExperienceModel_2);
         }
         public ICharacterBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
         {

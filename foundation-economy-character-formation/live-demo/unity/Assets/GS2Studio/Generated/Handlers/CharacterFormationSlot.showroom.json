@@ -36,5 +36,9 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "PropertyRegex"
+  ],
   "components": []
 }

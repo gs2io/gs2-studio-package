@@ -25,7 +25,8 @@ namespace GS2Studio.Generated.MissionCollection
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
-            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null);
+            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null,
+            string? __sdk__userdataMissionMissionMissionGroupModel_1 = null);
         IMissionCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
     }
 
@@ -38,9 +39,10 @@ namespace GS2Studio.Generated.MissionCollection
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
-            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null)
+            string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null,
+            string? __sdk__userdataMissionMissionMissionGroupModel_1 = null)
         {
-            return await MissionCollectionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__missionMissionNamespaceMissionGroupModel_1);
+            return await MissionCollectionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__missionMissionNamespaceMissionGroupModel_1, __sdk__userdataMissionMissionMissionGroupModel_1);
         }
         public IMissionCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
         {

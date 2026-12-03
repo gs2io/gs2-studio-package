@@ -36,5 +36,11 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "RankCapValue",
+    "PropertyIdRegex",
+    "GradeUpPropertyIdRegex"
+  ],
   "components": []
 }

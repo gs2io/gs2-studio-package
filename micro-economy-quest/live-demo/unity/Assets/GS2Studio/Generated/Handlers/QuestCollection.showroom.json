@@ -52,5 +52,9 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [
+    "Schedule"
+  ],
   "components": []
 }

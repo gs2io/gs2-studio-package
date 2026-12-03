@@ -58,7 +58,26 @@
     }
   ],
   "locales": [],
+  "listOnlyProperties": [],
+  "unwrittenProperties": [],
   "components": [
+    {
+      "className": "SkillNodeReleaseButton",
+      "itemIds": [
+        "uii_3XF8XQW004BN8S48TQ5AW1T5QG"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
     {
       "className": "SkillNodeReleasedActiveToggle",
       "itemIds": [
