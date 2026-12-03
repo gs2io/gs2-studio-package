@@ -210,6 +210,28 @@ const AcquireCharacterEnhanceMaterialTransform = defineActionTransform("AcquireC
   ],
 });
 
+const ConsumeCharacterEnhanceMaterialTransform = defineActionTransform("ConsumeCharacterEnhanceMaterial", {
+  category: "consume",
+  parameters: {
+    material: { type: PT.ref(CharacterEnhanceMaterial) },
+    count: { type: PT.int32() },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Inventory:ConsumeSimpleItemsByUserId",
+    resource: () => MaterialItemModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      inventoryName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      "consumeCounts[0].itemName": OutputMap.parameter("material"),
+      "consumeCounts[0].count": OutputMap.parameter("count"),
+    },
+  },
+  ],
+});
+
 const EnhanceCharacterTransform = defineActionTransform("EnhanceCharacter", {
   category: "acquire",
   parameters: {
@@ -238,7 +260,7 @@ const EnhanceCharacterTransform = defineActionTransform("EnhanceCharacter", {
 
 export const microEconomyCharacterEnhance = definePackage({
   id: "micro-economy-character-enhance",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {
@@ -303,7 +325,11 @@ export const microEconomyCharacterEnhance = definePackage({
       },
 }),
   ],
-  actionTransforms: [AcquireCharacterEnhanceMaterialTransform, EnhanceCharacterTransform],
+  actionTransforms: [
+    AcquireCharacterEnhanceMaterialTransform,
+    ConsumeCharacterEnhanceMaterialTransform,
+    EnhanceCharacterTransform,
+  ],
   uiComponents: [
     defineUiComponent(CharacterEnhanceMaterial, {
   items: [

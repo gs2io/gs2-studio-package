@@ -1,7 +1,7 @@
 {
   "id": "micro-shop-currency",
   "name": "micro-shop-currency",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "engines": {
     "gs2studio": ">=2026.11.22"
   },

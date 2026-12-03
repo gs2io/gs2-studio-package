@@ -53,7 +53,7 @@
       }
     },
     {
-      "description": "Amount of stamina to consume.",
+      "description": "Amount of stamina to consume, 1 or more: GS2 refuses 0, and the whole transaction fails. Leave the output out for a row that costs nothing with a condition (see the package's usage notes).",
       "name": "value",
       "required": true,
       "type": {

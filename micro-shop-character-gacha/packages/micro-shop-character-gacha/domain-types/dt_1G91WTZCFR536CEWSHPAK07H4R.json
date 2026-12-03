@@ -45,6 +45,30 @@
         },
         "kind": "list"
       }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_32RHJSBD43A5QTV2E0VXFZW04Y",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions executed in the same transaction as each draw, such as raising a mission counter or granting a bonus.",
+          "label": "Acquire actions per draw"
+        },
+        "ja": {
+          "description": "ガチャを1回引くたびに、抽選と同じトランザクションで実行する獲得アクションです。ミッションカウンターの加算やおまけの付与に使います。",
+          "label": "抽選ごとの追加付与"
+        }
+      },
+      "name": "drawAcquireActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
     }
   ],
   "delegatedActions": [

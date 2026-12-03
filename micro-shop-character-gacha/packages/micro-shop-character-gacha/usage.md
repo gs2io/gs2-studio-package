@@ -10,6 +10,13 @@ within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
   the gacha and one `CharacterRate` row per character of a rarity.
 - A draw costs what the gacha's `consumeActions` consume. To charge coins, append
   `foundation-economy-currency`'s `WithdrawCurrency` in an overlay of `Gacha`.
+- `drawAcquireActions` run once per draw, after the gacha's draw and in the same GS2 transaction, for example
+  `micro-economy-mission`'s `IncreaseMissionCounter` to count draws for a mission, or a bonus item. Append them in an
+  overlay of `Gacha` with `actionPropertyTransforms` (`targetProperty: gacha.propertyId("Gacha",
+  "drawAcquireActions")`); a gacha that leaves the property empty runs only the draw. A draw of several at once
+  (`Buy` with a `quantity` above 1) runs them that many times.
+- Each drawn character is also registered in `foundation-economy-character-dictionary`'s book: the draw runs
+  `MarkCharacterDictionary` with `AcquireCharacter`.
 
 ## In the game
 

@@ -63,7 +63,7 @@
     {
       "kind": "static",
       "parameterName": "targetCounter.resetType",
-      "value": "notReset"
+      "value": null
     },
     {
       "kind": "static",

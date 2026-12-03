@@ -122,7 +122,11 @@ const ConsumeEnergyTransform = defineActionTransform("ConsumeEnergy", {
   category: "consume",
   parameters: {
     energy: { type: PT.ref(Energy), description: ENERGY_PARAMETER },
-    value: { type: PT.int32(), description: "Amount of stamina to consume." },
+    value: {
+      type: PT.int32(),
+      description:
+        "Amount of stamina to consume, 1 or more: GS2 refuses 0, and the whole transaction fails. Leave the output out for a row that costs nothing with a condition (see the package's usage notes).",
+    },
   },
   outputs: [
     {
@@ -162,7 +166,7 @@ const RecoveryEnergyTransform = defineActionTransform("RecoveryEnergy", {
 
 export const foundationEconomyEnergy = definePackage({
   id: "foundation-economy-energy",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: { label: "スタミナ", description: "時間経過で回復するスタミナ（行動力）を管理します。" },

@@ -9,6 +9,31 @@ Stamina that recovers over time. Each `Energy` row is one stamina; its id is the
   same value as `defaultMaximum`.
 - Spend stamina with the transform `ConsumeEnergy`, for example appended to an action's `consumeActions` in an
   overlay, and give it with `RecoveryEnergy`. Their `energy` parameter is the row id.
+- `ConsumeEnergy`'s `value` must be 1 or more: GS2 refuses to consume 0, and the whole transaction fails, such as
+  the start of a quest whose stamina cost is 0. When the cost comes from a property of the row that may be 0,
+  call `ConsumeEnergy` through a transform of your own whose delegation output has a condition, so a row with 0 gets
+  no stamina action:
+
+  ```ts
+  const ConsumeStaminaCost = defineActionTransform("ConsumeStaminaCost", {
+    category: "consume",
+    parameters: { cost: { type: PT.int32() } },
+    outputs: [
+      {
+        kind: "delegation",
+        target: { transformPackageId: energy.packageId, transformId: energy.transformId("ConsumeEnergy") },
+        conditions: [{ sourceParameter: "cost", operator: "gt", value: 0 }],
+        arguments: {
+          energy: { kind: "static", value: "<id>" },
+          value: { kind: "parameter", sourceParameter: "cost" },
+        },
+      },
+    ],
+  });
+  ```
+
+  Attach it to the action property in place of `ConsumeEnergy`, passing the row's cost to `cost`. See "Bundling
+  several actions" in the REFERENCE.md of `gs2-studio-dsl`.
 - Time-based recovery stops at `currentMaximumValue`. `RecoveryEnergy` goes above it, up to `overflowedMaximum`, only
   when `useOverflow` is `true`.
 

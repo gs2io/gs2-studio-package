@@ -48,6 +48,28 @@
           "notReset"
         ]
       }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_6E2NJWM82EBGJT7R13CN4NJQHG",
+      "localizedDisplay": {
+        "en": {
+          "description": "When the completion and claim state of this group next resets, as of when the row was read. It has a value for a player who has completed nothing yet. A group whose reset scope is notReset never resets and has a time in 2099.",
+          "label": "Next reset at"
+        },
+        "ja": {
+          "description": "読み込んだ時点で、このグループの達成・受け取り状況が次にリセットされる日時です。一度も達成していないプレイヤーにも値があります。リセット単位が notReset のグループはリセットされず、2099 年の日時になります。",
+          "label": "次のリセット日時"
+        }
+      },
+      "name": "nextResetAt",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "timestamp"
+      }
     }
   ],
   "delegatedActions": [

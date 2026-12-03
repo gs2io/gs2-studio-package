@@ -20,6 +20,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const dayOfWeekEnum = PT.enum(
   "sunday",
   "monday",
@@ -322,7 +324,8 @@ const TriggerScheduleTransform = defineActionTransform("TriggerSchedule", {
 
 export const foundationEconomySchedule = definePackage({
   id: "foundation-economy-schedule",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "スケジュール基盤",

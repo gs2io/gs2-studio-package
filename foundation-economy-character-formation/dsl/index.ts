@@ -88,8 +88,8 @@ const CharacterFormationSlot = defineDomainType("CharacterFormationSlot", {
     propertyRegex: jaEnField(
       "配置条件",
       "Eligibility pattern",
-      "このスロットへ配置できるキャラクター個体IDの正規表現です。",
-      "Regular expression matching character instance IDs eligible for this slot."
+      "このスロットへ配置できるキャラクター個体ID（アイテムセットの GRN）の正規表現です。空なら制限しません（GS2 は .* として扱います）。一部に一致すれば配置できるので、絞り込むときは ^ と $ で全体を囲みます。{region}・{ownerId}・{userId} は GS2 が実際の値に置き換えます。",
+      "Regular expression matching the character instance IDs (item set GRNs) eligible for this slot. Empty means no restriction (GS2 reads it as .*). A match anywhere in the ID is enough, so wrap the whole pattern in ^ and $ to narrow it. GS2 replaces {region}, {ownerId} and {userId} with their values."
     ),
   },
 });
@@ -228,7 +228,7 @@ const IncreaseSaveAreaTransform = defineActionTransform("IncreaseSaveArea", {
 
 export const foundationEconomyCharacterFormation = definePackage({
   id: "foundation-economy-character-formation",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

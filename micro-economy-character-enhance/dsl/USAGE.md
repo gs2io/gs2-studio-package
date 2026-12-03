@@ -9,7 +9,10 @@ recipe (a GS2 enhance rate model); `CharacterEnhanceMaterial` rows are the mater
 - The package ships no recipe and no material. Author at least one `CharacterEnhanceMaterial` row (the material
   inventory cannot be deployed without one) and a `CharacterEnhance` row for each recipe.
 - Give materials to the player with the transform `AcquireCharacterEnhanceMaterial`, for example appended to a quest's
-  rewards.
+  rewards, and take them with `ConsumeCharacterEnhanceMaterial` (`material` the row id, `count` how many), for example
+  as the cost of an exchange. GS2 refuses to take more than the player has, and the whole transaction fails.
+  `foundation-economy-inventory`'s `ConsumeItem` cannot take them: it consumes from that package's own inventory, not
+  from `CharacterEnhanceMaterial`.
 - To enhance with fixed materials from a button, call the transform `EnhanceCharacter` from an action of your own,
   such as a GS2-Exchange rate model's `acquireActions`: `enhance` the recipe row id, `targetItemSetId` the placeholder
   `#{propertyId}` that the game sends in the action's `config`, `materialItemSetId`

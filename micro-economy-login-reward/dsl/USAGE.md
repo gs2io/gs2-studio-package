@@ -28,8 +28,10 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
   - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it
     has no value.
 - GS2 works both values out when it returns the row and does not store them, so they are the values of the time the
-  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero after counting
-  down, call the `LoginRewardCollectionHandler`'s `Invalidate()` once, so that the handler reads the row again. Do not
+  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero, call the
+  `LoginRewardCollectionHandler`'s `Invalidate()` once for that `nextReceivableAt`, so that the handler reads the row
+  again. Call it for a zero that arrives when the countdown is shown again after the time has passed, too: that is a
+  change it missed. To catch the change when it happens, put the countdown on a GameObject that stays active. Do not
   call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.
 - In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of
   the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period

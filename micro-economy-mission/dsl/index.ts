@@ -23,6 +23,8 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import scheduleSurface from "../../foundation-economy-schedule/dsl/dependency-surface.json";
 
+import usageNotes from "./USAGE.md?raw";
+
 const schedule = dependencyPackage(scheduleSurface);
 
 const Schedule = schedule.type("Schedule");
@@ -119,6 +121,7 @@ const MissionCollection = defineDomainType("MissionCollection", {
   properties: {
     schedule: PT.ref(Schedule).assetDelivery(),
     scope: PT.enum("daily", "weekly", "monthly", "notReset").masterData().required(),
+    nextResetAt: PT.timestamp().userData(),
   },
   localizedDisplay: {
     ja: {
@@ -143,6 +146,12 @@ const MissionCollection = defineDomainType("MissionCollection", {
         "Reset scope",
         "グループ内ミッションの進捗をリセットする単位です。",
         "Reset cadence used by missions in this group."
+      ),
+      nextResetAt: jaEnField(
+        "次のリセット日時",
+        "Next reset at",
+        "読み込んだ時点で、このグループの達成・受け取り状況が次にリセットされる日時です。一度も達成していないプレイヤーにも値があります。リセット単位が notReset のグループはリセットされず、2099 年の日時になります。",
+        "When the completion and claim state of this group next resets, as of when the row was read. It has a value for a player who has completed nothing yet. A group whose reset scope is notReset never resets and has a time in 2099."
       ),
     },
 });
@@ -279,7 +288,9 @@ const MissionTaskModel = defineMasterDataResource({
         counterName: Bind.domainProperty(
           Source.idRef(Mission, [{ refPropertyName: "counter", target: MissionCounter }], "id")
         ),
-        resetType: Bind.static("notReset"),
+        // Unset: GS2 judges the task by the counter's value in its group's reset scope (today's count in a daily
+        // group). The catalog sends a task reset type only with scopeType resetTiming, which this package never sets.
+        resetType: Bind.null(),
         scopeType: Bind.null(),
         value: Bind.domainProperty(Source.direct(Mission, "targetValue")),
       },
@@ -350,7 +361,8 @@ const IncreaseMissionCounterTransform = defineActionTransform("IncreaseMissionCo
 
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "ミッション",
@@ -404,6 +416,7 @@ export const microEconomyMission = definePackage({
   bindings: {
         completeId: Bind.skip(),
         missionGroupName: Bind.skip(),
+        nextResetAt: Bind.domainProperty(Source.direct(MissionCollection, "nextResetAt")),
         userId: Bind.skip(),
       },
   arrayMembershipMappings: [
@@ -455,6 +468,11 @@ export const microEconomyMission = definePackage({
   ],
   actionTransforms: [IncreaseMissionCounterTransform],
   uiComponents: [
+    defineUiComponent(MissionCollection, {
+  items: [
+    UiItem.countdown("NextResetCountdown", UiSource.prop("nextResetAt"), { name: "MissionCollection" }),
+  ],
+}),
     defineUiComponent(Mission, {
   items: [
     UiItem.activeToggle("CompletedActiveToggle", UiCond.truthy(UiSource.prop("completed")), {

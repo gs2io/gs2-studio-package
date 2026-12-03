@@ -133,6 +133,7 @@ const Gacha = defineDomainType("Gacha", {
   properties: {
     schedule: PT.ref(Schedule).assetDelivery(),
     consumeActions: PT.listOf(PT.consumeAction()).masterData().required(),
+    drawAcquireActions: PT.listOf(PT.acquireAction()).masterData(),
   },
   localizedDisplay: {
     ja: {
@@ -157,6 +158,12 @@ const Gacha = defineDomainType("Gacha", {
         "Draw costs",
         "ガチャを1回実行するときの消費アクションです。",
         "Consume actions executed for one gacha draw."
+      ),
+      drawAcquireActions: jaEnField(
+        "抽選ごとの追加付与",
+        "Acquire actions per draw",
+        "ガチャを1回引くたびに、抽選と同じトランザクションで実行する獲得アクションです。ミッションカウンターの加算やおまけの付与に使います。",
+        "Acquire actions executed in the same transaction as each draw, such as raising a mission counter or granting a bonus."
       ),
     },
 });
@@ -285,6 +292,11 @@ const DisplayItem = defineMasterDataResource({
               }),
   resourceLink: LotteryModel,
 }),
+      defineMasterDataResource({
+  model: GS2.transaction.AcquireAction,
+  mount: Gacha,
+  actionProgram: ActionProgram.domainProperty(Source.parent(Source.direct(Gacha, "drawAcquireActions"))),
+}),
     ],
     consumeActions: [
       defineMasterDataResource({
@@ -314,7 +326,7 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCharacterGacha = definePackage({
   id: "micro-shop-character-gacha",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

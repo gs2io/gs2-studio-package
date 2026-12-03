@@ -4,6 +4,17 @@ A collection book of `foundation-economy-character`'s characters. Its overlay of
 the player has registered the character) and `acquiredAt`, read from the GS2-Dictionary namespace
 `CharacterDictionary`; an entry's name is the character's row id.
 
+## In the DSL
+
+- A character enters the book only through the transform `MarkCharacterDictionary`. `foundation-economy-character`'s
+  `AcquireCharacter` gives the character and does not register it. `micro-shop-character-gacha`'s draws do both, so a
+  character drawn from the gacha is registered; a character given another way, such as a quest reward or an exchange,
+  is not unless the same action list also runs `MarkCharacterDictionary` with the same `character`.
+- An overlay attaches one transform to an action property, so to give and register a character from one property
+  (a quest's `completeAcquireActions`, say), write one transform of your own whose two delegation outputs call
+  `AcquireCharacter` and `MarkCharacterDictionary`, and attach that one. See "Bundling several actions" in the
+  REFERENCE.md of `gs2-studio-dsl`.
+
 ## In the game
 
 - To list every character with whether the player has it, use a `CharacterListHandler` whose `_axis` is

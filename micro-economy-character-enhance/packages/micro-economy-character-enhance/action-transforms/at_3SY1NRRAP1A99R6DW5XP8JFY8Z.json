@@ -1,0 +1,67 @@
+{
+  "category": "consume",
+  "id": "at_3SY1NRRAP1A99R6DW5XP8JFY8Z",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_2PEA8RQ1MGA16V5HGXBZA28G57",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "ConsumeCharacterEnhanceMaterial",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:ConsumeSimpleItemsByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "consumeCounts[0].itemName",
+          "sourceParameter": "material"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "consumeCounts[0].count",
+          "sourceParameter": "count"
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_2PEA8RQ1MGA16V5HGXBZA28G57",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "material",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_00D0TAXWR8T7NFF54JJJA7XJJ6"
+      }
+    },
+    {
+      "name": "count",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

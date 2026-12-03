@@ -243,7 +243,7 @@ const ResetReceiveStatusTransform = defineActionTransform("ResetReceiveStatus", 
 
 export const microEconomyLoginReward = definePackage({
   id: "micro-economy-login-reward",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

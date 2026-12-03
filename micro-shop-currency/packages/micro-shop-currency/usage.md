@@ -34,6 +34,11 @@ showcase, listing the products priced in that currency.
 
 ## In the game
 
+- A product's `count` is read from the showcase, so only the binders of a `StoreProductListHandler` (whose
+  `_showcaseName` is the currency type's row id) have it. A `StoreProductHandler` placed with a product's `_id` reads
+  the product alone, not a showcase, and its `count` is 0: GS2 lists a product once per currency type it is priced in,
+  so the id does not say which showcase to read. Show `StoreProductCountLabel` or `StoreProductCountValue` below an
+  item of the list, not below a `StoreProductHandler`.
 - The package has no buy button. A purchase calls the generated `Buy(storeProductId, config)` of a
   `StoreProductPricesBinder` (the product's price in one currency type). Its `config` must carry `slot`, the wallet
   slot of `foundation-economy-currency` that receives the coins:

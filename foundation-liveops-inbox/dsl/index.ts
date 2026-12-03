@@ -19,6 +19,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const GlobalMessage = defineDomainType("GlobalMessage", {
   properties: {
     payload: PT.string().masterData().required(),
@@ -28,11 +30,13 @@ const GlobalMessage = defineDomainType("GlobalMessage", {
   localizedDisplay: {
     ja: {
       label: "全体メッセージ",
-      description: "全プレイヤーへ配信するメッセージ、受取期間、添付報酬を設定します。",
+      description:
+        "全プレイヤーへ配信するメッセージと受取期間を設定します。報酬は添付できません。プレイヤーの受信箱に届くのは、ゲームが GS2 SDK の ReceiveGlobalMessage を呼んだときだけです。",
     },
     en: {
       label: "Global message",
-      description: "Defines a message sent to all players, its claim period, and attached rewards.",
+      description:
+        "Defines a message for all players and the period it can be received in. It carries no reward. It reaches a player's inbox only when the game calls the GS2 SDK's ReceiveGlobalMessage.",
     },
   },
   localizedProperties: {
@@ -200,7 +204,8 @@ const SendMessageWithRewardTransform = defineActionTransform("SendMessageWithRew
 
 export const foundationLiveopsInbox = definePackage({
   id: "foundation-liveops-inbox",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "お知らせ・受信箱",

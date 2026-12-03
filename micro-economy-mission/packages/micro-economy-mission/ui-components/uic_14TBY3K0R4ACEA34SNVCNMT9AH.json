@@ -1,0 +1,19 @@
+{
+  "id": "uic_14TBY3K0R4ACEA34SNVCNMT9AH",
+  "items": [
+    {
+      "componentClassName": "NextResetCountdown",
+      "id": "uii_7Z4A24FEFTAT58CW56JGP3YHDR",
+      "kind": "countdown",
+      "name": "MissionCollection",
+      "source": {
+        "kind": "property",
+        "propertyId": "prop_6E2NJWM82EBGJT7R13CN4NJQHG"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_7ZF5944YJ9SE8SRFKZKRVGBE7R",
+    "propertyPath": []
+  }
+}

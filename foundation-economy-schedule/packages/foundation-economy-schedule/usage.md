@@ -1,0 +1,40 @@
+# foundation-economy-schedule
+
+Periods other packages open and close things by, kept by GS2-Schedule in the namespace `Schedule`. A `Schedule` row
+is one period (a GS2 schedule event; its id is the event name), and a `Trigger` row is one per-player trigger that a
+relative schedule starts from. Other packages refer to a `Schedule` row by its id, such as a quest group's, a
+mission group's or a gacha's `schedule`.
+
+## In the DSL
+
+- The package ships no row. Author one `Schedule` row per period:
+  - `scheduleType: "absolute"` with `startAt` and `endAt`, the same period for every player, such as
+    `instance(schedule.type("Schedule"), "winter_event", { scheduleType: "absolute", repeatType: "always", startAt:
+    "2026-11-30T15:00:00Z", endAt: "2026-12-31T14:59:59Z" })`;
+  - `scheduleType: "relative"` with `trigger`, the name of a trigger: the period starts for a player when the trigger
+    is fired for them and ends when it expires.
+- `repeatType` narrows the period further: `always` keeps it open from start to end, `daily`, `weekly` and
+  `monthly` open it only between `beginHour` and `endHour` (and the days), and `custom` alternates `activeDays` and
+  `inactiveDays` from `anchorTimestamp`.
+- Fire a trigger for the player with the transform `PullTrigger` (`trigger`, `ttlSeconds`, how long the period lasts),
+  extend it with `TriggerSchedule` and remove it with `ClearTrigger`, from an action of your own such as an
+  exchange's actions.
+
+## In the game
+
+- A `ScheduleHandler` (one row) needs, besides `_id`, its `_trigger` field and a script's call to `SetSdkKeys(...)`
+  with the trigger's name, and it loads nothing until both are set. It asks for them for an absolute schedule too,
+  which has no trigger. To show the schedules that are open now, use a `ScheduleListHandler`, which needs neither.
+- The handlers read a schedule only while it is open. Outside its period, before it starts or after it ends, GS2
+  leaves the event out of the list and answers a read of it with not found, so the row, `startAt` and `endAt`
+  included, does not load: a
+  `SchedulePeriodLabel` cannot show when an event that has not started yet begins.
+- To show when an event starts or ended, use one of these:
+  - Write the same times again on the type that shows them, such as properties `opensAt` and `closesAt` of your own
+    overlay of the quest group, and show those. Change both when the period moves.
+  - From the game's code, read the event with `isInSchedule: false`, which GS2 answers outside the period too:
+    `await gs2.Schedule.Namespace("Schedule").Me(session).Event("<row id>", isInSchedule: false).ModelAsync()`
+    (`AbsoluteBegin` and `AbsoluteEnd` are UNIX milliseconds), where `gs2` is
+    `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`.
+- A `Trigger` row is a trigger the player has: `triggered`, `triggeredAt` and `expiresAt`. Place a `TriggerHandler`
+  whose `_id` is the trigger's name, and pass the same name with `SetSdkKeys(...)`.

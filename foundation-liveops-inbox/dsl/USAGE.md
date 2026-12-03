@@ -1,0 +1,36 @@
+# foundation-liveops-inbox
+
+The player's inbox, kept by GS2-Inbox in the namespace `Inbox`. A `Message` row is one message in the signed-in
+player's inbox; a `GlobalMessage` row is a message for every player, which reaches an inbox only when the game asks
+for it (see "Not in this package").
+
+## In the DSL
+
+- Send a message to the player with the transform `SendMessage` (`metadata`, the text the game shows, and
+  `expireDays`, how many days the message stays), or with `SendMessageWithReward`, which also attaches `rewards`,
+  acquire actions GS2 runs when the player reads the message. Call them from an action of your own, such as a GS2
+  exchange's `acquireActions` or a quest's rewards; each one sends to the player who ran that action.
+- A `GlobalMessage` row is one message for every player: `payload` is the text, and `begin` and `end` the period in
+  which a player can receive it (the package keeps that period in the GS2-Schedule namespace `InboxSchedule`, one
+  event per row). A global message carries no reward: the type has no property for one, so a reward for every
+  player cannot be sent this way. To give every player a reward, send each a `SendMessageWithReward` from an action
+  every player runs, as the `Deliver` button of the live demo's `Gift` rows does.
+
+## In the game
+
+- Show the inbox with a `MessageListHandler`, or one message with a `MessageHandler` (a script passes the message's
+  name with `SetSdkKeys(...)`). `MessagePayloadLabel` shows the text and `MessageReadActiveToggle` follows `isRead`.
+- Reading a message calls the generated method `Read` on its row: GS2 marks it read and runs its rewards. The package
+  has no button for it; add a `UiItem.buttonAction` on `Message` in your own package, as the live demo's
+  `OpenButton` does, or call it from code. Do not call `Invalidate()` or `Reload()` after it: the handlers follow the
+  result.
+
+## Not in this package
+
+- Receiving the global messages. GS2 copies a global message into a player's inbox only when the player calls
+  ReceiveGlobalMessage, and GS2-Bind has no generated call for it, so no delegated action or button can. Call it
+  from the game's code, such as after sign-in:
+  `await gs2.Inbox.Namespace("Inbox").Me(session).ReceiveGlobalMessageAsync()`, where `gs2` is
+  `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`. GS2 copies each global message whose period includes now and that
+  the player has not received yet; the copies are then `Message` rows.
+- Reading every message at once (GS2's BatchRead): GS2-Bind has no generated call for it either.

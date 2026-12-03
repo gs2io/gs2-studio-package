@@ -40,6 +40,10 @@ data:
 - Put a button, such as `ReceiveFriendRequestAcceptButton`, under a row of a list. From code, call the method on the
   row's binder (`Binder` of the row's handler), such as `await binder.Accept()`. The lists follow the result by
   themselves: do not call `Reload` or `Invalidate` after an action.
+- GS2-Friend has no way to find a player: no search by name and no recommended players. A player reaches another by
+  their user ID, so the game shows each player their own user ID as a friend code (`UserId` of the signed-in
+  `IGameSession`) and lets them enter one they were given, or takes the ID from a list another package shows, such as
+  a ranking. The items below start from such an ID.
 - To follow a player who is in no list (found through a ranking, say), place a `FollowHandler` and give it that
   player's user ID twice: `SetKeys(targetUserId)` and `SetSdkKeys(targetUserId)`. Its row loads even while the player
   is not followed, with `following` false; then a `FollowFollowButton` under it, or

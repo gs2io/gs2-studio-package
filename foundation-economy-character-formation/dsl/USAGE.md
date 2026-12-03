@@ -8,6 +8,12 @@ formations a player can save; each `CharacterFormationSlot` row is one place in 
 
 - The package ships no row. Author the `CharacterFormation` row (`initialSaveArea`, `maximumSaveArea`) and one
   `CharacterFormationSlot` row per place, with `propertyRegex` matching the characters that may be placed there.
+- `propertyRegex` is matched against the character's `propertyId`, its item set GRN. Leave it empty to accept every
+  character: GS2 reads an empty pattern as `.*`. GS2 accepts a match anywhere in the GRN, so `item:knight` also
+  accepts `item:knight_2`: to narrow a place, wrap the whole pattern in `^` and `$`, such as
+  `^grn:gs2:{region}:{ownerId}:inventory:Character:user:{userId}:inventory:Character:item:knight:itemSet:.*$`. GS2 replaces
+  `{region}`, `{ownerId}` and `{userId}` with the player's values before matching. A refused character makes `Save`
+  throw (`formation.slot.propertyId.error.notMatchRegex`).
 - Give a player more save areas with the transform `IncreaseSaveArea`.
 
 ## In the game

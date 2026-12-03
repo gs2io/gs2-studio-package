@@ -9,6 +9,21 @@
       "parameterName": "missionGroupName"
     },
     {
+      "kind": "domainProperty",
+      "parameterName": "nextResetAt",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_7ZF5944YJ9SE8SRFKZKRVGBE7R"
+          },
+          "propertyId": "prop_6E2NJWM82EBGJT7R13CN4NJQHG"
+        }
+      }
+    },
+    {
       "kind": "skip",
       "parameterName": "userId"
     }

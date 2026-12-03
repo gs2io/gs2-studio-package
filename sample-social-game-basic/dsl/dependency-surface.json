@@ -47,6 +47,7 @@
       "uiComponents": {},
       "properties": {
         "consumeActions": "prop_641SVQJRC0GWZ43QNEPB429MND",
+        "drawAcquireActions": "prop_32RHJSBD43A5QTV2E0VXFZW04Y",
         "drawCount": "prop_44GS4TR0HRE4SQCJEV2G7VDG1C",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
         "paidOnly": "prop_3J1CN3EHTA701ERZ1SNDB0XJ04",
@@ -67,6 +68,21 @@
             "ja": {
               "label": "1回の抽選コスト",
               "description": "ガチャを1回実行するときの消費アクションです。"
+            }
+          }
+        },
+        "drawAcquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Acquire actions per draw",
+              "description": "Acquire actions executed in the same transaction as each draw, such as raising a mission counter or granting a bonus."
+            },
+            "ja": {
+              "label": "抽選ごとの追加付与",
+              "description": "ガチャを1回引くたびに、抽選と同じトランザクションで実行する獲得アクションです。ミッションカウンターの加算やおまけの付与に使います。"
             }
           }
         },
