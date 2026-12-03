@@ -284,6 +284,7 @@ namespace GS2Studio.Generated.QuestCollection
             if (_questQuestNamespaceQuestGroupModel != null)
             {
             }
+            QuestCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
@@ -301,6 +302,7 @@ namespace GS2Studio.Generated.QuestCollection
                         if (value != null)
                         {
                         }
+                        QuestCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                         return Task.CompletedTask;
                     },
                     () => onChange?.Invoke()

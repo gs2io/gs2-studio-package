@@ -1,0 +1,58 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "skip",
+      "parameterName": "gradeName"
+    },
+    {
+      "kind": "domainProperties",
+      "parameterName": "gradeValue",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7"
+            },
+            "propertyId": "prop_45WCZDXMGRA6MAXRA0B5WCZ3B8"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "propertyId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7"
+          },
+          "propertyId": "prop_0HYNJCHG4HBPPA5TTJ77VJ770S"
+        }
+      }
+    },
+    {
+      "kind": "skip",
+      "parameterName": "statusId"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "userId"
+    }
+  ],
+  "id": "udr_50BNWMF75FBVB9ZES6HRVX2PW5",
+  "linkedMasterResourceId": "mdr_4VW2Y080DTBNAT9646NSMK434Q",
+  "location": {
+    "modelName": "Status",
+    "service": "grade"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7"
+  }
+}

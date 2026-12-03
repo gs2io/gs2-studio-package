@@ -1,16 +1,20 @@
 import {
+  ActionProgram,
+  Arg,
   Bind,
   defineActionTransform,
   defineDomainType,
   defineMasterDataResource,
   defineOverlayDomainType,
   definePackage,
+  defineUiComponent,
   defineUserDataResource,
   dependencyPackage,
   OutputMap,
   PT,
   Source,
   transactionSettingV2,
+  UiItem,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -68,6 +72,62 @@ const CharacterGradeStep = defineDomainType("CharacterGradeStep", {
         "Regular expression matching characters that may be consumed for grade-up. It is matched against the character instance ID (its item set GRN)."
       ),
     },
+});
+
+const CharacterGradePromotion = defineDomainType("CharacterGradePromotion", {
+  properties: {
+    fromGrade: PT.int64().assetDelivery().required(),
+    consumeActions: PT.listOf(PT.consumeAction()).masterData().required(),
+    verifyActions: PT.listOf(PT.verifyAction()).masterData(),
+    currentGrade: PT.int64().userData(),
+    owner: PT.string(),
+  },
+  localizedDisplay: {
+    ja: {
+      label: "グレード昇格",
+      description: "あるグレードから次のグレードへ上げるときの代価と追加の条件を設定します。",
+    },
+    en: {
+      label: "Grade promotion",
+      description:
+        "Defines the cost and extra conditions of promoting a character from one grade to the next.",
+    },
+  },
+  localizedProperties: {
+    id: jaEnId("グレード昇格", "grade promotion"),
+    fromGrade: jaEnField(
+      "昇格元グレード",
+      "From grade",
+      "この行で上げられる、昇格前のグレードです。キャラクターのグレードがこの値のときだけ、1 つ上のグレードへ上げられます。キャラクターは入手直後にグレード 1 なので 1 以上を書き、最高グレードの行は書きません。",
+      "The grade this row promotes from. Only a character at exactly this grade can be promoted, by one grade. A character is at grade 1 when obtained, so give 1 or more, and write no row for the highest grade.",
+      { ja: "段階", en: "grades" }
+    ),
+    consumeActions: jaEnField(
+      "昇格コスト",
+      "Promotion costs",
+      "この段階の昇格で実行する消費アクションです。",
+      "Consume actions executed to promote a character from this grade."
+    ),
+    verifyActions: jaEnField(
+      "追加の昇格条件",
+      "Extra promotion conditions",
+      "昇格の前に確かめる検証アクションです。グレードが昇格元と一致することはパッケージが確かめるので、それ以外の条件を書きます。",
+      "Verify actions checked before the promotion. The package already checks that the grade is the row's from grade: add only conditions of your own."
+    ),
+    currentGrade: jaEnField(
+      "現在グレード",
+      "Current grade",
+      "対象キャラクターの現在のグレードです。昇格元グレードと等しい行だけが昇格できます。",
+      "Current grade of the promoted character. Only the row whose from grade equals it can promote.",
+      { ja: "段階", en: "grades" }
+    ),
+    owner: jaEnField(
+      "対象キャラクター",
+      "Promoted character",
+      "昇格するキャラクターを指す識別子（キャラクターの propertyId）です。",
+      "Identifier of the character to promote (the character's propertyId)."
+    ),
+  },
 });
 
 const Character = defineOverlayDomainType("Character", character.overlay("Character"), {
@@ -224,9 +284,73 @@ const VerifyCharacterGradeBelowTransform = defineActionTransform("VerifyCharacte
   ],
 });
 
+// GS2-Exchange multiplies every verify action by the exchange's count, but GS2-Grade multiplies the grade only when
+// multiplyValueSpecifyingQuantity is true. Requiring both the grade and the grade times count to equal fromGrade refuses a
+// promotion from any other grade, and an exchange whose count is not 1 whenever fromGrade is 1 or more. Each check is its own
+// element: a transform with two outputs cannot fill one element of an action list.
+function gradeEqualsFromGrade(multiplyValueSpecifyingQuantity: boolean) {
+  return defineMasterDataResource({
+    model: GS2.transaction.VerifyAction,
+    mount: CharacterGradePromotion,
+    resourceLink: () => GradeModel,
+    actionProgram: ActionProgram.concrete("Gs2Grade:VerifyGradeByUserId", {
+      namespaceName: Bind.resourceKey(),
+      userId: Bind.placeholder("#{userId}"),
+      gradeName: Bind.resourceKey(),
+      verifyType: Bind.static("equal"),
+      propertyId: Bind.placeholder("#{propertyId}"),
+      gradeValue: Bind.domainProperty(
+        Source.parent(Source.direct(CharacterGradePromotion, "fromGrade"))
+      ),
+      multiplyValueSpecifyingQuantity: Bind.static(multiplyValueSpecifyingQuantity),
+    }),
+  });
+}
+
+// One rate per promotion row: the package's grade check comes first, then the author's verify actions.
+const PromotionRateModel = defineMasterDataResource({
+  model: GS2.exchange.RateModel,
+  mount: CharacterGradePromotion,
+  bindings: {
+    name: Bind.domainProperty(Source.direct(CharacterGradePromotion, "id")),
+  },
+  arrayChildren: {
+    verifyActions: [
+      gradeEqualsFromGrade(false),
+      gradeEqualsFromGrade(true),
+      defineMasterDataResource({
+        model: GS2.transaction.VerifyAction,
+        mount: CharacterGradePromotion,
+        actionProgram: ActionProgram.domainProperty(
+          Source.parent(Source.direct(CharacterGradePromotion, "verifyActions"))
+        ),
+      }),
+    ],
+    consumeActions: [
+      defineMasterDataResource({
+        model: GS2.transaction.ConsumeAction,
+        mount: CharacterGradePromotion,
+        actionProgram: ActionProgram.domainProperty(
+          Source.parent(Source.direct(CharacterGradePromotion, "consumeActions"))
+        ),
+      }),
+    ],
+    acquireActions: [
+      defineMasterDataResource({
+        model: GS2.transaction.AcquireAction,
+        mount: CharacterGradePromotion,
+        actionProgram: ActionProgram.transform(PromoteCharacterGradeTransform, [
+          Arg.placeholder("propertyId", "#{propertyId}"),
+          Arg.static("gradeValue", 1),
+        ]),
+      }),
+    ],
+  },
+});
+
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.6",
+  version: "0.0.7",
   usageNotes,
   display: {
     ja: {
@@ -243,7 +367,23 @@ export const microEconomyCharacterGrade = definePackage({
   dependencies: {
     "foundation-economy-character": "github:gs2io/gs2-studio-package",
   },
-  domainTypes: [CharacterGradeStep, Character],
+  domainTypes: [CharacterGradeStep, CharacterGradePromotion, Character],
+  // Promote runs the row's rate with count 1, sending the row's owner as the propertyId the rate's actions read.
+  delegatedActions: [
+    { target: CharacterGradePromotion, methodName: "Promote", action: {
+      targetActionKey: "Gs2Exchange:RateModel.Exchange",
+      targetResource: PromotionRateModel,
+      parameterOverrides: [
+        { parameterName: "count", source: { kind: "static", value: 1 } },
+        { parameterName: "config", source: { kind: "listEntries", entries: [
+          { kind: "fields", fields: [
+            { name: "key", source: { kind: "static", value: "propertyId" } },
+            { name: "value", source: { kind: "domainProperty", propertyName: "owner" } },
+          ] },
+        ] } },
+      ],
+    } },
+  ],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.grade.Namespace,
@@ -256,6 +396,15 @@ export const microEconomyCharacterGrade = definePackage({
     GradeModel,
   ],
 }),
+    defineMasterDataResource({
+      model: GS2.exchange.Namespace,
+      bindings: {
+        name: Bind.static("CharacterGradePromotion"),
+        ...Bind.nulls("acquireAwaitScript", "exchangeScript", "incrementalExchangeScript", "logSetting"),
+        transactionSettingV2: transactionSettingV2(),
+      },
+      children: [PromotionRateModel],
+    }),
   ],
   userDataResources: [
     defineUserDataResource({
@@ -272,11 +421,30 @@ export const microEconomyCharacterGrade = definePackage({
         userId: Bind.skip(),
       },
 }),
+    defineUserDataResource({
+      model: GS2.grade.Status,
+      mount: CharacterGradePromotion,
+      linkedMaster: GradeModel,
+      bindings: {
+        gradeValue: Bind.domainProperties([Source.direct(CharacterGradePromotion, "currentGrade")]),
+        propertyId: Bind.domainProperty(Source.direct(CharacterGradePromotion, "owner")),
+        statusId: Bind.skip(),
+        gradeName: Bind.skip(),
+        userId: Bind.skip(),
+      },
+    }),
   ],
   actionTransforms: [
     PromoteCharacterGradeTransform,
     ApplyCharacterGradeRankCapTransform,
     VerifyCharacterGradeReachedTransform,
     VerifyCharacterGradeBelowTransform,
+  ],
+  uiComponents: [
+    defineUiComponent(CharacterGradePromotion, {
+      items: [
+        UiItem.buttonAction("PromoteButton", "Promote", undefined, { name: "CharacterGradePromotion" }),
+      ],
+    }),
   ],
 });

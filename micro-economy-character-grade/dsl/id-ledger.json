@@ -12,6 +12,11 @@
   },
   "random": {
     "property:Character.grade": "prop_00D0320HQ4G51XW7JS84YZ2VAA",
+    "property:CharacterGradePromotion.consumeActions": "prop_29A18JKJKTBZ6RC73RGP1H1XGF",
+    "property:CharacterGradePromotion.currentGrade": "prop_45WCZDXMGRA6MAXRA0B5WCZ3B8",
+    "property:CharacterGradePromotion.fromGrade": "prop_0F2SF1Y8WGA48R2YWDZ9XKKYG4",
+    "property:CharacterGradePromotion.owner": "prop_0HYNJCHG4HBPPA5TTJ77VJ770S",
+    "property:CharacterGradePromotion.verifyActions": "prop_6ZGJYDR7HFA6QS24MQPVVHKRXN",
     "property:CharacterGradeStep.gradeUpPropertyIdRegex": "prop_00D0320HQ4N8QC4SDN75PFNFSF",
     "property:CharacterGradeStep.propertyIdRegex": "prop_00D0320HQ4HKJ6EW5M3Z8QS8PG",
     "property:CharacterGradeStep.rankCapValue": "prop_00D0320HQ4H7XNC4RCNDDV9W35",
@@ -20,6 +25,7 @@
     "transform:VerifyCharacterGradeBelow": "at_4BYYJN582SA87RMMJPTMVKHF47",
     "transform:VerifyCharacterGradeReached": "at_0ZS4W918W38968ZST9EBSZJWTH",
     "type:Character": "dt_00D0320HQ4G4BENW1GSJMERS0D",
+    "type:CharacterGradePromotion": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7",
     "type:CharacterGradeStep": "dt_00D0320HQ4JPTS5BMVDRD7QZH7"
   },
   "deterministicOverrides": {

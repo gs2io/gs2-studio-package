@@ -1,0 +1,22 @@
+{
+  "id": "uic_3ZBM2GFDK2AHPVPA536YH9HCXK",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "PromoteButton",
+      "id": "uii_01X5CHDG3FA319ZZ06S920QEQ1",
+      "kind": "buttonAction",
+      "name": "CharacterGradePromotion",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_3XKTTZ69EJAYBRRQ23ZTH21T8B",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7",
+    "propertyPath": []
+  }
+}

@@ -334,6 +334,8 @@ conditions read, and of the rows its actions name with a literal value. A field 
 listed for the handler of the type it names, or a value the DSL's action transforms compute
 (REFERENCE.md "Rows in the game"). Ask the user when unsure.
 
+- `CharacterGradePromotionHandler`: `_id`, `_owner`
+- `CharacterGradePromotionListHandler`: `_owner`
 - `CharacterGradeStepHandler`: `_id` = `grade1` or `grade2` or `grade3`
 - `CharacterHandler`: `_id` = `archer` or `healer` or `knight` or `mage`, `_propertyId`
 - `CharacterRecruitHandler`: `_id` = `archer` or `healer` or `knight` or `mage`
@@ -346,6 +348,7 @@ handler loads nothing and logs a warning that names the missing keys.
 Button actions, condition components and the other components that read a row of another type (see "Screen states"):
 
 - `CharacterCollection`: active toggles `CharacterCollectionOwnsAnyActiveToggle`
+- `CharacterGradePromotion`: button actions `CharacterGradePromotionPromoteButton`
 - `Character`: button actions `CharacterLimitBreakButton`, `CharacterTrainButton`, `CharacterTrainHardButton`; interactables `CharacterLevelInteractable`, `CharacterLimitBreakInteractable`; active toggles `CharacterLevelActiveToggle`; gauges `CharacterExperienceGauge` (reads the `CharacterExperience` row of the nearest handler)
 - `CharacterRecruit`: button actions `CharacterRecruitRecruitButton`
 
@@ -363,7 +366,7 @@ script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2
 
 - `foundation-economy-character`: `Gs2Experience` namespace `CharacterExperience`, `Gs2Inventory` namespace `Character`
 - `foundation-economy-character-demo`: `Gs2Exchange` namespace `CharacterRecruit`, `Gs2Exchange` namespace `CharacterTrain`
-- `micro-economy-character-grade`: `Gs2Grade` namespace `CharacterGrade`
+- `micro-economy-character-grade`: `Gs2Exchange` namespace `CharacterGradePromotion`, `Gs2Grade` namespace `CharacterGrade`
 - `micro-economy-character-grade-demo`: `Gs2Exchange` namespace `CharacterGradeTrain`, `Gs2Exchange` namespace `CharacterLimitBreak`
 
 No template label of this project is fixed text, so the game supplies its headings (see "Language").

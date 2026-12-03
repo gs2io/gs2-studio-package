@@ -1,0 +1,79 @@
+{
+  "actionProgram": {
+    "actionName": "Gs2Grade:VerifyGradeByUserId",
+    "kind": "concrete",
+    "requestBindings": [
+      {
+        "kind": "resourceKey",
+        "parameterName": "gradeName"
+      },
+      {
+        "kind": "domainProperty",
+        "parameterName": "gradeValue",
+        "source": {
+          "scopes": [
+            {
+              "kind": "parent",
+              "parentResourceId": "mdr_3XKTTZ69EJAYBRRQ23ZTH21T8B"
+            }
+          ],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7"
+            },
+            "propertyId": "prop_0F2SF1Y8WGA48R2YWDZ9XKKYG4"
+          }
+        }
+      },
+      {
+        "kind": "static",
+        "parameterName": "multiplyValueSpecifyingQuantity",
+        "value": true
+      },
+      {
+        "kind": "resourceKey",
+        "parameterName": "namespaceName"
+      },
+      {
+        "kind": "placeholder",
+        "parameterName": "propertyId",
+        "value": "#{propertyId}"
+      },
+      {
+        "kind": "placeholder",
+        "parameterName": "userId",
+        "value": "#{userId}"
+      },
+      {
+        "kind": "static",
+        "parameterName": "verifyType",
+        "value": "equal"
+      }
+    ]
+  },
+  "declaredBindings": [],
+  "id": "mdr_7H58A1DFNRBR28K60R12XE6EQ1",
+  "location": {
+    "modelName": "VerifyAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7"
+  },
+  "parent": {
+    "arrayProperty": "verifyActions",
+    "index": 1,
+    "kind": "arrayElement",
+    "parentId": "mdr_3XKTTZ69EJAYBRRQ23ZTH21T8B"
+  },
+  "resourceLinks": {
+    "resourceRef": {
+      "kind": "local",
+      "resourceId": "mdr_4VW2Y080DTBNAT9646NSMK434Q",
+      "resourceKind": "masterData"
+    }
+  }
+}

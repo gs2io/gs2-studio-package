@@ -195,6 +195,152 @@
         }
       }
     },
+    "CharacterGradePromotion": {
+      "id": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-economy-character-grade",
+      "canonicalTypeId": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7",
+      "delegatedActions": {
+        "Promote": {
+          "targetResource": {
+            "sourcePackageId": "micro-economy-character-grade",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_3XKTTZ69EJAYBRRQ23ZTH21T8B"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {}
+        }
+      },
+      "generatedHandlers": [
+        "CharacterGradePromotionHandler",
+        "CharacterGradePromotionListHandler",
+        "CharacterGradePromotionListItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "transaction.AcquireAction",
+          "transaction.ConsumeAction",
+          "transaction.VerifyAction"
+        ],
+        "userData": [
+          "grade.Status"
+        ]
+      },
+      "uiComponents": {
+        "PromoteButton": {
+          "kind": "buttonAction",
+          "name": "CharacterGradePromotion",
+          "packageId": "micro-economy-character-grade",
+          "method": "Promote"
+        }
+      },
+      "properties": {
+        "consumeActions": "prop_29A18JKJKTBZ6RC73RGP1H1XGF",
+        "currentGrade": "prop_45WCZDXMGRA6MAXRA0B5WCZ3B8",
+        "fromGrade": "prop_0F2SF1Y8WGA48R2YWDZ9XKKYG4",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "owner": "prop_0HYNJCHG4HBPPA5TTJ77VJ770S",
+        "verifyActions": "prop_6ZGJYDR7HFA6QS24MQPVVHKRXN"
+      },
+      "propertyDetails": {
+        "consumeActions": {
+          "type": "list<consumeAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Promotion costs",
+              "description": "Consume actions executed to promote a character from this grade."
+            },
+            "ja": {
+              "label": "昇格コスト",
+              "description": "この段階の昇格で実行する消費アクションです。"
+            }
+          }
+        },
+        "currentGrade": {
+          "type": "int64",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Current grade",
+              "description": "Current grade of the promoted character. Only the row whose from grade equals it can promote.",
+              "unit": "grades"
+            },
+            "ja": {
+              "label": "現在グレード",
+              "description": "対象キャラクターの現在のグレードです。昇格元グレードと等しい行だけが昇格できます。",
+              "unit": "段階"
+            }
+          }
+        },
+        "fromGrade": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "From grade",
+              "description": "The grade this row promotes from. Only a character at exactly this grade can be promoted, by one grade. A character is at grade 1 when obtained, so give 1 or more, and write no row for the highest grade.",
+              "unit": "grades"
+            },
+            "ja": {
+              "label": "昇格元グレード",
+              "description": "この行で上げられる、昇格前のグレードです。キャラクターのグレードがこの値のときだけ、1 つ上のグレードへ上げられます。キャラクターは入手直後にグレード 1 なので 1 以上を書き、最高グレードの行は書きません。",
+              "unit": "段階"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the grade promotion."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "グレード昇格を一意に識別します。"
+            }
+          }
+        },
+        "owner": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "Promoted character",
+              "description": "Identifier of the character to promote (the character's propertyId)."
+            },
+            "ja": {
+              "label": "対象キャラクター",
+              "description": "昇格するキャラクターを指す識別子（キャラクターの propertyId）です。"
+            }
+          }
+        },
+        "verifyActions": {
+          "type": "list<verifyAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Extra promotion conditions",
+              "description": "Verify actions checked before the promotion. The package already checks that the grade is the row's from grade: add only conditions of your own."
+            },
+            "ja": {
+              "label": "追加の昇格条件",
+              "description": "昇格の前に確かめる検証アクションです。グレードが昇格元と一致することはパッケージが確かめるので、それ以外の条件を書きます。"
+            }
+          }
+        }
+      }
+    },
     "CharacterGradeStep": {
       "id": "dt_00D0320HQ4JPTS5BMVDRD7QZH7",
       "singleEntry": false,
@@ -342,9 +488,13 @@
     }
   },
   "masterDataResources": {
+    "exchange.Namespace": "mdr_5SCJXC3PJ2AH0V21RG997Z6BGY",
+    "exchange.RateModel": "mdr_3XKTTZ69EJAYBRRQ23ZTH21T8B",
     "grade.GradeEntryModel": "mdr_6FMYQBP94FAQRRQNCBHDWRD8NM",
     "grade.GradeModel": "mdr_4VW2Y080DTBNAT9646NSMK434Q",
-    "grade.Namespace": "mdr_6HEASWW74XBBWBSC4X7S8CRBJ6"
+    "grade.Namespace": "mdr_6HEASWW74XBBWBSC4X7S8CRBJ6",
+    "transaction.AcquireAction": "mdr_1ZS4AZKG7HAV7RCXDSKN87JTV8",
+    "transaction.ConsumeAction": "mdr_2FC8PAYCMRBDDAD2RMBSP65SKC"
   },
-  "usageNotes": "# micro-economy-character-grade\n\nGrades that raise the level cap of a character of `foundation-economy-character`. Each `CharacterGradeStep` row is\none grade and the level cap it unlocks; the overlay of `Character` adds the character's current `grade`.\n\n## In the DSL\n\n- The package ships no grade. Author one `CharacterGradeStep` row per grade, with ids of the same number of digits\n  (`grade01`, `grade02`, ...) when there are ten grades or more: `rankCapValue`'s description says why.\n- A character is at grade 1 when obtained (the package sets no GS2 `defaultGrades`), so the first row is the level cap\n  of grade 1, a character just obtained, and the second row the cap after one promotion by `gradeValue` 1. Grade N\n  uses the N-th row, and grades above the last row use the last row.\n- GS2 writes a row's cap to the character only when the grade changes or `ApplyCharacterGradeRankCap` runs. Until\n  then a character just obtained has the initial level cap of `foundation-economy-character` (`defaultLevelCap` of\n  its `CharacterExperience` row). Give the first row the same value as `defaultLevelCap`, or the cap of a grade 1\n  character changes when `ApplyCharacterGradeRankCap` runs.\n- Promote with the transform `PromoteCharacterGrade`, from an action of your own such as a GS2-Exchange rate model's\n  `acquireActions`. Pass `propertyId` as `#{propertyId}`, the character's `propertyId` as it is, and have the game send\n  the character's `propertyId` in the action's `config` (key `propertyId`). The grade model's `acquireExperienceSuffix`\n  (`:level`) sends the level cap to the key whose level `foundation-economy-character` shows. Put the cost of a\n  promotion, such as materials, in the same rate model's `consumeActions`.\n- Always put the transform `VerifyCharacterGradeBelow` in the same rate model's `verifyActions`, with `propertyId`\n  `#{propertyId}` and `gradeValue` the highest grade, the number of `CharacterGradeStep` rows. GS2 adds a grade without\n  stopping at the last row, so without it a character at the highest grade can still be promoted: the promotion spends\n  its cost and raises nothing the player can see. The verify passes while the grade is less than `gradeValue`, so with\n  five rows a character at grade 4 can be promoted to 5 and one at grade 5 is refused before anything is spent. Raise\n  `gradeValue` when you add a row.\n- Keep the exchange's `count` at 1, as the button below does: the verify reads the grade before the exchange, so a\n  larger count at the grade below the highest would pass it and go past the highest grade.\n\n  A rate model mounted on this package's `Character` for five grades, and a `LimitBreak` button action on the\n  character that sends the character's `propertyId` as `config` (the package's live demo has the same shape with three\n  grades):\n\n  ```ts\n  import {\n    ActionProgram, Arg, Bind, defineMasterDataResource, definePackage, dependencyPackage, Source,\n    transactionSettingV2,\n  } from \"gs2-studio-dsl\";\n  import { GS2 } from \"gs2-studio-dsl/gs2\";\n  import gradeSurface from \"./surfaces/micro-economy-character-grade.json\";\n\n  const grade = dependencyPackage(gradeSurface);\n  const Character = grade.type(\"Character\");\n\n  const LimitBreakRateModel = defineMasterDataResource({\n    model: GS2.exchange.RateModel,\n    mount: Character,\n    bindings: { name: Bind.domainProperty(Source.direct(Character, \"id\")) },\n    arrayChildren: {\n      verifyActions: [\n        defineMasterDataResource({\n          model: GS2.transaction.VerifyAction,\n          mount: Character,\n          actionProgram: ActionProgram.transform(grade.packageId, grade.transformId(\"VerifyCharacterGradeBelow\"), [\n            Arg.placeholder(\"propertyId\", \"#{propertyId}\"),\n            Arg.static(\"gradeValue\", 5),\n          ]),\n        }),\n      ],\n      acquireActions: [\n        defineMasterDataResource({\n          model: GS2.transaction.AcquireAction,\n          mount: Character,\n          actionProgram: ActionProgram.transform(grade.packageId, grade.transformId(\"PromoteCharacterGrade\"), [\n            Arg.placeholder(\"propertyId\", \"#{propertyId}\"),\n            Arg.static(\"gradeValue\", 1),\n          ]),\n        }),\n      ],\n    },\n  });\n\n  const PROPERTY_ID_CONFIG = {\n    parameterName: \"config\",\n    source: {\n      kind: \"listEntries\",\n      entries: [\n        {\n          kind: \"fields\",\n          fields: [\n            { name: \"key\", source: { kind: \"static\", value: \"propertyId\" } },\n            { name: \"value\", source: { kind: \"domainProperty\", propertyName: grade.propertyId(\"Character\", \"propertyId\") } },\n          ],\n        },\n      ],\n    },\n  } as const;\n\n  // In definePackage({ ... }), with micro-economy-character-grade among the dependencies:\n  delegatedActions: [\n    { target: Character, methodName: \"LimitBreak\", action: {\n      targetActionKey: \"Gs2Exchange:RateModel.Exchange\",\n      targetResource: LimitBreakRateModel,\n      parameterOverrides: [{ parameterName: \"count\", source: { kind: \"static\", value: 1 } }, PROPERTY_ID_CONFIG],\n    } },\n  ],\n  masterDataResources: [\n    defineMasterDataResource({\n      model: GS2.exchange.Namespace,\n      bindings: {\n        name: Bind.static(\"CharacterLimitBreak\"),\n        ...Bind.nulls(\"acquireAwaitScript\", \"exchangeScript\", \"incrementalExchangeScript\", \"logSetting\"),\n        transactionSettingV2: transactionSettingV2(),\n      },\n      children: [LimitBreakRateModel],\n    }),\n  ],\n  ```\n\n  For details, see \"Passing a row's values to a dependency's rate model\" in the REFERENCE.md of `gs2-studio-dsl`.\n- GS2-Enhance's limit break (unleash) can raise these grades: it keys a grade by the character's `propertyId`, as this\n  package does, and the grade model sends the level cap to the `:level` key.\n- Up to 0.0.3 the package kept a grade under the character's `propertyId` with `:level` appended. From 0.0.4,\n  `PromoteCharacterGrade`, `ApplyCharacterGradeRankCap` and `VerifyCharacterGradeReached` all take the character's\n  `propertyId` as it is: drop `:level` from what you pass them, or the grade goes under the `:level` key and the level\n  cap under `:level:level`. A grade raised before 0.0.4 stays under the old key, so the character's grade starts again\n  at 1; the level cap it raised stays until the grade changes or `ApplyCharacterGradeRankCap` runs.\n"
+  "usageNotes": "# micro-economy-character-grade\n\nGrades that raise the level cap of a character of `foundation-economy-character`. Each `CharacterGradeStep` row is\none grade and the level cap it unlocks; each `CharacterGradePromotion` row is the promotion from one grade to the next,\nwith its cost; the overlay of `Character` adds the character's current `grade`.\n\n## Promoting a character\n\n- Author one `CharacterGradePromotion` row per grade a character can be promoted from, such as\n  `instance(grade.type(\"CharacterGradePromotion\"), \"grade1\", { [grade.propertyId(\"CharacterGradePromotion\",\n  \"fromGrade\")]: 1 })`. `fromGrade` is the grade before the promotion, and the promotion raises it by one. A character\n  is at grade 1 when obtained, so `fromGrade` is 1 or more. Write no row for the highest grade: a grade without a row\n  cannot be promoted from, which is what stops a character at the highest grade.\n- The package makes one GS2-Exchange rate per row, in its namespace `CharacterGradePromotion`: give no namespace of\n  your own that name. Before anything is spent, the rate checks that the character's grade equals `fromGrade` and that\n  the exchange's count is 1, so a promotion never skips a grade and, as long as no row's `fromGrade` is the highest\n  grade, never goes past the highest grade. You add no grade check of your own.\n- The cost is the row's `consumeActions`, an action list: append it in an overlay of `CharacterGradePromotion` with\n  `actionPropertyTransforms`, such as `foundation-economy-inventory`'s `ConsumeItem`. GS2 refuses a promotion whose\n  cost the player cannot pay, and the whole transaction fails.\n- Conditions of your own go in the row's `verifyActions` the same way, with a verify transform. GS2 runs every check\n  before anything is spent, in no guaranteed order: when several fail, the error the game gets may be any of them.\n\nIn the game:\n\n- A player promotes with the package's `CharacterGradePromotionPromoteButton` (surface key `PromoteButton` on\n  `CharacterGradePromotion`), which calls the generated method `Promote` on the row. It takes no argument from the\n  button: it sends count 1 and the row's `owner` as the character to promote.\n- Put the button below a `CharacterGradePromotionHandler` whose Inspector fields are `_id`, the row id, and `_owner`,\n  the character's `propertyId`, or below a `CharacterGradePromotionListItemHandler` in the item prefab of a\n  `CharacterGradePromotionListHandler` whose `_owner` is set.\n- The row's `currentGrade` is that character's grade. Let the button be pressed only while `currentGrade` equals\n  `fromGrade`, with an `interactable` or `activeToggle` of your own on the two. GS2 refuses the other rows anyway, and\n  the refusal reaches the button's `OnFailed`.\n\n## Grade steps\n\n- The package ships no grade. Author one `CharacterGradeStep` row per grade, with ids of the same number of digits\n  (`grade01`, `grade02`, ...) when there are ten grades or more: `rankCapValue`'s description says why.\n- A character is at grade 1 when obtained (the package sets no GS2 `defaultGrades`), so the first row is the level cap\n  of grade 1, a character just obtained, and the second row the cap after one promotion by `gradeValue` 1. Grade N\n  uses the N-th row, and grades above the last row use the last row.\n- GS2 writes a row's cap to the character only when the grade changes or `ApplyCharacterGradeRankCap` runs. Until\n  then a character just obtained has the initial level cap of `foundation-economy-character` (`defaultLevelCap` of\n  its `CharacterExperience` row). Give the first row the same value as `defaultLevelCap`, or the cap of a grade 1\n  character changes when `ApplyCharacterGradeRankCap` runs.\n- Promoting through a rate of your own, as up to 0.0.6, still works: put the transform `PromoteCharacterGrade` in a\n  GS2-Exchange rate model's `acquireActions`, with `propertyId` `#{propertyId}` (the character's `propertyId`, which\n  the game sends in the action's `config` under the key `propertyId`) and `gradeValue` 1. GS2 adds a grade without\n  stopping at the last row, so such a rate must also put the transform `VerifyCharacterGradeBelow` in its\n  `verifyActions`, with `propertyId` `#{propertyId}` and `gradeValue` the highest grade, and the game must keep the\n  exchange's `count` at 1. Without it, a character at the highest grade can still be promoted: the promotion spends\n  its cost and raises nothing the player can see. `CharacterGradePromotion` rows do both for you.\n- GS2-Enhance's limit break (unleash) can raise these grades: it keys a grade by the character's `propertyId`, as this\n  package does, and the grade model sends the level cap to the `:level` key.\n- Up to 0.0.3 the package kept a grade under the character's `propertyId` with `:level` appended. From 0.0.4,\n  `PromoteCharacterGrade`, `ApplyCharacterGradeRankCap` and `VerifyCharacterGradeReached` all take the character's\n  `propertyId` as it is: drop `:level` from what you pass them, or the grade goes under the `:level` key and the level\n  cap under `:level:level`. A grade raised before 0.0.4 stays under the old key, so the character's grade starts again\n  at 1; the level cap it raised stays until the grade changes or `ApplyCharacterGradeRankCap` runs.\n- From 0.0.6 to 0.0.7: replace a promotion rate of your own with `CharacterGradePromotion` rows, one per grade below\n  the highest, each with the rate's cost, and replace its button with `CharacterGradePromotionPromoteButton`. The\n  grades already raised stay: both promote the same grade of the same character. A rate of your own keeps working\n  if you leave it.\n"
 }

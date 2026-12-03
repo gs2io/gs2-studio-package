@@ -25,6 +25,9 @@ player's one quest in progress.
   `instance(schedule.type("Schedule"), "winter_event", { scheduleType: "absolute", repeatType: "always", startAt:
   "2026-11-30T15:00:00Z", endAt: "2026-12-31T14:59:59Z" })`, a collection with `schedule: "winter_event"`, and the
   quest with `collection` set to it. The game must list that collection too.
+- The collection's `schedule` reaches the game with the generated code's delivered values, as a mission group's and a
+  gacha's do: a `QuestCollectionListByScheduleHandler` lists the collections of one schedule. Up to 0.0.3 it was never
+  written and that list stayed empty; regenerate the Unity code after updating.
 
 ## In the game
 

@@ -23,6 +23,11 @@
     },
     {
       "packageId": "micro-economy-character-grade",
+      "serviceName": "exchange",
+      "namespaceName": "CharacterGradePromotion"
+    },
+    {
+      "packageId": "micro-economy-character-grade",
       "serviceName": "grade",
       "namespaceName": "CharacterGrade"
     },

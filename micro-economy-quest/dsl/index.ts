@@ -110,7 +110,7 @@ const Progress = defineDomainType("Progress", {
 
 const QuestCollection = defineDomainType("QuestCollection", {
   properties: {
-    schedule: PT.ref(Schedule).masterData(),
+    schedule: PT.ref(Schedule).assetDelivery(),
   },
   localizedDisplay: {
     ja: {
@@ -298,7 +298,7 @@ const ProgressResource = defineUserDataResource({
 
 export const microEconomyQuest = definePackage({
   id: "micro-economy-quest",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

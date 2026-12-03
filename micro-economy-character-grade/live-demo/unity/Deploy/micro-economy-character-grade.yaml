@@ -1,5 +1,12 @@
 GS2TemplateFormatVersion: "2019-05-01"
 Resources:
+  ExchangeNamespace_CharacterGradePromotion:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "CharacterGradePromotion"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
   GradeCurrentGradeMaster_CharacterGrade:
     Type: "GS2::Grade::CurrentGradeMaster"
     Properties:

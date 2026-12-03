@@ -1,0 +1,193 @@
+{
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_0F2SF1Y8WGA48R2YWDZ9XKKYG4",
+      "localizedDisplay": {
+        "en": {
+          "description": "The grade this row promotes from. Only a character at exactly this grade can be promoted, by one grade. A character is at grade 1 when obtained, so give 1 or more, and write no row for the highest grade.",
+          "label": "From grade",
+          "unit": "grades"
+        },
+        "ja": {
+          "description": "この行で上げられる、昇格前のグレードです。キャラクターのグレードがこの値のときだけ、1 つ上のグレードへ上げられます。キャラクターは入手直後にグレード 1 なので 1 以上を書き、最高グレードの行は書きません。",
+          "label": "昇格元グレード",
+          "unit": "段階"
+        }
+      },
+      "name": "fromGrade",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_29A18JKJKTBZ6RC73RGP1H1XGF",
+      "localizedDisplay": {
+        "en": {
+          "description": "Consume actions executed to promote a character from this grade.",
+          "label": "Promotion costs"
+        },
+        "ja": {
+          "description": "この段階の昇格で実行する消費アクションです。",
+          "label": "昇格コスト"
+        }
+      },
+      "name": "consumeActions",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "consumeAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_6ZGJYDR7HFA6QS24MQPVVHKRXN",
+      "localizedDisplay": {
+        "en": {
+          "description": "Verify actions checked before the promotion. The package already checks that the grade is the row's from grade: add only conditions of your own.",
+          "label": "Extra promotion conditions"
+        },
+        "ja": {
+          "description": "昇格の前に確かめる検証アクションです。グレードが昇格元と一致することはパッケージが確かめるので、それ以外の条件を書きます。",
+          "label": "追加の昇格条件"
+        }
+      },
+      "name": "verifyActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "verifyAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_45WCZDXMGRA6MAXRA0B5WCZ3B8",
+      "localizedDisplay": {
+        "en": {
+          "description": "Current grade of the promoted character. Only the row whose from grade equals it can promote.",
+          "label": "Current grade",
+          "unit": "grades"
+        },
+        "ja": {
+          "description": "対象キャラクターの現在のグレードです。昇格元グレードと等しい行だけが昇格できます。",
+          "label": "現在グレード",
+          "unit": "段階"
+        }
+      },
+      "name": "currentGrade",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    },
+    {
+      "bindingHint": "none",
+      "id": "prop_0HYNJCHG4HBPPA5TTJ77VJ770S",
+      "localizedDisplay": {
+        "en": {
+          "description": "Identifier of the character to promote (the character's propertyId).",
+          "label": "Promoted character"
+        },
+        "ja": {
+          "description": "昇格するキャラクターを指す識別子（キャラクターの propertyId）です。",
+          "label": "対象キャラクター"
+        }
+      },
+      "name": "owner",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Promote",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        },
+        {
+          "parameterName": "config",
+          "source": {
+            "entries": [
+              {
+                "fields": [
+                  {
+                    "name": "key",
+                    "source": {
+                      "kind": "static",
+                      "value": "propertyId"
+                    }
+                  },
+                  {
+                    "name": "value",
+                    "source": {
+                      "kind": "domainProperty",
+                      "propertyId": "prop_0HYNJCHG4HBPPA5TTJ77VJ770S"
+                    }
+                  }
+                ],
+                "kind": "fields"
+              }
+            ],
+            "kind": "listEntries"
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_3XKTTZ69EJAYBRRQ23ZTH21T8B",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_0ASAZKBXBTBXFR27YPXTNY8RE7",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the grade promotion.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "グレード昇格を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Defines the cost and extra conditions of promoting a character from one grade to the next.",
+      "label": "Grade promotion"
+    },
+    "ja": {
+      "description": "あるグレードから次のグレードへ上げるときの代価と追加の条件を設定します。",
+      "label": "グレード昇格"
+    }
+  },
+  "name": "CharacterGradePromotion",
+  "singleEntry": false
+}
