@@ -10,12 +10,16 @@ mission group's or a gacha's `schedule`.
 - The package ships no row. Author one `Schedule` row per period:
   - `scheduleType: "absolute"` with `startAt` and `endAt`, the same period for every player, such as
     `instance(schedule.type("Schedule"), "winter_event", { scheduleType: "absolute", repeatType: "always", startAt:
-    "2026-11-30T15:00:00Z", endAt: "2026-12-31T14:59:59Z" })`;
+    "2026-11-30T15:00:00Z", endAt: "2026-12-31T15:00:00Z" })`;
   - `scheduleType: "relative"` with `trigger`, the name of a trigger: the period starts for a player when the trigger
     is fired for them and ends when it expires.
 - `repeatType` narrows the period further: `always` keeps it open from start to end, `daily`, `weekly` and
   `monthly` open it only between `beginHour` and `endHour` (and the days), and `custom` alternates `activeDays` and
   `inactiveDays` from `anchorTimestamp`.
+- Every time is UTC: `startAt` and `endAt`, `beginHour` and `endHour`, and the weekdays and days of the month too, so
+  midnight in Japan is hour 15 of the day before (a Monday in Japan from 0:00 is `sunday` from hour 15). A period
+  includes its start and ends just before its end: `endAt: "2026-12-31T15:00:00Z"` closes it at midnight on January 1
+  in Japan.
 - Fire a trigger for the player with the transform `PullTrigger` (`trigger`, `ttlSeconds`, how long the period lasts),
   extend it with `TriggerSchedule` and remove it with `ClearTrigger`, from an action of your own such as an
   exchange's actions.

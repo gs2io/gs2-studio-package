@@ -14,6 +14,7 @@ import {
 import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
+import usageNotes from "./USAGE.md?raw";
 
 const GuildRole = defineDomainType("GuildRole", {
   properties: {
@@ -34,8 +35,8 @@ const GuildRole = defineDomainType("GuildRole", {
     policyDocument: jaEnField(
       "権限ポリシー",
       "Permission policy",
-      "このロールのメンバーがギルドとして振る舞うとき（Assume）に許可する操作を記述した GS2 ポリシーです。何も許可しないロールは、空にせず、Effect を Deny、Actions と Resources を * にした文で、すべてを拒否するポリシーを明示してください。空のポリシーは、GS2 の版によっては全許可として扱われます。",
-      "GS2 policy document describing what a member with this role may do while acting as the guild (Assume). For a role that may do nothing, do not leave it empty: write a policy that denies everything, with one statement whose Effect is Deny and whose Actions and Resources are *. Some GS2 versions treat an empty policy as allowing everything."
+      "このロールのメンバーがギルドとして振る舞うとき（Assume）に許可する操作を記述した GS2 ポリシーです。GS2 のドキュメントの最小ポリシー（マスター相当・一般メンバー相当）から始めてください。通知を受け取るための Gs2Gateway:SetUserId は、すべてのロールで許可します（拒否すると、通知の設定つきの Assume が失敗します）。空のままにしないでください。GS2 の版によっては全許可として扱われます。",
+      "GS2 policy of what a member with this role may do while acting as the guild (Assume). Start from the minimum policies in the GS2 docs (guild master, guild member). Allow Gs2Gateway:SetUserId, which receives notifications, in every role: denying it makes an Assume with a gateway setting fail. Do not leave it empty: some GS2 versions read that as allowing everything."
     ),
   },
 });
@@ -217,7 +218,7 @@ const VerifyGuildMembershipTransform = defineActionTransform("VerifyGuildMembers
 
 export const foundationSocialGuild = definePackage({
   id: "foundation-social-guild",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "ギルド",
@@ -274,4 +275,5 @@ export const foundationSocialGuild = definePackage({
 }),
   ],
   actionTransforms: [IncreaseGuildCapacityTransform, VerifyGuildMembershipTransform],
+  usageNotes,
 });

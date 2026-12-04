@@ -89,8 +89,8 @@ const Schedule = defineDomainType("Schedule", {
       endAt: jaEnField(
         "終了日時",
         "End time",
-        "絶対日時方式で機能を終了する日時です。UTC の ISO 8601 形式（末尾 Z）で指定し、+09:00 などのオフセットは使えません。この時刻自体が期間に含まれるかは GS2 のドキュメントに記載がないため、期間内に含めたい最後の時刻を指定します（例: 2026-12-31T14:59:59Z）。",
-        "End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. GS2's documentation does not say whether this instant is inside the period, so give the last moment that must be inside (e.g. 2026-12-31T14:59:59Z)."
+        "絶対日時方式で機能を終了する日時です。UTC の ISO 8601 形式（末尾 Z）で指定し、+09:00 などのオフセットは使えません。期間は開始日時以上・終了日時未満で、この時刻自体は期間に含まれません（例: 日本時間の 1 月 1 日 0 時に終えるなら 2026-12-31T15:00:00Z）。",
+        "End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. The period runs from the start time up to, not including, this instant (e.g. 2026-12-31T15:00:00Z to end at midnight on January 1 in Japan)."
       ),
       trigger: jaEnField(
         "基準トリガー",
@@ -125,28 +125,28 @@ const Schedule = defineDomainType("Schedule", {
       beginHour: jaEnField(
         "開始時刻",
         "Start hour",
-        "日次・週次・月次の有効時間帯が始まる時刻です。",
-        "Hour when the active period begins for daily, weekly, or monthly repetition.",
+        "日次・週次・月次の有効時間帯が始まる時刻です（UTC。日本時間の 0 時は 15）。",
+        "Hour (UTC) when the active period begins for daily, weekly, or monthly repetition; midnight in Japan is 15.",
         { ja: "時", en: "hour" }
       ),
       endHour: jaEnField(
         "終了時刻",
         "End hour",
-        "日次・週次・月次の有効時間帯が終わる時刻です。",
-        "Hour when the active period ends for daily, weekly, or monthly repetition.",
+        "日次・週次・月次の有効時間帯が終わる時刻です（UTC）。",
+        "Hour (UTC) when the active period ends for daily, weekly, or monthly repetition.",
         { ja: "時", en: "hour" }
       ),
       beginDayOfWeek: jaEnField(
         "開始曜日",
         "Start weekday",
-        "週次スケジュールの有効期間が始まる曜日です。",
-        "Weekday when a weekly active period begins."
+        "週次スケジュールの有効期間が始まる曜日です（UTC の曜日。開始時刻 15 の sunday は日本時間の月曜 0 時）。",
+        "Weekday (in UTC) when a weekly active period begins: sunday with start hour 15 is Monday 0:00 in Japan."
       ),
       endDayOfWeek: jaEnField(
         "終了曜日",
         "End weekday",
-        "週次スケジュールの有効期間が終わる曜日です。",
-        "Weekday when a weekly active period ends."
+        "週次スケジュールの有効期間が終わる曜日です（UTC の曜日）。",
+        "Weekday (in UTC) when a weekly active period ends."
       ),
       beginDayOfMonth: jaEnField(
         "開始日",

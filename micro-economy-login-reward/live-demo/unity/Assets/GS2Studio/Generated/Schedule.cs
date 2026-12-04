@@ -28,7 +28,7 @@ namespace GS2Studio.Generated.Schedule
         DateTime? StartAt { get; }
 
         /// <summary>
-        /// End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. GS2's documentation does not say whether this instant is inside the period, so give the last moment that must be inside (e.g. 2026-12-31T14:59:59Z).
+        /// End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. The period runs from the start time up to, not including, this instant (e.g. 2026-12-31T15:00:00Z to end at midnight on January 1 in Japan).
         /// </summary>
         DateTime? EndAt { get; }
 
@@ -58,22 +58,22 @@ namespace GS2Studio.Generated.Schedule
         string RepeatType { get; }
 
         /// <summary>
-        /// Hour when the active period begins for daily, weekly, or monthly repetition.
+        /// Hour (UTC) when the active period begins for daily, weekly, or monthly repetition; midnight in Japan is 15.
         /// </summary>
         int? BeginHour { get; }
 
         /// <summary>
-        /// Hour when the active period ends for daily, weekly, or monthly repetition.
+        /// Hour (UTC) when the active period ends for daily, weekly, or monthly repetition.
         /// </summary>
         int? EndHour { get; }
 
         /// <summary>
-        /// Weekday when a weekly active period begins.
+        /// Weekday (in UTC) when a weekly active period begins: sunday with start hour 15 is Monday 0:00 in Japan.
         /// </summary>
         string? BeginDayOfWeek { get; }
 
         /// <summary>
-        /// Weekday when a weekly active period ends.
+        /// Weekday (in UTC) when a weekly active period ends.
         /// </summary>
         string? EndDayOfWeek { get; }
 

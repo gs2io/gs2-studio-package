@@ -136,10 +136,10 @@ const MissionCollection = defineDomainType("MissionCollection", {
   localizedProperties: {
       id: jaEnId("ミッショングループ", "mission group"),
       schedule: jaEnField(
-        "開催スケジュール",
-        "Availability schedule",
-        "このミッショングループを開催するスケジュールです。",
-        "Schedule during which this mission group is available."
+        "達成できる期間",
+        "Completion period",
+        "このグループのミッションを達成できる期間です。期間外のカウンターの上昇では達成になりません。達成済みの報酬は期間外でも受け取れます。",
+        "Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too."
       ),
       scope: jaEnField(
         "リセット単位",

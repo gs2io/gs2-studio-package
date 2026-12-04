@@ -67,7 +67,7 @@ namespace GS2Studio.Generated.CharacterCollection.UI
 
         private void OnUpdated(CharacterCollection model)
         {
-            _onUpdate.Invoke($"{model.CurrentCpacityUsage} of {model.CurrentCpacity} used");
+            _onUpdate.Invoke($"{model.CurrentCapacityUsage} of {model.CurrentCapacity} used");
         }
     }
 }

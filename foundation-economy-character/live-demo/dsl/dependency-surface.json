@@ -235,14 +235,14 @@
         }
       },
       "properties": {
-        "currentCpacity": "prop_74G2303CD8WVN5H4711968MX05",
-        "currentCpacityUsage": "prop_0X7QN1KKKCJZMK5N4S6E4KX1A5",
+        "currentCapacity": "prop_74G2303CD8WVN5H4711968MX05",
+        "currentCapacityUsage": "prop_0X7QN1KKKCJZMK5N4S6E4KX1A5",
         "defaultCapacity": "prop_2GW5Y3B5C72XV6HSRV8R9RZX58",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
         "maximumCapacity": "prop_0YMDYAY5JDK7N10HPS96137T2V"
       },
       "propertyDetails": {
-        "currentCpacity": {
+        "currentCapacity": {
           "type": "int32",
           "requirement": "always",
           "bindingHint": "userData",
@@ -259,7 +259,7 @@
             }
           }
         },
-        "currentCpacityUsage": {
+        "currentCapacityUsage": {
           "type": "int32",
           "requirement": "always",
           "bindingHint": "userData",

@@ -200,14 +200,14 @@
       },
       "uiComponents": {},
       "properties": {
-        "currentCpacity": "prop_74G2303CD8WVN5H4711968MX05",
-        "currentCpacityUsage": "prop_0X7QN1KKKCJZMK5N4S6E4KX1A5",
+        "currentCapacity": "prop_74G2303CD8WVN5H4711968MX05",
+        "currentCapacityUsage": "prop_0X7QN1KKKCJZMK5N4S6E4KX1A5",
         "defaultCapacity": "prop_2GW5Y3B5C72XV6HSRV8R9RZX58",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
         "maximumCapacity": "prop_0YMDYAY5JDK7N10HPS96137T2V"
       },
       "propertyDetails": {
-        "currentCpacity": {
+        "currentCapacity": {
           "type": "int32",
           "requirement": "always",
           "bindingHint": "userData",
@@ -224,7 +224,7 @@
             }
           }
         },
-        "currentCpacityUsage": {
+        "currentCapacityUsage": {
           "type": "int32",
           "requirement": "always",
           "bindingHint": "userData",
@@ -413,8 +413,9 @@
       "category": "acquire",
       "parameters": {
         "propertyId": {
-          "type": "ref<Character>",
-          "required": true
+          "type": "string",
+          "required": true,
+          "description": "Experience key of the character: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`."
         },
         "value": {
           "type": "int32",
@@ -450,8 +451,9 @@
       "category": "acquire",
       "parameters": {
         "propertyId": {
-          "type": "ref<Character>",
-          "required": true
+          "type": "string",
+          "required": true,
+          "description": "Experience key of the character: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`."
         },
         "value": {
           "type": "int64",
@@ -483,5 +485,5 @@
     "inventory.ItemModel": "mdr_3EJ714VYYS8V2SWXMCQTYD32VN",
     "inventory.Namespace": "mdr_1K6CM9FDV3904TQB03FFV2PS17"
   },
-  "usageNotes": "# foundation-economy-character\n\nCharacters a player owns, with a level and experience. A `Character` row is a kind of character (a GS2 item model);\neach character a player owns is one item set of that kind, and its `propertyId` is that item set's GRN.\n`CharacterExperience` holds the level table and `CharacterCollection` how many characters a player can own.\n\n## In the DSL\n\n- The package ships no character. Author the `CharacterExperience` and `CharacterCollection` rows and one `Character`\n  row per kind. Read `threshold`'s description before you fill it: its first element is level 2's.\n- `defaultLevelCap` is the level cap a character gets when it is created. Changing it does not reach the characters\n  players already have: raise theirs with `IncreaseCharacterLevelCap` (with `micro-economy-character-grade`,\n  `ApplyCharacterGradeRankCap`).\n- Give a character with `AcquireCharacter`. Experience, the level cap and the level shown all live under the\n  character's `propertyId` with `:level` appended: pass `#{propertyId}:level` as the `propertyId` of\n  `AcquireCharacterExperience`, `IncreaseCharacterLevelCap` and `VerifyCharacterLevelReached`, and have the game send\n  the character's `propertyId` in the action's `config` (key `propertyId`).\n- `VerifyCharacterLevelReached` passes while the character's level is at least `level`, for example as a condition of\n  an exchange. `level` is the number `Character.level` shows, in the same numbers as `defaultLevelCap`, `maxLevelCap`\n  and `IncreaseCharacterLevelCap`: all of them are GS2-Experience's rank and rank cap, unchanged. GS2 counts the rank\n  from 1 (level 1 at 0 experience, as `threshold`'s description says), so `level` is not an index into `threshold`.\n- `ConsumeCharacter` consumes one owned character, for example as the cost in an exchange that promotes another one.\n  Fix `character` (the kind) in the master data, and pass `itemSetName` as a placeholder such as `#{itemSetName}`\n  that the game sends in the action's `config`. The game gets the name with\n  `Gs2.Gs2Inventory.Model.ItemSet.GetItemSetNameFromGrn(character.PropertyId)`. Nothing excludes the character being\n  promoted: the game must not pass that character's own item set.\n- A consumed character stays in the formations of `foundation-economy-character-formation`: consuming it does not\n  touch them. Before the game saves such a formation again, it empties that place by passing it with\n  `PropertyId = \"\"` (GS2 does not check the ownership of an empty place). See that package's usage notes.\n\n## In the game\n\n- Show the player's characters with a `CharacterListHandler` whose `_axis` is `InventoryCharacterUser`, and put the\n  package's items in its item prefab, below the `CharacterListItemHandler`: `CharacterLevelLabel` shows\n  `{level}/{levelCap}`, `CharacterExperienceGauge` the experience toward the next level, and\n  `CharacterLevelActiveToggle` and `CharacterLevelInteractable` are true while the level is at its cap.\n- A config entry is an `EzConfig` of the service that runs the action, such as\n  `new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = \"propertyId\", Value = character.PropertyId }` for an exchange.\n"
+  "usageNotes": "# foundation-economy-character\n\nCharacters a player owns, with a level and experience. A `Character` row is a kind of character (a GS2 item model);\neach character a player owns is one item set of that kind, and its `propertyId` is that item set's GRN.\n`CharacterExperience` holds the level table and `CharacterCollection` how many characters a player can own.\n\n## In the DSL\n\n- The package ships no character. Author the `CharacterExperience` and `CharacterCollection` rows and one `Character`\n  row per kind. Read `threshold`'s description before you fill it: its first element is level 2's.\n- `defaultLevelCap` is the level cap a character gets when it is created. Changing it does not reach the characters\n  players already have: raise theirs with `IncreaseCharacterLevelCap` (with `micro-economy-character-grade`,\n  `ApplyCharacterGradeRankCap`).\n- Give a character with `AcquireCharacter`. Experience, the level cap and the level shown all live under the\n  character's `propertyId` with `:level` appended: pass `#{propertyId}:level` as the `propertyId` of\n  `AcquireCharacterExperience`, `IncreaseCharacterLevelCap` and `VerifyCharacterLevelReached`, and have the game send\n  the character's `propertyId` in the action's `config` (key `propertyId`). That `propertyId` parameter is a string,\n  not a reference to a `Character` row.\n- Experience past the level cap is thrown away: `AcquireCharacterExperience` still succeeds, so an exchange that sells\n  experience for coins takes the coins from a character at its cap. GS2 has no check for it, so stop it in the game:\n  make that button interactable only below the cap, `UiCond.lt(UiSource.prop(\"level\"), UiSource.prop(\"levelCap\"))`\n  on `Character` (the package's `CharacterLevelInteractable` is the opposite: true at the cap).\n- `AcquireCharacter` with the player's characters at `CharacterCollection`'s capacity gives nothing and still succeeds:\n  GS2 drops the character it cannot store, and the rest of the transaction (such as a quest's other rewards) goes\n  through. Compare `currentCapacityUsage` with `currentCapacity` in the game before an action that gives a character,\n  or raise the capacity with `AddCharacterCapacity`.\n- `VerifyCharacterLevelReached` passes while the character's level is at least `level`, for example as a condition of\n  an exchange. `level` is the number `Character.level` shows, in the same numbers as `defaultLevelCap`, `maxLevelCap`\n  and `IncreaseCharacterLevelCap`: all of them are GS2-Experience's rank and rank cap, unchanged. GS2 counts the rank\n  from 1 (level 1 at 0 experience, as `threshold`'s description says), so `level` is not an index into `threshold`.\n- `ConsumeCharacter` consumes one owned character, for example as the cost in an exchange that promotes another one.\n  Fix `character` (the kind) in the master data, and pass `itemSetName` as a placeholder such as `#{itemSetName}`\n  that the game sends in the action's `config`. The game gets the name with\n  `Gs2.Gs2Inventory.Model.ItemSet.GetItemSetNameFromGrn(character.PropertyId)`. Nothing excludes the character being\n  promoted: the game must not pass that character's own item set.\n- A consumed character stays in the formations of `foundation-economy-character-formation`: consuming it does not\n  touch them. Before the game saves such a formation again, it empties that place by passing it with\n  `PropertyId = \"\"` (GS2 does not check the ownership of an empty place). See that package's usage notes.\n\n## In the game\n\n- Show the player's characters with a `CharacterListHandler` whose `_axis` is `InventoryCharacterUser`, and put the\n  package's items in its item prefab, below the `CharacterListItemHandler`: `CharacterLevelLabel` shows\n  `{level}/{levelCap}`, `CharacterExperienceGauge` the experience toward the next level, and\n  `CharacterLevelActiveToggle` and `CharacterLevelInteractable` are true while the level is at its cap.\n- A config entry is an `EzConfig` of the service that runs the action, such as\n  `new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = \"propertyId\", Value = character.PropertyId }` for an exchange.\n"
 }

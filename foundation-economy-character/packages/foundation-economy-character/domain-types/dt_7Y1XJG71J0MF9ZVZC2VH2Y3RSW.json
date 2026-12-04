@@ -63,7 +63,7 @@
           "unit": "枠"
         }
       },
-      "name": "currentCpacityUsage",
+      "name": "currentCapacityUsage",
       "requirement": {
         "kind": "always"
       },
@@ -87,7 +87,7 @@
           "unit": "枠"
         }
       },
-      "name": "currentCpacity",
+      "name": "currentCapacity",
       "requirement": {
         "kind": "always"
       },

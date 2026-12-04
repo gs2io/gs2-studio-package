@@ -283,6 +283,9 @@
         "en": "Handles player guilds: capacity, permission roles, and which guild a player belongs to."
       },
       "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-social-guild/packages/foundation-social-guild"
       }

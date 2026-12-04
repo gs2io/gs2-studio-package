@@ -66,7 +66,7 @@ namespace GS2Studio.Generated.CharacterCollection.UI
 
         private void OnUpdated(CharacterCollection model)
         {
-            bool result = (System.Convert.ToInt64(model.CurrentCpacityUsage, System.Globalization.CultureInfo.InvariantCulture) > System.Convert.ToInt64(0L, System.Globalization.CultureInfo.InvariantCulture));
+            bool result = (System.Convert.ToInt64(model.CurrentCapacityUsage, System.Globalization.CultureInfo.InvariantCulture) > System.Convert.ToInt64(0L, System.Globalization.CultureInfo.InvariantCulture));
             ApplyActiveState(_activeWhenTrue, result);
             ApplyActiveState(_activeWhenFalse, !result);
         }

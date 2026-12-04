@@ -30,12 +30,12 @@ namespace GS2Studio.Generated.CharacterCollection
         /// <summary>
         /// Character capacity currently in use.
         /// </summary>
-        int CurrentCpacityUsage { get; }
+        int CurrentCapacityUsage { get; }
 
         /// <summary>
         /// Character capacity currently available to the player.
         /// </summary>
-        int CurrentCpacity { get; }
+        int CurrentCapacity { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -44,8 +44,8 @@ namespace GS2Studio.Generated.CharacterCollection
         new CharacterCollectionId Id { get; set; }
         new int MaximumCapacity { get; set; }
         new int DefaultCapacity { get; set; }
-        new int CurrentCpacityUsage { get; set; }
-        new int CurrentCpacity { get; set; }
+        new int CurrentCapacityUsage { get; set; }
+        new int CurrentCapacity { get; set; }
     }
 
     internal sealed class MutableCharacterCollection : IMutableCharacterCollection
@@ -56,8 +56,8 @@ namespace GS2Studio.Generated.CharacterCollection
 
         public int DefaultCapacity { get; set; }
 
-        public int CurrentCpacityUsage { get; set; }
+        public int CurrentCapacityUsage { get; set; }
 
-        public int CurrentCpacity { get; set; }
+        public int CurrentCapacity { get; set; }
     }
 }

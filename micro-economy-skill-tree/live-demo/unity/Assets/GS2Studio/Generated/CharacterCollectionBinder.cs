@@ -53,10 +53,10 @@ namespace GS2Studio.Generated.CharacterCollection
         public int MaximumCapacity => _model.MaximumCapacity;
         /// <inheritdoc cref="CharacterCollection.DefaultCapacity" />
         public int DefaultCapacity => _model.DefaultCapacity;
-        /// <inheritdoc cref="CharacterCollection.CurrentCpacityUsage" />
-        public int CurrentCpacityUsage => _model.CurrentCpacityUsage;
-        /// <inheritdoc cref="CharacterCollection.CurrentCpacity" />
-        public int CurrentCpacity => _model.CurrentCpacity;
+        /// <inheritdoc cref="CharacterCollection.CurrentCapacityUsage" />
+        public int CurrentCapacityUsage => _model.CurrentCapacityUsage;
+        /// <inheritdoc cref="CharacterCollection.CurrentCapacity" />
+        public int CurrentCapacity => _model.CurrentCapacity;
 
         private protected ReadOnlyCharacterCollectionBinder(MutableCharacterCollection model, Gs2Domain gs2, IGameSession session)
         {
@@ -147,19 +147,19 @@ namespace GS2Studio.Generated.CharacterCollection
                     get => __setDefaultCapacity ? __valueDefaultCapacity : __scopeOwner.Value.DefaultCapacity;
                     set { __setDefaultCapacity = true; __valueDefaultCapacity = value; }
                 }
-                internal bool __setCurrentCpacityUsage;
-                internal int __valueCurrentCpacityUsage = default!;
-                public int CurrentCpacityUsage
+                internal bool __setCurrentCapacityUsage;
+                internal int __valueCurrentCapacityUsage = default!;
+                public int CurrentCapacityUsage
                 {
-                    get => __setCurrentCpacityUsage ? __valueCurrentCpacityUsage : __scopeOwner.Value.CurrentCpacityUsage;
-                    set { __setCurrentCpacityUsage = true; __valueCurrentCpacityUsage = value; }
+                    get => __setCurrentCapacityUsage ? __valueCurrentCapacityUsage : __scopeOwner.Value.CurrentCapacityUsage;
+                    set { __setCurrentCapacityUsage = true; __valueCurrentCapacityUsage = value; }
                 }
-                internal bool __setCurrentCpacity;
-                internal int __valueCurrentCpacity = default!;
-                public int CurrentCpacity
+                internal bool __setCurrentCapacity;
+                internal int __valueCurrentCapacity = default!;
+                public int CurrentCapacity
                 {
-                    get => __setCurrentCpacity ? __valueCurrentCpacity : __scopeOwner.Value.CurrentCpacity;
-                    set { __setCurrentCpacity = true; __valueCurrentCpacity = value; }
+                    get => __setCurrentCapacity ? __valueCurrentCapacity : __scopeOwner.Value.CurrentCapacity;
+                    set { __setCurrentCapacity = true; __valueCurrentCapacity = value; }
                 }
             }
             public Changes CreateChanges()
@@ -174,8 +174,8 @@ namespace GS2Studio.Generated.CharacterCollection
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setMaximumCapacity) { _owner._model.MaximumCapacity = changes.__valueMaximumCapacity; changes.__setMaximumCapacity = false; }
                 if (changes.__setDefaultCapacity) { _owner._model.DefaultCapacity = changes.__valueDefaultCapacity; changes.__setDefaultCapacity = false; }
-                if (changes.__setCurrentCpacityUsage) { _owner._model.CurrentCpacityUsage = changes.__valueCurrentCpacityUsage; changes.__setCurrentCpacityUsage = false; }
-                if (changes.__setCurrentCpacity) { _owner._model.CurrentCpacity = changes.__valueCurrentCpacity; changes.__setCurrentCpacity = false; }
+                if (changes.__setCurrentCapacityUsage) { _owner._model.CurrentCapacityUsage = changes.__valueCurrentCapacityUsage; changes.__setCurrentCapacityUsage = false; }
+                if (changes.__setCurrentCapacity) { _owner._model.CurrentCapacity = changes.__valueCurrentCapacity; changes.__setCurrentCapacity = false; }
                 return true;
             }
         }
@@ -365,13 +365,13 @@ namespace GS2Studio.Generated.CharacterCollection
         {
             if (source != null)
             {
-                model.CurrentCpacityUsage = source.CurrentInventoryCapacityUsage;
-                model.CurrentCpacity = source.CurrentInventoryMaxCapacity;
+                model.CurrentCapacityUsage = source.CurrentInventoryCapacityUsage;
+                model.CurrentCapacity = source.CurrentInventoryMaxCapacity;
             }
             else
             {
-                model.CurrentCpacityUsage = default;
-                model.CurrentCpacity = default;
+                model.CurrentCapacityUsage = default;
+                model.CurrentCapacity = default;
             }
         }
 

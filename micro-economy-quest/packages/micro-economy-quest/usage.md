@@ -23,11 +23,15 @@ player's one quest in progress.
   `ref<foundation-economy-schedule:Schedule>`), not to `Quest`, and holds for every quest in it. Give the quest a
   collection of its own: declare `foundation-economy-schedule`, author a `Schedule` row, such as
   `instance(schedule.type("Schedule"), "winter_event", { scheduleType: "absolute", repeatType: "always", startAt:
-  "2026-11-30T15:00:00Z", endAt: "2026-12-31T14:59:59Z" })`, a collection with `schedule: "winter_event"`, and the
+  "2026-11-30T15:00:00Z", endAt: "2026-12-31T15:00:00Z" })`, a collection with `schedule: "winter_event"`, and the
   quest with `collection` set to it. The game must list that collection too.
 - The collection's `schedule` reaches the game with the generated code's delivered values, as a mission group's and a
   gacha's do: a `QuestCollectionListByScheduleHandler` lists the collections of one schedule. Up to 0.0.3 it was never
   written and that list stayed empty; regenerate the Unity code after updating.
+- Outside the period GS2 refuses to start the collection's quests: `QuestStartButton` fails with the error code
+  `quest.questModel.schedule.error.notInSchedule` and spends nothing. Nothing in the generated UI knows the time, so
+  the button cannot be disabled before it is pressed: show the refusal by that code (see the Unity guide's notes on a
+  failed action).
 
 ## In the game
 

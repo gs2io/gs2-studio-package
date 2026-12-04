@@ -135,8 +135,8 @@ const CharacterCollection = defineDomainType("CharacterCollection", {
   properties: {
     maximumCapacity: PT.int32().masterData().required(),
     defaultCapacity: PT.int32().masterData().required(),
-    currentCpacityUsage: PT.int32().userData().required(),
-    currentCpacity: PT.int32().userData().required(),
+    currentCapacityUsage: PT.int32().userData().required(),
+    currentCapacity: PT.int32().userData().required(),
   },
   localizedDisplay: {
     ja: {
@@ -164,14 +164,14 @@ const CharacterCollection = defineDomainType("CharacterCollection", {
         "Character capacity granted to a new player.",
         { ja: "枠", en: "slots" }
       ),
-      currentCpacityUsage: jaEnField(
+      currentCapacityUsage: jaEnField(
         "使用中の所持枠",
         "Used capacity",
         "現在キャラクターが使用している所持枠数です。",
         "Character capacity currently in use.",
         { ja: "枠", en: "slots" }
       ),
-      currentCpacity: jaEnField(
+      currentCapacity: jaEnField(
         "現在の所持枠",
         "Current capacity",
         "プレイヤーが現在利用できるキャラクター所持枠です。",
@@ -310,7 +310,11 @@ const AddCharacterCapacityTransform = defineActionTransform("AddCharacterCapacit
 const AcquireCharacterExperienceTransform = defineActionTransform("AcquireCharacterExperience", {
   category: "acquire",
   parameters: {
-    propertyId: { type: PT.ref(Character) },
+    propertyId: {
+      type: PT.string(),
+      description:
+        "Experience key of the character: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`.",
+    },
     value: { type: PT.int32() },
   },
   outputs: [
@@ -333,7 +337,11 @@ const AcquireCharacterExperienceTransform = defineActionTransform("AcquireCharac
 const IncreaseCharacterLevelCapTransform = defineActionTransform("IncreaseCharacterLevelCap", {
   category: "acquire",
   parameters: {
-    propertyId: { type: PT.ref(Character) },
+    propertyId: {
+      type: PT.string(),
+      description:
+        "Experience key of the character: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`.",
+    },
     value: { type: PT.int64() },
   },
   outputs: [
@@ -386,7 +394,7 @@ const VerifyCharacterLevelReachedTransform = defineActionTransform("VerifyCharac
 
 export const foundationEconomyCharacter = definePackage({
   id: "foundation-economy-character",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: { label: "キャラクター", description: "キャラクターの所持・レベル・経験値を扱います。" },
@@ -460,10 +468,10 @@ export const foundationEconomyCharacter = definePackage({
   linkedMaster: InventoryModel,
   bindings: {
         currentInventoryCapacityUsage: Bind.domainProperties([
-          Source.direct(CharacterCollection, "currentCpacityUsage"),
+          Source.direct(CharacterCollection, "currentCapacityUsage"),
         ]),
         currentInventoryMaxCapacity: Bind.domainProperties([
-          Source.direct(CharacterCollection, "currentCpacity"),
+          Source.direct(CharacterCollection, "currentCapacity"),
         ]),
         inventoryId: Bind.skip(),
         inventoryName: Bind.skip(),

@@ -53,11 +53,12 @@
   ],
   "parameters": [
     {
+      "description": "Experience key of the character: its `propertyId` with `:level` appended, such as the placeholder `#{propertyId}:level` with the game sending the character's `propertyId` in the action's `config`.",
       "name": "propertyId",
       "required": true,
       "type": {
-        "kind": "ref",
-        "targetTypeId": "dt_64PCJ4KXWQBQ45VF7D5MTQ017H"
+        "kind": "primitive",
+        "primitiveType": "string"
       }
     },
     {

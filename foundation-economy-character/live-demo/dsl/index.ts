@@ -236,11 +236,11 @@ export const foundationEconomyCharacterDemo = definePackage({
 }),
     defineUiComponent(CharacterCollection, {
   items: [
-    UiItem.templateLabel("SlotsLabel", "{usage} of {capacity} used", { usage: UiSource.prop("currentCpacityUsage"), capacity: UiSource.prop("currentCpacity") }, { name: "CharacterCollection" }),
+    UiItem.templateLabel("SlotsLabel", "{usage} of {capacity} used", { usage: UiSource.prop("currentCapacityUsage"), capacity: UiSource.prop("currentCapacity") }, { name: "CharacterCollection" }),
     UiItem.label("NoneYetLabel", UiSource.lit("Recruit a character above to start."), {
         name: "CharacterCollection",
       }),
-    UiItem.activeToggle("OwnsAnyActiveToggle", UiCond.gt(UiSource.prop("currentCpacityUsage"), UiSource.lit(0)), {
+    UiItem.activeToggle("OwnsAnyActiveToggle", UiCond.gt(UiSource.prop("currentCapacityUsage"), UiSource.lit(0)), {
         name: "CharacterCollection",
       }),
   ],

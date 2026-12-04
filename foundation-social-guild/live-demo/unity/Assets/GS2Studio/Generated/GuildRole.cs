@@ -18,7 +18,7 @@ namespace GS2Studio.Generated.GuildRole
         GuildRoleId Id { get; }
 
         /// <summary>
-        /// GS2 policy document describing what a member with this role may do while acting as the guild (Assume). For a role that may do nothing, do not leave it empty: write a policy that denies everything, with one statement whose Effect is Deny and whose Actions and Resources are *. Some GS2 versions treat an empty policy as allowing everything.
+        /// GS2 policy of what a member with this role may do while acting as the guild (Assume). Start from the minimum policies in the GS2 docs (guild master, guild member). Allow Gs2Gateway:SetUserId, which receives notifications, in every role: denying it makes an Assume with a gateway setting fail. Do not leave it empty: some GS2 versions read that as allowing everything.
         /// </summary>
         string PolicyDocument { get; }
     }

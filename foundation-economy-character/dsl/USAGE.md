@@ -14,7 +14,16 @@ each character a player owns is one item set of that kind, and its `propertyId` 
 - Give a character with `AcquireCharacter`. Experience, the level cap and the level shown all live under the
   character's `propertyId` with `:level` appended: pass `#{propertyId}:level` as the `propertyId` of
   `AcquireCharacterExperience`, `IncreaseCharacterLevelCap` and `VerifyCharacterLevelReached`, and have the game send
-  the character's `propertyId` in the action's `config` (key `propertyId`).
+  the character's `propertyId` in the action's `config` (key `propertyId`). That `propertyId` parameter is a string,
+  not a reference to a `Character` row.
+- Experience past the level cap is thrown away: `AcquireCharacterExperience` still succeeds, so an exchange that sells
+  experience for coins takes the coins from a character at its cap. GS2 has no check for it, so stop it in the game:
+  make that button interactable only below the cap, `UiCond.lt(UiSource.prop("level"), UiSource.prop("levelCap"))`
+  on `Character` (the package's `CharacterLevelInteractable` is the opposite: true at the cap).
+- `AcquireCharacter` with the player's characters at `CharacterCollection`'s capacity gives nothing and still succeeds:
+  GS2 drops the character it cannot store, and the rest of the transaction (such as a quest's other rewards) goes
+  through. Compare `currentCapacityUsage` with `currentCapacity` in the game before an action that gives a character,
+  or raise the capacity with `AddCharacterCapacity`.
 - `VerifyCharacterLevelReached` passes while the character's level is at least `level`, for example as a condition of
   an exchange. `level` is the number `Character.level` shows, in the same numbers as `defaultLevelCap`, `maxLevelCap`
   and `IncreaseCharacterLevelCap`: all of them are GS2-Experience's rank and rank cap, unchanged. GS2 counts the rank

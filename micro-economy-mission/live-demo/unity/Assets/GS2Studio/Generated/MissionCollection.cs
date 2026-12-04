@@ -19,7 +19,7 @@ namespace GS2Studio.Generated.MissionCollection
         MissionCollectionId Id { get; }
 
         /// <summary>
-        /// Schedule during which this mission group is available.
+        /// Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too.
         /// </summary>
         ScheduleId? Schedule { get; }
 

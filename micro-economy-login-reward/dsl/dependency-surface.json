@@ -509,11 +509,11 @@
           "display": {
             "en": {
               "label": "Start weekday",
-              "description": "Weekday when a weekly active period begins."
+              "description": "Weekday (in UTC) when a weekly active period begins: sunday with start hour 15 is Monday 0:00 in Japan."
             },
             "ja": {
               "label": "開始曜日",
-              "description": "週次スケジュールの有効期間が始まる曜日です。"
+              "description": "週次スケジュールの有効期間が始まる曜日です（UTC の曜日。開始時刻 15 の sunday は日本時間の月曜 0 時）。"
             }
           }
         },
@@ -545,12 +545,12 @@
           "display": {
             "en": {
               "label": "Start hour",
-              "description": "Hour when the active period begins for daily, weekly, or monthly repetition.",
+              "description": "Hour (UTC) when the active period begins for daily, weekly, or monthly repetition; midnight in Japan is 15.",
               "unit": "hour"
             },
             "ja": {
               "label": "開始時刻",
-              "description": "日次・週次・月次の有効時間帯が始まる時刻です。",
+              "description": "日次・週次・月次の有効時間帯が始まる時刻です（UTC。日本時間の 0 時は 15）。",
               "unit": "時"
             }
           }
@@ -568,11 +568,11 @@
           "display": {
             "en": {
               "label": "End time",
-              "description": "End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. GS2's documentation does not say whether this instant is inside the period, so give the last moment that must be inside (e.g. 2026-12-31T14:59:59Z)."
+              "description": "End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. The period runs from the start time up to, not including, this instant (e.g. 2026-12-31T15:00:00Z to end at midnight on January 1 in Japan)."
             },
             "ja": {
               "label": "終了日時",
-              "description": "絶対日時方式で機能を終了する日時です。UTC の ISO 8601 形式（末尾 Z）で指定し、+09:00 などのオフセットは使えません。この時刻自体が期間に含まれるかは GS2 のドキュメントに記載がないため、期間内に含めたい最後の時刻を指定します（例: 2026-12-31T14:59:59Z）。"
+              "description": "絶対日時方式で機能を終了する日時です。UTC の ISO 8601 形式（末尾 Z）で指定し、+09:00 などのオフセットは使えません。期間は開始日時以上・終了日時未満で、この時刻自体は期間に含まれません（例: 日本時間の 1 月 1 日 0 時に終えるなら 2026-12-31T15:00:00Z）。"
             }
           }
         },
@@ -612,11 +612,11 @@
           "display": {
             "en": {
               "label": "End weekday",
-              "description": "Weekday when a weekly active period ends."
+              "description": "Weekday (in UTC) when a weekly active period ends."
             },
             "ja": {
               "label": "終了曜日",
-              "description": "週次スケジュールの有効期間が終わる曜日です。"
+              "description": "週次スケジュールの有効期間が終わる曜日です（UTC の曜日）。"
             }
           }
         },
@@ -648,12 +648,12 @@
           "display": {
             "en": {
               "label": "End hour",
-              "description": "Hour when the active period ends for daily, weekly, or monthly repetition.",
+              "description": "Hour (UTC) when the active period ends for daily, weekly, or monthly repetition.",
               "unit": "hour"
             },
             "ja": {
               "label": "終了時刻",
-              "description": "日次・週次・月次の有効時間帯が終わる時刻です。",
+              "description": "日次・週次・月次の有効時間帯が終わる時刻です（UTC）。",
               "unit": "時"
             }
           }
@@ -838,5 +838,5 @@
     "transaction.AcquireAction": "mdr_1WM5V8FY05AECB0ZZ2EZPW8NGH",
     "transaction.ConsumeAction": "mdr_04ZDPGWP70AXK81VHHG4QF4C3F"
   },
-  "usageNotes": "# micro-economy-login-reward\n\nLogin rewards a player claims day by day. A `LoginRewardCollection` row is one login bonus (a GS2 bonus model);\nits `LoginReward` rows are its steps, each with the rewards one claim grants.\n\n## In the DSL\n\n- The package ships no bonus. Author a `LoginRewardCollection` row and its `LoginReward` rows, with\n  `instance(loginReward.type(\"LoginRewardCollection\"), \"<id>\", values)` and\n  `instance(loginReward.type(\"LoginReward\"), \"<id>\", { loginRewardCollection: \"<collection id>\", acquireActions: [] })`,\n  or with an overlay of `LoginReward` when you add properties to it (a display name, the coins a step pays) and\n  append the rewards to `acquireActions`.\n- `mode: \"streaming\"` moves on one step per day claimed and needs `resetHour` (a UTC hour) and `repeat`.\n  `mode: \"schedule\"` picks the step by the days since a `foundation-economy-schedule` `Schedule` row started and needs\n  `schedule`.\n- The steps follow the `LoginReward` row ids in character order, not the order you author them: `day10` comes before\n  `day2`. Give the ids the same number of digits (`day01`, `day02`, ...) when there are ten steps or more.\n\n## In the game\n\n- Use the package's `LoginRewardCollectionReceiveButton` (surface key `ReceiveButton` on `LoginRewardCollection`) to\n  claim today's step; do not write the call. Put it below a `LoginRewardCollectionHandler` whose Inspector field `_id`\n  is the collection's row id.\n- Whether today's step can be claimed is the row's `receivable`, and when the next one can be is its\n  `nextReceivableAt` (no value when no further step can be claimed). Put the package's items below the same handler:\n  - `LoginRewardCollectionReceivableInteractable` on the Receive button allows it only while `receivable` is true.\n  - `LoginRewardCollectionReceivableActiveToggle` is true while `receivable` is true, for example to show a badge.\n  - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it\n    has no value.\n- GS2 works both values out when it returns the row and does not store them, so they are the values of the time the\n  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero, call the\n  `LoginRewardCollectionHandler`'s `Invalidate()` once for that `nextReceivableAt`, so that the handler reads the row\n  again. Call it for a zero that arrives when the countdown is shown again after the time has passed, too: that is a\n  change it missed. To catch the change when it happens, put the countdown on a GameObject that stays active. Do not\n  call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.\n- In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of\n  the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period\n  `receivable` is false and `nextReceivableAt` has no value.\n- GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice.\n- `LoginRewardCollection` also has a generated `MissedReceive` method for `missedReceiveRelief`; it has no button.\n"
+  "usageNotes": "# micro-economy-login-reward\n\nLogin rewards a player claims day by day. A `LoginRewardCollection` row is one login bonus (a GS2 bonus model);\nits `LoginReward` rows are its steps, each with the rewards one claim grants.\n\n## In the DSL\n\n- The package ships no bonus. Author a `LoginRewardCollection` row and its `LoginReward` rows, with\n  `instance(loginReward.type(\"LoginRewardCollection\"), \"<id>\", values)` and\n  `instance(loginReward.type(\"LoginReward\"), \"<id>\", { loginRewardCollection: \"<collection id>\", acquireActions: [] })`,\n  or with an overlay of `LoginReward` when you add properties to it (a display name, the coins a step pays) and\n  append the rewards to `acquireActions`.\n- `mode: \"streaming\"` moves on one step per day claimed and needs `resetHour` (a UTC hour) and `repeat`.\n  `mode: \"schedule\"` picks the step by the days since a `foundation-economy-schedule` `Schedule` row started and needs\n  `schedule`.\n- The steps follow the `LoginReward` row ids in character order, not the order you author them: `day10` comes before\n  `day2`. Give the ids the same number of digits (`day01`, `day02`, ...) when there are ten steps or more.\n\n## In the game\n\n- Use the package's `LoginRewardCollectionReceiveButton` (surface key `ReceiveButton` on `LoginRewardCollection`) to\n  claim today's step; do not write the call. Put it below a `LoginRewardCollectionHandler` whose Inspector field `_id`\n  is the collection's row id.\n- Whether today's step can be claimed is the row's `receivable`, and when the next one can be is its\n  `nextReceivableAt` (no value when no further step can be claimed). Put the package's items below the same handler:\n  - `LoginRewardCollectionReceivableInteractable` on the Receive button allows it only while `receivable` is true.\n  - `LoginRewardCollectionReceivableActiveToggle` is true while `receivable` is true, for example to show a badge.\n  - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it\n    has no value.\n- Which steps were claimed is the collection's `receivedSteps`, one `bool` per step in step order. To mark each day in\n  a list of the `LoginReward` rows, give the day row an `activeToggle` of\n  `UiCond.rowElement(<the collection's handle>, \"receivedSteps\")`, as the live demo's `ReceivedActiveToggle` does\n  (REFERENCE's `UiCond` table says how it reads). No UI item counts the claimed days; to show \"day 3 of 7\", count the\n  true entries of the collection binder's `ReceivedSteps` in a script.\n- `lastReceivedAt` is unset until the first claim, so `UiCond.truthy` of it tells whether the player has ever claimed.\n- GS2 works both values out when it returns the row and does not store them, so they are the values of the time the\n  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero, call the\n  `LoginRewardCollectionHandler`'s `Invalidate()` once for that `nextReceivableAt`, so that the handler reads the row\n  again. Call it for a zero that arrives when the countdown is shown again after the time has passed, too: that is a\n  change it missed. To catch the change when it happens, put the countdown on a GameObject that stays active. Do not\n  call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.\n- In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of\n  the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period\n  `receivable` is false and `nextReceivableAt` has no value.\n- GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice.\n- `LoginRewardCollection` also has a generated `MissedReceive` method for `missedReceiveRelief`; it has no button.\n"
 }

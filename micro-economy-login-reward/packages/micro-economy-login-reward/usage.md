@@ -27,6 +27,12 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
   - `LoginRewardCollectionReceivableActiveToggle` is true while `receivable` is true, for example to show a badge.
   - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it
     has no value.
+- Which steps were claimed is the collection's `receivedSteps`, one `bool` per step in step order. To mark each day in
+  a list of the `LoginReward` rows, give the day row an `activeToggle` of
+  `UiCond.rowElement(<the collection's handle>, "receivedSteps")`, as the live demo's `ReceivedActiveToggle` does
+  (REFERENCE's `UiCond` table says how it reads). No UI item counts the claimed days; to show "day 3 of 7", count the
+  true entries of the collection binder's `ReceivedSteps` in a script.
+- `lastReceivedAt` is unset until the first claim, so `UiCond.truthy` of it tells whether the player has ever claimed.
 - GS2 works both values out when it returns the row and does not store them, so they are the values of the time the
   row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero, call the
   `LoginRewardCollectionHandler`'s `Invalidate()` once for that `nextReceivableAt`, so that the handler reads the row

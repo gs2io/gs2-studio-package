@@ -26,6 +26,10 @@ claiming a reward are not part of it (see "Not in this package").
 - Place a `RankingHandler` whose `_id` is the ranking's row id, and call its `SetScopeKeys(season)` with a season
   number to read the player's own `score` in that season. Without a season it reads the ranking's settings and no
   score.
+- A ranking with no `schedule`, or with a schedule that does not repeat, has one season: `0`. Pass
+  `SetScopeKeys(0)`, and `0` to the transforms' `season`. A repeating schedule numbers its seasons from `0` too, one
+  more each time it repeats. The SDK also takes no season (`null`), which means the current season; the handler and the
+  transforms take a number only.
 
 ## Not in this package
 
@@ -38,7 +42,9 @@ current season (pass a season number as well for another one):
 - Submitting a score: `PutGlobalRankingAsync(score)` on the season. GS2-Bind has no generated call for it, so no
   delegated action or button can submit one. GS2 refuses a score outside `schedule`'s period.
 - The top players: `GlobalRankingsAsync()` on the season lists the ranking's entries in rank order. No type of the
-  package holds other players' entries.
+  package holds other players' entries. The SDK keeps the list it read: call `InvalidateGlobalRankings()` on the
+  season before reading it again to get the scores sent since. GS2 works the ranking out again only every few minutes,
+  so a score just sent can take that long to appear.
 - Claiming the `RankingReward` rewards: `GlobalRankingReceivedReward().ReceiveGlobalRankingRewardAsync()` on the
   season, once the season has ended. GS2 works out the player's rank, runs the rewards of that rank, and refuses a
   second claim. The package has no type for it, so there is no generated method or button.

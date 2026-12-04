@@ -4,7 +4,8 @@ Connections between players, kept by GS2-Friend in the namespace `Friend`. Every
 data:
 
 - `Profile`: the player's own profile, in three texts: `publicProfile` (shown to every player), `followerProfile`
-  (shown to followers) and `friendProfile` (shown to friends).
+  (shown to followers) and `friendProfile` (shown to friends). A `ProfileHandler` always reads the signed-in player's
+  profile: its `_id` only names the row (any id, such as `profile`) and chooses no player.
 - `Friend`: one row per friend. Its `id` is the friend's user ID. `isFriend` is true on every row of the friend list;
   a handler keyed to another player loads a row with `isFriend` false.
 - `Follow`: one row per player the player follows. Its `id` is that player's user ID. `following` is true on every row
@@ -68,3 +69,10 @@ data:
       followerProfile: profile.FollowerProfile,
       friendProfile: profile.FriendProfile);
   ```
+
+## Other players' profiles
+
+No type of the package holds another player's profile. Read another player's public profile through the GS2 SDK:
+`await gs2.Friend.Namespace("Friend").User(userId).PublicProfile().ModelAsync()`, where `gs2` is
+`Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`; its `PublicProfile` is the text. GS2 answers an id with no player with
+an empty profile, not an error, so an empty text can also mean a mistyped id.

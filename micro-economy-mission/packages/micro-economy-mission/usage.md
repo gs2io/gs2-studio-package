@@ -9,10 +9,14 @@ counter shares. Everything runs in the GS2-Mission namespace `Mission`.
 
 - The package ships no row. Author:
   - the `MissionSetting` row, `instance(mission.type("MissionSetting"), "missionsetting", { resetHour, resetDayOfWeek,
-    resetDayOfMonth })` (it is single entry: its id is always `missionsetting`); `resetHour` is a UTC hour;
+    resetDayOfMonth })` (it is single entry: its id is always `missionsetting`); `resetHour` is a UTC hour, and
+    `resetDayOfWeek` and `resetDayOfMonth` are UTC days too: with `resetHour` 15 (midnight in Japan), `sunday` resets
+    the week at Monday 0:00 in Japan;
   - one `MissionCounter` row per thing the game counts, such as `battles` or `gachaDraws`;
   - one `MissionCollection` row per group, with `scope` (`daily`, `weekly`, `monthly` or `notReset`) and, for a
-    limited-time group, `schedule`, the id of a `foundation-economy-schedule` `Schedule` row;
+    limited-time group, `schedule`, the id of a `foundation-economy-schedule` `Schedule` row. `schedule` is the period
+    in which the group's missions can be completed: a counter that rises outside it completes nothing, and a mission completed inside it can be received after it ends. A mission for one weekday only is a group
+    with a weekly `Schedule` of that day;
   - one `Mission` row per task, with `missionCollection`, `counter`, `targetValue` and the rewards in
     `completeAcquireActions` (append them in an overlay of `Mission` with `actionPropertyTransforms`).
 - A task compares its `targetValue` with its counter's value in its group's `scope`: in a `daily` group, the count of
