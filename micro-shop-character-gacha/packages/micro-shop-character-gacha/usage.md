@@ -8,6 +8,10 @@ within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
 
 - The package ships no gacha. Author the `GachaRarity` rows, a `Gacha` row, one `GachaRarityRate` row per rarity of
   the gacha and one `CharacterRate` row per character of a rarity.
+- A gacha with no rarities to tell apart still has one: author one `GachaRarity` row (such as `common`), one
+  `GachaRarityRate` row for it (`<gacha>.common`, `weight` 1) and every character's `CharacterRate` row in it
+  (`common.<character>`). The draw then always picks that rarity, and the characters' `weight`s alone decide which
+  character comes.
 - A draw costs what the gacha's `consumeActions` consume. To charge coins, append
   `foundation-economy-currency`'s `WithdrawCurrency` in an overlay of `Gacha`.
 - `drawAcquireActions` run once per draw, after the gacha's draw and in the same GS2 transaction, for example

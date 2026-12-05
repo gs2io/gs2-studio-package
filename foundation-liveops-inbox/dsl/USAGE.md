@@ -24,6 +24,11 @@ for it (see "Not in this package").
 - The list's order is not the order the messages arrived in: the generated list orders its rows by message name, which
   GS2 makes up. To show the newest first, set the `MessageListHandler`'s `Comparer` from a script to one that
   compares the rows' `ReceivedAt`.
+- No Handler holds the inbox as a whole: a `MessageHandler` holds one message, and a `MessageListHandler` cannot stand
+  in for a Handler above an item. The inbox panel's heading and other fixed text are therefore the game's own, or
+  `templateLabel`s on `GlobalMessage` when the game places a `GlobalMessageHandler` (one `GlobalMessage` row, by its
+  `_id`) above the panel. Write such text per locale (`{ ja: "...", en: "..." }`) with no placeholders: it then
+  shows without waiting for the row. Text of one message goes on `Message`.
 - Reading a message calls the generated method `Read` on its row: GS2 marks it read and runs its rewards. The package
   has no button for it; add a `UiItem.buttonAction` on `Message` in your own package, as the live demo's
   `OpenButton` does, or call it from code. Do not call `Invalidate()` or `Reload()` after it: the handlers follow the
@@ -38,4 +43,7 @@ for it (see "Not in this package").
   `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`. GS2 copies each global message whose period includes now and that
   the player has not received yet; the copies are then `Message` rows. The call itself makes the handlers read the
   inbox again, as an action does, so the new messages appear without `Reload()` or `Invalidate()`.
+  The SDK clears its copy of the list only when the call returns: when the response is lost, the list keeps what it
+  showed, even if GS2 copied the messages, until the call is sent again and returns. Sending it again copies nothing
+  twice.
 - Reading every message at once (GS2's BatchRead): GS2-Bind has no generated call for it either.

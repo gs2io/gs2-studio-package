@@ -312,8 +312,10 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
    packages, and until they are installed, the generated code fails to compile with missing GS2 types.
    When `codegen unity` says it added, raised or removed a package in `Packages/manifest.json`, Unity can show a
    modal "Missing Signature" dialog for the GS2 packages as it installs them. Until a person closes it, the Editor
-   answers nothing: editor scripts and Unity commands time out and the Editor looks unreachable. Ask the user to close
-   it (the packages are GS2's own), then go on.
+   answers nothing: editor scripts and Unity commands time out and the Editor looks unreachable. It does not close on
+   its own, so do not wait for it: as soon as the first script or command after the install times out, ask the user to
+   close it (the packages are GS2's own), then go on. To check that a dialog is what stops the Editor, sample the
+   Editor process (`sample <pid>` on macOS): its main thread waits in `ContainerWindow::MakeModal`.
    Code that runs in the same call as the refresh, or before the domain reload that follows the compile, still runs
    the old assemblies, with no error: an editor method that uses what `codegen unity` or you just added runs as it
    was before. Refresh in one call and end it (the reload can drop the connection that made the call). In a later

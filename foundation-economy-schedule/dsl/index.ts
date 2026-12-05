@@ -324,7 +324,7 @@ const TriggerScheduleTransform = defineActionTransform("TriggerSchedule", {
 
 export const foundationEconomySchedule = definePackage({
   id: "foundation-economy-schedule",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {

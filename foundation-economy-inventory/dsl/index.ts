@@ -94,7 +94,7 @@ const ConsumeItemTransform = defineActionTransform("ConsumeItem", {
 
 export const foundationEconomyInventory = definePackage({
   id: "foundation-economy-inventory",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: { label: "アイテム", description: "プレイヤーが所持するアイテムの在庫を管理します。" },

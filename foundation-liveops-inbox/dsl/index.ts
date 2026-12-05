@@ -204,7 +204,7 @@ const SendMessageWithRewardTransform = defineActionTransform("SendMessageWithRew
 
 export const foundationLiveopsInbox = definePackage({
   id: "foundation-liveops-inbox",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {

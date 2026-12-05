@@ -49,11 +49,20 @@ or generated method: the game creates, joins, leaves and runs a guild through th
   - leave: `await me.JoinedGuild(kind, guildName).WithdrawGuildAsync()`.
 - To act for the guild (accept a request, change the join policy), take a guild session with
   `var guildSession = await me.AssumeAsync(gatewaySetting, kind, guildName);` (the overload that takes a
-  `Gs2.Unity.Util.GatewaySetting` first). Then `gs2.Guild.Namespace("Guild").GuildGameSession(kind, guildSession)`
-  gives the guild's calls, such as `.ReceiveMemberRequest(fromUserId).AcceptAsync()` and
-  `UpdateGuildAsync(..., displayName, joinPolicy, ...)`. With a gateway setting, the SDK also registers the guild
-  token for notifications (`Gs2Gateway:SetUserId`), checked against the member's role as the policies above allow.
-  Pass `null` as the gateway setting only when the game needs no guild notifications.
+  `Gs2.Unity.Util.GatewaySetting` first; it is an extension method, so add `using Gs2.Unity.Gs2Guild.Domain.Model;`).
+  Then `gs2.Guild.Namespace("Guild").GuildGameSession(kind, guildSession)` gives the guild's calls, such as
+  `.ReceiveMemberRequest(fromUserId).AcceptAsync()` and `UpdateGuildAsync(..., displayName, joinPolicy, ...)`. With a
+  gateway setting, the SDK also registers the guild token for notifications (`Gs2Gateway:SetUserId`), checked against
+  the member's role as the policies above allow. Pass `null` as the gateway setting only when the game needs no guild
+  notifications.
+- GS2 refuses to let a member leave when no member of the guild's `guildMasterRole` would remain
+  (`guild.guild.members.master.error.require`), also when the master is the only member. Before the master leaves,
+  give another member the master's role from the guild session with `UpdateGuildMemberRoleAsync(accessToken,
+  targetUserId, roleName)`, passing `guildSession.AccessToken.Token` (the SDK sends the guild session's token in any
+  case). When the `Guild` row's `maxConcurrentGuildMasterCount` allows only one master, change both members' roles
+  in one `BatchUpdateGuildMemberRoleAsync`, which needs `Gs2Guild:BatchUpdateMemberRole` in the master's policy
+  besides the additions above. A master alone deletes the guild instead (`DeleteGuildAsync()` on the guild session),
+  which takes every member out of it.
 - The package's live demo (`foundation-social-guild/live-demo/unity/Assets/Showroom/GuildRoleLobbyPanel.cs` in
   `github:gs2io/gs2-studio-package`) creates, searches, joins, leaves and accepts requests with the SDK's lower-level
   clients (request objects, and an Assume with no gateway setting) instead; either way works.

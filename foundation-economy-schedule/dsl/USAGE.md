@@ -10,7 +10,8 @@ mission group's or a gacha's `schedule`.
 - The package ships no row. Author one `Schedule` row per period:
   - `scheduleType: "absolute"` with `startAt` and `endAt`, the same period for every player, such as
     `instance(schedule.type("Schedule"), "winter_event", { scheduleType: "absolute", repeatType: "always", startAt:
-    "2026-11-30T15:00:00Z", endAt: "2026-12-31T15:00:00Z" })`;
+    "2026-11-30T15:00:00Z", endAt: "2026-12-31T15:00:00Z" })`. Both are required; for a period with no end, give
+    `endAt` a time far ahead (GS2 accepts up to `3000-01-01T00:00:00Z`);
   - `scheduleType: "relative"` with `trigger`, the name of a trigger: the period starts for a player when the trigger
     is fired for them and ends when it expires.
 - `repeatType` narrows the period further: `always` keeps it open from start to end, `daily`, `weekly` and
@@ -40,5 +41,8 @@ mission group's or a gacha's `schedule`.
     `await gs2.Schedule.Namespace("Schedule").Me(session).Event("<row id>", isInSchedule: false).ModelAsync()`
     (`AbsoluteBegin` and `AbsoluteEnd` are UNIX milliseconds), where `gs2` is
     `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`.
+- `SchedulePeriodLabel` writes `startAt` and `endAt` in UTC as `yyyy-MM-dd HH:mm`, with no zone, and has no option
+  for another time zone. To show the player's local time, wire `ScheduleStartAtValue` and `ScheduleEndAtValue`
+  (`UnityEvent<DateTime>`, in UTC) to a script of the game that converts them to local time and writes the text.
 - A `Trigger` row is a trigger the player has: `triggered`, `triggeredAt` and `expiresAt`. Place a `TriggerHandler`
   whose `_id` is the trigger's name, and pass the same name with `SetSdkKeys(...)`.
