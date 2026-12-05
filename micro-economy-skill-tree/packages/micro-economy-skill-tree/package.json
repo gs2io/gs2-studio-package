@@ -3,7 +3,7 @@
   "name": "micro-economy-skill-tree",
   "version": "0.0.3",
   "engines": {
-    "gs2studio": ">=2026.12.10"
+    "gs2studio": ">=2026.12.11"
   },
   "dependencies": {
     "foundation-economy-character": "github:gs2io/gs2-studio-package"
