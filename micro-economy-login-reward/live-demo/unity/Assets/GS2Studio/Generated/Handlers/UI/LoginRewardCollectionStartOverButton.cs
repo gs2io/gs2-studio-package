@@ -53,7 +53,8 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
         // GS2 runs a duplication key once only for the same request, so a resend repeats the first request exactly. It takes the
         // binder to send through, because reloading the same row replaces the binder and disposes the one the action was sent through.
         private Func<IActionableLoginRewardCollectionBinder, Task>? _pending;
-        // The row the held action was sent for, by its ID, which a reload of that row keeps.
+        // The row the held action was sent for, by the values that name it, which a reload of that row keeps. Rows of one type can
+        // share an Id (one per kind), so every identity key the model holds is compared, not only the Id.
         private object? _pendingRow;
         private LoginRewardCollectionHandlerBase? _pendingHandler;
         private bool _destroyed;
@@ -99,7 +100,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
             if (model == null) return;
             var call = _pending;
             // The held action is resent only to the row it was sent for.
-            if (call != null && !object.Equals(model.Id, _pendingRow))
+            if (call != null && !object.Equals(RowOf(model), _pendingRow))
             {
                 Release();
                 call = null;
@@ -114,7 +115,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
 
         private async Task Send(Func<IActionableLoginRewardCollectionBinder, Task> call, IActionableLoginRewardCollectionBinder binder)
         {
-            object row = binder.Id;
+            object row = RowOf(binder);
             _inFlight = true;
             Exception? failure = null;
             try
@@ -133,9 +134,11 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
                 _onCompleted.Invoke();
                 return;
             }
-            UnityEngine.Debug.LogError($"LoginRewardCollectionStartOverButton: StartOver failed: {failure}");
             if (failure is Gs2Exception gs2Error)
             {
+                // GS2's answer reaches OnFailed and Gs2StudioActionFailures, so it is a warning; a refusal the screen cannot
+                // prevent beforehand (a period that ended, a lost response) is part of play, not a fault.
+                UnityEngine.Debug.LogWarning($"LoginRewardCollectionStartOverButton: StartOver failed: {gs2Error}");
                 if (!gs2Error.RecommendRetry)
                 {
                     // GS2 refused the action, so it is not resent.
@@ -150,7 +153,8 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
                 Gs2StudioActionFailures.Report(this, gs2Error, retry);
                 return;
             }
-            // Like any other button, only log other exceptions; the action may still have reached GS2, so it is held.
+            // Like any other button, only log other exceptions, which are faults; the action may still have reached GS2, so it is held.
+            UnityEngine.Debug.LogError($"LoginRewardCollectionStartOverButton: StartOver failed: {failure}");
             Hold(call, row);
         }
 
@@ -160,7 +164,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
         {
             if (_inFlight || !ReferenceEquals(_pending, call) || _handler == null) yield break;
             var binder = _handler.Binder;
-            if (binder == null || !object.Equals(binder.Id, _pendingRow)) yield break;
+            if (binder == null || !object.Equals(RowOf(binder), _pendingRow)) yield break;
             var sending = Send(call, binder);
             while (!sending.IsCompleted) yield return null;
         }
@@ -170,7 +174,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
         private bool Hold(Func<IActionableLoginRewardCollectionBinder, Task> call, object row)
         {
             var handler = _handler;
-            if (_destroyed || handler == null || (handler.Binder != null && !object.Equals(handler.Binder.Id, row)))
+            if (_destroyed || handler == null || (handler.Binder != null && !object.Equals(RowOf(handler.Binder), row)))
             {
                 Release();
                 return false;
@@ -202,8 +206,10 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
 
         private void OnPendingHandlerBound(IActionableLoginRewardCollectionBinder binder)
         {
-            if (!object.Equals(binder.Id, _pendingRow)) Release();
+            if (!object.Equals(RowOf(binder), _pendingRow)) Release();
         }
+
+        private static object RowOf(IActionableLoginRewardCollectionBinder binder) => binder.Id;
 
         // The held action lives only in this component; disabling keeps it, destruction forgets it without raising events.
         private void OnDestroy()

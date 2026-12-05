@@ -298,7 +298,7 @@ const ProgressResource = defineUserDataResource({
 
 export const microEconomyQuest = definePackage({
   id: "micro-economy-quest",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

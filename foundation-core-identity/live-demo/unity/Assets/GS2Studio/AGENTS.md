@@ -75,7 +75,8 @@ Then:
 ## Screen states
 
 What a screen shows and allows follows the player's data through the generated condition components. Place them and
-fill their lists; do not write scripts that switch panels or buttons.
+fill their lists; do not write scripts that switch panels or buttons, except by the clock: no condition component reads
+the time, so a script of the game opens a button only during a row's period (GS2 refuses the action outside it anyway).
 
 - An interactable (`UiItem.interactable`) makes the Selectables, such as Buttons, in `_interactableWhenTrue`
   interactable while its condition holds, and those in `_interactableWhenFalse` while it does not. Use it to allow
@@ -178,6 +179,7 @@ fill their lists; do not write scripts that switch panels or buttons.
 - Show the time left until a timestamp of a row with the generated countdown (`UiItem.countdown`), not a
   hand-written timer: it counts on the GS2 session's clock. While the timestamp holds no time, it sends the item's
   `fallbackText`, or empty text when the DSL sets none.
+- A timestamp label shows UTC (`yyyy-MM-dd HH:mm`, no zone); for local time, format the handler's `Model` value in a script.
 - Do not call `Reload` or `Invalidate` after an action, nor after one that failed: handlers follow action results
   through the GS2 SDK cache, and an `Invalidate` tells a list that its row is gone. Call a `<Type>Handler`'s
   `Invalidate()` only when a time passes at which GS2 changes the row without an action, such as an event's end or
@@ -207,7 +209,8 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   so on) keeps the action and passes a retry that sends it again with the same duplication key, so GS2 carries it out
   once and answers the retry with the first result; pressing the button again does the same. Its `HasPendingRetry` and
   `OnPendingChanged` (`UnityEvent<bool>`) say while it keeps one, for example to label the button "Retry". It forgets
-  the action when its handler moves to another row, and keeps it when the same row is opened again (even through
+  the action when its handler moves to another row (told by every key naming it: another owned character of the same
+  kind is another row), and keeps it when the same row is opened again (even through
   `SetKeys`) or the button is hidden. It keeps the action only in memory: leaving the scene forgets it. Other button
   actions pass a null retry.
 - `RecommendRetry` false (`BadRequestException`, `NotFoundException`, `UnauthorizedException`, `UserCancelException`):
@@ -218,7 +221,9 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
 - A failure of sign-in itself is not sent back to sign-in, which would sign in again and fail the same way: see
   "Sign-in".
 - Do not call `Invalidate()` or `Reload()` in either case. Allow a button only while its action can succeed (see
-  "Screen states"), so that the refusals the game expects do not happen.
+  "Screen states"), so that the refusals the game expects do not happen. Show one no condition can prevent (starting
+  outside a period) by its error code, which a package's notes name, without returning to sign-in. Buttons log GS2's
+  answers as warnings (`<Button>: <Method> failed: ...`) and only other exceptions, which are faults, as errors.
 
 ## Sign-in
 
@@ -328,7 +333,7 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
    `onAutoLoginComplete` (the C# event `OnAuthenticationComplete`). A handler has loaded its row
    when its `HasValue` is true, and a list handler its rows when its `IsLoaded` is true; a list's `Count` can be
    0 while it reloads. Then check that the Console shows no error and no warning from the generated components,
-   which name a handler or loader they lack. An empty `_target` or `_button` logs nothing.
+   which name a handler or loader they lack, besides `<Button>: <Method> failed:` for a refusal you provoked. An empty `_target` or `_button` logs nothing.
 3. Look at the screen (a screenshot), not only at the values the components send: an unwired event, an empty
    target or a gauge without a sprite shows nothing.
 
@@ -341,7 +346,7 @@ conditions read, and of the rows its actions name with a literal value. A field 
 listed for the handler of the type it names, or a value the DSL's action transforms compute
 (REFERENCE.md "Rows in the game"). Ask the user when unsure.
 
-- `TakeOverSettingHandler`: `_id` = `apple` or `google`, `_type`
+- `TakeOverSettingHandler`: `_id` = `apple` or `google`, `_type` = `0` or `1`
 - `TransferCodeHandler`: `_type`
 
 No type of this project has a button action, a condition component or a component that reads a row of another type (see "Screen states").

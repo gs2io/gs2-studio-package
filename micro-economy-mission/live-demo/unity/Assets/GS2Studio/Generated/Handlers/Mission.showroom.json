@@ -55,6 +55,13 @@
         "career5",
         "daily2"
       ]
+    },
+    {
+      "fieldName": "_missionCollection",
+      "values": [
+        "career",
+        "daily"
+      ]
     }
   ],
   "locales": [],
