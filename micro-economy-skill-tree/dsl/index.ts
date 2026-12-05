@@ -32,7 +32,6 @@ const SkillNode = defineDomainType("SkillNode", {
   properties: {
     releaseConsumeActions: PT.listOf(PT.consumeAction()).masterData().required(),
     premiseNodes: PT.listOf(PT.string()).masterData(),
-    restrainReturnRate: PT.float32().masterData(),
     released: PT.bool().userData().required(),
     owner: PT.string(),
   },
@@ -60,13 +59,6 @@ const SkillNode = defineDomainType("SkillNode", {
         "Prerequisite nodes",
         "先に解放しておく必要があるノードの一覧です。",
         "Nodes that must be unlocked before this node."
-      ),
-      restrainReturnRate: jaEnField(
-        "リセット返却率",
-        "Reset refund rate",
-        "ノードをリセットしたときに解放コストを返却する割合です。",
-        "Share of the unlock cost refunded when the node is reset.",
-        { ja: "倍", en: "ratio" }
       ),
       released: jaEnField(
         "解放済み",
@@ -110,7 +102,6 @@ const NodeModel = defineMasterDataResource({
   bindings: {
       name: Bind.domainProperty(Source.direct(SkillNode, "id")),
       metadata: Bind.static(""),
-      restrainReturnRate: Bind.domainProperty(Source.direct(SkillNode, "restrainReturnRate")),
       premiseNodeNames: Bind.domainProperty(Source.direct(SkillNode, "premiseNodes")),
     },
   arrayChildren: {
@@ -151,34 +142,42 @@ const ReleaseSkillNodeTransform = defineActionTransform("ReleaseSkillNode", {
   ],
 });
 
-const RestrainSkillNodeTransform = defineActionTransform("RestrainSkillNode", {
+const ResetSkillTreeTransform = defineActionTransform("ResetSkillTree", {
   category: "consume",
   parameters: {
-    propertyId: { type: PT.string() },
-    node: {
-      type: PT.ref(SkillNode),
+    propertyId: {
+      type: PT.string(),
       description:
-        "Node to mark locked again. GS2 refunds none of the node's unlock costs here: use it for an operation of your own, such as a reset you grant.",
+        "Character whose nodes to lock again, all of them. GS2 gives back nothing here and discards its record of what the paid unlocks consumed: to lock the tree and give that back, the player resets it with Reset (the SDK or GS2-Bind).",
     },
   },
   outputs: [
     {
     kind: "direct",
-    actionName: "Gs2SkillTree:MarkRestrainByUserId",
-    resource: () => NodeModel,
+    actionName: "Gs2SkillTree:MarkResetByUserId",
+    resource: () => Namespace,
     parameterMappings: {
       namespaceName: OutputMap.resourceKey(),
       userId: OutputMap.placeholder("#{userId}"),
       propertyId: OutputMap.parameter("propertyId"),
-      "nodeModelNames[0]": OutputMap.parameter("node"),
     },
   },
   ],
 });
 
+const Namespace = defineMasterDataResource({
+  model: GS2.skillTree.Namespace,
+  bindings: {
+    name: Bind.static("SkillTree"),
+    ...Bind.nulls("releaseScript", "restrainScript", "logSetting"),
+    transactionSettingV2: transactionSettingV2(),
+  },
+  children: [NodeModel],
+});
+
 export const microEconomySkillTree = definePackage({
   id: "micro-economy-skill-tree",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -208,19 +207,7 @@ export const microEconomySkillTree = definePackage({
       ],
     } },
   ],
-  masterDataResources: [
-    defineMasterDataResource({
-  model: GS2.skillTree.Namespace,
-  bindings: {
-        name: Bind.static("SkillTree"),
-        ...Bind.nulls("releaseScript", "restrainScript", "logSetting"),
-        transactionSettingV2: transactionSettingV2(),
-      },
-  children: [
-    NodeModel,
-  ],
-}),
-  ],
+  masterDataResources: [Namespace],
   userDataResources: [
     defineUserDataResource({
   model: GS2.skillTree.Status,
@@ -247,7 +234,7 @@ export const microEconomySkillTree = definePackage({
   ],
 }),
   ],
-  actionTransforms: [ReleaseSkillNodeTransform, RestrainSkillNodeTransform],
+  actionTransforms: [ReleaseSkillNodeTransform, ResetSkillTreeTransform],
   uiComponents: [
     defineUiComponent(SkillNode, {
   items: [

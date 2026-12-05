@@ -23,11 +23,6 @@ namespace GS2Studio.Generated.SkillNode
         IReadOnlyList<string>? PremiseNodes { get; }
 
         /// <summary>
-        /// Share of the unlock cost refunded when the node is reset.
-        /// </summary>
-        float? RestrainReturnRate { get; }
-
-        /// <summary>
         /// Whether the player has unlocked this node.
         /// </summary>
         bool Released { get; }
@@ -48,7 +43,6 @@ namespace GS2Studio.Generated.SkillNode
     {
         new SkillNodeId Id { get; set; }
         new IReadOnlyList<string>? PremiseNodes { get; set; }
-        new float? RestrainReturnRate { get; set; }
         new bool Released { get; set; }
         new string? Owner { get; set; }
         new int Cost { get; set; }
@@ -59,8 +53,6 @@ namespace GS2Studio.Generated.SkillNode
         public SkillNodeId Id { get; set; }
 
         public IReadOnlyList<string>? PremiseNodes { get; set; }
-
-        public float? RestrainReturnRate { get; set; }
 
         public bool Released { get; set; }
 

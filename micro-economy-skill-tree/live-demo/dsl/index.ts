@@ -23,13 +23,9 @@ const currency = dependencyPackage(currencySurface);
 
 const WALLET_SLOT = 0;
 
-const RETURN_RATE = 0.5;
-
 const RELEASE_CONSUME_ACTIONS = skillTree.propertyId("SkillNode", "releaseConsumeActions");
 
 const PREMISE_NODES = skillTree.propertyId("SkillNode", "premiseNodes");
-
-const RESTRAIN_RETURN_RATE = skillTree.propertyId("SkillNode", "restrainReturnRate");
 
 const RELEASED = skillTree.propertyId("SkillNode", "released");
 
@@ -104,7 +100,6 @@ export const microEconomySkillTreeDemo = definePackage({
       // Keep the required action list empty before the overlay appends its cost.
       [RELEASE_CONSUME_ACTIONS]: [],
       [PREMISE_NODES]: [...premises],
-      [RESTRAIN_RETURN_RATE]: RETURN_RATE,
       cost,
     })),
   ],

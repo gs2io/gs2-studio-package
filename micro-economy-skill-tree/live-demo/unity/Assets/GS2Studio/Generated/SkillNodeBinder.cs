@@ -54,8 +54,6 @@ namespace GS2Studio.Generated.SkillNode
         public SkillNodeId Id => _model.Id;
         /// <inheritdoc cref="SkillNode.PremiseNodes" />
         public IReadOnlyList<string>? PremiseNodes => _model.PremiseNodes;
-        /// <inheritdoc cref="SkillNode.RestrainReturnRate" />
-        public float? RestrainReturnRate => _model.RestrainReturnRate;
         /// <inheritdoc cref="SkillNode.Released" />
         public bool Released => _model.Released;
         /// <inheritdoc cref="SkillNode.Owner" />
@@ -145,13 +143,6 @@ namespace GS2Studio.Generated.SkillNode
                     get => __setPremiseNodes ? __valuePremiseNodes : __scopeOwner.Value.PremiseNodes;
                     set { __setPremiseNodes = true; __valuePremiseNodes = value; }
                 }
-                internal bool __setRestrainReturnRate;
-                internal float? __valueRestrainReturnRate = default!;
-                public float? RestrainReturnRate
-                {
-                    get => __setRestrainReturnRate ? __valueRestrainReturnRate : __scopeOwner.Value.RestrainReturnRate;
-                    set { __setRestrainReturnRate = true; __valueRestrainReturnRate = value; }
-                }
                 internal bool __setReleased;
                 internal bool __valueReleased = default!;
                 public bool Released
@@ -185,7 +176,6 @@ namespace GS2Studio.Generated.SkillNode
                 if (changes.__setId && !EqualityComparer<SkillNodeId>.Default.Equals(changes.__valueId, _owner._model.Id)) return false;
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setPremiseNodes) { _owner._model.PremiseNodes = changes.__valuePremiseNodes; changes.__setPremiseNodes = false; }
-                if (changes.__setRestrainReturnRate) { _owner._model.RestrainReturnRate = changes.__valueRestrainReturnRate; changes.__setRestrainReturnRate = false; }
                 if (changes.__setReleased) { _owner._model.Released = changes.__valueReleased; changes.__setReleased = false; }
                 if (changes.__setOwner) { _owner._model.Owner = changes.__valueOwner; changes.__setOwner = false; }
                 if (changes.__setCost) { _owner._model.Cost = changes.__valueCost; changes.__setCost = false; }
@@ -412,12 +402,10 @@ namespace GS2Studio.Generated.SkillNode
             if (source != null)
             {
                 model.PremiseNodes = source.PremiseNodeNames == null ? null : source.PremiseNodeNames;
-                model.RestrainReturnRate = source.RestrainReturnRate;
             }
             else
             {
                 model.PremiseNodes = default;
-                model.RestrainReturnRate = default;
             }
         }
 

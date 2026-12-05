@@ -57,8 +57,7 @@
         "owner": "prop_00D0RCHP2Q26RVYQM9TZ89PN0E",
         "premiseNodes": "prop_00D0321TWK1SPCKRNJJDG1CSDW",
         "releaseConsumeActions": "prop_00D05R0KFCTFK6442MMAKE56Y9",
-        "released": "prop_00D0321TWK6CDMBJRD83E6G2K2",
-        "restrainReturnRate": "prop_00D0321TWK5R5K4W0KWNR49SHT"
+        "released": "prop_00D0321TWK6CDMBJRD83E6G2K2"
       },
       "propertyDetails": {
         "cost": {
@@ -148,23 +147,6 @@
             "ja": {
               "label": "解放済み",
               "description": "プレイヤーがこのノードを解放済みかを示します。"
-            }
-          }
-        },
-        "restrainReturnRate": {
-          "type": "float32",
-          "requirement": "never",
-          "bindingHint": "masterData",
-          "display": {
-            "en": {
-              "label": "Reset refund rate",
-              "description": "Share of the unlock cost refunded when the node is reset.",
-              "unit": "ratio"
-            },
-            "ja": {
-              "label": "リセット返却率",
-              "description": "ノードをリセットしたときに解放コストを返却する割合です。",
-              "unit": "倍"
             }
           }
         }

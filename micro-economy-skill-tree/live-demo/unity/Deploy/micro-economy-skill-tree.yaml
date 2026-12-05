@@ -10,43 +10,35 @@ Resources:
           - metadata: ""
             name: "first"
             premiseNodeNames: []
-            restrainReturnRate: 0.5
             releaseVerifyActions: []
             releaseConsumeActions:
               - action: "Gs2Money2:WithdrawByUserId"
                 request: "{\"namespaceName\":\"Currency\",\"paidOnly\":false,\"slot\":0,\"userId\":\"#{userId}\",\"withdrawCount\":10}"
-            returnAcquireActions: []
           - metadata: ""
             name: "last"
             premiseNodeNames:
               - "left"
               - "right"
-            restrainReturnRate: 0.5
             releaseVerifyActions: []
             releaseConsumeActions:
               - action: "Gs2Money2:WithdrawByUserId"
                 request: "{\"namespaceName\":\"Currency\",\"paidOnly\":false,\"slot\":0,\"userId\":\"#{userId}\",\"withdrawCount\":50}"
-            returnAcquireActions: []
           - metadata: ""
             name: "left"
             premiseNodeNames:
               - "first"
-            restrainReturnRate: 0.5
             releaseVerifyActions: []
             releaseConsumeActions:
               - action: "Gs2Money2:WithdrawByUserId"
                 request: "{\"namespaceName\":\"Currency\",\"paidOnly\":false,\"slot\":0,\"userId\":\"#{userId}\",\"withdrawCount\":20}"
-            returnAcquireActions: []
           - metadata: ""
             name: "right"
             premiseNodeNames:
               - "first"
-            restrainReturnRate: 0.5
             releaseVerifyActions: []
             releaseConsumeActions:
               - action: "Gs2Money2:WithdrawByUserId"
                 request: "{\"namespaceName\":\"Currency\",\"paidOnly\":false,\"slot\":0,\"userId\":\"#{userId}\",\"withdrawCount\":20}"
-            returnAcquireActions: []
       Mode: "direct"
     DependsOn:
       - "SkillTreeNamespace_SkillTree"

@@ -1,17 +1,17 @@
 {
   "category": "consume",
-  "id": "at_0T4E2X5NJ896J92H8ZAD72DD60",
+  "id": "at_5PYT2JWGV8AVWBFAQ1G1SXKYQA",
   "importedResourceRefs": [
     {
       "kind": "local",
-      "resourceId": "mdr_3CVJH2052ABYFVDDRM7WE3A8HD",
+      "resourceId": "mdr_5GN698F83ABYK82ZGJ8SXHSGYF",
       "resourceKind": "masterData"
     }
   ],
-  "name": "RestrainSkillNode",
+  "name": "ResetSkillTree",
   "outputs": [
     {
-      "actionName": "Gs2SkillTree:MarkRestrainByUserId",
+      "actionName": "Gs2SkillTree:MarkResetByUserId",
       "conditions": [],
       "kind": "direct",
       "parameterMappings": [
@@ -28,36 +28,23 @@
           "kind": "parameter",
           "parameterName": "propertyId",
           "sourceParameter": "propertyId"
-        },
-        {
-          "kind": "parameter",
-          "parameterName": "nodeModelNames[0]",
-          "sourceParameter": "node"
         }
       ],
       "resourceRef": {
         "kind": "local",
-        "resourceId": "mdr_3CVJH2052ABYFVDDRM7WE3A8HD",
+        "resourceId": "mdr_5GN698F83ABYK82ZGJ8SXHSGYF",
         "resourceKind": "masterData"
       }
     }
   ],
   "parameters": [
     {
+      "description": "Character whose nodes to lock again, all of them. GS2 gives back nothing here and discards its record of what the paid unlocks consumed: to lock the tree and give that back, the player resets it with Reset (the SDK or GS2-Bind).",
       "name": "propertyId",
       "required": true,
       "type": {
         "kind": "primitive",
         "primitiveType": "string"
-      }
-    },
-    {
-      "description": "Node to mark locked again. GS2 refunds none of the node's unlock costs here: use it for an operation of your own, such as a reset you grant.",
-      "name": "node",
-      "required": true,
-      "type": {
-        "kind": "ref",
-        "targetTypeId": "dt_00D0321TWK66MR7GWMWA3MCTP1"
       }
     }
   ]

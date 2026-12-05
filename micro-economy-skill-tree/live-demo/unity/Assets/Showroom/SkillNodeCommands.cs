@@ -20,11 +20,13 @@ namespace GS2Studio.Showroom.Demo
                 gs2, session, propertyId: owner, nodeModelNames: Names(plan));
         }
 
-        public static async Task Restrain(
-            Gs2Domain gs2, IGameSession session, string node, IReadOnlyList<string> plan, string owner)
+        // Reset acts on the owner's Status, not on one node: GS2 locks every node of the owner again and gives back what
+        // each paid unlock recorded. The loader still needs a node model name, so the caller passes any node of the tree.
+        public static async Task Reset(
+            Gs2Domain gs2, IGameSession session, string anyNode, string owner)
         {
-            await new Gs2Bind.Gs2SkillTree.NodeModelLoader(Namespace, node).Restrain(
-                gs2, session, propertyId: owner, nodeModelNames: Names(plan));
+            await new Gs2Bind.Gs2SkillTree.NodeModelLoader(Namespace, anyNode).Reset(
+                gs2, session, propertyId: owner, speculativeExecute: false, duplicationAvoider: null);
         }
 
         private static string[] Names(IReadOnlyList<string> plan)

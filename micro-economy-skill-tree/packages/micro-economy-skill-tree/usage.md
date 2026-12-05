@@ -13,11 +13,13 @@ character has unlocked.
 - `premiseNodes` lists the row ids of the nodes that must be unlocked first. GS2 checks them on every unlock, paid or
   free.
 - A node is unlocked per character: the unlock state lives under the character's `propertyId`.
-- The transforms `ReleaseSkillNode` and `RestrainSkillNode` are for rewards and operations of your own, not for the
-  player's unlock. GS2 runs neither the node's `releaseConsumeActions` nor its verify actions for them, and
-  `RestrainSkillNode` refunds nothing:
-  - `ReleaseSkillNode` unlocks a node for free, for example as a quest reward.
-  - `RestrainSkillNode` locks a node again, for example in a reset you grant.
+- The transforms `ReleaseSkillNode` and `ResetSkillTree` are for rewards and operations of your own, not for the
+  player's unlock:
+  - `ReleaseSkillNode` unlocks a node for free, for example as a quest reward. GS2 runs neither the node's
+    `releaseConsumeActions` nor its verify actions for it.
+  - `ResetSkillTree` locks every node of the character's `propertyId` again, for example in an operation of your own.
+    It gives back nothing and discards GS2's record of what the paid unlocks consumed, so a later `Reset` gives that
+    back no more. To lock the tree and give back what was paid, the player resets with `Reset` (below).
 
   Calling `ReleaseSkillNode` from a GS2-Exchange rate model whose cost is less than the node's lets a player skip the
   node's cost. Unlock a node the player pays for with `Release` (below) instead.
@@ -34,3 +36,8 @@ character has unlocked.
   reads, and takes no argument from the button.
 - `released` is true once the character has unlocked the node: wire an `activeToggle` or `interactable` of your own on
   it to hide or disable the button of an unlocked node.
+- A player resets the character's tree through the SDK/Bind `Reset`; the package ships no button for it. It locks every
+  node of the character again and, in the same transaction, gives back what each paid unlock consumed (nothing for a
+  node unlocked for free with `ReleaseSkillNode`, or unlocked before GS2 recorded it):
+  `new Gs2Bind.Gs2SkillTree.NodeModelLoader(namespaceName, nodeModelName).Reset(gs2, session, propertyId, speculativeExecute: false, duplicationAvoider: null)`.
+  `Reset` acts on the character's whole tree, so any node's `nodeModelName` works; `propertyId` is the character's.

@@ -33,8 +33,15 @@ namespace GS2Studio.Showroom.Demo
 
         private const float EmptyHeight = 72f;
 
+        // The reset strip sits below the deepest row: one note line above one button.
+        private const float ResetGap = 24f;
+        private const float ResetHeight = 78f;
+
         // Show feedback before the asynchronous read finishes so opening the tree does not appear unresponsive.
         private const string ReadingMessage = "Reading this character's tree...";
+
+        private const string ResetNote =
+            "Reset tree locks every node again. GS2 gives back the coins paid for each unlock it recorded.";
 
         private static readonly Color Accent = new Color(0.643f, 0.549f, 1f, 1f);
         private static readonly Color PrimaryText = new Color(0.922f, 0.91f, 0.949f, 1f);
@@ -52,7 +59,6 @@ namespace GS2Studio.Showroom.Demo
         private static readonly Color LitLine = new Color(0.643f, 0.549f, 1f, 0.85f);
         private static readonly Color DimLine = new Color(0.643f, 0.616f, 0.729f, 0.28f);
 
-        private static readonly Color QuietButton = new Color(0.071f, 0.063f, 0.098f, 1f);
         private static readonly Color DeadButton = new Color(0.13f, 0.122f, 0.161f, 1f);
 
         // Reuse one modal when switching characters so trees cannot stack over each other.
@@ -82,6 +88,9 @@ namespace GS2Studio.Showroom.Demo
 
         // Disable overlapping presses on this board because each plan changes the state used to compute the next one.
         private HashSet<string>? _pressing;
+
+        // A reset changes every node, so it also blocks node presses until it settles.
+        private bool _resetting;
 
         // Use a separate object so inventory reconciliation cannot destroy the panel with the character row that opened it.
         public static SkillNodeTreeCanvas Ensure(Font? font)
@@ -280,7 +289,8 @@ namespace GS2Studio.Showroom.Demo
                 }
             }
 
-            SetBoardHeight(BoardPadding * 2f + (rows.Count - 1) * RowPitch + BoxHeight);
+            var treeBottom = BoardPadding + (rows.Count - 1) * RowPitch + BoxHeight;
+            SetBoardHeight(treeBottom + ResetGap + ResetHeight + BoardPadding);
 
             foreach (var node in nodes)
             {
@@ -301,8 +311,13 @@ namespace GS2Studio.Showroom.Demo
             {
                 var name = SkillNodeTree.NameOf(node);
                 if (name.Length == 0 || !placed.TryGetValue(name, out var slot)) continue;
-                DrawBox(node, name, slot, byName, nodes);
+                DrawBox(node, name, slot, byName);
             }
+
+            var anyReleased = false;
+            foreach (var node in nodes) anyReleased |= node.Released;
+            // Reset acts on the character's Status, so any node model name works as the loader key; use the tree's first node.
+            DrawReset(SkillNodeTree.NameOf(rows[0][0]), treeBottom + ResetGap, anyReleased);
         }
 
         private struct Placement
@@ -399,14 +414,11 @@ namespace GS2Studio.Showroom.Demo
             SkillNodeModel node,
             string name,
             Placement slot,
-            IReadOnlyDictionary<string, SkillNodeModel> byName,
-            IReadOnlyList<SkillNodeModel> nodes)
+            IReadOnlyDictionary<string, SkillNodeModel> byName)
         {
             if (_boxes == null) return;
             var released = node.Released;
-            var plan = released
-                ? SkillNodeTree.RestrainClosure(name, nodes)
-                : SkillNodeTree.ReleaseClosure(name, byName);
+            var plan = SkillNodeTree.ReleaseClosure(name, byName);
             var deep = !released && plan.Count > 1;
 
             var border = NewRect(name, _boxes);
@@ -437,22 +449,58 @@ namespace GS2Studio.Showroom.Demo
                 TextAnchor.MiddleCenter);
             Band((RectTransform)standing.transform, 52f, 16f);
 
+            // An unlocked node has no action of its own; only Reset tree locks it again, together with every other node.
+            if (released) return;
+
             var owner = node.Owner ?? "";
             var working = _pressing != null && _pressing.Contains(name);
-            var busy = _pressing != null;
+            var busy = _pressing != null || _resetting;
             var pressable = !busy && owner.Length > 0 && plan.Count > 0;
 
             // Keep plan details on the status line so action labels fit the same button width.
-            var label = working ? "Working" : released ? "Restrain" : "Release";
+            var label = working ? "Working" : "Release";
             var button = AddButton(
                 fill, "Press", label,
-                pressable ? (released ? QuietButton : Accent) : DeadButton,
-                pressable ? (released ? Accent : OnAccentText) : MutedText);
+                pressable ? Accent : DeadButton,
+                pressable ? OnAccentText : MutedText);
             button.interactable = pressable;
             if (!pressable) return;
 
-            var release = !released;
-            button.onClick.AddListener(() => Press(name, plan, owner, release));
+            button.onClick.AddListener(() => Press(name, plan, owner));
+        }
+
+        // Reset acts on the whole Status of the open character, so the board offers it once rather than per node.
+        private void DrawReset(string anyNode, float top, bool anyReleased)
+        {
+            if (_boxes == null) return;
+            var strip = NewRect("Reset", _boxes);
+            strip.anchorMin = new Vector2(0f, 1f);
+            strip.anchorMax = new Vector2(1f, 1f);
+            strip.pivot = new Vector2(0.5f, 1f);
+            strip.offsetMin = new Vector2(0f, -top - ResetHeight);
+            strip.offsetMax = new Vector2(0f, -top);
+
+            var note = AddText(strip, "Note", ResetNote, 15, MutedText, TextAnchor.MiddleCenter);
+            Band((RectTransform)note.transform, 0f, 20f);
+
+            var owner = _owner ?? "";
+            var busy = _pressing != null || _resetting;
+            // With nothing unlocked there is nothing to lock again or to give back.
+            var pressable = !busy && owner.Length > 0 && anyNode.Length > 0 && anyReleased;
+
+            var button = AddButton(
+                strip, "Press", _resetting ? "Working" : "Reset tree",
+                pressable ? Accent : DeadButton,
+                pressable ? OnAccentText : MutedText);
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = new Vector2(0.5f, 0f);
+            rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.sizeDelta = new Vector2(BoxWidth, 36f);
+            rect.anchoredPosition = new Vector2(0f, 10f);
+            button.interactable = pressable;
+            if (!pressable) return;
+
+            button.onClick.AddListener(() => PressReset(anyNode, owner));
         }
 
         private static string Standing(
@@ -467,17 +515,7 @@ namespace GS2Studio.Showroom.Demo
                 if (plan.Count <= 1) return "ready";
                 return $"releases {plan.Count}, {PlanCost(plan, byName)} total";
             }
-            if (plan.Count > 1)
-            {
-                // Show one return rate only when every planned node supplies approximately the same rate.
-                var shared = SharedReturn(plan, byName);
-                return shared == null
-                    ? $"restrains {plan.Count}"
-                    : $"restrains {plan.Count}, {shared}% back";
-            }
-            var rate = node.RestrainReturnRate;
-            if (rate == null) return "unlocked";
-            return $"unlocked, {Percent(rate.Value)}% back";
+            return "unlocked";
         }
 
         private static int PlanCost(
@@ -491,40 +529,19 @@ namespace GS2Studio.Showroom.Demo
             return total;
         }
 
-        private static string? SharedReturn(
-            IReadOnlyList<string> plan, IReadOnlyDictionary<string, SkillNodeModel> byName)
+        // A plan unlocks its nodes with one Release; GS2 runs its consume actions in one transaction. Display the full cost
+        // before submission, and let collection subscriptions report the resulting node state.
+        private void Press(string node, IReadOnlyList<string> plan, string owner)
         {
-            float? shared = null;
-            foreach (var name in plan)
-            {
-                if (!byName.TryGetValue(name, out var node)) return null;
-                var rate = node.RestrainReturnRate;
-                if (rate == null) return null;
-                if (shared == null) shared = rate.Value;
-                else if (!Mathf.Approximately(shared.Value, rate.Value)) return null;
-            }
-            return shared == null ? null : Percent(shared.Value);
-        }
-
-        private static string Percent(float rate)
-        {
-            return (rate * 100f).ToString("0.#", CultureInfo.InvariantCulture);
-        }
-
-        // The demo disables atomic commit; submitting one plan does not make its per-node consume actions atomic.
-        // Display the full cost before submission, and let collection subscriptions report the resulting node state.
-        private void Press(
-            string node, IReadOnlyList<string> plan, string owner, bool release)
-        {
-            if (_pressing != null || plan.Count == 0) return;
+            if (_pressing != null || _resetting || plan.Count == 0) return;
             _pressing = new HashSet<string>(plan, StringComparer.Ordinal);
             _dirty = true;
             var started = ShowroomPress.Run(new ShowroomPressOptions
             {
-                Name = $"{(release ? "releasing" : "restraining")} {node}",
+                Name = $"releasing {node}",
                 Owner = this,
                 // Include the requested plan in failures so the server error can be tied to all affected nodes.
-                Explain = error => $"{Attempt(plan, release)} was refused: {ShowroomErrors.Describe(error)}",
+                Explain = error => $"Releasing {SkillNodeTree.Listed(plan)} was refused: {ShowroomErrors.Describe(error)}",
                 Afterward = () =>
                 {
                     _pressing = null;
@@ -532,9 +549,7 @@ namespace GS2Studio.Showroom.Demo
                 },
             }, async (gs2, session) =>
             {
-                await (release
-                    ? SkillNodeCommands.Release(gs2, session, node, plan, owner)
-                    : SkillNodeCommands.Restrain(gs2, session, node, plan, owner));
+                await SkillNodeCommands.Release(gs2, session, node, plan, owner);
                 return "";
             });
             if (!started)
@@ -544,10 +559,32 @@ namespace GS2Studio.Showroom.Demo
             }
         }
 
-        private static string Attempt(IReadOnlyList<string> plan, bool release)
+        // The owner is captured at press time so switching characters mid-request cannot redirect the reset.
+        private void PressReset(string anyNode, string owner)
         {
-            var verb = release ? "Releasing" : "Restraining";
-            return $"{verb} {SkillNodeTree.Listed(plan)}";
+            if (_pressing != null || _resetting) return;
+            _resetting = true;
+            _dirty = true;
+            var started = ShowroomPress.Run(new ShowroomPressOptions
+            {
+                Name = "resetting the tree",
+                Owner = this,
+                Explain = error => $"Resetting the tree was refused: {ShowroomErrors.Describe(error)}",
+                Afterward = () =>
+                {
+                    _resetting = false;
+                    _dirty = true;
+                },
+            }, async (gs2, session) =>
+            {
+                await SkillNodeCommands.Reset(gs2, session, anyNode, owner);
+                return "Tree reset: every node is locked again, and GS2 gave back the coins paid for the unlocks.";
+            });
+            if (!started)
+            {
+                _resetting = false;
+                _dirty = true;
+            }
         }
 
         private static void ClearChildren(Transform parent)

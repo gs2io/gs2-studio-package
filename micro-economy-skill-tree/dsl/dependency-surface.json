@@ -237,8 +237,7 @@
         "owner": "prop_00D0RCHP2Q26RVYQM9TZ89PN0E",
         "premiseNodes": "prop_00D0321TWK1SPCKRNJJDG1CSDW",
         "releaseConsumeActions": "prop_00D05R0KFCTFK6442MMAKE56Y9",
-        "released": "prop_00D0321TWK6CDMBJRD83E6G2K2",
-        "restrainReturnRate": "prop_00D0321TWK5R5K4W0KWNR49SHT"
+        "released": "prop_00D0321TWK6CDMBJRD83E6G2K2"
       },
       "propertyDetails": {
         "id": {
@@ -315,23 +314,6 @@
               "description": "プレイヤーがこのノードを解放済みかを示します。"
             }
           }
-        },
-        "restrainReturnRate": {
-          "type": "float32",
-          "requirement": "never",
-          "bindingHint": "masterData",
-          "display": {
-            "en": {
-              "label": "Reset refund rate",
-              "description": "Share of the unlock cost refunded when the node is reset.",
-              "unit": "ratio"
-            },
-            "ja": {
-              "label": "リセット返却率",
-              "description": "ノードをリセットしたときに解放コストを返却する割合です。",
-              "unit": "倍"
-            }
-          }
         }
       }
     }
@@ -339,7 +321,7 @@
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {
     "ReleaseSkillNode": "at_5WT3G6Z2TK8KETEF100N0T9FQK",
-    "RestrainSkillNode": "at_0T4E2X5NJ896J92H8ZAD72DD60"
+    "ResetSkillTree": "at_5PYT2JWGV8AVWBFAQ1G1SXKYQA"
   },
   "actionTransformSignatures": {
     "ReleaseSkillNode": {
@@ -356,17 +338,13 @@
         }
       }
     },
-    "RestrainSkillNode": {
+    "ResetSkillTree": {
       "category": "consume",
       "parameters": {
         "propertyId": {
           "type": "string",
-          "required": true
-        },
-        "node": {
-          "type": "ref<SkillNode>",
           "required": true,
-          "description": "Node to mark locked again. GS2 refunds none of the node's unlock costs here: use it for an operation of your own, such as a reset you grant."
+          "description": "Character whose nodes to lock again, all of them. GS2 gives back nothing here and discards its record of what the paid unlocks consumed: to lock the tree and give that back, the player resets it with Reset (the SDK or GS2-Bind)."
         }
       }
     }
@@ -376,5 +354,5 @@
     "skillTree.NodeModel": "mdr_3CVJH2052ABYFVDDRM7WE3A8HD",
     "transaction.ConsumeAction": "mdr_2CVTBHSGESBYJAR9WB6S3C7GWE"
   },
-  "usageNotes": "# micro-economy-skill-tree\n\nA skill tree whose nodes a character of `foundation-economy-character` unlocks. Each `SkillNode` row is one node (a\nGS2 skill tree node model) with its unlock costs and prerequisite nodes; the overlay of `Character` adds the nodes the\ncharacter has unlocked.\n\n## In the DSL\n\n- The package ships no node. Author one `SkillNode` row per node, with\n  `instance(skillTree.type(\"SkillNode\"), \"<id>\", { releaseConsumeActions: [], premiseNodes: [...] })`, or with an\n  overlay of `SkillNode` when you add properties to it (a display name, a cost) and append the unlock costs to\n  `releaseConsumeActions` with `actionPropertyTransforms`.\n- `premiseNodes` lists the row ids of the nodes that must be unlocked first. GS2 checks them on every unlock, paid or\n  free.\n- A node is unlocked per character: the unlock state lives under the character's `propertyId`.\n- The transforms `ReleaseSkillNode` and `RestrainSkillNode` are for rewards and operations of your own, not for the\n  player's unlock. GS2 runs neither the node's `releaseConsumeActions` nor its verify actions for them, and\n  `RestrainSkillNode` refunds nothing:\n  - `ReleaseSkillNode` unlocks a node for free, for example as a quest reward.\n  - `RestrainSkillNode` locks a node again, for example in a reset you grant.\n\n  Calling `ReleaseSkillNode` from a GS2-Exchange rate model whose cost is less than the node's lets a player skip the\n  node's cost. Unlock a node the player pays for with `Release` (below) instead.\n\n## In the game\n\n- A player unlocks a node with the package's `SkillNodeReleaseButton` (surface key `ReleaseButton` on `SkillNode`),\n  which calls the generated method `Release` on the node's row. GS2 runs the node's `releaseConsumeActions` (its cost)\n  in one transaction and checks its `premiseNodes`: a node whose cost the player cannot pay, or\n  whose prerequisites are still locked, is not unlocked, and the refusal reaches the button's `OnFailed`.\n- Put the button below a `SkillNodeHandler` whose Inspector fields are `_id`, the node's row id, and `_owner`, the\n  character's `propertyId`, or below a `SkillNodeListItemHandler` in the item prefab of a `SkillNodeListHandler`\n  whose `_owner` is set. `Release` unlocks the node for that character, the same one whose `released` the handler\n  reads, and takes no argument from the button.\n- `released` is true once the character has unlocked the node: wire an `activeToggle` or `interactable` of your own on\n  it to hide or disable the button of an unlocked node.\n"
+  "usageNotes": "# micro-economy-skill-tree\n\nA skill tree whose nodes a character of `foundation-economy-character` unlocks. Each `SkillNode` row is one node (a\nGS2 skill tree node model) with its unlock costs and prerequisite nodes; the overlay of `Character` adds the nodes the\ncharacter has unlocked.\n\n## In the DSL\n\n- The package ships no node. Author one `SkillNode` row per node, with\n  `instance(skillTree.type(\"SkillNode\"), \"<id>\", { releaseConsumeActions: [], premiseNodes: [...] })`, or with an\n  overlay of `SkillNode` when you add properties to it (a display name, a cost) and append the unlock costs to\n  `releaseConsumeActions` with `actionPropertyTransforms`.\n- `premiseNodes` lists the row ids of the nodes that must be unlocked first. GS2 checks them on every unlock, paid or\n  free.\n- A node is unlocked per character: the unlock state lives under the character's `propertyId`.\n- The transforms `ReleaseSkillNode` and `ResetSkillTree` are for rewards and operations of your own, not for the\n  player's unlock:\n  - `ReleaseSkillNode` unlocks a node for free, for example as a quest reward. GS2 runs neither the node's\n    `releaseConsumeActions` nor its verify actions for it.\n  - `ResetSkillTree` locks every node of the character's `propertyId` again, for example in an operation of your own.\n    It gives back nothing and discards GS2's record of what the paid unlocks consumed, so a later `Reset` gives that\n    back no more. To lock the tree and give back what was paid, the player resets with `Reset` (below).\n\n  Calling `ReleaseSkillNode` from a GS2-Exchange rate model whose cost is less than the node's lets a player skip the\n  node's cost. Unlock a node the player pays for with `Release` (below) instead.\n\n## In the game\n\n- A player unlocks a node with the package's `SkillNodeReleaseButton` (surface key `ReleaseButton` on `SkillNode`),\n  which calls the generated method `Release` on the node's row. GS2 runs the node's `releaseConsumeActions` (its cost)\n  in one transaction and checks its `premiseNodes`: a node whose cost the player cannot pay, or\n  whose prerequisites are still locked, is not unlocked, and the refusal reaches the button's `OnFailed`.\n- Put the button below a `SkillNodeHandler` whose Inspector fields are `_id`, the node's row id, and `_owner`, the\n  character's `propertyId`, or below a `SkillNodeListItemHandler` in the item prefab of a `SkillNodeListHandler`\n  whose `_owner` is set. `Release` unlocks the node for that character, the same one whose `released` the handler\n  reads, and takes no argument from the button.\n- `released` is true once the character has unlocked the node: wire an `activeToggle` or `interactable` of your own on\n  it to hide or disable the button of an unlocked node.\n- A player resets the character's tree through the SDK/Bind `Reset`; the package ships no button for it. It locks every\n  node of the character again and, in the same transaction, gives back what each paid unlock consumed (nothing for a\n  node unlocked for free with `ReleaseSkillNode`, or unlocked before GS2 recorded it):\n  `new Gs2Bind.Gs2SkillTree.NodeModelLoader(namespaceName, nodeModelName).Reset(gs2, session, propertyId, speculativeExecute: false, duplicationAvoider: null)`.\n  `Reset` acts on the character's whole tree, so any node's `nodeModelName` works; `propertyId` is the character's.\n"
 }

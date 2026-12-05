@@ -107,40 +107,6 @@ namespace GS2Studio.Showroom.Demo
             plan.Add(name);
         }
 
-        // Include released dependents because CanRestrain checks for dependents after removing the entire requested set.
-        public static IReadOnlyList<string> RestrainClosure(
-            string name, IReadOnlyList<SkillNodeModel> nodes)
-        {
-            var plan = new List<string>();
-            CollectDependents(name, nodes, plan, new HashSet<string>(StringComparer.Ordinal));
-            return plan;
-        }
-
-        private static void CollectDependents(
-            string name,
-            IReadOnlyList<SkillNodeModel> nodes,
-            List<string> plan,
-            HashSet<string> walked)
-        {
-            if (!walked.Add(name)) return;
-            foreach (var node in nodes)
-            {
-                if (node == null || !node.Released) continue;
-                var dependent = NameOf(node);
-                if (dependent.Length == 0) continue;
-                var needed = node.PremiseNodes;
-                if (needed == null) continue;
-                foreach (var premise in needed)
-                {
-                    if (string.IsNullOrEmpty(premise)) continue;
-                    if (!string.Equals(premise, name, StringComparison.Ordinal)) continue;
-                    CollectDependents(dependent, nodes, plan, walked);
-                    break;
-                }
-            }
-            plan.Add(name);
-        }
-
         public static string Listed(IReadOnlyList<string> names)
         {
             if (names.Count == 0) return "";
