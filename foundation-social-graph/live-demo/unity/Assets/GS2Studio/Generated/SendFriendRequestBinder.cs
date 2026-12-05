@@ -28,8 +28,8 @@ namespace GS2Studio.Generated.SendFriendRequest
     public interface IActionableSendFriendRequestBinder : IReadOnlySendFriendRequestBinder
     {
         SendFriendRequestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task SendRequest(bool? withProfile = null);
-        Task CancelRequest();
+        Task SendRequest(bool? withProfile = null, string? duplicationAvoider = null);
+        Task CancelRequest(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -294,16 +294,16 @@ namespace GS2Studio.Generated.SendFriendRequest
         }
 
         #region Delegated actions
-        public async Task SendRequest(bool? withProfile = null)
+        public async Task SendRequest(bool? withProfile = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).SendRequest(_gs2, _session, withProfile: withProfile);
+            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).SendRequest(_gs2, _session, withProfile: withProfile, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task CancelRequest()
+        public async Task CancelRequest(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).DeleteRequest(_gs2, _session);
+            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).DeleteRequest(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

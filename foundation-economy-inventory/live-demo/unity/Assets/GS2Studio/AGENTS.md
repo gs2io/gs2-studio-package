@@ -203,8 +203,9 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
 - `RecommendRetry` true (no connection, a time-out, a server error, `ConflictException`, `QuotaLimitExceededException`):
   the result is not known. Show that the operation did not finish and let the player try again: run the retry when it
   is not null (`StartCoroutine(retry())`), or let the player press the button again. A button action whose method
-  grants or spends through GS2 keeps the action and passes a retry that sends it again with the same duplication key,
-  so GS2 carries it out once; pressing the button again does the same. Its `HasPendingRetry` and
+  writes through GS2 (it grants or spends, sends or accepts a friend request, runs a guild operation, saves a form, and
+  so on) keeps the action and passes a retry that sends it again with the same duplication key, so GS2 carries it out
+  once and answers the retry with the first result; pressing the button again does the same. Its `HasPendingRetry` and
   `OnPendingChanged` (`UnityEvent<bool>`) say while it keeps one, for example to label the button "Retry". It forgets
   the action when its handler moves to another row, and keeps it when the same row is opened again (even through
   `SetKeys`) or the button is hidden. It keeps the action only in memory: leaving the scene forgets it. Other button

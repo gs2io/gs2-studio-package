@@ -28,7 +28,7 @@ namespace GS2Studio.Generated.Profile
     public interface IActionableProfileBinder : IReadOnlyProfileBinder
     {
         ProfileBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task UpdateProfile(string? publicProfile = null, string? followerProfile = null, string? friendProfile = null);
+        Task UpdateProfile(string? publicProfile = null, string? followerProfile = null, string? friendProfile = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -315,10 +315,10 @@ namespace GS2Studio.Generated.Profile
         }
 
         #region Delegated actions
-        public async Task UpdateProfile(string? publicProfile = null, string? followerProfile = null, string? friendProfile = null)
+        public async Task UpdateProfile(string? publicProfile = null, string? followerProfile = null, string? friendProfile = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.ProfileLoader("Friend").UpdateProfile(_gs2, _session, publicProfile: publicProfile, followerProfile: followerProfile, friendProfile: friendProfile);
+            await new Gs2Bind.Gs2Friend.ProfileLoader("Friend").UpdateProfile(_gs2, _session, publicProfile: publicProfile, followerProfile: followerProfile, friendProfile: friendProfile, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

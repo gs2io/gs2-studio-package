@@ -50,7 +50,7 @@ namespace GS2Studio.Generated.Friend
     public interface IActionableFriendBinder : IReadOnlyFriendBinder
     {
         FriendBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task DeleteFriend();
+        Task DeleteFriend(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -368,10 +368,10 @@ namespace GS2Studio.Generated.Friend
         }
 
         #region Delegated actions
-        public async Task DeleteFriend()
+        public async Task DeleteFriend(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.FriendUserLoader("Friend", _model.Id, withProfile: true).DeleteFriend(_gs2, _session);
+            await new Gs2Bind.Gs2Friend.FriendUserLoader("Friend", _model.Id, withProfile: true).DeleteFriend(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

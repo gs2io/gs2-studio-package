@@ -28,8 +28,8 @@ namespace GS2Studio.Generated.ReceiveFriendRequest
     public interface IActionableReceiveFriendRequestBinder : IReadOnlyReceiveFriendRequestBinder
     {
         ReceiveFriendRequestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Accept();
-        Task Reject();
+        Task Accept(string? duplicationAvoider = null);
+        Task Reject(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -294,16 +294,16 @@ namespace GS2Studio.Generated.ReceiveFriendRequest
         }
 
         #region Delegated actions
-        public async Task Accept()
+        public async Task Accept(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.ReceiveFriendRequestLoader("Friend", _model.Id).Accept(_gs2, _session);
+            await new Gs2Bind.Gs2Friend.ReceiveFriendRequestLoader("Friend", _model.Id).Accept(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Reject()
+        public async Task Reject(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.ReceiveFriendRequestLoader("Friend", _model.Id).Reject(_gs2, _session);
+            await new Gs2Bind.Gs2Friend.ReceiveFriendRequestLoader("Friend", _model.Id).Reject(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

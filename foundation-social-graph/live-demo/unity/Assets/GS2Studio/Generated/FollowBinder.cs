@@ -50,8 +50,8 @@ namespace GS2Studio.Generated.Follow
     public interface IActionableFollowBinder : IReadOnlyFollowBinder
     {
         FollowBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Follow();
-        Task Unfollow();
+        Task Follow(string? duplicationAvoider = null);
+        Task Unfollow(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -369,16 +369,16 @@ namespace GS2Studio.Generated.Follow
         }
 
         #region Delegated actions
-        public async Task Follow()
+        public async Task Follow(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.FollowUserLoader("Friend", _model.Id, withProfile: true).Follow(_gs2, _session);
+            await new Gs2Bind.Gs2Friend.FollowUserLoader("Friend", _model.Id, withProfile: true).Follow(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Unfollow()
+        public async Task Unfollow(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.FollowUserLoader("Friend", _model.Id, withProfile: true).Unfollow(_gs2, _session);
+            await new Gs2Bind.Gs2Friend.FollowUserLoader("Friend", _model.Id, withProfile: true).Unfollow(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
