@@ -27,7 +27,9 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
   - `LoginRewardCollectionReceivableActiveToggle` is true while `receivable` is true, for example to show a badge.
   - `LoginRewardCollectionNextReceivableCountdown` shows the time left to `nextReceivableAt`, and empty text while it
     has no value.
-- Which steps were claimed is the collection's `receivedSteps`, one `bool` per step in step order. To mark each day in
+- Which steps were claimed is the collection's `receivedSteps`, one `bool` per step in step order, as long as the
+  steps reached so far: it starts empty, grows with each claim and is empty again when the bonus starts over. Read
+  the number of days from the `LoginReward` rows (a `LoginRewardListHandler`'s `Count`), not from its length. To mark each day in
   a list of the `LoginReward` rows, give the day row an `activeToggle` of
   `UiCond.rowElement(<the collection's handle>, "receivedSteps")`, as the live demo's `ReceivedActiveToggle` does
   (REFERENCE's `UiCond` table says how it reads). No UI item counts the claimed days; to show "day 3 of 7", count the

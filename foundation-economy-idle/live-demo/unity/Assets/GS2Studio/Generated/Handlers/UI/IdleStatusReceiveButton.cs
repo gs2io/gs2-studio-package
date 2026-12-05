@@ -87,7 +87,8 @@ namespace GS2Studio.Generated.IdleStatus.UI
             }
             catch (Gs2Exception gs2Error)
             {
-                UnityEngine.Debug.LogError($"IdleStatusReceiveButton: Receive failed: {gs2Error}");
+                // GS2's answer reaches OnFailed and Gs2StudioActionFailures, so it is a warning; other exceptions are faults.
+                UnityEngine.Debug.LogWarning($"IdleStatusReceiveButton: Receive failed: {gs2Error}");
                 // A click has no resumable operation to supply as the SDK retry callback.
                 _onFailed.Invoke(gs2Error, null);
                 Gs2StudioActionFailures.Report(this, gs2Error, null);

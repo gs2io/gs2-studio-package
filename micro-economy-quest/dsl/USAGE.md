@@ -32,6 +32,9 @@ player's one quest in progress.
   `quest.questModel.schedule.error.notInSchedule` and spends nothing. Nothing in the generated UI knows the time, so
   the button cannot be disabled before it is pressed: show the refusal by that code (see the Unity guide's notes on a
   failed action).
+- GS2 checks the period only when a quest starts. The collection and its quests are listed outside the period too
+  (before and after it), so the game hides or closes them by the period itself. A quest started inside the period can
+  be completed or failed after the period has ended, so a player is never left with a progress GS2 refuses to end.
 
 ## In the game
 

@@ -33,8 +33,7 @@ or generated method: the game creates, joins, leaves and runs a guild through th
   Add to the master's what the game lets the master do besides: `Gs2Guild:UpdateGuild` to change the guild's display
   name or join policy, `Gs2Guild:UpdateMemberRole` to change a member's role, `Gs2Guild:DeleteGuild` to delete the
   guild. `Gs2Gateway:SetUserId` lets the guild session receive notifications (a request arrived, a member changed):
-  keep it in every role, because the SDK's `AssumeAsync` with a gateway setting calls it and fails when the role
-  denies it. A refused call fails with `auth.verify.permission.error.<action>`, such as
+  keep it in every role, because the SDK's `AssumeAsync` always calls it and fails when the role denies it. A refused call fails with `auth.verify.permission.error.<action>`, such as
   `auth.verify.permission.error.Gs2Guild:UpdateGuild`. Do not leave a policy empty.
 - `IncreaseGuildCapacity` raises one guild's capacity (`guildName`, usually a placeholder the game sends in the
   action's `config`), and `VerifyGuildMembership` passes while the player belongs to that guild.
@@ -51,10 +50,15 @@ or generated method: the game creates, joins, leaves and runs a guild through th
   `var guildSession = await me.AssumeAsync(gatewaySetting, kind, guildName);` (the overload that takes a
   `Gs2.Unity.Util.GatewaySetting` first; it is an extension method, so add `using Gs2.Unity.Gs2Guild.Domain.Model;`).
   Then `gs2.Guild.Namespace("Guild").GuildGameSession(kind, guildSession)` gives the guild's calls, such as
-  `.ReceiveMemberRequest(fromUserId).AcceptAsync()` and `UpdateGuildAsync(..., displayName, joinPolicy, ...)`. With a
-  gateway setting, the SDK also registers the guild token for notifications (`Gs2Gateway:SetUserId`), checked against
-  the member's role as the policies above allow. Pass `null` as the gateway setting only when the game needs no guild
-  notifications.
+  `.ReceiveMemberRequest(fromUserId).AcceptAsync()` and `UpdateGuildAsync(..., displayName, joinPolicy, ...)`. The
+  SDK also registers the guild token for notifications (`Gs2Gateway:SetUserId`), checked against the member's role as
+  the policies above allow. It does so also when the gateway setting is `null`, which it replaces with the default
+  setting (gateway namespace `default`).
+- Read the guild a player belongs to through the guild session: `await gs2.Guild.Namespace("Guild")
+  .GuildGameSession(kind, guildSession).ModelAsync()`. `gs2.Guild.Namespace("Guild").Guild(kind, guildName)
+  .ModelAsync(gameSession)` takes the class `Gs2.Unity.Util.GameSession`, while `Gs2GameSessionHolder.Instance
+  .GameSession` is typed `IGameSession`: after the generated sign-in it holds a `GameSession`, so cast it
+  (`(GameSession)Gs2GameSessionHolder.Instance.GameSession`).
 - GS2 refuses to let a member leave when no member of the guild's `guildMasterRole` would remain
   (`guild.guild.members.master.error.require`), also when the master is the only member. Before the master leaves,
   give another member the master's role from the guild session with `UpdateGuildMemberRoleAsync(accessToken,

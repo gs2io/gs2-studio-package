@@ -43,4 +43,9 @@ within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
   - The list keeps every draw until it is cleared: clear it before each draw.
   - `PrizeId` is the `CharacterRate` row id, whose `character` is the drawn kind. Each prize's `AcquireActions` are the
     grants GS2 ran for it.
+  - To name the drawn character, read its kind's id with `CharacterRateOverlayLoader.Active?.Get(prize.PrizeId)?.Character.Value` (null when no asset
+    holds the row).
+    The kind's name comes from the game's `Character` rows: give the `Character` type an `assetDelivery` property for
+    it in the game's DSL, and read it with `CharacterOverlayLoader.Active?.Get(kind)` (the Unity guide's overlay
+    entries). A `CharacterHandler` reads an owned character, so it cannot name a kind the player has not received yet.
   - Without UniTask (`GS2_ENABLE_UNITASK`), read `DrawnPrizes()` instead of `DrawnPrizesAsync()`.

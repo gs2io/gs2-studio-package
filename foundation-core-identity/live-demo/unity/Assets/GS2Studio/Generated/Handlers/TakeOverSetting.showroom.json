@@ -37,6 +37,13 @@
         "apple",
         "google"
       ]
+    },
+    {
+      "fieldName": "_type",
+      "values": [
+        "0",
+        "1"
+      ]
     }
   ],
   "locales": [],
