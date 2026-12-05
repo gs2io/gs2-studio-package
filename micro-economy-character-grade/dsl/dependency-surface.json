@@ -367,7 +367,7 @@
         "gradeUpPropertyIdRegex": {
           "type": "string",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Material character pattern",
@@ -397,7 +397,7 @@
         "propertyIdRegex": {
           "type": "string",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Target character pattern",
@@ -412,7 +412,7 @@
         "rankCapValue": {
           "type": "int64",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Level cap",

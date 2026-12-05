@@ -23,6 +23,7 @@ namespace GS2Studio.Generated.GuildRole
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default);
+        IGuildRoleBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
     }
 
     public sealed class DefaultGuildRoleBinderFactory : IGuildRoleBinderFactory
@@ -36,6 +37,10 @@ namespace GS2Studio.Generated.GuildRole
             CancellationToken cancellationToken = default)
         {
             return await GuildRoleBinder.CreateAsync(id, gs2, session, cancellationToken);
+        }
+        public IGuildRoleBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        {
+            return new GuildRoleBinderCollection(gs2, session);
         }
     }
 }

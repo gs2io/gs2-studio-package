@@ -14,15 +14,21 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
     {
         [SerializeField] private string _rawInstanceId = default!;
         [SerializeField] private string _enhance = default!;
+        [SerializeField] private float _rate = default!;
+        [SerializeField] private int _weight = default!;
 
         public string RawInstanceId => _rawInstanceId;
 
         public CharacterEnhanceId Enhance => new CharacterEnhanceId(_enhance);
+        public float Rate => _rate;
+        public int Weight => _weight;
 
         /// <summary>The public mutable contract lets external models receive overlays without depending on the binder's internal model.</summary>
         public void ApplyTo(IMutableCharacterEnhanceBonus model)
         {
             model.Enhance = Enhance;
+            model.Rate = Rate;
+            model.Weight = Weight;
         }
     }
 }

@@ -318,7 +318,7 @@
         "count": {
           "type": "int32",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Effect count",
@@ -365,7 +365,7 @@
         "weight": {
           "type": "int32",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Draw weight",

@@ -16,3 +16,4 @@ MonoBehaviour:
   _rawInstanceId: standard.common
   _gacha: standard
   _rarity: common
+  _weight: 80

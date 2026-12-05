@@ -53,8 +53,8 @@ const EquipmentEnchant = defineDomainType("EquipmentEnchant", {
 const EquipmentEnchantSlotChance = defineDomainType("EquipmentEnchantSlotChance", {
   properties: {
     enchant: PT.ref(EquipmentEnchant).assetDelivery().required(),
-    count: PT.int32().masterData().required(),
-    weight: PT.int32().masterData().required(),
+    count: PT.int32().assetDelivery().required(),
+    weight: PT.int32().assetDelivery().required(),
   },
   localizedDisplay: {
     ja: {
@@ -308,7 +308,7 @@ const VerifyEquipmentEnchantmentTransform = defineActionTransform("VerifyEquipme
 
 export const microEconomyEquipmentEnchant = definePackage({
   id: "micro-economy-equipment-enchant",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "装備エンチャント",

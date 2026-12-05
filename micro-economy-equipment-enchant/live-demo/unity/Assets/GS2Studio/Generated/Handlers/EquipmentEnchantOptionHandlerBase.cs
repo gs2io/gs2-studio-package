@@ -9,6 +9,8 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.EquipmentEnchant;
+using Gs2.Unity.Gs2Enchant.Model;
+using Gs2Bind.Gs2Enchant;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption

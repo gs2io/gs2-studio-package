@@ -228,7 +228,7 @@ namespace GS2Studio.Generated.GuildRole
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             await Task.CompletedTask;
-
+            GuildRoleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 

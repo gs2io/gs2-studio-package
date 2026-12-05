@@ -344,7 +344,7 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `CurrencyTypeHandler`: `_id` = `JPY` or `USD` or `XXX`
 - `EquipmentCatalogHandler`: `_id` = `iron-sword` or `oak-staff` or `steel-shield`
 - `EquipmentEnchantHandler`: `_id` = `standard`
-- `EquipmentEnchantOptionHandler`: `_id` = `attack` or `critical` or `defense` or `hp` or `luck` or ...
+- `EquipmentEnchantOptionHandler`: `_id` = `attack` or `critical` or `defense` or `hp` or `luck` or ..., `_enchant` = `standard`
 - `EquipmentEnchantSlotChanceHandler`: `_id` = `one` or `three` or `two`
 - `EquipmentHandler`: `_id` = `iron-sword` or `oak-staff` or `steel-shield`, `_propertyId`, `_enchant`
 - `EquipmentListHandler`: `_enchant`
@@ -370,13 +370,6 @@ Properties only the rows of some lists get: a row a `<Type>Handler` loads by its
 default values. Show them only in the items of the lists named, and do not read them from that handler's `Model`.
 
 - `StoreProduct`: `Count` (`StoreProductListHandler` with `_axis` = `ShowcaseShopCurrencyMaster`)
-
-Properties no generated code writes: GS2 does not return them to the game, or nothing reads them back, so a script that
-reads them from a handler's `Model` or a list item always gets their default values. Do not show them or make the game
-depend on them; read such a value through the GS2 SDK where the SDK returns it.
-
-- `EquipmentEnchantOption`: `ResourceName`, `ResourceValue`, `Weight`
-- `EquipmentEnchantSlotChance`: `Count`, `Weight`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
 

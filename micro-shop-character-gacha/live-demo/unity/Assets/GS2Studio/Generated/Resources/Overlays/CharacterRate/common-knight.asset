@@ -16,3 +16,4 @@ MonoBehaviour:
   _rawInstanceId: common.knight
   _rarity: common
   _character: knight
+  _weight: 1

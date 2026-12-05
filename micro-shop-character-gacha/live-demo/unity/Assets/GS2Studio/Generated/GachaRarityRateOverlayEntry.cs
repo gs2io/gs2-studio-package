@@ -16,17 +16,20 @@ namespace GS2Studio.Generated.GachaRarityRate
         [SerializeField] private string _rawInstanceId = default!;
         [SerializeField] private string _gacha = default!;
         [SerializeField] private string _rarity = default!;
+        [SerializeField] private int _weight = default!;
 
         public string RawInstanceId => _rawInstanceId;
 
         public GachaId Gacha => new GachaId(_gacha);
         public GachaRarityId Rarity => new GachaRarityId(_rarity);
+        public int Weight => _weight;
 
         /// <summary>The public mutable contract lets external models receive overlays without depending on the binder's internal model.</summary>
         public void ApplyTo(IMutableGachaRarityRate model)
         {
             model.Gacha = Gacha;
             model.Rarity = Rarity;
+            model.Weight = Weight;
         }
     }
 }

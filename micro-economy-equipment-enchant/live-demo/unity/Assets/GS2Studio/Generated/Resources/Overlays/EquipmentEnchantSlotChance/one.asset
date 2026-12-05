@@ -15,3 +15,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _rawInstanceId: one
   _enchant: standard
+  _count: 1
+  _weight: 50

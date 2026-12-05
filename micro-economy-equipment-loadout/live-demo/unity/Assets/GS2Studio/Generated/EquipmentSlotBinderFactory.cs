@@ -11,7 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-
+using Gs2.Unity.Gs2Formation.Model;
+using Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.EquipmentSlot
 {
@@ -22,7 +23,8 @@ namespace GS2Studio.Generated.EquipmentSlot
             EquipmentSlotId id,
             Gs2Domain gs2,
             IGameSession session,
-            CancellationToken cancellationToken = default);
+            CancellationToken cancellationToken = default,
+            string? __sdk__formationSlotModel_1 = null);
     }
 
     public sealed class DefaultEquipmentSlotBinderFactory : IEquipmentSlotBinderFactory
@@ -33,9 +35,10 @@ namespace GS2Studio.Generated.EquipmentSlot
             EquipmentSlotId id,
             Gs2Domain gs2,
             IGameSession session,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            string? __sdk__formationSlotModel_1 = null)
         {
-            return await EquipmentSlotBinder.CreateAsync(id, gs2, session, cancellationToken);
+            return await EquipmentSlotBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__formationSlotModel_1);
         }
     }
 }

@@ -1,7 +1,7 @@
 {
   "declared": [
     {
-      "bindingHint": "masterData",
+      "bindingHint": "assetDelivery",
       "id": "prop_00D0320HQ4H7XNC4RCNDDV9W35",
       "localizedDisplay": {
         "en": {
@@ -25,7 +25,7 @@
       }
     },
     {
-      "bindingHint": "masterData",
+      "bindingHint": "assetDelivery",
       "id": "prop_00D0320HQ4HKJ6EW5M3Z8QS8PG",
       "localizedDisplay": {
         "en": {
@@ -47,7 +47,7 @@
       }
     },
     {
-      "bindingHint": "masterData",
+      "bindingHint": "assetDelivery",
       "id": "prop_00D0320HQ4N8QC4SDN75PFNFSF",
       "localizedDisplay": {
         "en": {

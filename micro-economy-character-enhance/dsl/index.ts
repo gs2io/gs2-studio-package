@@ -105,8 +105,8 @@ const CharacterEnhanceMaterial = defineDomainType("CharacterEnhanceMaterial", {
 const CharacterEnhanceBonus = defineDomainType("CharacterEnhanceBonus", {
   properties: {
     enhance: PT.ref(CharacterEnhance).assetDelivery().required(),
-    rate: PT.float32().masterData().required(),
-    weight: PT.int32().masterData().required(),
+    rate: PT.float32().assetDelivery().required(),
+    weight: PT.int32().assetDelivery().required(),
   },
   localizedDisplay: {
     ja: {
@@ -260,7 +260,7 @@ const EnhanceCharacterTransform = defineActionTransform("EnhanceCharacter", {
 
 export const microEconomyCharacterEnhance = definePackage({
   id: "micro-economy-character-enhance",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

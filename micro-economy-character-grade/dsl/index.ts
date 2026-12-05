@@ -35,9 +35,9 @@ const CHARACTER_EXPERIENCE_MODEL_RESOURCE_ID = character.resourceId("experience.
 
 const CharacterGradeStep = defineDomainType("CharacterGradeStep", {
   properties: {
-    rankCapValue: PT.int64().masterData().required(),
-    propertyIdRegex: PT.string().masterData().required(),
-    gradeUpPropertyIdRegex: PT.string().masterData().required(),
+    rankCapValue: PT.int64().assetDelivery().required(),
+    propertyIdRegex: PT.string().assetDelivery().required(),
+    gradeUpPropertyIdRegex: PT.string().assetDelivery().required(),
   },
   localizedDisplay: {
     ja: {
@@ -350,7 +350,7 @@ const PromotionRateModel = defineMasterDataResource({
 
 export const microEconomyCharacterGrade = definePackage({
   id: "micro-economy-character-grade",
-  version: "0.0.7",
+  version: "0.0.8",
   usageNotes,
   display: {
     ja: {

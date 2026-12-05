@@ -121,7 +121,7 @@
         "rate": {
           "type": "float32",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Experience multiplier",
@@ -138,7 +138,7 @@
         "weight": {
           "type": "int32",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Draw weight",

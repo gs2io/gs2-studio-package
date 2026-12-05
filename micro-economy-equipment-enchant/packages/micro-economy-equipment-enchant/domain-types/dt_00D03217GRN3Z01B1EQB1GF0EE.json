@@ -23,7 +23,7 @@
       }
     },
     {
-      "bindingHint": "masterData",
+      "bindingHint": "assetDelivery",
       "id": "prop_00D03217GRPNY6G1Z1K6JD36ZX",
       "localizedDisplay": {
         "en": {
@@ -47,7 +47,7 @@
       }
     },
     {
-      "bindingHint": "masterData",
+      "bindingHint": "assetDelivery",
       "id": "prop_00D03217GRMT119DB6K6XQAWV0",
       "localizedDisplay": {
         "en": {

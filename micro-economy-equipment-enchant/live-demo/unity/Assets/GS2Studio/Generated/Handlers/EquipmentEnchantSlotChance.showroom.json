@@ -37,9 +37,6 @@
   ],
   "locales": [],
   "listOnlyProperties": [],
-  "unwrittenProperties": [
-    "Count",
-    "Weight"
-  ],
+  "unwrittenProperties": [],
   "components": []
 }

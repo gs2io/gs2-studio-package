@@ -8,6 +8,7 @@
 #nullable enable
 using UnityEngine;
 using GS2Studio.Generated.CharacterGradePromotion;
+using GS2Studio.Generated.CharacterGradeStep;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -33,6 +34,7 @@ namespace GS2Studio.Generated
         {
 #if UNITY_EDITOR
             CharacterGradePromotionOverlayLoader.Active = new EditorOverlayLoader<CharacterGradePromotionOverlayEntry>();
+            CharacterGradeStepOverlayLoader.Active = new EditorOverlayLoader<CharacterGradeStepOverlayEntry>();
 #endif
         }
 
@@ -40,12 +42,14 @@ namespace GS2Studio.Generated
         {
 #if UNITY_ADDRESSABLES
             CharacterGradePromotionOverlayLoader.Active = new AddressablesOverlayLoader<CharacterGradePromotionOverlayEntry>("CharacterGradePromotion");
+            CharacterGradeStepOverlayLoader.Active = new AddressablesOverlayLoader<CharacterGradeStepOverlayEntry>("CharacterGradeStep");
 #endif
         }
 
         private static void ApplyResources()
         {
             CharacterGradePromotionOverlayLoader.Active = new ResourcesOverlayLoader<CharacterGradePromotionOverlayEntry>("CharacterGradePromotion");
+            CharacterGradeStepOverlayLoader.Active = new ResourcesOverlayLoader<CharacterGradeStepOverlayEntry>("CharacterGradeStep");
         }
     }
 }

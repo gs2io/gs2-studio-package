@@ -15,6 +15,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentEnchant;
+using Gs2.Unity.Gs2Enchant.Model;
+using Gs2Bind.Gs2Enchant;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
 {
@@ -262,7 +264,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                     entry.ApplyTo(existing.MutableModel);
                     continue;
                 }
-                var model = EquipmentEnchantOptionBinder.CreateModel(id);
+                var model = EquipmentEnchantOptionBinder.CreateModel(id, entry.Enchant);
                 entry.ApplyTo(model);
                 var binder = new EquipmentEnchantOptionBinder(model, _gs2, _session);
                 await binder.MountAsync(cancellationToken);

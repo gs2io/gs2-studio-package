@@ -359,12 +359,6 @@ Button actions, condition components and the other components that read a row of
 - `Character`: button actions `CharacterLimitBreakButton`, `CharacterTrainButton`, `CharacterTrainHardButton`; interactables `CharacterLevelInteractable`, `CharacterLimitBreakInteractable`; active toggles `CharacterLevelActiveToggle`; gauges `CharacterExperienceGauge` (reads the `CharacterExperience` row of the nearest handler)
 - `CharacterRecruit`: button actions `CharacterRecruitRecruitButton`
 
-Properties no generated code writes: GS2 does not return them to the game, or nothing reads them back, so a script that
-reads them from a handler's `Model` or a list item always gets their default values. Do not show them or make the game
-depend on them; read such a value through the GS2 SDK where the SDK returns it.
-
-- `CharacterGradeStep`: `RankCapValue`, `PropertyIdRegex`, `GradeUpPropertyIdRegex`
-
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
 
 GS2 namespaces this project deploys, by package: the names a script passes when it calls the GS2 SDK directly. A

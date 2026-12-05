@@ -240,7 +240,7 @@
         "policyDocument": {
           "type": "string",
           "requirement": "always",
-          "bindingHint": "masterData",
+          "bindingHint": "assetDelivery",
           "display": {
             "en": {
               "label": "Permission policy",

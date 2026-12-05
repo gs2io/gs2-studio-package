@@ -53,7 +53,7 @@ const CharacterRate = defineDomainType("CharacterRate", {
   properties: {
     rarity: PT.ref(GachaRarity).assetDelivery().required(),
     character: PT.ref(Character).assetDelivery().required(),
-    weight: PT.int32().masterData().required(),
+    weight: PT.int32().assetDelivery().required(),
   },
   compositeKey: ["rarity", "character"],
   localizedDisplay: {
@@ -93,7 +93,7 @@ const GachaRarityRate = defineDomainType("GachaRarityRate", {
   properties: {
     gacha: PT.ref(() => Gacha).assetDelivery().required(),
     rarity: PT.ref(GachaRarity).assetDelivery().required(),
-    weight: PT.int32().masterData().required(),
+    weight: PT.int32().assetDelivery().required(),
   },
   compositeKey: ["gacha", "rarity"],
   localizedDisplay: {
@@ -326,7 +326,7 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCharacterGacha = definePackage({
   id: "micro-shop-character-gacha",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {

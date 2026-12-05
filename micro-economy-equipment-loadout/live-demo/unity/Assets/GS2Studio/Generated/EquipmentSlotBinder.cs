@@ -14,7 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-
+using Gs2.Unity.Gs2Formation.Model;
+using Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.EquipmentSlot
 {
@@ -187,16 +188,18 @@ namespace GS2Studio.Generated.EquipmentSlot
         private bool _disposed;
         internal bool _mounted;
 
-
+        private readonly Gs2Bind.Gs2Formation.PropertyFormModelSlotModelLoader __formationSlotModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EquipmentSlotBinder(
             MutableEquipmentSlot model,
             Gs2Domain gs2,
-            IGameSession session
+            IGameSession session,
+            string? __sdk__formationSlotModel_1 = null
         ) : base(model, gs2, session)
         {
 
+            __formationSlotModelLoader = new Gs2Bind.Gs2Formation.PropertyFormModelSlotModelLoader("CharacterEquipment", (string.IsNullOrEmpty(__sdk__formationSlotModel_1) ? "CharacterEquipment" : __sdk__formationSlotModel_1!), _model.Id);
         }
 
 
@@ -212,10 +215,11 @@ namespace GS2Studio.Generated.EquipmentSlot
             EquipmentSlotId id,
             Gs2Domain gs2,
             IGameSession session,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            string? __sdk__formationSlotModel_1 = null)
         {
             var model = CreateModel(id);
-            var binder = new EquipmentSlotBinder(model, gs2, session);
+            var binder = new EquipmentSlotBinder(model, gs2, session, __sdk__formationSlotModel_1: __sdk__formationSlotModel_1);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -223,21 +227,32 @@ namespace GS2Studio.Generated.EquipmentSlot
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            await Task.CompletedTask;
-
+            var _formationSlotModel = await __formationSlotModelLoader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            ApplyFormationSlotModel(_model, _formationSlotModel);
             _mounted = true;
         }
 
         public void Subscribe(Action? onChange = null)
         {
             ThrowIfDisposed();
-
+            _unsubscribers.Add(__formationSlotModelLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    ApplyFormationSlotModel(_model, value);
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-
+            __formationSlotModelLoader.Invalidate(_gs2, _session);
         }
 
         private void ThrowIfDisposed()
@@ -279,6 +294,23 @@ namespace GS2Studio.Generated.EquipmentSlot
 
             GC.SuppressFinalize(this);
         }
+
+        #region Model composition
+        /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
+        public static void ApplyFormationSlotModel(IMutableEquipmentSlot model, Gs2.Unity.Gs2Formation.Model.EzSlotModel? source)
+        {
+            if (source != null)
+            {
+                // CreateModel owns identity; applying SDK fields must not replace it.
+                model.PropertyRegex = source.PropertyRegex;
+            }
+            else
+            {
+                model.PropertyRegex = string.Empty;
+            }
+        }
+
+        #endregion
 
     }
 }

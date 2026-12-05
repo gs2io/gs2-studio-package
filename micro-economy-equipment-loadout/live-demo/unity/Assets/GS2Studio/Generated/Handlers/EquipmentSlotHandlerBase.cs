@@ -8,7 +8,8 @@
 using System;
 
 using UnityEngine;
-
+using Gs2.Unity.Gs2Formation.Model;
+using Gs2Bind.Gs2Formation;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EquipmentSlot

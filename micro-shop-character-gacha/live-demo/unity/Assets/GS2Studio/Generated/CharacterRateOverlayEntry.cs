@@ -16,17 +16,20 @@ namespace GS2Studio.Generated.CharacterRate
         [SerializeField] private string _rawInstanceId = default!;
         [SerializeField] private string _rarity = default!;
         [SerializeField] private string _character = default!;
+        [SerializeField] private int _weight = default!;
 
         public string RawInstanceId => _rawInstanceId;
 
         public GachaRarityId Rarity => new GachaRarityId(_rarity);
         public CharacterId Character => new CharacterId(_character);
+        public int Weight => _weight;
 
         /// <summary>The public mutable contract lets external models receive overlays without depending on the binder's internal model.</summary>
         public void ApplyTo(IMutableCharacterRate model)
         {
             model.Rarity = Rarity;
             model.Character = Character;
+            model.Weight = Weight;
         }
     }
 }

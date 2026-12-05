@@ -11,6 +11,11 @@
       "name": "id",
       "fieldName": "_id",
       "serializedType": "string"
+    },
+    {
+      "name": "enchant",
+      "fieldName": "_enchant",
+      "serializedType": "string"
     }
   ],
   "sdkKeys": [],
@@ -36,14 +41,16 @@
         "luck",
         "speed"
       ]
+    },
+    {
+      "fieldName": "_enchant",
+      "values": [
+        "standard"
+      ]
     }
   ],
   "locales": [],
   "listOnlyProperties": [],
-  "unwrittenProperties": [
-    "ResourceName",
-    "ResourceValue",
-    "Weight"
-  ],
+  "unwrittenProperties": [],
   "components": []
 }

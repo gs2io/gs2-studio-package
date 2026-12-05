@@ -244,7 +244,7 @@ namespace GS2Studio.Generated.CharacterGradeStep
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             await Task.CompletedTask;
-
+            CharacterGradeStepOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 

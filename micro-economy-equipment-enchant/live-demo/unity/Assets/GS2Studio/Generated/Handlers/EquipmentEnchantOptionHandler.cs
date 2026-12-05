@@ -15,6 +15,8 @@ using UnityEngine;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentEnchant;
+using Gs2.Unity.Gs2Enchant.Model;
+using Gs2Bind.Gs2Enchant;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
@@ -23,6 +25,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
     public sealed class EquipmentEnchantOptionHandler : EquipmentEnchantOptionHandlerBase
     {
         [SerializeField] private string? _id;
+        [SerializeField] private string? _enchant;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
         private IGs2RuntimeContextProvider? _runtimeOverride;
@@ -57,10 +60,11 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             => _binderFactory ?? DefaultEquipmentEnchantOptionBinderFactory.Instance;
 
         /// <summary>Await ReloadAsync when completion matters; key-driven reloads report failures through Failed and logging.</summary>
-        public void SetKeys(string id)
+        public void SetKeys(string id, string enchant)
         {
             InvalidateBindingIntent();
             _id = id;
+            _enchant = enchant;
             if (IsReadyForReload())
                 _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
         }
@@ -95,7 +99,9 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                     throw new InvalidOperationException("GS2 runtime context is not available.");
                 if (string.IsNullOrEmpty(_id))
                     throw new InvalidOperationException("Identity key '_id' is not set.");
-                var binder = await ResolveBinderFactory().CreateAsync(new EquipmentEnchantOptionId(_id), gs2, session, cancellationToken);
+                if (string.IsNullOrEmpty(_enchant))
+                    throw new InvalidOperationException("Identity key '_enchant' is not set.");
+                var binder = await ResolveBinderFactory().CreateAsync(new EquipmentEnchantOptionId(_id), new EquipmentEnchantId(_enchant), gs2, session, cancellationToken);
                 // A stale factory result still needs disposal even though it must never become the active binder.
                 if (generation != _bindingIntentGeneration)
                 {
@@ -185,6 +191,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             if (provider == null) return false;
             if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null) return false;
             if (string.IsNullOrEmpty(_id)) return false;
+            if (string.IsNullOrEmpty(_enchant)) return false;
             return true;
         }
 

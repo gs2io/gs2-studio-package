@@ -23,6 +23,7 @@ namespace GS2Studio.Generated.CharacterGradeStep
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default);
+        ICharacterGradeStepBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
     }
 
     public sealed class DefaultCharacterGradeStepBinderFactory : ICharacterGradeStepBinderFactory
@@ -36,6 +37,10 @@ namespace GS2Studio.Generated.CharacterGradeStep
             CancellationToken cancellationToken = default)
         {
             return await CharacterGradeStepBinder.CreateAsync(id, gs2, session, cancellationToken);
+        }
+        public ICharacterGradeStepBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        {
+            return new CharacterGradeStepBinderCollection(gs2, session);
         }
     }
 }

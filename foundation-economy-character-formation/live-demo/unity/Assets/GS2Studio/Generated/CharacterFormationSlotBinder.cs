@@ -14,7 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-
+using Gs2.Unity.Gs2Formation.Model;
+using Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.CharacterFormationSlot
 {
@@ -187,7 +188,7 @@ namespace GS2Studio.Generated.CharacterFormationSlot
         private bool _disposed;
         internal bool _mounted;
 
-
+        private readonly Gs2Bind.Gs2Formation.FormModelSlotModelLoader __formationSlotModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal CharacterFormationSlotBinder(
@@ -197,6 +198,7 @@ namespace GS2Studio.Generated.CharacterFormationSlot
         ) : base(model, gs2, session)
         {
 
+            __formationSlotModelLoader = new Gs2Bind.Gs2Formation.FormModelSlotModelLoader("CharacterFormation", "CharacterFormation", _model.Id);
         }
 
 
@@ -223,21 +225,32 @@ namespace GS2Studio.Generated.CharacterFormationSlot
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            await Task.CompletedTask;
-
+            var _formationSlotModel = await __formationSlotModelLoader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            ApplyFormationSlotModel(_model, _formationSlotModel);
             _mounted = true;
         }
 
         public void Subscribe(Action? onChange = null)
         {
             ThrowIfDisposed();
-
+            _unsubscribers.Add(__formationSlotModelLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    ApplyFormationSlotModel(_model, value);
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-
+            __formationSlotModelLoader.Invalidate(_gs2, _session);
         }
 
         private void ThrowIfDisposed()
@@ -279,6 +292,23 @@ namespace GS2Studio.Generated.CharacterFormationSlot
 
             GC.SuppressFinalize(this);
         }
+
+        #region Model composition
+        /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
+        public static void ApplyFormationSlotModel(IMutableCharacterFormationSlot model, Gs2.Unity.Gs2Formation.Model.EzSlotModel? source)
+        {
+            if (source != null)
+            {
+                // CreateModel owns identity; applying SDK fields must not replace it.
+                model.PropertyRegex = source.PropertyRegex;
+            }
+            else
+            {
+                model.PropertyRegex = default;
+            }
+        }
+
+        #endregion
 
     }
 }

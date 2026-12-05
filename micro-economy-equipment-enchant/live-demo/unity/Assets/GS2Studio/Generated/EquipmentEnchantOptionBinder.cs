@@ -15,6 +15,8 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentEnchant;
+using Gs2.Unity.Gs2Enchant.Model;
+using Gs2Bind.Gs2Enchant;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
 {
@@ -217,35 +219,39 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         private bool _disposed;
         internal bool _mounted;
 
-
+        private readonly Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader __enchantRarityParameterValueModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EquipmentEnchantOptionBinder(
             MutableEquipmentEnchantOption model,
             Gs2Domain gs2,
-            IGameSession session
+            IGameSession session,
+            string? __sdk__enchantRarityParameterValueModel_1 = null
         ) : base(model, gs2, session)
         {
 
+            __enchantRarityParameterValueModelLoader = new Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader("EquipmentEnchant", (string.IsNullOrEmpty(__sdk__enchantRarityParameterValueModel_1) ? _model.Enchant : __sdk__enchantRarityParameterValueModel_1!), _model.Id);
         }
 
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
-        internal static MutableEquipmentEnchantOption CreateModel(EquipmentEnchantOptionId id)
+        internal static MutableEquipmentEnchantOption CreateModel(EquipmentEnchantOptionId id, EquipmentEnchantId enchant)
         {
             var model = new MutableEquipmentEnchantOption();
             model.Id = id;
+            model.Enchant = enchant;
             return model;
         }
 
         public static async Task<EquipmentEnchantOptionBinder> CreateAsync(
-            EquipmentEnchantOptionId id,
+            EquipmentEnchantOptionId id, EquipmentEnchantId enchant,
             Gs2Domain gs2,
             IGameSession session,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            string? __sdk__enchantRarityParameterValueModel_1 = null)
         {
-            var model = CreateModel(id);
-            var binder = new EquipmentEnchantOptionBinder(model, gs2, session);
+            var model = CreateModel(id, enchant);
+            var binder = new EquipmentEnchantOptionBinder(model, gs2, session, __sdk__enchantRarityParameterValueModel_1: __sdk__enchantRarityParameterValueModel_1);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -253,7 +259,9 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            await Task.CompletedTask;
+            var _enchantRarityParameterValueModel = await __enchantRarityParameterValueModelLoader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            ApplyEnchantRarityParameterValueModel(_model, _enchantRarityParameterValueModel);
             EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
@@ -261,13 +269,24 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         public void Subscribe(Action? onChange = null)
         {
             ThrowIfDisposed();
-
+            _unsubscribers.Add(__enchantRarityParameterValueModelLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    ApplyEnchantRarityParameterValueModel(_model, value);
+                    EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-
+            __enchantRarityParameterValueModelLoader.Invalidate(_gs2, _session);
         }
 
         private void ThrowIfDisposed()
@@ -309,6 +328,27 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
 
             GC.SuppressFinalize(this);
         }
+
+        #region Model composition
+        /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
+        public static void ApplyEnchantRarityParameterValueModel(IMutableEquipmentEnchantOption model, Gs2.Unity.Gs2Enchant.Model.EzRarityParameterValueModel? source)
+        {
+            if (source != null)
+            {
+                // CreateModel owns identity; applying SDK fields must not replace it.
+                model.ResourceName = source.ResourceName;
+                model.ResourceValue = source.ResourceValue;
+                model.Weight = source.Weight;
+            }
+            else
+            {
+                model.ResourceName = string.Empty;
+                model.ResourceValue = default;
+                model.Weight = default;
+            }
+        }
+
+        #endregion
 
     }
 }

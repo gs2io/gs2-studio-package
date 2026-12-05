@@ -16,3 +16,4 @@ MonoBehaviour:
   _rawInstanceId: rare.healer
   _rarity: rare
   _character: healer
+  _weight: 1

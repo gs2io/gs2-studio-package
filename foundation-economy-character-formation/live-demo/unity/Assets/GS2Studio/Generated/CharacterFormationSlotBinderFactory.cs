@@ -11,7 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-
+using Gs2.Unity.Gs2Formation.Model;
+using Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.CharacterFormationSlot
 {
