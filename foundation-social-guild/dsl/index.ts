@@ -218,7 +218,7 @@ const VerifyGuildMembershipTransform = defineActionTransform("VerifyGuildMembers
 
 export const foundationSocialGuild = definePackage({
   id: "foundation-social-guild",
-  version: "0.0.4",
+  version: "0.0.5",
   display: {
     ja: {
       label: "ギルド",
