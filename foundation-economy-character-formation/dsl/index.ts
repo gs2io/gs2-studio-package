@@ -139,6 +139,7 @@ const FormModel = defineMasterDataResource({
   bindings: {
       metadata: Bind.static(""),
       name: Bind.static("CharacterFormation"),
+      enableUniquePropertyId: Bind.static("enable"),
     },
   arrayChildren: {
     slots: [
@@ -228,18 +229,18 @@ const IncreaseSaveAreaTransform = defineActionTransform("IncreaseSaveArea", {
 
 export const foundationEconomyCharacterFormation = definePackage({
   id: "foundation-economy-character-formation",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {
       label: "パーティ編成",
       description:
-        "手持ちのキャラクターを組み合わせて編成を作ります。編成フォームの Save で、プレイヤーがキャラクターを持っているかを GS2 が確かめてから編成を保存します。",
+        "手持ちのキャラクターを組み合わせて編成を作ります。編成フォームの Save で、プレイヤーがキャラクターを持っているか、同じキャラクターを 2 か所に置いていないかを GS2 が確かめてから編成を保存します。",
     },
     en: {
       label: "Party Formation",
       description:
-        "Lets players build formations by combining characters from their collection. The formation form's Save stores a formation after GS2 checks that the player owns each character.",
+        "Lets players build formations by combining characters from their collection. The formation form's Save stores a formation after GS2 checks that the player owns each character and that no character is placed twice.",
     },
   },
   dependencies: {

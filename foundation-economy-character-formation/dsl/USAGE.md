@@ -15,8 +15,11 @@ formations a player can save; each `CharacterFormationSlot` row is one place in 
   `{region}`, `{ownerId}` and `{userId}` with the player's values before matching. A refused character makes `Save`
   throw (`formation.slot.propertyId.error.notMatchRegex`).
 - Give a player more save areas with the transform `IncreaseSaveArea`.
-- Nothing in this package stops one character from being placed in two places of a formation: GS2 accepts such a
-  save. Refuse it in the game before calling `Save`.
+- GS2 refuses a save that would place one character in two places of a formation (the form model's
+  `enableUniquePropertyId` is on, and a character is the same when its `propertyId` is). The check covers the
+  formation after the save, so it also refuses placing a character that a place you left out already holds. Two
+  characters of the same kind are different characters and pass. A refused save makes `Save` throw
+  (`formation.slot.propertyId.error.duplicated`) and changes nothing.
 
 ## In the game
 
@@ -39,6 +42,8 @@ formations a player can save; each `CharacterFormationSlot` row is one place in 
   - `Name` is a `CharacterFormationSlot` row id; `PropertyId` is the character's `propertyId` (its item set GRN).
   - GS2 checks that the player owns every character placed and refuses the save when one is not owned; `Save` then
     throws.
+  - GS2 also refuses a character placed twice (see "In the DSL"). Showing that a character is already in another
+    place, or not offering it there, still spares the player a refused save.
   - A character consumed with `foundation-economy-character`'s `ConsumeCharacter` (for example as the cost of a
     promotion) stays in every formation it was placed in. Before saving such a formation again, pass its place with
     `PropertyId = ""` to empty it.

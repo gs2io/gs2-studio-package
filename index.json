@@ -60,12 +60,12 @@
         "en": "Party Formation"
       },
       "description": {
-        "ja": "手持ちのキャラクターを組み合わせて編成を作ります。編成フォームの Save で、プレイヤーがキャラクターを持っているかを GS2 が確かめてから編成を保存します。",
-        "en": "Lets players build formations by combining characters from their collection. The formation form's Save stores a formation after GS2 checks that the player owns each character."
+        "ja": "手持ちのキャラクターを組み合わせて編成を作ります。編成フォームの Save で、プレイヤーがキャラクターを持っているか、同じキャラクターを 2 か所に置いていないかを GS2 が確かめてから編成を保存します。",
+        "en": "Lets players build formations by combining characters from their collection. The formation form's Save stores a formation after GS2 checks that the player owns each character and that no character is placed twice."
       },
       "dependsOn": ["foundation-economy-character"],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.10"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-character-formation/packages/foundation-economy-character-formation"

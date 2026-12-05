@@ -11,6 +11,7 @@ Resources:
             maxCapacity: 4
             name: "CharacterFormation"
             formModel:
+              enableUniquePropertyId: "enable"
               metadata: ""
               name: "CharacterFormation"
               slots:

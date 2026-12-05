@@ -2,6 +2,11 @@
   "declaredBindings": [
     {
       "kind": "static",
+      "parameterName": "enableUniquePropertyId",
+      "value": "enable"
+    },
+    {
+      "kind": "static",
       "parameterName": "metadata",
       "value": ""
     },
