@@ -1269,6 +1269,8 @@ namespace GS2Studio.Generated.Character
                 if (a is null && b is null) return 0;
                 if (a is null) return -1;
                 if (b is null) return 1;
+                var primary = Comparer<int>.Default.Compare(a.Sort, b.Sort);
+                if (primary != 0) return primary;
                 return Comparer<CharacterId>.Default.Compare(a.Id, b.Id);
             }
         }

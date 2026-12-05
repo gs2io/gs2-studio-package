@@ -1,7 +1,7 @@
 {
   "id": "micro-economy-login-reward",
   "name": "micro-economy-login-reward",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "engines": {
     "gs2studio": ">=2026.12.7"
   },

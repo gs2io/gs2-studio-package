@@ -15,6 +15,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const UsageLimit = defineDomainType("UsageLimit", {
   properties: {
     resetType: PT.enum("notReset", "daily", "weekly", "monthly", "days").masterData().required(),
@@ -223,7 +225,8 @@ const ResetUsageLimitCounterTransform = defineActionTransform("ResetUsageLimitCo
 
 export const foundationEconomyLimit = definePackage({
   id: "foundation-economy-limit",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "回数制限",

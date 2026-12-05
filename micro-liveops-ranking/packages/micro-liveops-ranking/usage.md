@@ -30,6 +30,15 @@ claiming a reward are not part of it (see "Not in this package").
   `SetScopeKeys(0)`, and `0` to the transforms' `season`. A repeating schedule numbers its seasons from `0` too, one
   more each time it repeats. The SDK also takes no season (`null`), which means the current season; the handler and the
   transforms take a number only.
+- A ranking with `RankingReward` rows needs a `schedule` whose period ends: a reward is claimed once its season is
+  over. Without a schedule season `0` never ends, so GS2 refuses every claim
+  (`ranking2.rankingReward.rankingReward.error.inSchedule`); GS2 Studio also sends `rankingRewards` only with an entry
+  period, so deploy leaves the rewards out and says nothing. For a weekly ranking give it a
+  `foundation-economy-schedule` `Schedule` row that repeats weekly.
+- The current season's number is the schedule's repeat count, which GS2 reads outside the period too:
+  `(await gs2.Schedule.Namespace("Schedule").Me(session).Event("<schedule row id>", isInSchedule: false).RepeatSchedule().ModelAsync()).RepeatCount`.
+  Without `isInSchedule: false` the read fails between periods, which is when rewards are claimed. Pass the number to
+  `SetScopeKeys` rather than working it out from dates in the game's code, which drifts from GS2's count.
 
 ## Not in this package
 

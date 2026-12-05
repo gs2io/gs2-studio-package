@@ -14,6 +14,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const TakeOverSetting = defineDomainType("TakeOverSetting", {
   properties: {
     type: PT.int32().masterData().required(),
@@ -153,7 +155,8 @@ const TakeOverTypeModel = defineMasterDataResource({
 
 export const foundationCoreIdentity = definePackage({
   id: "foundation-core-identity",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "引き継ぎ設定",

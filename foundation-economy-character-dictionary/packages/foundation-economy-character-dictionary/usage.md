@@ -20,8 +20,10 @@ the player has registered the character) and `acquiredAt`, read from the GS2-Dic
 - To list every character with whether the player has it, use a `CharacterListHandler` whose `_axis` is
   `InventoryCharacterMaster` (every character the inventory defines). Each row reads its dictionary entry, so
   `acquired`, `acquiredAt` and the UI items on them (`CharacterAcquiredActiveToggle`, `CharacterAcquiredLabel`, ...) show the player's
-  state, and the rows carry the character's `sort`, so a list sorted by `sort` keeps that order. An entry the player
-  has not registered reads as `acquired` false.
+  state, and the rows carry the character's `sort`. The list is in `sort` order from `foundation-economy-character`
+  0.0.6 on, whose `Character` type sorts by `sort`; an overlay replaces that order only with a `sort` other than id
+  ascending. An entry the
+  player has not registered reads as `acquired` false.
 - A `DictionaryCharacterDictionaryMaster` list also reads each row's entry, but its rows do not carry `sort`: a list
   sorted by `sort` falls back to row id order there. Prefer `InventoryCharacterMaster` for the collection book.
 - To list only the characters the player has registered, use a `CharacterListHandler` whose `_axis` is

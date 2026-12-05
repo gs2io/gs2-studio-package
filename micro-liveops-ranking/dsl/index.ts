@@ -221,7 +221,7 @@ const VerifyRankingScoreReachedTransform = defineActionTransform("VerifyRankingS
 
 export const microLiveopsRanking = definePackage({
   id: "micro-liveops-ranking",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {

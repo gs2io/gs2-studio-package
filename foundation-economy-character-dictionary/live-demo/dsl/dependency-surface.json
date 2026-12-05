@@ -24,6 +24,10 @@
           }
         }
       },
+      "sort": {
+        "key": "sort",
+        "direction": "asc"
+      },
       "generatedHandlers": [
         "CharacterHandler",
         "CharacterListHandler",

@@ -75,6 +75,8 @@ const Character = defineDomainType("Character", {
     experience: PT.int64().userData().required(),
     nextLevelExperience: PT.int64().userData().required(),
   },
+  // The collection book and every list of characters keep the order the game gives them.
+  sort: { key: "sort", direction: "asc" },
   localizedDisplay: {
     ja: {
       label: "キャラクター",
@@ -394,7 +396,7 @@ const VerifyCharacterLevelReachedTransform = defineActionTransform("VerifyCharac
 
 export const foundationEconomyCharacter = definePackage({
   id: "foundation-economy-character",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: { label: "キャラクター", description: "キャラクターの所持・レベル・経験値を扱います。" },

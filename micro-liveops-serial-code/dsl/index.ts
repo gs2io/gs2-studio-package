@@ -14,6 +14,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
+import usageNotes from "./USAGE.md?raw";
+
 const SerialCodeCampaign = defineDomainType("SerialCodeCampaign", {
   properties: {
     enableCampaignCode: PT.bool().masterData(),
@@ -113,7 +115,8 @@ const RevertSerialCodeUseTransform = defineActionTransform("RevertSerialCodeUse"
 
 export const microLiveopsSerialCode = definePackage({
   id: "micro-liveops-serial-code",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "シリアルコード",

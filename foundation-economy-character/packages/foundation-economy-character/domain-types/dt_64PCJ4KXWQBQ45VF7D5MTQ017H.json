@@ -165,5 +165,9 @@
     }
   },
   "name": "Character",
-  "singleEntry": false
+  "singleEntry": false,
+  "sort": {
+    "direction": "asc",
+    "key": "prop_2HBBFFAAQW5JZ63Z9R78FWXE03"
+  }
 }

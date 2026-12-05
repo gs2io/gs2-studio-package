@@ -9,7 +9,8 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
   `instance(loginReward.type("LoginRewardCollection"), "<id>", values)` and
   `instance(loginReward.type("LoginReward"), "<id>", { loginRewardCollection: "<collection id>", acquireActions: [] })`,
   or with an overlay of `LoginReward` when you add properties to it (a display name, the coins a step pays) and
-  append the rewards to `acquireActions`.
+  append the rewards to `acquireActions`. Every step needs at least one reward: a step whose `acquireActions` stays
+  empty blocks deploy, so `acquireActions: []` above is only a start until the overlay's rewards fill it.
 - `mode: "streaming"` moves on one step per day claimed and needs `resetHour` (a UTC hour) and `repeat`.
   `mode: "schedule"` picks the step by the days since a `foundation-economy-schedule` `Schedule` row started and needs
   `schedule`.
