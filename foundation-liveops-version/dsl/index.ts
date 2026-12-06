@@ -3,10 +3,12 @@ import {
   defineDomainType,
   defineMasterDataResource,
   definePackage,
+  defineUiComponent,
   defineUserDataResource,
   PT,
   Source,
   transactionSettingV2,
+  UiItem,
 } from "gs2-studio-dsl";
 
 import { GS2 } from "gs2-studio-dsl/gs2";
@@ -255,9 +257,26 @@ const AgreementVersionModel = defineMasterDataResource({
     },
 });
 
+const AcceptVersion = defineUserDataResource({
+  model: GS2.version.AcceptVersion,
+  mount: AgreementVersion,
+  linkedMaster: AgreementVersionModel,
+  existenceProperty: "exists",
+  bindings: {
+    status: Bind.domainProperties([Source.direct(AgreementVersion, "status")]),
+    userId: Bind.skip(),
+    version: {
+      major: Bind.domainProperty(Source.direct(AgreementVersion, "acceptedMajor")),
+      minor: Bind.domainProperty(Source.direct(AgreementVersion, "acceptedMinor")),
+      micro: Bind.domainProperty(Source.direct(AgreementVersion, "acceptedMicro")),
+    },
+    versionName: Bind.skip(),
+  },
+});
+
 export const foundationLiveopsVersion = definePackage({
   id: "foundation-liveops-version",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -272,6 +291,11 @@ export const foundationLiveopsVersion = definePackage({
     },
   },
   domainTypes: [VersionGate, AgreementVersion, EmbeddedVersion],
+  // Without a version GS2 records the one the row currently publishes.
+  delegatedActions: [
+    { target: AgreementVersion, methodName: "Accept", action: { targetActionKey: "Gs2Version:AcceptVersion.Accept", targetResource: AcceptVersion } },
+    { target: AgreementVersion, methodName: "Reject", action: { targetActionKey: "Gs2Version:AcceptVersion.Reject", targetResource: AcceptVersion } },
+  ],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.version.Namespace,
@@ -307,22 +331,13 @@ export const foundationLiveopsVersion = definePackage({
   ],
 }),
   ],
-  userDataResources: [
-    defineUserDataResource({
-  model: GS2.version.AcceptVersion,
-  mount: AgreementVersion,
-  linkedMaster: AgreementVersionModel,
-  existenceProperty: "exists",
-  bindings: {
-        status: Bind.domainProperties([Source.direct(AgreementVersion, "status")]),
-        userId: Bind.skip(),
-        version: {
-          major: Bind.domainProperty(Source.direct(AgreementVersion, "acceptedMajor")),
-          minor: Bind.domainProperty(Source.direct(AgreementVersion, "acceptedMinor")),
-          micro: Bind.domainProperty(Source.direct(AgreementVersion, "acceptedMicro")),
-        },
-        versionName: Bind.skip(),
-      },
-}),
+  userDataResources: [AcceptVersion],
+  uiComponents: [
+    defineUiComponent(AgreementVersion, {
+      items: [
+        UiItem.buttonAction("AcceptButton", "Accept", undefined, { name: "AgreementVersion" }),
+        UiItem.buttonAction("RejectButton", "Reject", undefined, { name: "AgreementVersion" }),
+      ],
+    }),
   ],
 });

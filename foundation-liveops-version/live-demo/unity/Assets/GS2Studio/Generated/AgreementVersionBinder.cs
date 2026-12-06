@@ -53,6 +53,8 @@ namespace GS2Studio.Generated.AgreementVersion
     public interface IActionableAgreementVersionBinder : IReadOnlyAgreementVersionBinder
     {
         AgreementVersionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task Accept(Gs2.Unity.Gs2Version.Model.EzVersion? version = null, string? duplicationAvoider = null);
+        Task Reject(Gs2.Unity.Gs2Version.Model.EzVersion? version = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -507,6 +509,20 @@ namespace GS2Studio.Generated.AgreementVersion
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task Accept(Gs2.Unity.Gs2Version.Model.EzVersion? version = null, string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Version.AcceptVersionLoader("Version", _model.Id).Accept(_gs2, _session, version: version, duplicationAvoider: duplicationAvoider);
+        }
+
+        public async Task Reject(Gs2.Unity.Gs2Version.Model.EzVersion? version = null, string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Version.AcceptVersionLoader("Version", _model.Id).Reject(_gs2, _session, version: version, duplicationAvoider: duplicationAvoider);
+        }
+        #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>

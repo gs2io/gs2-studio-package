@@ -8,6 +8,36 @@
       "shippedRowIds": [],
       "canonicalPackageId": "foundation-liveops-version",
       "canonicalTypeId": "dt_4MHCV9DJQBQNBMG4QK6Z6XJRW9",
+      "delegatedActions": {
+        "Accept": {
+          "targetResource": {
+            "sourcePackageId": "foundation-liveops-version",
+            "resourceKind": "userData",
+            "resourceId": "udr_75Q7XS8KGC8G9AZVS90PHGB4DK"
+          },
+          "targetActionKey": "Gs2Version:AcceptVersion.Accept",
+          "parameters": {
+            "version": {
+              "type": "version::Version",
+              "required": false
+            }
+          }
+        },
+        "Reject": {
+          "targetResource": {
+            "sourcePackageId": "foundation-liveops-version",
+            "resourceKind": "userData",
+            "resourceId": "udr_75Q7XS8KGC8G9AZVS90PHGB4DK"
+          },
+          "targetActionKey": "Gs2Version:AcceptVersion.Reject",
+          "parameters": {
+            "version": {
+              "type": "version::Version",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "AgreementVersionHandler",
         "AgreementVersionListHandler",
@@ -21,7 +51,20 @@
           "version.AcceptVersion"
         ]
       },
-      "uiComponents": {},
+      "uiComponents": {
+        "AcceptButton": {
+          "kind": "buttonAction",
+          "name": "AgreementVersion",
+          "packageId": "foundation-liveops-version",
+          "method": "Accept"
+        },
+        "RejectButton": {
+          "kind": "buttonAction",
+          "name": "AgreementVersion",
+          "packageId": "foundation-liveops-version",
+          "method": "Reject"
+        }
+      },
       "properties": {
         "acceptedMajor": "prop_00D05Q8M1NSNSYDW517S8FBNB3",
         "acceptedMicro": "prop_00D05Q8M1NWSDJEXKMV352NRG6",
@@ -477,5 +520,5 @@
   "masterDataResources": {
     "version.Namespace": "mdr_4NNY2EDK949528QVFPKKF2A965"
   },
-  "usageNotes": "# foundation-liveops-version\n\nA version check before a player plays: the terms of service a player must accept (`AgreementVersion`) and the\nversions a client reports, such as its app and asset versions (`EmbeddedVersion`). A player who passes the check is\nsigned in as the GS2-Identifier user that the `VersionGate` row names.\n\n## In the DSL\n\n- Author the one `VersionGate` row, with `grn:gs2::{ownerId}:identifier:user:<name>` in its `assumeUserId`.\n- Author an `AgreementVersion` or `EmbeddedVersion` row for each version the game checks.\n\n## The user a passing player becomes\n\nThe user `assumeUserId` names must exist before the check runs. This is the one GS2-Identifier user a game with this\npackage creates; the rule against creating Identifier users for the game otherwise stands.\n\n- Attach no security policy to it, and create no client (no `GS2::Identifier::Identifier`) for it.\n- Create it with a GS2-Deploy stack holding that single resource, and send it with\n  `\"<GS2 Studio>\" deploy up --stack <name> --template <file>`:\n\n  ```yaml\n  GS2TemplateFormatVersion: \"2019-05-01\"\n  Resources:\n    IdentifierPassedUser:\n      Type: GS2::Identifier::User\n      Properties:\n        Name: <name>\n        Description: Who a player passing the version check is signed in as; it holds no policy\n  ```\n\n  The package's live demo creates the same user as `IdentifierPassedUser` in\n  `foundation-liveops-version/live-demo/client-stack.yaml` of `github:gs2io/gs2-studio-package`. The other resources\n  of that stack, a client and its policies, are the demo's own and not for a game.\n"
+  "usageNotes": "# foundation-liveops-version\n\nA version check before a player plays: the terms of service a player must accept (`AgreementVersion`) and the\nversions a client reports, such as its app and asset versions (`EmbeddedVersion`). A player who passes the check is\nsigned in as the GS2-Identifier user that the `VersionGate` row names.\n\n## In the DSL\n\n- Author the one `VersionGate` row, with `grn:gs2::{ownerId}:identifier:user:<name>` in its `assumeUserId`.\n- Author an `AgreementVersion` or `EmbeddedVersion` row for each version the game checks.\n\n## The user a passing player becomes\n\nThe user `assumeUserId` names must exist before the check runs. This is the one GS2-Identifier user a game with this\npackage creates; the rule against creating Identifier users for the game otherwise stands.\n\n- Attach no security policy to it, and create no client (no `GS2::Identifier::Identifier`) for it.\n- Create it with a GS2-Deploy stack holding that single resource, and send it with\n  `\"<GS2 Studio>\" deploy up --stack <name> --template <file>`:\n\n  ```yaml\n  GS2TemplateFormatVersion: \"2019-05-01\"\n  Resources:\n    IdentifierPassedUser:\n      Type: GS2::Identifier::User\n      Properties:\n        Name: <name>\n        Description: Who a player passing the version check is signed in as; it holds no policy\n  ```\n\n  The package's live demo creates the same user as `IdentifierPassedUser` in\n  `foundation-liveops-version/live-demo/client-stack.yaml` of `github:gs2io/gs2-studio-package`. The other resources\n  of that stack, a client and its policies, are the demo's own and not for a game.\n\n## In the game\n\n- Place an `AgreementVersionHandler` whose `_id` is the `AgreementVersion` row id. The row's `exists` is true once\n  the player has answered, `status` says how (`accept` or `reject`), and `acceptedMajor`, `acceptedMinor` and\n  `acceptedMicro` are the version answered.\n- Use the package's `AgreementVersionAcceptButton` (surface key `AcceptButton`) below that handler to accept the\n  terms, and `AgreementVersionRejectButton` (`RejectButton`) to reject an optional one; do not write the call. Both\n  record the version the row currently publishes (`currentMajor`, `currentMinor`, `currentMicro`). GS2 refuses to\n  reject a row whose `required` is `required`. The handler follows the result: do not call `Invalidate()` or\n  `Reload()` after it.\n- The version check itself (GS2's `CheckVersion`, which signs a passing player in as the `VersionGate` row's user)\n  has no button or generated method; call it through the GS2 SDK from the game's code.\n"
 }

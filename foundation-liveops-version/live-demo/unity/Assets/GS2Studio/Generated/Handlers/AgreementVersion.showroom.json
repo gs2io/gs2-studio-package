@@ -57,6 +57,40 @@
   "unwrittenProperties": [],
   "components": [
     {
+      "className": "AgreementVersionAcceptButton",
+      "itemIds": [
+        "uii_34CXBDWXR4BHKV0SWN9GQMXBPS"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
+      "className": "AgreementVersionRejectButton",
+      "itemIds": [
+        "uii_5CWW8Q3CD4AN7RTAENEFV0A5Y4"
+      ],
+      "kind": "buttonAction",
+      "valueType": "",
+      "reportsFailure": true,
+      "fixedText": false,
+      "reads": [],
+      "serializedFields": [
+        {
+          "role": "button",
+          "name": "_button"
+        }
+      ]
+    },
+    {
       "className": "AgreementVersionRuleLabel",
       "itemIds": [
         "uii_63KH6EETS2B4CRNH26MYH383YX"

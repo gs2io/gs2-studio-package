@@ -337,7 +337,28 @@
       }
     }
   ],
-  "delegatedActions": [],
+  "delegatedActions": [
+    {
+      "methodName": "Accept",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Version:AcceptVersion.Accept",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_75Q7XS8KGC8G9AZVS90PHGB4DK",
+        "resourceKind": "userData"
+      }
+    },
+    {
+      "methodName": "Reject",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Version:AcceptVersion.Reject",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "udr_75Q7XS8KGC8G9AZVS90PHGB4DK",
+        "resourceKind": "userData"
+      }
+    }
+  ],
   "id": "dt_4MHCV9DJQBQNBMG4QK6Z6XJRW9",
   "idLocalizedDisplay": {
     "en": {

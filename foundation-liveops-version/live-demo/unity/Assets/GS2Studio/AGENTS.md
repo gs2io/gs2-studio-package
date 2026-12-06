@@ -348,7 +348,9 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `AgreementVersionHandler`: `_id` = `marketing` or `terms`
 - `EmbeddedVersionHandler`: `_id` = `app` or `asset`
 
-No type of this project has a button action, a condition component or a component that reads a row of another type (see "Screen states").
+Button actions, condition components and the other components that read a row of another type (see "Screen states"):
+
+- `AgreementVersion`: button actions `AgreementVersionAcceptButton`, `AgreementVersionRejectButton`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
 

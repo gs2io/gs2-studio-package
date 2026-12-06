@@ -11,6 +11,36 @@
       ],
       "canonicalPackageId": "foundation-liveops-version",
       "canonicalTypeId": "dt_4MHCV9DJQBQNBMG4QK6Z6XJRW9",
+      "delegatedActions": {
+        "Accept": {
+          "targetResource": {
+            "sourcePackageId": "foundation-liveops-version",
+            "resourceKind": "userData",
+            "resourceId": "udr_75Q7XS8KGC8G9AZVS90PHGB4DK"
+          },
+          "targetActionKey": "Gs2Version:AcceptVersion.Accept",
+          "parameters": {
+            "version": {
+              "type": "version::Version",
+              "required": false
+            }
+          }
+        },
+        "Reject": {
+          "targetResource": {
+            "sourcePackageId": "foundation-liveops-version",
+            "resourceKind": "userData",
+            "resourceId": "udr_75Q7XS8KGC8G9AZVS90PHGB4DK"
+          },
+          "targetActionKey": "Gs2Version:AcceptVersion.Reject",
+          "parameters": {
+            "version": {
+              "type": "version::Version",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "AgreementVersionHandler",
         "AgreementVersionListHandler",
@@ -21,6 +51,18 @@
         "userData": []
       },
       "uiComponents": {
+        "AcceptButton": {
+          "kind": "buttonAction",
+          "name": "AgreementVersion",
+          "packageId": "foundation-liveops-version",
+          "method": "Accept"
+        },
+        "RejectButton": {
+          "kind": "buttonAction",
+          "name": "AgreementVersion",
+          "packageId": "foundation-liveops-version",
+          "method": "Reject"
+        },
         "RuleLabel": {
           "kind": "templateLabel",
           "name": "AgreementVersion",
