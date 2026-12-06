@@ -181,14 +181,13 @@ the time, so a script of the game opens a button only during a row's period (GS2
   `fallbackText`, or empty text when the DSL sets none.
 - A timestamp label shows UTC (`yyyy-MM-dd HH:mm`, no zone); for local time, format the handler's `Model` value in a script.
 - Do not call `Reload` or `Invalidate` after an action, nor after one that failed: handlers follow action results
-  through the GS2 SDK cache, and an `Invalidate` tells a list that its row is gone. Call a `<Type>Handler`'s
-  `Invalidate()` only when a time passes at which GS2 changes the row without an action, such as an event's end or
-  the daily reset, and only once for each such time: when the countdown to that time sends `OnRemaining` zero.
-  A countdown counts in its `Update`, so it stops while its GameObject is inactive; shown again after the time has
-  passed, it sends zero at once, and that zero reports a change it missed: handle it the same way. It sends zero again
-  each time the row updates while the time is still past (after the reload, for an event that has ended), so remember
-  the time you invalidated for, read from the handler's `Model`, and do not invalidate again for the same time.
-  To catch the change when it happens even while a panel is hidden, put the countdown that triggers it on a
+  through the GS2 SDK cache, and an `Invalidate` tells a list that its row is gone. A row GS2 changes at a time
+  without an action, such as an event's end or the daily reset, is read again by a countdown to that time whose DSL
+  item sets `invalidateAtZero` (its class summary says so): it invalidates its `<Type>Handler` for each such time,
+  also when shown again after it, and asks again a little later while GS2 still holds the time. Without it, call the
+  handler's `Invalidate()` when such a countdown sends `OnRemaining` zero, only once for each time: it sends zero
+  again each time the row updates while the time is still past, and at once when shown again after it.
+  A countdown stops while its GameObject is inactive: to catch the change while a panel is hidden, put it on a
   GameObject that stays active. A handler that predicts such a change itself needs no call: a package's usage notes
   (`surfaces/<packageId>.md` in the DSL folder) say when one does. REFERENCE.md "Rows in the game" and
   "When an action fails".

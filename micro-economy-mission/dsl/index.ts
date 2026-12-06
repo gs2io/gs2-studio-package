@@ -361,7 +361,7 @@ const IncreaseMissionCounterTransform = defineActionTransform("IncreaseMissionCo
 
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -470,7 +470,10 @@ export const microEconomyMission = definePackage({
   uiComponents: [
     defineUiComponent(MissionCollection, {
   items: [
-    UiItem.countdown("NextResetCountdown", UiSource.prop("nextResetAt"), { name: "MissionCollection" }),
+    UiItem.countdown("NextResetCountdown", UiSource.prop("nextResetAt"), {
+      name: "MissionCollection",
+      invalidateAtZero: true,
+    }),
   ],
 }),
     defineUiComponent(Mission, {

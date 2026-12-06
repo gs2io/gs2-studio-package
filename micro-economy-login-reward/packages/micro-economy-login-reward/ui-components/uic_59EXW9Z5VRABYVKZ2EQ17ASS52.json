@@ -43,6 +43,7 @@
     {
       "componentClassName": "NextReceivableCountdown",
       "id": "uii_17FNS8EG1VAAET2SZRYFGJ96W1",
+      "invalidateAtZero": true,
       "kind": "countdown",
       "name": "LoginRewardCollection",
       "source": {

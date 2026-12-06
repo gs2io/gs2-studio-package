@@ -227,7 +227,8 @@
         "NextReceivableCountdown": {
           "kind": "countdown",
           "name": "LoginRewardCollection",
-          "packageId": "micro-economy-login-reward"
+          "packageId": "micro-economy-login-reward",
+          "invalidateAtZero": true
         },
         "ReceivableActiveToggle": {
           "kind": "activeToggle",

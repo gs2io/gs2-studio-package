@@ -19,6 +19,9 @@ namespace GS2Studio.Generated.MissionCollection.UI
     /// Counts down to a GS2 time on the session's clock, which a session shifts from UTC by its time offset, once a second without drifting.
     /// OnUpdate publishes the time left as m:ss (h:mm:ss from an hour on) and OnRemaining as whole seconds; while the property holds no time,
     /// as a full stamina's next recovery does, OnUpdate publishes the fallback text and OnCounting false.
+    /// Once the time left reaches zero, it invalidates the row of its MissionCollectionHandler once for that row and time, because GS2
+    /// changes the row then without an action; when GS2 still answers with the time just passed (its clock behind the device's), it asks again
+    /// 5 and then 30 seconds later. Under a list row it does not, since that would tell the list the row is gone.
     /// </summary>
     [AddComponentMenu("GS2 Studio/DomainType/MissionCollection/Countdown/NextResetCountdown")]
     public sealed class MissionCollectionNextResetCountdown : MonoBehaviour
@@ -38,6 +41,14 @@ namespace GS2Studio.Generated.MissionCollection.UI
         private IGs2RuntimeContextProvider? _runtimeOverride;
         private bool? _counting;
         private bool _warnedMissingSession;
+        // Seconds after an answer that still holds the time just passed before asking again, once each.
+        private static readonly float[] ReadAgainDelays = { 5f, 30f };
+        private object? _target;
+        private object? _invalidatedRow;
+        private object? _invalidatedFor;
+        private int _readsAgain;
+        private float? _readAgainAt;
+        private bool _warnedListRow;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataMissionMissionMissionGroupModel" };
@@ -85,7 +96,9 @@ namespace GS2Studio.Generated.MissionCollection.UI
         {
             WarnUnloadedLoadersOnce();
             _countdown ??= new global::Gs2Bind.Clock.Gs2Countdown(Publish);
-            _countdown.Start(ResolveSession(), model.NextResetAt);
+            var target = model.NextResetAt;
+            _target = target;
+            _countdown.Start(ResolveSession(), target);
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -110,6 +123,17 @@ namespace GS2Studio.Generated.MissionCollection.UI
         private void Update()
         {
             _countdown?.Poll();
+            if (_readAgainAt.HasValue && UnityEngine.Time.realtimeSinceStartup >= _readAgainAt.Value)
+            {
+                _readAgainAt = null;
+                _readsAgain++;
+                // Only while the row still holds the time just passed: a row that has moved on needs no read.
+                if (_handler is MissionCollectionHandler handler
+                    && ReferenceEquals(handler.Binder, _invalidatedRow) && Equals(_target, _invalidatedFor))
+                {
+                    Invalidate(handler);
+                }
+            }
         }
 
         private void Publish(global::System.TimeSpan? remaining)
@@ -123,10 +147,59 @@ namespace GS2Studio.Generated.MissionCollection.UI
             {
                 _onRemaining.Invoke(remaining.Value);
                 _onUpdate.Invoke(global::Gs2Bind.Clock.Gs2SessionClock.Format(remaining.Value));
+                if (remaining.Value <= global::System.TimeSpan.Zero) InvalidateRowOnce();
             }
             else
             {
                 _onUpdate.Invoke("");
+            }
+        }
+
+        // A zero comes again each time the row updates while the time is still past, and the row read again can arrive within the
+        // call, so the row and time are recorded first and are invalidated for once; a row of other keys is another row even at the
+        // same time. An answer that still holds the time just passed asks again later, a bounded number of times, since an event
+        // that has ended keeps its time for good.
+        private void InvalidateRowOnce()
+        {
+            if (_target == null) return;
+            if (!(_handler is MissionCollectionHandler handler))
+            {
+                if (_warnedListRow) return;
+                _warnedListRow = true;
+                Debug.LogWarning(
+                    $"{nameof(MissionCollectionNextResetCountdown)} on '{name}': the countdown reached zero under a list row, which it does not invalidate, " +
+                    "since that would tell the list the row is gone; place it under a MissionCollectionHandler.", this);
+                return;
+            }
+            // Without a binder a read is already under way, and its update counts down again.
+            var row = handler.Binder;
+            if (row == null) return;
+            if (ReferenceEquals(row, _invalidatedRow) && Equals(_target, _invalidatedFor))
+            {
+                if (!_readAgainAt.HasValue && _readsAgain < ReadAgainDelays.Length)
+                {
+                    _readAgainAt = UnityEngine.Time.realtimeSinceStartup + ReadAgainDelays[_readsAgain];
+                }
+                return;
+            }
+            _invalidatedRow = row;
+            _invalidatedFor = _target;
+            _readsAgain = 0;
+            _readAgainAt = null;
+            Invalidate(handler);
+        }
+
+        // Invalidate throws for a row whose parent is no longer current; the countdown runs inside the handler's Updated event,
+        // so report it here rather than stop the other components listening to it.
+        private void Invalidate(MissionCollectionHandler handler)
+        {
+            try
+            {
+                handler.Invalidate();
+            }
+            catch (global::System.Exception exception)
+            {
+                Debug.LogException(exception, this);
             }
         }
 

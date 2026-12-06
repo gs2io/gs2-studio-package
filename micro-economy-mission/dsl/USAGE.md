@@ -53,8 +53,9 @@ counter shares. Everything runs in the GS2-Mission namespace `Mission`.
   A `MissionCollectionListHandler` whose `_axis` is `MissionMissionMaster` does not read it, and one whose `_axis` is
   `MissionMissionUser` lists only the groups GS2 has a record of for the player: use the handler of the one row.
 - GS2 works `nextResetAt` out when it returns the row, so it is the value of the time the row was read: passing it
-  changes no row. When the countdown sends `OnRemaining` zero, call the `MissionCollectionHandler`'s `Invalidate()`
-  once for that `nextResetAt`, so the handler reads the group again. Call it for a zero that arrives when the
-  countdown is shown again after the time has passed, too: that is a reset it missed. To catch the reset when it
+  changes no row. The package's `NextResetCountdown` reads the group again when it reaches zero (`invalidateAtZero`),
+  once for each `nextResetAt`, also when it is shown again after the time has passed, and a little later again while
+  GS2 still answers with the time just passed. Place it below the `MissionCollectionHandler`, not a list's row, and
+  write no script that calls `Invalidate()` (remove one written for an earlier version). To catch the reset when it
   happens, put the countdown on a GameObject that stays active. Do not call `Invalidate()` or `Reload()` after a
   claim: the handlers follow the result of `Receive`.

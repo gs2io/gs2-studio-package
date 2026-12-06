@@ -470,7 +470,7 @@
       },
       "dependsOn": ["foundation-economy-schedule"],
       "engines": {
-        "gs2studio": ">=2026.12.7"
+        "gs2studio": ">=2026.12.12"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-login-reward/packages/micro-economy-login-reward"
@@ -489,7 +489,7 @@
       },
       "dependsOn": ["foundation-economy-schedule"],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.12"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-mission/packages/micro-economy-mission"

@@ -4,6 +4,7 @@
     {
       "componentClassName": "NextResetCountdown",
       "id": "uii_7Z4A24FEFTAT58CW56JGP3YHDR",
+      "invalidateAtZero": true,
       "kind": "countdown",
       "name": "MissionCollection",
       "source": {

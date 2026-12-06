@@ -37,11 +37,12 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
   true entries of the collection binder's `ReceivedSteps` in a script.
 - `lastReceivedAt` is unset until the first claim, so `UiCond.truthy` of it tells whether the player has ever claimed.
 - GS2 works both values out when it returns the row and does not store them, so they are the values of the time the
-  row was read: passing `nextReceivableAt` changes no row. When the countdown sends `OnRemaining` zero, call the
-  `LoginRewardCollectionHandler`'s `Invalidate()` once for that `nextReceivableAt`, so that the handler reads the row
-  again. Call it for a zero that arrives when the countdown is shown again after the time has passed, too: that is a
-  change it missed. To catch the change when it happens, put the countdown on a GameObject that stays active. Do not
-  call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.
+  row was read: passing `nextReceivableAt` changes no row. The package's `NextReceivableCountdown` reads the row again
+  when it reaches zero (`invalidateAtZero`), once for each `nextReceivableAt`, also when it is shown again after the
+  time has passed, and a little later again while GS2 still answers with the time just passed. Place it below the
+  `LoginRewardCollectionHandler`, not a list's row, and write no script that calls `Invalidate()` (remove one written
+  for an earlier version). To catch the change when it happens, put the countdown on a GameObject that stays active.
+  Do not call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.
 - In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of
   the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period
   `receivable` is false and `nextReceivableAt` has no value.

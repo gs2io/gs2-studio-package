@@ -291,7 +291,10 @@ export const microEconomyLoginReward = definePackage({
     UiItem.interactable("ReceivableInteractable", UiCond.truthy(UiSource.prop("receivable")), {
         name: "LoginRewardCollection",
       }),
-    UiItem.countdown("NextReceivableCountdown", UiSource.prop("nextReceivableAt"), { name: "LoginRewardCollection" }),
+    UiItem.countdown("NextReceivableCountdown", UiSource.prop("nextReceivableAt"), {
+      name: "LoginRewardCollection",
+      invalidateAtZero: true,
+    }),
   ],
 }),
   ],
