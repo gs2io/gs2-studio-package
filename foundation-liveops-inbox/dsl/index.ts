@@ -116,9 +116,16 @@ const InboxNamespace = defineMasterDataResource({
         "deleteMessageScript",
         "logSetting",
         "readMessageScript",
-        "receiveMessageScript",
-        "receiveNotification"
+        "receiveMessageScript"
       ),
+      // GS2 sends Gs2Inbox:ReceiveNotification only when this is set; the SDK clears its copy of the player's
+      // message list on it, so a message sent to the player appears without the game reading the inbox again.
+      receiveNotification: {
+        enable: Bind.static("Enabled"),
+        enableTransferMobileNotification: Bind.static(false),
+        gatewayNamespaceId: Bind.static("grn:gs2:{region}:{ownerId}:gateway:default"),
+        sound: Bind.static(""),
+      },
       transactionSettingV2: transactionSettingV2(),
     },
   children: [
@@ -204,7 +211,7 @@ const SendMessageWithRewardTransform = defineActionTransform("SendMessageWithRew
 
 export const foundationLiveopsInbox = definePackage({
   id: "foundation-liveops-inbox",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

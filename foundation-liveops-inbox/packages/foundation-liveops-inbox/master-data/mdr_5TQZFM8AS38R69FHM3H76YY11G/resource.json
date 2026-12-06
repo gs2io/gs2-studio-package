@@ -27,8 +27,23 @@
     },
     {
       "kind": "static",
-      "parameterName": "receiveNotification",
-      "value": null
+      "parameterName": "receiveNotification.enable",
+      "value": "Enabled"
+    },
+    {
+      "kind": "static",
+      "parameterName": "receiveNotification.enableTransferMobileNotification",
+      "value": false
+    },
+    {
+      "kind": "static",
+      "parameterName": "receiveNotification.gatewayNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:gateway:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "receiveNotification.sound",
+      "value": ""
     },
     {
       "kind": "static",

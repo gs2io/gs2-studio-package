@@ -18,6 +18,10 @@ Resources:
     Type: "GS2::Inbox::Namespace"
     Properties:
       Name: "Inbox"
+      ReceiveNotification:
+        Enable: "Enabled"
+        EnableTransferMobileNotification: false
+        GatewayNamespaceId: "grn:gs2:{region}:{ownerId}:gateway:default"
       TransactionSettingV2:
         DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
         EnableParallelExecution: false
