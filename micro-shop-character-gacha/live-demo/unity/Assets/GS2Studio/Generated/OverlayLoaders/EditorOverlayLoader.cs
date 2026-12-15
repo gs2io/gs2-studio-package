@@ -16,6 +16,10 @@ namespace GS2Studio.Generated
     public sealed class EditorOverlayLoader<TEntry> : IOverlayLoader<TEntry>
         where TEntry : ScriptableObject
     {
+        // A collection looks up every row, and each project-wide search takes milliseconds.
+        private Dictionary<string, string>? _pathsByName;
+        private int _searchedVersion;
+
         public TEntry? Get(string instanceId)
         {
             if (string.IsNullOrEmpty(instanceId))
@@ -23,19 +27,19 @@ namespace GS2Studio.Generated
                 return null;
             }
 
-            var safeInstanceId = OverlayInstanceIdNormalizer.ToSafeFileName(instanceId);
-            var filter = $"{safeInstanceId} t:{typeof(TEntry).Name}";
-            var guids = AssetDatabase.FindAssets(filter);
-            for (var i = 0; i < guids.Length; i++)
+            if (_pathsByName == null || _searchedVersion != EditorOverlayAssetChanges.Version)
             {
-                var path = AssetDatabase.GUIDToAssetPath(guids[i]);
-                var asset = AssetDatabase.LoadAssetAtPath<TEntry>(path);
-                if (asset != null && asset.name == safeInstanceId)
+                var pathsByName = new Dictionary<string, string>();
+                foreach (var asset in GetAll())
                 {
-                    return asset;
+                    pathsByName.TryAdd(asset.name, AssetDatabase.GetAssetPath(asset));
                 }
+                _pathsByName = pathsByName;
+                _searchedVersion = EditorOverlayAssetChanges.Version;
             }
-            return null;
+            return _pathsByName.TryGetValue(OverlayInstanceIdNormalizer.ToSafeFileName(instanceId), out var path)
+                ? AssetDatabase.LoadAssetAtPath<TEntry>(path)
+                : null;
         }
 
         public IReadOnlyList<TEntry> GetAll()
@@ -53,6 +57,16 @@ namespace GS2Studio.Generated
                 }
             }
             return result;
+        }
+    }
+
+    internal sealed class EditorOverlayAssetChanges : AssetPostprocessor
+    {
+        internal static int Version { get; private set; }
+
+        private static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
+        {
+            Version++;
         }
     }
 }
