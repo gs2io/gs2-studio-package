@@ -11,6 +11,7 @@ Resources:
             name: "welcome"
             messageReceptionPeriodEventId: "grn:gs2:{region}:{ownerId}:schedule:InboxSchedule:event:welcome"
             readAcquireActions: []
+            verifyActions: []
       Mode: "direct"
     DependsOn:
       - "InboxNamespace_Inbox"
