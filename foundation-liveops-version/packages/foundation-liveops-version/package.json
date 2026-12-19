@@ -1,9 +1,12 @@
 {
   "id": "foundation-liveops-version",
   "name": "foundation-liveops-version",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "engines": {
-    "gs2studio": ">=2026.12.5"
+    "gs2studio": ">=2026.12.20"
+  },
+  "dependencies": {
+    "foundation-economy-schedule": "github:gs2io/gs2-studio-package"
   },
   "display": {
     "en": {

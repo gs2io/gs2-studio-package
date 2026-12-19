@@ -21,6 +21,50 @@
         "kind": "primitive",
         "primitiveType": "string"
       }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_3B5J4GMKJ3ACZ81SRBE27Y2X91",
+      "localizedDisplay": {
+        "en": {
+          "description": "When on, the version is checked on every API call made with a player's access token, not only at login, so raising a refused version stops players already signed in from their next call. Only reported versions are enforced. One namespace per project can turn it on. Omitted, it is off.",
+          "label": "Check on every API"
+        },
+        "ja": {
+          "description": "有効にすると、ログイン時だけでなく、プレイヤーのアクセストークンを使う API の呼び出しごとにバージョンを確認し、拒否のバージョンを上げるとログイン中のプレイヤーも次の呼び出しから止まります。対象は申告バージョンだけです。有効にできるネームスペースはプロジェクトに 1 つだけです。省略すると無効です。",
+          "label": "すべての API で確認"
+        }
+      },
+      "name": "enforceOnAllRequests",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_7QQ09Q2E49A4FAGG5X81P9WB9K",
+      "localizedDisplay": {
+        "en": {
+          "description": "GS2-Identifier security policy allowing the APIs that neither the check on every API nor a maintenance stops: those called before the version check, such as login, as grn:gs2::{ownerId}:identifier:securityPolicy:<name>.",
+          "label": "APIs not checked"
+        },
+        "ja": {
+          "description": "すべての API での確認とメンテナンスで止めない API を許可する GS2-Identifier のセキュリティポリシーです。バージョン確認より前に呼ぶ API（ログインなど）を許可するものを、grn:gs2::{ownerId}:identifier:securityPolicy:<名前> の形式で指定します。",
+          "label": "確認しない API"
+        }
+      },
+      "name": "enforcementExemptSecurityPolicyId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
     }
   ],
   "delegatedActions": [],

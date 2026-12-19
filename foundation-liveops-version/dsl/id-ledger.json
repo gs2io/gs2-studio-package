@@ -23,9 +23,16 @@
     "property:EmbeddedVersion.warningMajor": "prop_4PT78T02KWA1HPEZ8MCP0VX5H6",
     "property:EmbeddedVersion.warningMicro": "prop_4NEC0PH7FVMSYG63VYH3WFP9SX",
     "property:EmbeddedVersion.warningMinor": "prop_5RDYW3PXBDRRF7AYDRV6MT5KQP",
+    "property:Maintenance.allowUserIds": "prop_08A34TCA6DBHEVSBMCYM5BDH1Q",
+    "property:Maintenance.denySecurityPolicyId": "prop_7M73GH9WTAABW8Q8N7HT0BDQ7Q",
+    "property:Maintenance.metadata": "prop_4G8AR260G0AHZTKTGM5HVXNX0G",
+    "property:Maintenance.schedule": "prop_0VH8M862WNB7D9JTWEY4J2EV1C",
     "property:VersionGate.assumeUserId": "prop_00D0WRJ0XVBVDA97KMXC76V58C",
+    "property:VersionGate.enforceOnAllRequests": "prop_3B5J4GMKJ3ACZ81SRBE27Y2X91",
+    "property:VersionGate.enforcementExemptSecurityPolicyId": "prop_7QQ09Q2E49A4FAGG5X81P9WB9K",
     "type:AgreementVersion": "dt_4MHCV9DJQBQNBMG4QK6Z6XJRW9",
     "type:EmbeddedVersion": "dt_0TC4B3HRAFXEXNCK7RN28GDRRM",
+    "type:Maintenance": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30",
     "type:VersionGate": "dt_00D0WRJ0XVF04XYTZ7SCR93FGH"
   },
   "deterministicOverrides": {

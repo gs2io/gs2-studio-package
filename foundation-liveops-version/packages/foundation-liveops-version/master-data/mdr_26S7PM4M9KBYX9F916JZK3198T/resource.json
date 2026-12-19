@@ -1,0 +1,106 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperty",
+      "parameterName": "allowUserIds",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30"
+          },
+          "propertyId": "prop_08A34TCA6DBHEVSBMCYM5BDH1Q"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "denySecurityPolicyId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30"
+          },
+          "propertyId": "prop_7M73GH9WTAABW8Q8N7HT0BDQ7Q"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "metadata",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30"
+          },
+          "propertyId": "prop_4G8AR260G0AHZTKTGM5HVXNX0G"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "scheduleEventId.grnKey.eventName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30"
+          },
+          "propertyId": "prop_0VH8M862WNB7D9JTWEY4J2EV1C"
+        }
+      }
+    }
+  ],
+  "id": "mdr_26S7PM4M9KBYX9F916JZK3198T",
+  "location": {
+    "modelName": "MaintenanceModel",
+    "service": "version"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_4NNY2EDK949528QVFPKKF2A965"
+  },
+  "resourceLinks": {
+    "grnMounts": [
+      {
+        "keyMappings": [
+          {
+            "grnKeyName": "namespaceName",
+            "sourceKeyName": "namespaceName"
+          }
+        ],
+        "mountedResourceId": "mdr_352QMYJZ1FB3X9Z9GDT9V9N7KX",
+        "parameterName": "scheduleEventId"
+      }
+    ]
+  }
+}

@@ -69,7 +69,11 @@ export const foundationLiveopsVersionDemo = definePackage({
         "Supplies the live demo's required and optional agreements, the app and asset versions the client reports, and the user a player who passes is signed in as.",
     },
   },
-  dependencies: liveDemoDependencies(version.packageId),
+  dependencies: liveDemoDependencies(
+    version.packageId,
+    "foundation-economy-schedule",
+    "foundation-economy-schedule-demo"
+  ),
   instances: [
     instance(VersionGate, "versiongate", {
     [version.propertyId("VersionGate", "assumeUserId")]: PASSED_USER,

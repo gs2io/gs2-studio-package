@@ -461,6 +461,107 @@
         }
       }
     },
+    "Maintenance": {
+      "id": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "foundation-liveops-version",
+      "canonicalTypeId": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30",
+      "generatedHandlers": [
+        "MaintenanceHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "version.MaintenanceModel"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "allowUserIds": "prop_08A34TCA6DBHEVSBMCYM5BDH1Q",
+        "denySecurityPolicyId": "prop_7M73GH9WTAABW8Q8N7HT0BDQ7Q",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "metadata": "prop_4G8AR260G0AHZTKTGM5HVXNX0G",
+        "schedule": "prop_0VH8M862WNB7D9JTWEY4J2EV1C"
+      },
+      "propertyDetails": {
+        "allowUserIds": {
+          "type": "list<string>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Users not stopped",
+              "description": "User IDs the maintenance does not stop, such as QA accounts (up to 100)."
+            },
+            "ja": {
+              "label": "止めないユーザー",
+              "description": "メンテナンス中も止めないユーザー ID です（QA のアカウントなど。100 件まで）。"
+            }
+          }
+        },
+        "denySecurityPolicyId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "APIs stopped",
+              "description": "GS2-Identifier security policy that denies the APIs to stop, as grn:gs2::{ownerId}:identifier:securityPolicy:<name>. Omitted, every API is stopped."
+            },
+            "ja": {
+              "label": "止める API",
+              "description": "止める API を拒否（Deny）で書いた GS2-Identifier のセキュリティポリシーです。grn:gs2::{ownerId}:identifier:securityPolicy:<名前> の形式で指定します。省略するとすべての API を止めます。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the maintenance."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "メンテナンスを一意に識別します。"
+            }
+          }
+        },
+        "metadata": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Metadata",
+              "description": "String returned to the client in the result of the version check, such as the text of a notice."
+            },
+            "ja": {
+              "label": "メタデータ",
+              "description": "バージョン確認の結果でクライアントに返す文字列です。お知らせの文面などに使います。"
+            }
+          }
+        },
+        "schedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Period",
+              "description": "Schedule during which the maintenance is in effect."
+            },
+            "ja": {
+              "label": "期間",
+              "description": "メンテナンスを行う期間のスケジュールです。"
+            }
+          }
+        }
+      }
+    },
     "VersionGate": {
       "id": "dt_00D0WRJ0XVF04XYTZ7SCR93FGH",
       "singleEntry": true,
@@ -478,6 +579,8 @@
       "uiComponents": {},
       "properties": {
         "assumeUserId": "prop_00D0WRJ0XVBVDA97KMXC76V58C",
+        "enforceOnAllRequests": "prop_3B5J4GMKJ3ACZ81SRBE27Y2X91",
+        "enforcementExemptSecurityPolicyId": "prop_7QQ09Q2E49A4FAGG5X81P9WB9K",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
       },
       "propertyDetails": {
@@ -493,6 +596,36 @@
             "ja": {
               "label": "通過後のユーザー",
               "description": "バージョン確認を通過したプレイヤーに発行するプロジェクトトークンの GS2-Identifier ユーザーです。grn:gs2::{ownerId}:identifier:user:<名前> の形式で指定します。このユーザーは、セキュリティポリシーを付けずに事前に作成しておきます。"
+            }
+          }
+        },
+        "enforceOnAllRequests": {
+          "type": "bool",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Check on every API",
+              "description": "When on, the version is checked on every API call made with a player's access token, not only at login, so raising a refused version stops players already signed in from their next call. Only reported versions are enforced. One namespace per project can turn it on. Omitted, it is off."
+            },
+            "ja": {
+              "label": "すべての API で確認",
+              "description": "有効にすると、ログイン時だけでなく、プレイヤーのアクセストークンを使う API の呼び出しごとにバージョンを確認し、拒否のバージョンを上げるとログイン中のプレイヤーも次の呼び出しから止まります。対象は申告バージョンだけです。有効にできるネームスペースはプロジェクトに 1 つだけです。省略すると無効です。"
+            }
+          }
+        },
+        "enforcementExemptSecurityPolicyId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "APIs not checked",
+              "description": "GS2-Identifier security policy allowing the APIs that neither the check on every API nor a maintenance stops: those called before the version check, such as login, as grn:gs2::{ownerId}:identifier:securityPolicy:<name>."
+            },
+            "ja": {
+              "label": "確認しない API",
+              "description": "すべての API での確認とメンテナンスで止めない API を許可する GS2-Identifier のセキュリティポリシーです。バージョン確認より前に呼ぶ API（ログインなど）を許可するものを、grn:gs2::{ownerId}:identifier:securityPolicy:<名前> の形式で指定します。"
             }
           }
         },
@@ -518,7 +651,8 @@
   "actionTransforms": {},
   "actionTransformSignatures": {},
   "masterDataResources": {
+    "version.MaintenanceModel": "mdr_26S7PM4M9KBYX9F916JZK3198T",
     "version.Namespace": "mdr_4NNY2EDK949528QVFPKKF2A965"
   },
-  "usageNotes": "# foundation-liveops-version\n\nA version check before a player plays: the terms of service a player must accept (`AgreementVersion`) and the\nversions a client reports, such as its app and asset versions (`EmbeddedVersion`). A player who passes the check is\nsigned in as the GS2-Identifier user that the `VersionGate` row names.\n\n## In the DSL\n\n- Author the one `VersionGate` row, with `grn:gs2::{ownerId}:identifier:user:<name>` in its `assumeUserId`.\n- Author an `AgreementVersion` or `EmbeddedVersion` row for each version the game checks.\n\n## The user a passing player becomes\n\nThe user `assumeUserId` names must exist before the check runs. This is the one GS2-Identifier user a game with this\npackage creates; the rule against creating Identifier users for the game otherwise stands.\n\n- Attach no security policy to it, and create no client (no `GS2::Identifier::Identifier`) for it.\n- Create it with a GS2-Deploy stack holding that single resource, and send it with\n  `\"<GS2 Studio>\" deploy up --stack <name> --template <file>`:\n\n  ```yaml\n  GS2TemplateFormatVersion: \"2019-05-01\"\n  Resources:\n    IdentifierPassedUser:\n      Type: GS2::Identifier::User\n      Properties:\n        Name: <name>\n        Description: Who a player passing the version check is signed in as; it holds no policy\n  ```\n\n  The package's live demo creates the same user as `IdentifierPassedUser` in\n  `foundation-liveops-version/live-demo/client-stack.yaml` of `github:gs2io/gs2-studio-package`. The other resources\n  of that stack, a client and its policies, are the demo's own and not for a game.\n\n## In the game\n\n- Place an `AgreementVersionHandler` whose `_id` is the `AgreementVersion` row id. The row's `exists` is true once\n  the player has answered, `status` says how (`accept` or `reject`), and `acceptedMajor`, `acceptedMinor` and\n  `acceptedMicro` are the version answered.\n- Use the package's `AgreementVersionAcceptButton` (surface key `AcceptButton`) below that handler to accept the\n  terms, and `AgreementVersionRejectButton` (`RejectButton`) to reject an optional one; do not write the call. Both\n  record the version the row currently publishes (`currentMajor`, `currentMinor`, `currentMicro`). GS2 refuses to\n  reject a row whose `required` is `required`. The handler follows the result: do not call `Invalidate()` or\n  `Reload()` after it.\n- The version check itself (GS2's `CheckVersion`, which signs a passing player in as the `VersionGate` row's user)\n  has no button or generated method; call it through the GS2 SDK from the game's code.\n"
+  "usageNotes": "# foundation-liveops-version\n\nA version check before a player plays: the terms of service a player must accept (`AgreementVersion`) and the\nversions a client reports, such as its app and asset versions (`EmbeddedVersion`). A player who passes the check is\nsigned in as the GS2-Identifier user that the `VersionGate` row names.\n\n## In the DSL\n\n- Author the one `VersionGate` row, with `grn:gs2::{ownerId}:identifier:user:<name>` in its `assumeUserId`.\n- Author an `AgreementVersion` or `EmbeddedVersion` row for each version the game checks. An `EmbeddedVersion` is\n  checked without a signature: GS2 takes the version the client reports as it is.\n- Author a `Maintenance` row for each maintenance window ([Maintenance](#maintenance)).\n- The package depends on `foundation-economy-schedule`, whose `Schedule` rows hold the maintenance periods.\n\n## The user a passing player becomes\n\nThe user `assumeUserId` names must exist before the check runs. This is the one GS2-Identifier user a game with this\npackage creates; the rule against creating Identifier users for the game otherwise stands.\n\n- Attach no security policy to it, and create no client (no `GS2::Identifier::Identifier`) for it.\n- Create it with a GS2-Deploy stack holding that single resource, and send it with\n  `\"<GS2 Studio>\" deploy up --stack <name> --template <file>`:\n\n  ```yaml\n  GS2TemplateFormatVersion: \"2019-05-01\"\n  Resources:\n    IdentifierPassedUser:\n      Type: GS2::Identifier::User\n      Properties:\n        Name: <name>\n        Description: Who a player passing the version check is signed in as; it holds no policy\n  ```\n\n  The package's live demo creates the same user as `IdentifierPassedUser` in\n  `foundation-liveops-version/live-demo/client-stack.yaml` of `github:gs2io/gs2-studio-package`. The other resources\n  of that stack, a client and its policies, are the demo's own and not for a game.\n\n## In the game\n\n- Place an `AgreementVersionHandler` whose `_id` is the `AgreementVersion` row id. The row's `exists` is true once\n  the player has answered, `status` says how (`accept` or `reject`), and `acceptedMajor`, `acceptedMinor` and\n  `acceptedMicro` are the version answered.\n- Use the package's `AgreementVersionAcceptButton` (surface key `AcceptButton`) below that handler to accept the\n  terms, and `AgreementVersionRejectButton` (`RejectButton`) to reject an optional one; do not write the call. Both\n  record the version the row currently publishes (`currentMajor`, `currentMinor`, `currentMicro`). GS2 refuses to\n  reject a row whose `required` is `required`. The handler follows the result: do not call `Invalidate()` or\n  `Reload()` after it.\n- The version check itself (GS2's `CheckVersion`, which signs a passing player in as the `VersionGate` row's user)\n  has no button or generated method; call it through the GS2 SDK from the game's code.\n\n## Checking the version on every API call\n\nWith the `VersionGate` row's `enforceOnAllRequests` on, GS2 checks the reported versions on every API call made with a\nplayer's access token, not only in the version check. Raising an `EmbeddedVersion` row's error version then stops\nplayers already signed in at their next call, instead of at their next sign-in. Omitted, it is off.\n\n- Only `EmbeddedVersion` rows are enforced this way; `AgreementVersion` rows are checked only in the version check.\n- One GS2-Version namespace of a GS2 project can turn it on; GS2 refuses to turn it on for a second.\n- The version check returns a proof of the versions the client reported, which the SDK sends with later calls. A\n  call is refused when a reported version is at or below a row's error version, and also when it carries no usable\n  proof: the player has not passed the version check, or the proof is older than its 7 days. Calls of GS2-Version\n  itself are never refused.\n- Set `enforcementExemptSecurityPolicyId` to a GS2-Identifier security policy, as\n  `grn:gs2::{ownerId}:identifier:securityPolicy:<name>`, that allows the calls a client makes before the version\n  check, such as signing in. Those calls are neither checked nor stopped by a maintenance.\n- A refused call fails with status 426, which the SDK raises as `UpgradeRequiredException`. The error code is\n  `version.versionProof.<row id>.error.outdated` for an outdated version, so send the player to the update, and\n  `version.versionProof.<row id>.error.required` for a missing proof, so run the version check again.\n\n## Maintenance\n\nA `Maintenance` row stops the project's API calls while its `schedule`, a `Schedule` row of\n`foundation-economy-schedule`, is open. It works whether `enforceOnAllRequests` is on or off.\n\n- Author the period as a `Schedule` row and set the `Maintenance` row's `schedule` to its id. Deleting the row or\n  closing the period ends the maintenance.\n- Omit `denySecurityPolicyId` to stop every call, or set it to a GS2-Identifier security policy, as\n  `grn:gs2::{ownerId}:identifier:securityPolicy:<name>`, that denies the calls to stop.\n- `allowUserIds` lists up to 100 user ids the maintenance does not stop, such as QA accounts.\n- Calls that `enforcementExemptSecurityPolicyId` allows and the calls of GS2-Version itself are never stopped, so a\n  player can still sign in and run the version check during a maintenance.\n- A stopped call fails with status 426 and the error code `version.maintenance.<row id>.error.maintenance`, which the\n  SDK raises as `MaintenanceException`, a kind of `UpgradeRequiredException`: catch it before the update handling.\n- The version check's result lists the maintenances in progress (`maintenances`: the row id, its `metadata`, whether\n  it stops every call, and when it ends). Use `metadata` for the notice the game shows.\n"
 }

@@ -63,6 +63,7 @@ Resources:
               major: 1
               micro: 0
               minor: 0
+        maintenanceModels: []
       Mode: "direct"
     DependsOn:
       - "VersionNamespace_Version"

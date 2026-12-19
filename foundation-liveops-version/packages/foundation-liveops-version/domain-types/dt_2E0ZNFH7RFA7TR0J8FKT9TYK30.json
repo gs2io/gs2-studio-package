@@ -1,0 +1,120 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_4G8AR260G0AHZTKTGM5HVXNX0G",
+      "localizedDisplay": {
+        "en": {
+          "description": "String returned to the client in the result of the version check, such as the text of a notice.",
+          "label": "Metadata"
+        },
+        "ja": {
+          "description": "バージョン確認の結果でクライアントに返す文字列です。お知らせの文面などに使います。",
+          "label": "メタデータ"
+        }
+      },
+      "name": "metadata",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_0VH8M862WNB7D9JTWEY4J2EV1C",
+      "localizedDisplay": {
+        "en": {
+          "description": "Schedule during which the maintenance is in effect.",
+          "label": "Period"
+        },
+        "ja": {
+          "description": "メンテナンスを行う期間のスケジュールです。",
+          "label": "期間"
+        }
+      },
+      "name": "schedule",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_19DA4DB8PDFYRFX34P95AGJYKV"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_7M73GH9WTAABW8Q8N7HT0BDQ7Q",
+      "localizedDisplay": {
+        "en": {
+          "description": "GS2-Identifier security policy that denies the APIs to stop, as grn:gs2::{ownerId}:identifier:securityPolicy:<name>. Omitted, every API is stopped.",
+          "label": "APIs stopped"
+        },
+        "ja": {
+          "description": "止める API を拒否（Deny）で書いた GS2-Identifier のセキュリティポリシーです。grn:gs2::{ownerId}:identifier:securityPolicy:<名前> の形式で指定します。省略するとすべての API を止めます。",
+          "label": "止める API"
+        }
+      },
+      "name": "denySecurityPolicyId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_08A34TCA6DBHEVSBMCYM5BDH1Q",
+      "localizedDisplay": {
+        "en": {
+          "description": "User IDs the maintenance does not stop, such as QA accounts (up to 100).",
+          "label": "Users not stopped"
+        },
+        "ja": {
+          "description": "メンテナンス中も止めないユーザー ID です（QA のアカウントなど。100 件まで）。",
+          "label": "止めないユーザー"
+        }
+      },
+      "name": "allowUserIds",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "primitive",
+          "primitiveType": "string"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_2E0ZNFH7RFA7TR0J8FKT9TYK30",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the maintenance.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "メンテナンスを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Stops the project's APIs while a schedule is active. A stopped call fails like an outdated version (426), and the result of the version check lists the maintenances in progress.",
+      "label": "Maintenance"
+    },
+    "ja": {
+      "description": "スケジュールの期間中、プロジェクトの API を止めます。止められた呼び出しはバージョン確認の失敗（426）になり、バージョン確認の結果で実施中のメンテナンスが分かります。",
+      "label": "メンテナンス"
+    }
+  },
+  "name": "Maintenance",
+  "singleEntry": false
+}

@@ -26,6 +26,36 @@
       "value": null
     },
     {
+      "kind": "domainProperty",
+      "parameterName": "enforceOnAllRequests",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_00D0WRJ0XVF04XYTZ7SCR93FGH"
+          },
+          "propertyId": "prop_3B5J4GMKJ3ACZ81SRBE27Y2X91"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "enforcementExemptSecurityPolicyId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_00D0WRJ0XVF04XYTZ7SCR93FGH"
+          },
+          "propertyId": "prop_7QQ09Q2E49A4FAGG5X81P9WB9K"
+        }
+      }
+    },
+    {
       "kind": "static",
       "parameterName": "logSetting",
       "value": null

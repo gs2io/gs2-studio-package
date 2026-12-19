@@ -347,10 +347,30 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 
 - `AgreementVersionHandler`: `_id` = `marketing` or `terms`
 - `EmbeddedVersionHandler`: `_id` = `app` or `asset`
+- `MaintenanceHandler`: `_id`
+- `ScheduleHandler`: `_id` = `closed-season` or `guild-season` or `happy-hour` or `open-season` or `ranking-contest`, `_trigger` = `happy-hour` or `ranking-contest`
+- `TriggerHandler`: `_id` = `happy-hour`
+- `TriggerPullHandler`: `_id` = `happy-hour`
+
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `ScheduleHandler`: call `SetSdkKeys(...)` with the `triggerName` of the GS2 schedule `Trigger`
+- `TriggerHandler`: call `SetSdkKeys(...)` with the `triggerName` of the GS2 schedule `Trigger`
 
 Button actions, condition components and the other components that read a row of another type (see "Screen states"):
 
 - `AgreementVersion`: button actions `AgreementVersionAcceptButton`, `AgreementVersionRejectButton`
+- `Schedule`: active toggles `ScheduleAbsoluteActiveToggle`, `ScheduleRelativeActiveToggle`
+- `Trigger`: button actions `TriggerClearButton`, `TriggerExtendButton`; interactables `TriggerTriggeredInteractable`; active toggles `TriggerTriggeredActiveToggle`
+- `TriggerPull`: button actions `TriggerPullPullButton`
+
+Properties no generated code writes: GS2 does not return them to the game, or nothing reads them back, so a script that
+reads them from a handler's `Model` or a list item always gets their default values. Do not show them or make the game
+depend on them; read such a value through the GS2 SDK where the SDK returns it.
+
+- `Maintenance`: `Metadata`, `Schedule`, `DenySecurityPolicyId`, `AllowUserIds`
+- `Schedule`: `AnchorTimestamp`, `ActiveDays`, `InactiveDays`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
 
@@ -358,6 +378,8 @@ GS2 namespaces this project deploys, by package: the names a script passes when 
 script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2Friend` namespace `Friend` is
 `gs2.Friend.Namespace("Friend")`.
 
+- `foundation-economy-schedule`: `Gs2Schedule` namespace `Schedule`
+- `foundation-economy-schedule-demo`: `Gs2Exchange` namespace `TriggerClear`, `Gs2Exchange` namespace `TriggerExtend`, `Gs2Exchange` namespace `TriggerPull`
 - `foundation-liveops-version`: `Gs2Version` namespace `Version`
 
 No template label of this project is fixed text, so the game supplies its headings (see "Language").

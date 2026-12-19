@@ -21,6 +21,16 @@ namespace GS2Studio.Generated.VersionGate
         /// GS2-Identifier user whose project token a player receives on passing the version check, as grn:gs2::{ownerId}:identifier:user:&lt;name&gt;. Create this user beforehand, with no security policy attached.
         /// </summary>
         string AssumeUserId { get; }
+
+        /// <summary>
+        /// When on, the version is checked on every API call made with a player's access token, not only at login, so raising a refused version stops players already signed in from their next call. Only reported versions are enforced. One namespace per project can turn it on. Omitted, it is off.
+        /// </summary>
+        bool? EnforceOnAllRequests { get; }
+
+        /// <summary>
+        /// GS2-Identifier security policy allowing the APIs that neither the check on every API nor a maintenance stops: those called before the version check, such as login, as grn:gs2::{ownerId}:identifier:securityPolicy:&lt;name&gt;.
+        /// </summary>
+        string? EnforcementExemptSecurityPolicyId { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -28,6 +38,8 @@ namespace GS2Studio.Generated.VersionGate
     {
         new VersionGateId Id { get; set; }
         new string AssumeUserId { get; set; }
+        new bool? EnforceOnAllRequests { get; set; }
+        new string? EnforcementExemptSecurityPolicyId { get; set; }
     }
 
     internal sealed class MutableVersionGate : IMutableVersionGate
@@ -35,5 +47,9 @@ namespace GS2Studio.Generated.VersionGate
         public VersionGateId Id { get; set; }
 
         public string AssumeUserId { get; set; } = string.Empty;
+
+        public bool? EnforceOnAllRequests { get; set; }
+
+        public string? EnforcementExemptSecurityPolicyId { get; set; }
     }
 }
