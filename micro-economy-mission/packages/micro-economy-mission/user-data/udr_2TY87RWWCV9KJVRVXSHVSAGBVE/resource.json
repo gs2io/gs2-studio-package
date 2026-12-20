@@ -58,6 +58,16 @@
         "typeId": "dt_5J7JJ28J99SM8230NS7JVHCWQE"
       },
       "targetPropertyId": "prop_3PRS9MYRJT5P8QBDBC51WP3VEB"
+    },
+    {
+      "kind": "arrayMembership",
+      "parameterName": "receivedMissionTaskNames",
+      "targetKeyPropertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+      "targetMountPath": {
+        "kind": "local",
+        "typeId": "dt_4HMJGV00EBA85RH07FMX7EXZ4W"
+      },
+      "targetPropertyId": "prop_3EPSZ6Y3BCAAPB3KFXS4FF3E0C"
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "id": "uic_58157MJJA5BB9B6GABP6JR2KX8",
+  "items": [
+    {
+      "componentClassName": "ReceivedActiveToggle",
+      "condition": {
+        "kind": "truthy",
+        "source": {
+          "kind": "property",
+          "propertyId": "prop_3EPSZ6Y3BCAAPB3KFXS4FF3E0C"
+        }
+      },
+      "id": "uii_4DZPYRKZ5FAMB9W8V8Q9BS29VD",
+      "kind": "activeToggle",
+      "name": "VerifiedMission"
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_4HMJGV00EBA85RH07FMX7EXZ4W",
+    "propertyPath": []
+  }
+}

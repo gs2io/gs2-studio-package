@@ -138,8 +138,8 @@ const MissionCollection = defineDomainType("MissionCollection", {
       schedule: jaEnField(
         "達成できる期間",
         "Completion period",
-        "このグループのミッションを達成できる期間です。期間外のカウンターの上昇では達成になりません。達成済みの報酬は期間外でも受け取れます。",
-        "Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too."
+        "このグループのミッションを達成できる期間です。期間外のカウンターの上昇では達成になりません。達成済みの報酬は期間外でも受け取れます。検証型ミッションには効かず、条件を満たせば期間外でも受け取れます。",
+        "Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too. It does not limit verified missions, which can be received whenever their conditions pass."
       ),
       scope: jaEnField(
         "リセット単位",
@@ -213,6 +213,56 @@ const Mission = defineDomainType("Mission", {
         "Reward claimed",
         "プレイヤーが完了報酬を受け取ったかを示します。",
         "Whether the player has claimed the completion reward."
+      ),
+    },
+});
+
+// GS2 judges a verified task only when its reward is received, by running its verify actions, and records no completion
+// for it: the type has no `completed`.
+const VerifiedMission = defineDomainType("VerifiedMission", {
+  properties: {
+    missionCollection: PT.ref(MissionCollection).masterData().required(),
+    verifyActions: PT.listOf(PT.verifyAction()).masterData().required(),
+    completeAcquireActions: PT.listOf(PT.acquireAction()).masterData().required(),
+    received: PT.bool().userData().required(),
+  },
+  localizedDisplay: {
+    ja: {
+      label: "検証型ミッション",
+      description:
+        "報酬を受け取るときに、検証アクションで達成を確かめるミッションです。レベル・所持数・スコアなどの状態を条件にします。",
+    },
+    en: {
+      label: "Verified mission",
+      description:
+        "A mission completed by verify actions checked when its reward is received, for a condition on a state such as a level, an item count or a score.",
+    },
+  },
+  localizedProperties: {
+      id: jaEnId("検証型ミッション", "verified mission"),
+      missionCollection: jaEnField(
+        "ミッショングループ",
+        "Mission group",
+        "このミッションが属するグループです。行 ID は、同じグループのミッション（カウンターで達成するものも含む）と重ならないようにします。",
+        "Mission group this mission belongs to. Its row id must differ from those of the group's other missions, counter missions included."
+      ),
+      verifyActions: jaEnField(
+        "達成条件",
+        "Conditions",
+        "報酬を受け取るときに実行する検証アクションです。すべて通ったときだけ受け取れます。空のままだと、誰でもいつでも受け取れます。",
+        "Verify actions run when the reward is received. The reward is received only when every one of them passes. Left empty, anyone can receive it at any time."
+      ),
+      completeAcquireActions: jaEnField(
+        "完了報酬",
+        "Completion rewards",
+        "報酬を受け取ったときに実行する獲得アクションです。",
+        "Acquire actions executed when the reward is received."
+      ),
+      received: jaEnField(
+        "報酬受取済み",
+        "Reward claimed",
+        "プレイヤーが報酬を受け取ったかを示します。",
+        "Whether the player has claimed the reward."
       ),
     },
 });
@@ -316,6 +366,38 @@ const MissionTaskModel = defineMasterDataResource({
   },
 });
 
+const VerifiedMissionTaskModel = defineMasterDataResource({
+  model: GS2.mission.MissionTaskModel,
+  mount: VerifiedMission,
+  bindings: {
+    name: Bind.domainProperty(Source.direct(VerifiedMission, "id")),
+    verifyCompleteType: Bind.static("verifyActions"),
+    targetCounter: Bind.null(),
+    // GS2 checks a task's period only when a counter rises, which never completes a verified task.
+    challengePeriodEventId: Bind.null(),
+  },
+  arrayChildren: {
+    verifyCompleteConsumeActions: [
+      defineMasterDataResource({
+        model: GS2.transaction.VerifyAction,
+        mount: VerifiedMission,
+        actionProgram: ActionProgram.domainProperty(
+          Source.parent(Source.direct(VerifiedMission, "verifyActions"))
+        ),
+      }),
+    ],
+    completeAcquireActions: [
+      defineMasterDataResource({
+        model: GS2.transaction.AcquireAction,
+        mount: VerifiedMission,
+        actionProgram: ActionProgram.domainProperty(
+          Source.parent(Source.direct(VerifiedMission, "completeAcquireActions"))
+        ),
+      }),
+    ],
+  },
+});
+
 const MissionGroupModel = defineMasterDataResource({
   model: GS2.mission.MissionGroupModel,
   mount: MissionCollection,
@@ -334,6 +416,7 @@ const MissionGroupModel = defineMasterDataResource({
   arrayChildren: {
     tasks: [
       MissionTaskModel,
+      VerifiedMissionTaskModel,
     ],
   },
 });
@@ -361,7 +444,7 @@ const IncreaseMissionCounterTransform = defineActionTransform("IncreaseMissionCo
 
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {
@@ -377,10 +460,11 @@ export const microEconomyMission = definePackage({
   dependencies: {
     "foundation-economy-schedule": "github:gs2io/gs2-studio-package",
   },
-  domainTypes: [MissionCollection, MissionCounter, MissionSetting, Mission],
+  domainTypes: [MissionCollection, MissionCounter, MissionSetting, Mission, VerifiedMission],
   delegatedActions: [
     { target: MissionCollection, methodName: "Receive", action: { targetActionKey: "Gs2Mission:MissionGroupModel.BatchComplete", targetResource: MissionGroupModel, parameterOverrides: [] } },
     { target: Mission, methodName: "Receive", action: { targetActionKey: "Gs2Mission:MissionTaskModel.Complete", targetResource: MissionTaskModel, parameterOverrides: [] } },
+    { target: VerifiedMission, methodName: "Receive", action: { targetActionKey: "Gs2Mission:MissionTaskModel.Complete", targetResource: VerifiedMissionTaskModel, parameterOverrides: [] } },
   ],
   masterDataResources: [
     defineMasterDataResource({
@@ -422,6 +506,7 @@ export const microEconomyMission = definePackage({
   arrayMembershipMappings: [
     { parameterName: "completedMissionTaskNames", child: Mission, targetKeyProperty: "id", targetProperty: "completed" },
     { parameterName: "receivedMissionTaskNames", child: Mission, targetKeyProperty: "id", targetProperty: "received" },
+    { parameterName: "receivedMissionTaskNames", child: VerifiedMission, targetKeyProperty: "id", targetProperty: "received" },
   ],
 }),
     defineUserDataResource({
@@ -482,6 +567,13 @@ export const microEconomyMission = definePackage({
         name: "Mission",
       }),
     UiItem.activeToggle("ReceivedActiveToggle", UiCond.truthy(UiSource.prop("received")), { name: "Mission" }),
+  ],
+}),
+    defineUiComponent(VerifiedMission, {
+  items: [
+    UiItem.activeToggle("ReceivedActiveToggle", UiCond.truthy(UiSource.prop("received")), {
+      name: "VerifiedMission",
+    }),
   ],
 }),
     defineUiComponent(MissionCounter, {
