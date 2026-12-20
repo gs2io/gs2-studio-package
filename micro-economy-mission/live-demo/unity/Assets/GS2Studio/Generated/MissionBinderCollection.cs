@@ -356,6 +356,8 @@ namespace GS2Studio.Generated.Mission
         private async Task ReconcileFromMissionMissionMasterItems(IList<Gs2.Unity.Gs2Mission.Model.EzMissionTaskModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionMasterItems", updateVersion)) return;
+            // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
+            items = items.Where(item => string.Equals(item.VerifyCompleteType, "counter", StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {

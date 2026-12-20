@@ -314,6 +314,8 @@ namespace GS2Studio.Generated.GachaPool
         private async Task ReconcileFromLotteryCharacterGachaMasterItems(IList<Gs2.Unity.Gs2Lottery.Model.EzLotteryModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
+            // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
+            items = items.Where(item => string.Equals(item.Metadata, "gachaPool", StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
