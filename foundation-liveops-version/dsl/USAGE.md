@@ -7,8 +7,9 @@ signed in as the GS2-Identifier user that the `VersionGate` row names.
 ## In the DSL
 
 - Author the one `VersionGate` row, with `grn:gs2::{ownerId}:identifier:user:<name>` in its `assumeUserId`.
-- Author an `AgreementVersion` or `EmbeddedVersion` row for each version the game checks. An `EmbeddedVersion` is
-  checked without a signature: GS2 takes the version the client reports as it is.
+- Author an `AgreementVersion` or `EmbeddedVersion` row for each version the game checks. Give every
+  `EmbeddedVersion` row its `needSignature`: `false` takes the version the client reports as it is, and `true`, with
+  the row's `signatureKeyId`, takes only a version GS2 signed ([Signed versions](#signed-versions)).
 - Author a `Maintenance` row for each maintenance window ([Maintenance](#maintenance)).
 - The package depends on `foundation-economy-schedule`, whose `Schedule` rows hold the maintenance periods.
 
@@ -47,6 +48,28 @@ package creates; the rule against creating Identifier users for the game otherwi
   `Reload()` after it.
 - The version check itself (GS2's `CheckVersion`, which signs a passing player in as the `VersionGate` row's user)
   has no button or generated method; call it through the GS2 SDK from the game's code.
+
+## Signed versions
+
+With an `EmbeddedVersion` row's `needSignature` on, a client cannot claim a version it is not: GS2 checks the version
+written in a body it signed, not the version the client reports.
+
+- Set the row's `signatureKeyId` to the GS2-Key key that signs, as
+  `grn:gs2:{region}:{ownerId}:key:<namespace name>:key:<key name>`. Every project has
+  `grn:gs2:{region}:{ownerId}:key:default:key:default` from the start. The key is required when `needSignature` is on,
+  and cannot be set when it is off.
+- Sign each version a build reports when the build is made: GS2-Version's `CalculateSignature` (the API
+  `Gs2Version:CalculateSignature`, for the namespace `Version` and the row id) returns a `body` and a `signature`.
+  Call it with the credentials of the build, never from the client, and put both in the build.
+- In the version check, send them with the version: `WithBody` and `WithSignature` of the SDK's `TargetVersion`
+  (`Body` and `Signature` of `EzTargetVersion` in Unity). A report without a signature, or with one that does not
+  match, is refused.
+- The body holds the region, the owner id, the namespace name, the row id and the version, so a signature made for
+  another row or another namespace does not pass.
+- GS2 accepts `signatureKeyId` only while `needSignature` is on, and `CalculateSignature` fails until the row has a
+  key. A signed build can therefore be made only after the row is deployed with `needSignature` on, and from that
+  deploy on, every client that sends no signature is refused. Turn it on when the builds that do not sign may stop
+  working, or cover the time until a signed build reaches the players with a `Maintenance` row.
 
 ## Checking the version on every API call
 

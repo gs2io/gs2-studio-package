@@ -61,14 +61,39 @@
       }
     },
     {
-      "kind": "static",
+      "kind": "domainProperty",
       "parameterName": "needSignature",
-      "value": false
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0TC4B3HRAFXEXNCK7RN28GDRRM"
+          },
+          "propertyId": "prop_0KYDG98045ATNS66RVE1TTJKG4"
+        }
+      }
     },
     {
       "kind": "static",
       "parameterName": "scope",
       "value": "passive"
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "signatureKeyId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0TC4B3HRAFXEXNCK7RN28GDRRM"
+          },
+          "propertyId": "prop_59GTZCGAFHBZ09M1BWKRDN7KMT"
+        }
+      }
     },
     {
       "kind": "static",

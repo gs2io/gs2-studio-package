@@ -46,6 +46,16 @@ namespace GS2Studio.Generated.EmbeddedVersion
         /// Micro component of the version at or below which a reported version is refused.
         /// </summary>
         int ErrorMicro { get; }
+
+        /// <summary>
+        /// When on, the client must send, with the version it reports, the body and signature that GS2-Version's CalculateSignature made, and GS2 checks the version written in the body. A report without a signature, or with one that does not match, is refused. When off, GS2 takes the reported version as it is.
+        /// </summary>
+        bool NeedSignature { get; }
+
+        /// <summary>
+        /// GS2-Key key that makes and verifies the signatures, needed when a signature is required, as grn:gs2:{region}:{ownerId}:key:&lt;namespace name&gt;:key:&lt;key name&gt;. The key every project has from the start is grn:gs2:{region}:{ownerId}:key:default:key:default. It cannot be set when no signature is required.
+        /// </summary>
+        string? SignatureKeyId { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -58,6 +68,8 @@ namespace GS2Studio.Generated.EmbeddedVersion
         new int ErrorMajor { get; set; }
         new int ErrorMinor { get; set; }
         new int ErrorMicro { get; set; }
+        new bool NeedSignature { get; set; }
+        new string? SignatureKeyId { get; set; }
     }
 
     internal sealed class MutableEmbeddedVersion : IMutableEmbeddedVersion
@@ -75,5 +87,9 @@ namespace GS2Studio.Generated.EmbeddedVersion
         public int ErrorMinor { get; set; }
 
         public int ErrorMicro { get; set; }
+
+        public bool NeedSignature { get; set; }
+
+        public string? SignatureKeyId { get; set; }
     }
 }
