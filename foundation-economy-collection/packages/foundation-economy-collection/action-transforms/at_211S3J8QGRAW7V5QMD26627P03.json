@@ -1,0 +1,83 @@
+{
+  "category": "acquire",
+  "id": "at_211S3J8QGRAW7V5QMD26627P03",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "AcquireCollectionItem",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:AcquireItemSetByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "acquireCount",
+          "sourceParameter": "count"
+        },
+        {
+          "kind": "static",
+          "parameterName": "expiresAt",
+          "value": null
+        },
+        {
+          "kind": "static",
+          "parameterName": "createNewItemSet",
+          "value": null
+        },
+        {
+          "kind": "static",
+          "parameterName": "itemSetName",
+          "value": null
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    },
+    {
+      "description": "How many of the kind to give. The player keeps one when they do not own the kind yet, and every other one turns into `piecesPerDuplicate` pieces of the kind.",
+      "name": "count",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

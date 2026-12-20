@@ -1,0 +1,18 @@
+{
+  "id": "foundation-economy-collection",
+  "name": "foundation-economy-collection",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
+  "display": {
+    "en": {
+      "description": "Handles collectibles a player owns one of per kind, turning each duplicate into pieces of its kind.",
+      "label": "Collection"
+    },
+    "ja": {
+      "description": "1 種類につき 1 体だけ持てる収集物を扱います。被った分は、その種類の欠片に変わります。",
+      "label": "コレクション"
+    }
+  }
+}

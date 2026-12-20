@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "packageId": "foundation-economy-collection",
+  "types": {
+    "CollectionItem": {
+      "id": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "foundation-economy-collection",
+      "canonicalTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+      "sort": {
+        "key": "sort",
+        "direction": "asc"
+      },
+      "generatedHandlers": [
+        "CollectionItemHandler",
+        "CollectionItemListHandler",
+        "CollectionItemListItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "inventory.ItemModel",
+          "inventory.SimpleItemModel"
+        ],
+        "userData": [
+          "inventory.ItemSet",
+          "inventory.SimpleItem"
+        ]
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "owned": "prop_6BY0KAK4QKB4YBA1FV9440DG9D",
+        "pieces": "prop_1FGA9MKSR4B6AAMZ11W78W053V",
+        "piecesPerDuplicate": "prop_6HAE30GBBFAASABTMXNDV874M6",
+        "propertyId": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4",
+        "sort": "prop_62CD5FSJSRA9RB07W770JYPPR9"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the collection item kind."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "コレクションの種類を一意に識別します。"
+            }
+          }
+        },
+        "owned": {
+          "type": "int64",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Owned",
+              "description": "1 while the player owns the kind, empty otherwise."
+            },
+            "ja": {
+              "label": "所持数",
+              "description": "この種類を持っていれば 1、持っていなければ空です。"
+            }
+          }
+        },
+        "pieces": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Pieces",
+              "description": "Number of pieces of this kind the player owns.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "欠片の数",
+              "description": "この種類の欠片を持っている数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "piecesPerDuplicate": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Pieces per duplicate",
+              "description": "Pieces given in place of each duplicate of a kind the player already owns. Set a whole number of 1 or more: acquiring a duplicate of a kind with another value fails.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "被り 1 体ぶんの欠片",
+              "description": "すでに持っている種類を入手したときに、1 体ぶんの代わりに渡す欠片の数です。1 以上の整数を入れます。それ以外の値の種類は、被ったときに入手ごと失敗します。",
+              "unit": "個"
+            }
+          }
+        },
+        "propertyId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Owned item ID",
+              "description": "Identifier of the owned item of this kind (its GS2-Inventory item set GRN), to point at it from a formation and the like. Empty while the player does not own the kind."
+            },
+            "ja": {
+              "label": "所持品 ID",
+              "description": "持っているこの種類の識別子（GS2-Inventory のアイテムセットの GRN）です。編成などで持っている 1 体を指すときに使います。持っていなければ空です。"
+            }
+          }
+        },
+        "sort": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Sort order",
+              "description": "Value used to order the kinds in lists."
+            },
+            "ja": {
+              "label": "表示順",
+              "description": "一覧で使う並び順の値です。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "AcquireCollectionItem": "at_211S3J8QGRAW7V5QMD26627P03",
+    "ConsumeCollectionPieces": "at_0GEWHKHNKVAY79EZQ948D2NNWN",
+    "VerifyCollectionItemOwned": "at_43AETH0SR5BD5AA51N2E057V61",
+    "VerifyCollectionPieces": "at_1JQSMWZVEFAD4AVKXCBTW6VR6K"
+  },
+  "actionTransformSignatures": {
+    "AcquireCollectionItem": {
+      "category": "acquire",
+      "parameters": {
+        "itemName": {
+          "type": "ref<CollectionItem>",
+          "required": true
+        },
+        "count": {
+          "type": "int32",
+          "required": true,
+          "description": "How many of the kind to give. The player keeps one when they do not own the kind yet, and every other one turns into `piecesPerDuplicate` pieces of the kind."
+        }
+      }
+    },
+    "ConsumeCollectionPieces": {
+      "category": "consume",
+      "parameters": {
+        "itemName": {
+          "type": "ref<CollectionItem>",
+          "required": true
+        },
+        "count": {
+          "type": "int32",
+          "required": true,
+          "description": "Pieces of the kind to spend."
+        }
+      }
+    },
+    "VerifyCollectionItemOwned": {
+      "category": "verify",
+      "parameters": {
+        "itemName": {
+          "type": "ref<CollectionItem>",
+          "required": true,
+          "description": "Kind that passes while the player owns it. The check grows with the count of the exchange or purchase it is in, and a player owns at most one of a kind, so it passes only for a count of 1."
+        }
+      }
+    },
+    "VerifyCollectionPieces": {
+      "category": "verify",
+      "parameters": {
+        "itemName": {
+          "type": "ref<CollectionItem>",
+          "required": true
+        },
+        "count": {
+          "type": "int64",
+          "required": true,
+          "description": "Passes while the player owns at least this many pieces of the kind. A kind the player has no piece of counts as 0."
+        }
+      }
+    }
+  },
+  "masterDataResources": {
+    "inventory.InventoryModel": "mdr_5APWH82W3CBW4AS7ARRYJWY4ZR",
+    "inventory.ItemModel": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+    "inventory.Namespace": "mdr_5VEDCK4EPMBS3VEWKA0EZHYFWF",
+    "inventory.SimpleInventoryModel": "mdr_66BBSNMD3VBVZSK0D2X4E0AGMF",
+    "inventory.SimpleItemModel": "mdr_2910GF3JJBBKXBYGFBZGTPBBBF",
+    "script.Namespace": "mdr_46TKR1N3RJA80VCM9B103K2A69",
+    "script.Script": "mdr_3PQ548N6PXA4CV5VJ9ED74DXCD"
+  },
+  "usageNotes": "# foundation-economy-collection\n\nCollectibles a player owns one of per kind, such as cards or characters in a collection book: a duplicate turns into\npieces of its kind. Each `CollectionItem` row is one kind; its id is the GS2 item name. GS2-Inventory keeps them in\nthe namespace `Collection`: the kinds owned in the inventory `Collection`, one stack of one per kind, and the pieces in\nthe simple inventory `CollectionPiece`. A GS2-Script of the namespace `CollectionScript` turns duplicates into pieces.\n\n`foundation-economy-character` lets a player own any number of the same character, each with its own level. Use this\npackage when a player owns at most one of each kind.\n\n## In the DSL\n\n- The package ships no kind. Author a `CollectionItem` row per kind, such as\n  `instance(collection.type(\"CollectionItem\"), \"card1\", { sort: 1, piecesPerDuplicate: \"5\" })`, or an overlay of\n  `CollectionItem` when you add properties to it (a name, a rarity). GS2 refuses an inventory with no item, so deploy\n  stops until one exists. An inventory holds at most 1000 kinds.\n- `piecesPerDuplicate` is the pieces given for each duplicate. It is text, as GS2 keeps it in the item model's metadata\n  for the script to read: write a whole number of 1 or more, such as `\"5\"`. Acquiring a duplicate of a kind with any\n  other value fails, and the whole transaction with it.\n- Give a kind with the transform `AcquireCollectionItem`, such as the prize of a gacha or the reward of a mission. Of\n  its `count`, the player keeps one when they do not own the kind yet, and every other one turns into\n  `piecesPerDuplicate` pieces of the kind: a `count` of 2 for a kind not owned yet gives the kind and 5 pieces. The\n  pieces are given in the same transaction, so when the purchase or exchange that gives the kind is refused, they are\n  taken back with it.\n- A transaction that gives the same kind more than once, such as ten draws with a duplicate, needs the namespace that\n  issues it to run its actions one at a time, as `transactionSettingV2()` does unless `enableParallelExecution` is set.\n  Run in parallel, every acquisition reads what the player owned before the transaction, so each keeps one of the kind\n  and they write the same stack.\n- Spend pieces with `ConsumeCollectionPieces`; GS2 refuses to spend more than the player owns, and the whole transaction\n  fails. To require them without spending them, put `VerifyCollectionPieces` (at least `count` pieces) in an action\n  list of verify actions, and `VerifyCollectionItemOwned` to require that the player owns the kind.\n- `VerifyCollectionItemOwned` grows with the count of the exchange or purchase it is in, and a player owns at most one of\n  a kind, so it also refuses a count other than 1. Put it where a count of 1 is wanted anyway, such as an upgrade; leave\n  it out of an exchange the player makes several times at once.\n- The names `Collection` (GS2-Inventory) and `CollectionScript` (GS2-Script) are the package's: give no namespace of\n  your own those names.\n\n## Upgrading a kind with its pieces\n\nThe package has no type for an upgrade (a limit break, an awakening). Make one an exchange that checks, spends and\ngives: an `ExchangeRate` row of `micro-shop-exchange`, or a GS2-Exchange rate model of your own package.\n\n- `verifyActions`: `VerifyCollectionItemOwned`, so that pieces of a kind the player does not own cannot be spent, and\n  the exchange's count is 1.\n- `consumeActions`: `ConsumeCollectionPieces` with the cost.\n- `acquireActions`: what the upgrade gives.\n\nGS2 runs every check before anything is spent, and refuses the whole exchange when a check fails. The game cannot keep\nthe count at 1 by itself: a modified client sends any count it likes, and the other checks do not grow with it, so\nwithout `VerifyCollectionItemOwned` an exchange of 3 spends and gives three upgrades for the checks of one.\n\nAn upgrade in steps, such as an awakening from step 0 to 3, keeps each kind's step as an item of\n`foundation-economy-inventory`: an `Item` row per kind, such as `card1.step`, whose count is the step. Make one exchange\nper kind and step, such as `card1.step1` for the upgrade from step 1 to 2:\n\n- `verifyActions`: `VerifyCollectionItemOwned` of `card1`, `VerifyItemCountReached` of `card1.step` with `count` 1,\n  and `VerifyItemCountBelow` of `card1.step` with `count` 2, so that it passes only at step 1 exactly. The upgrade\n  from step 0 needs only `VerifyItemCountBelow` with `count` 1.\n- `consumeActions`: `ConsumeCollectionPieces` of `card1` with the step's cost.\n- `acquireActions`: `AcquireItem` of `card1.step` with `count` 1.\n\n`VerifyCollectionItemOwned` keeps each exchange to one step: without it, an exchange of 2 at step 1 passes the step\nchecks once and raises two steps. Write no exchange from the last step, so that the step stops there.\n\n## In the game\n\n- Place a `CollectionItemHandler` whose Inspector field `_id` is the row id. For a collection book, use a\n  `CollectionItemListHandler` whose `_axis` is `InventoryCollection_ItemModelMaster`: every kind, in `sort` order, each\n  with the player's state. `InventoryCollection_ItemSetUser` lists only the kinds the player owns.\n- `owned` is 1 while the player owns the kind and empty otherwise; `pieces` is the pieces of the kind.\n- `propertyId` is the owned kind's GS2-Inventory item set GRN, empty while the player does not own it. Use it where\n  the game points at the owned item, such as a formation.\n"
+}

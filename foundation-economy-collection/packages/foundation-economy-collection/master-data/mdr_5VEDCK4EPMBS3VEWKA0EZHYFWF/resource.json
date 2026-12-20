@@ -1,0 +1,79 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "acquireScript.doneTriggerQueueNamespaceId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "acquireScript.doneTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "acquireScript.doneTriggerTargetType",
+      "value": "none"
+    },
+    {
+      "kind": "static",
+      "parameterName": "acquireScript.triggerScriptId",
+      "value": "grn:gs2:{region}:{ownerId}:script:CollectionScript:script:AcquireCollectionItem"
+    },
+    {
+      "kind": "static",
+      "parameterName": "bigItemAcquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "bigItemConsumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "consumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Collection"
+    },
+    {
+      "kind": "static",
+      "parameterName": "overflowScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemAcquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemConsumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_5VEDCK4EPMBS3VEWKA0EZHYFWF",
+  "location": {
+    "modelName": "Namespace",
+    "service": "inventory"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "description",
+      "value": "Keeps one of each kind and turns every duplicate into pieces."
+    },
+    {
+      "kind": "static",
+      "parameterName": "disableStringNumberToNumber",
+      "value": true
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "AcquireCollectionItem"
+    },
+    {
+      "file": "script.lua",
+      "kind": "staticFile",
+      "parameterName": "script"
+    }
+  ],
+  "id": "mdr_3PQ548N6PXA4CV5VJ9ED74DXCD",
+  "location": {
+    "modelName": "Script",
+    "service": "script"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_46TKR1N3RJA80VCM9B103K2A69"
+  }
+}

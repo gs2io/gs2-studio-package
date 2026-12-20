@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:CollectionItem.owned": "prop_6BY0KAK4QKB4YBA1FV9440DG9D",
+    "property:CollectionItem.pieces": "prop_1FGA9MKSR4B6AAMZ11W78W053V",
+    "property:CollectionItem.piecesPerDuplicate": "prop_6HAE30GBBFAASABTMXNDV874M6",
+    "property:CollectionItem.propertyId": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4",
+    "property:CollectionItem.sort": "prop_62CD5FSJSRA9RB07W770JYPPR9",
+    "transform:AcquireCollectionItem": "at_211S3J8QGRAW7V5QMD26627P03",
+    "transform:ConsumeCollectionPieces": "at_0GEWHKHNKVAY79EZQ948D2NNWN",
+    "transform:VerifyCollectionItemOwned": "at_43AETH0SR5BD5AA51N2E057V61",
+    "transform:VerifyCollectionPieces": "at_1JQSMWZVEFAD4AVKXCBTW6VR6K",
+    "type:CollectionItem": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+  },
+  "deterministicOverrides": {}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "foundation-core-cloud-save",
+  "name": "foundation-core-cloud-save",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
+  "display": {
+    "en": {
+      "description": "Keeps a copy of a player's data, such as settings and data that only the device holds, in GS2-Datastore, to load it again on another device.",
+      "label": "Cloud Save"
+    },
+    "ja": {
+      "description": "プレイヤーのデータの控え（設定や端末にしかないデータ）を GS2-Datastore に置き、別の端末でも読み込めるようにします。",
+      "label": "クラウドセーブ"
+    }
+  }
+}

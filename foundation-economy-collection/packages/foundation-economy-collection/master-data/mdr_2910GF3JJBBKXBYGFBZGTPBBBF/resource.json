@@ -1,0 +1,34 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    }
+  ],
+  "id": "mdr_2910GF3JJBBKXBYGFBZGTPBBBF",
+  "location": {
+    "modelName": "SimpleItemModel",
+    "service": "inventory"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+  },
+  "parent": {
+    "arrayProperty": "simpleItemModels",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_66BBSNMD3VBVZSK0D2X4E0AGMF"
+  }
+}

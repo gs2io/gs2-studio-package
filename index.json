@@ -2,6 +2,25 @@
   "version": 1,
   "features": [
     {
+      "id": "foundation-core-cloud-save",
+      "role": "core",
+      "label": {
+        "ja": "クラウドセーブ",
+        "en": "Cloud Save"
+      },
+      "description": {
+        "ja": "プレイヤーのデータの控え（設定や端末にしかないデータ）を GS2-Datastore に置き、別の端末でも読み込めるようにします。",
+        "en": "Keeps a copy of a player's data, such as settings and data that only the device holds, in GS2-Datastore, to load it again on another device."
+      },
+      "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
+      "install": {
+        "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-core-cloud-save/packages/foundation-core-cloud-save"
+      }
+    },
+    {
       "id": "foundation-core-identity",
       "role": "core",
       "label": {
@@ -91,6 +110,25 @@
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-character/packages/foundation-economy-character"
+      }
+    },
+    {
+      "id": "foundation-economy-collection",
+      "role": "character",
+      "label": {
+        "ja": "コレクション",
+        "en": "Collection"
+      },
+      "description": {
+        "ja": "1 種類につき 1 体だけ持てる収集物を扱います。被った分は、その種類の欠片に変わります。",
+        "en": "Handles collectibles a player owns one of per kind, turning each duplicate into pieces of its kind."
+      },
+      "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
+      "install": {
+        "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-collection/packages/foundation-economy-collection"
       }
     },
     {

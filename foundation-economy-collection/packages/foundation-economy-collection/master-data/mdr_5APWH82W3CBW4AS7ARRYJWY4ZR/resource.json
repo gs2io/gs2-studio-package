@@ -1,0 +1,28 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "initialCapacity",
+      "value": 1000
+    },
+    {
+      "kind": "static",
+      "parameterName": "maxCapacity",
+      "value": 1000
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Collection"
+    }
+  ],
+  "id": "mdr_5APWH82W3CBW4AS7ARRYJWY4ZR",
+  "location": {
+    "modelName": "InventoryModel",
+    "service": "inventory"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_5VEDCK4EPMBS3VEWKA0EZHYFWF"
+  }
+}

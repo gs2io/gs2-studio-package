@@ -1,0 +1,95 @@
+{
+  "declared": [
+    {
+      "bindingHint": "userData",
+      "id": "prop_3P24B3TZT3AD9BKEKK1WT9WKZF",
+      "localizedDisplay": {
+        "en": {
+          "description": "State of the data: ACTIVE is saved, UPLOADING is a save started and not finished (what was saved before can still be read), and DELETED is deleted. Empty until the session saves, loads or lists the data.",
+          "label": "Status"
+        },
+        "ja": {
+          "description": "データの状態です。ACTIVE は保存済み、UPLOADING は保存を始めて終わっていない（前に保存した内容は読める）、DELETED は削除済みです。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。",
+          "label": "状態"
+        }
+      },
+      "name": "status",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_0JRX4ZXGQVBXY8JYEQ95C0F46B",
+      "localizedDisplay": {
+        "en": {
+          "description": "Identifier of the data's version, changed by each save. Empty until the session saves, loads or lists the data.",
+          "label": "Generation"
+        },
+        "ja": {
+          "description": "保存のたびに変わる、データの版の識別子です。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。",
+          "label": "世代"
+        }
+      },
+      "name": "generation",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_3TVP8B34G4BPKSA0V83AQ0VSE4",
+      "localizedDisplay": {
+        "en": {
+          "description": "When the data was last updated. Empty until the session saves, loads or lists the data.",
+          "label": "Updated at"
+        },
+        "ja": {
+          "description": "データを最後に更新した日時です。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。",
+          "label": "更新日時"
+        }
+      },
+      "name": "updatedAt",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "timestamp"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_10ER8BYJNDBD69TRHNDC53V66R",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the cloud save data.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "クラウドセーブのデータを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A copy of the player's data kept in GS2-Datastore. Each row is one piece of data, and the row's ID is its name.",
+      "label": "Cloud save data"
+    },
+    "ja": {
+      "description": "プレイヤーが GS2-Datastore に置いたデータの控えです。1 行が 1 つのデータで、行の ID がデータの名前です。",
+      "label": "クラウドセーブのデータ"
+    }
+  },
+  "name": "CloudSaveData",
+  "singleEntry": false
+}

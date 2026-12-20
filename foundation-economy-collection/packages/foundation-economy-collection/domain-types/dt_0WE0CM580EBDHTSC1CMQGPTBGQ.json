@@ -1,0 +1,147 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_62CD5FSJSRA9RB07W770JYPPR9",
+      "localizedDisplay": {
+        "en": {
+          "description": "Value used to order the kinds in lists.",
+          "label": "Sort order"
+        },
+        "ja": {
+          "description": "一覧で使う並び順の値です。",
+          "label": "表示順"
+        }
+      },
+      "name": "sort",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_6HAE30GBBFAASABTMXNDV874M6",
+      "localizedDisplay": {
+        "en": {
+          "description": "Pieces given in place of each duplicate of a kind the player already owns. Set a whole number of 1 or more: acquiring a duplicate of a kind with another value fails.",
+          "label": "Pieces per duplicate",
+          "unit": "pieces"
+        },
+        "ja": {
+          "description": "すでに持っている種類を入手したときに、1 体ぶんの代わりに渡す欠片の数です。1 以上の整数を入れます。それ以外の値の種類は、被ったときに入手ごと失敗します。",
+          "label": "被り 1 体ぶんの欠片",
+          "unit": "個"
+        }
+      },
+      "name": "piecesPerDuplicate",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_6BY0KAK4QKB4YBA1FV9440DG9D",
+      "localizedDisplay": {
+        "en": {
+          "description": "1 while the player owns the kind, empty otherwise.",
+          "label": "Owned"
+        },
+        "ja": {
+          "description": "この種類を持っていれば 1、持っていなければ空です。",
+          "label": "所持数"
+        }
+      },
+      "name": "owned",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4",
+      "localizedDisplay": {
+        "en": {
+          "description": "Identifier of the owned item of this kind (its GS2-Inventory item set GRN), to point at it from a formation and the like. Empty while the player does not own the kind.",
+          "label": "Owned item ID"
+        },
+        "ja": {
+          "description": "持っているこの種類の識別子（GS2-Inventory のアイテムセットの GRN）です。編成などで持っている 1 体を指すときに使います。持っていなければ空です。",
+          "label": "所持品 ID"
+        }
+      },
+      "name": "propertyId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_1FGA9MKSR4B6AAMZ11W78W053V",
+      "localizedDisplay": {
+        "en": {
+          "description": "Number of pieces of this kind the player owns.",
+          "label": "Pieces",
+          "unit": "pieces"
+        },
+        "ja": {
+          "description": "この種類の欠片を持っている数です。",
+          "label": "欠片の数",
+          "unit": "個"
+        }
+      },
+      "name": "pieces",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the collection item kind.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "コレクションの種類を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A collectible a player owns at most one of per kind. Each row is one kind, and a duplicate turns into pieces of it.",
+      "label": "Collection item"
+    },
+    "ja": {
+      "description": "1 種類につき 1 体だけ持てる収集物です。1 行が 1 種類で、被った分はその種類の欠片になります。",
+      "label": "コレクション"
+    }
+  },
+  "name": "CollectionItem",
+  "singleEntry": false,
+  "sort": {
+    "direction": "asc",
+    "key": "prop_62CD5FSJSRA9RB07W770JYPPR9"
+  }
+}
