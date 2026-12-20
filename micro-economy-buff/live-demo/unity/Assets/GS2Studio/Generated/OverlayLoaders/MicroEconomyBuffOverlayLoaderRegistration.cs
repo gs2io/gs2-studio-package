@@ -26,7 +26,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -48,9 +48,9 @@ namespace GS2Studio.Generated
             BuffOverlayLoader.Active = new ResourcesOverlayLoader<BuffOverlayEntry>("Buff");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            BuffOverlayLoader.Active = assets.Claim<BuffOverlayEntry>("Buff", e => e.RawInstanceId);
+            preload.Claim<BuffOverlayEntry>("Buff", e => e.RawInstanceId, loader => BuffOverlayLoader.Active = loader);
         }
     }
 }

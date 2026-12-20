@@ -27,7 +27,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -52,10 +52,10 @@ namespace GS2Studio.Generated
             GachaRarityRateOverlayLoader.Active = new ResourcesOverlayLoader<GachaRarityRateOverlayEntry>("GachaRarityRate");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            CharacterRateOverlayLoader.Active = assets.Claim<CharacterRateOverlayEntry>("CharacterRate", e => e.RawInstanceId);
-            GachaRarityRateOverlayLoader.Active = assets.Claim<GachaRarityRateOverlayEntry>("GachaRarityRate", e => e.RawInstanceId);
+            preload.Claim<CharacterRateOverlayEntry>("CharacterRate", e => e.RawInstanceId, loader => CharacterRateOverlayLoader.Active = loader);
+            preload.Claim<GachaRarityRateOverlayEntry>("GachaRarityRate", e => e.RawInstanceId, loader => GachaRarityRateOverlayLoader.Active = loader);
         }
     }
 }

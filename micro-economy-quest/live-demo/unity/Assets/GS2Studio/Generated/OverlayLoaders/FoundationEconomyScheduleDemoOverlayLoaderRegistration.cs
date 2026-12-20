@@ -26,7 +26,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -48,9 +48,9 @@ namespace GS2Studio.Generated
             ScheduleOverlayLoader.Active = new ResourcesOverlayLoader<ScheduleOverlayEntry>("Schedule");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            ScheduleOverlayLoader.Active = assets.Claim<ScheduleOverlayEntry>("Schedule", e => e.RawInstanceId);
+            preload.Claim<ScheduleOverlayEntry>("Schedule", e => e.RawInstanceId, loader => ScheduleOverlayLoader.Active = loader);
         }
     }
 }
