@@ -684,7 +684,7 @@
       },
       "dependsOn": ["foundation-core-identity", "foundation-liveops-inbox"],
       "engines": {
-        "gs2studio": ">=2026.12.21"
+        "gs2studio": ">=2026.12.24"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-social-referral/packages/micro-social-referral"

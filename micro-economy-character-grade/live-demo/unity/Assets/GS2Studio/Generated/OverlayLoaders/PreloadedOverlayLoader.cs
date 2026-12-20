@@ -4,7 +4,7 @@
 // </auto-generated>
 
 // Serves entries the game loaded in advance (for example by an Addressables label), so lookups never wait and
-// collections can enumerate every row. OverlayLoaders.UsePreloaded builds one for every generated type.
+// collections can enumerate every row. OverlayLoaders.Preload builds one for every generated type.
 
 #nullable enable
 

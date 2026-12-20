@@ -26,7 +26,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -48,9 +48,9 @@ namespace GS2Studio.Generated
             CharacterEnhanceBonusOverlayLoader.Active = new ResourcesOverlayLoader<CharacterEnhanceBonusOverlayEntry>("CharacterEnhanceBonus");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            CharacterEnhanceBonusOverlayLoader.Active = assets.Claim<CharacterEnhanceBonusOverlayEntry>("CharacterEnhanceBonus", e => e.RawInstanceId);
+            preload.Claim<CharacterEnhanceBonusOverlayEntry>("CharacterEnhanceBonus", e => e.RawInstanceId, loader => CharacterEnhanceBonusOverlayLoader.Active = loader);
         }
     }
 }

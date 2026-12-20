@@ -26,7 +26,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -48,9 +48,9 @@ namespace GS2Studio.Generated
             QuestOverlayLoader.Active = new ResourcesOverlayLoader<QuestOverlayEntry>("Quest");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            QuestOverlayLoader.Active = assets.Claim<QuestOverlayEntry>("Quest", e => e.RawInstanceId);
+            preload.Claim<QuestOverlayEntry>("Quest", e => e.RawInstanceId, loader => QuestOverlayLoader.Active = loader);
         }
     }
 }

@@ -27,7 +27,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -52,10 +52,10 @@ namespace GS2Studio.Generated
             GuildRankingRewardOverlayLoader.Active = new ResourcesOverlayLoader<GuildRankingRewardOverlayEntry>("GuildRankingReward");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            GuildRankingOverlayLoader.Active = assets.Claim<GuildRankingOverlayEntry>("GuildRanking", e => e.RawInstanceId);
-            GuildRankingRewardOverlayLoader.Active = assets.Claim<GuildRankingRewardOverlayEntry>("GuildRankingReward", e => e.RawInstanceId);
+            preload.Claim<GuildRankingOverlayEntry>("GuildRanking", e => e.RawInstanceId, loader => GuildRankingOverlayLoader.Active = loader);
+            preload.Claim<GuildRankingRewardOverlayEntry>("GuildRankingReward", e => e.RawInstanceId, loader => GuildRankingRewardOverlayLoader.Active = loader);
         }
     }
 }

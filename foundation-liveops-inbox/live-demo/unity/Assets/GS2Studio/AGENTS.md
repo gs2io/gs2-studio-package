@@ -27,11 +27,16 @@ folder of the package DSL directory (`dsl init` writes it).
   GS2 receives (the entry's `RawInstanceId`: the id the GS2 Studio project gives the row, composed from its key values
   for a composite-key type), not the asset's file name: the loader maps the id to the file name itself.
 - To deliver those assets apart from the build (Addressables, the game's own download), load the assets of every type
-  first, then pass them all to `OverlayLoaders.UsePreloaded(...)` (in `Generated/OverlayLoaders/OverlayLoaders.cs`, in
-  the namespace that file declares). It replaces the loader of every type at once, a
-  type that got no asset included, and returns the assets no type took (`Unclaimed`), the types that got none
-  (`EmptyTypes`) and the assets it left out (`Skipped`: an empty or repeated row id). Check that `Unclaimed` and
-  `Skipped` are empty. A type added to or removed from the DSL needs no change to that code.
+  first, then pass them all to `OverlayLoaders.Preload(...)` (in `Generated/OverlayLoaders/OverlayLoaders.cs`, in the
+  namespace that file declares). It changes nothing yet: it sorts the assets into a loader for every type and reports
+  the assets no type took (`Unclaimed`), the types that got none (`EmptyTypes`) and the assets it left out
+  (`Skipped`: an empty or repeated row id). Check that `Unclaimed` and `Skipped` are empty, read a type's entries
+  with the returned preload's `Loader<<Type>OverlayEntry>()` (`Get` and `GetAll`) to check references between types,
+  then call `Apply()`, which replaces the loader of every type at once, a type that got no asset included. Apply can
+  come frames later, while the game keeps the assets loaded, but before any handler or Binder of those types reads a
+  row: a row read earlier keeps the values of the loader active then. A preload never applied changes nothing, and
+  applying it again installs the same loaders. `UsePreloaded(...)` preloads and applies at once. A type added to or
+  removed from the DSL needs no change to the calls of Preload and Apply.
 
 ## Scene
 

@@ -27,7 +27,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -52,10 +52,10 @@ namespace GS2Studio.Generated
             CharacterGradeStepOverlayLoader.Active = new ResourcesOverlayLoader<CharacterGradeStepOverlayEntry>("CharacterGradeStep");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            CharacterGradePromotionOverlayLoader.Active = assets.Claim<CharacterGradePromotionOverlayEntry>("CharacterGradePromotion", e => e.RawInstanceId);
-            CharacterGradeStepOverlayLoader.Active = assets.Claim<CharacterGradeStepOverlayEntry>("CharacterGradeStep", e => e.RawInstanceId);
+            preload.Claim<CharacterGradePromotionOverlayEntry>("CharacterGradePromotion", e => e.RawInstanceId, loader => CharacterGradePromotionOverlayLoader.Active = loader);
+            preload.Claim<CharacterGradeStepOverlayEntry>("CharacterGradeStep", e => e.RawInstanceId, loader => CharacterGradeStepOverlayLoader.Active = loader);
         }
     }
 }

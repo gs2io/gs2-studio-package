@@ -4,7 +4,8 @@
 // </auto-generated>
 
 // Explicit selection lets Editor sessions exercise player loader paths.
-// Use* calls replace Active unconditionally, so assign per-type custom loaders after the last global selection.
+// Use* calls and OverlayPreload.Apply replace Active unconditionally, so assign per-type custom loaders after the last of them.
+// Preload changes no Active until its Apply, so a game can check delivered entries before it serves them.
 
 #nullable enable
 using System;
@@ -18,19 +19,18 @@ namespace GS2Studio.Generated
         private static readonly List<Action> _editorAppliers = new List<Action>();
         private static readonly List<Action> _addressablesAppliers = new List<Action>();
         private static readonly List<Action> _resourcesAppliers = new List<Action>();
-        private static readonly List<Action<PreloadedOverlayAssets>> _preloadedAppliers =
-            new List<Action<PreloadedOverlayAssets>>();
+        private static readonly List<Action<OverlayPreload>> _preloadClaimers = new List<Action<OverlayPreload>>();
 
         public static void RegisterPackage(
             Action applyEditor,
             Action applyAddressables,
             Action applyResources,
-            Action<PreloadedOverlayAssets> applyPreloaded)
+            Action<OverlayPreload> claimPreloaded)
         {
             if (applyEditor != null) _editorAppliers.Add(applyEditor);
             if (applyAddressables != null) _addressablesAppliers.Add(applyAddressables);
             if (applyResources != null) _resourcesAppliers.Add(applyResources);
-            if (applyPreloaded != null) _preloadedAppliers.Add(applyPreloaded);
+            if (claimPreloaded != null) _preloadClaimers.Add(claimPreloaded);
         }
 
         /// <summary>Callbacks are Editor-gated, so shared bootstrap code can call this outside the Editor without loading Editor types.</summary>
@@ -51,35 +51,88 @@ namespace GS2Studio.Generated
         }
 
         /// <summary>
-        /// Serves every generated type from entries the game already loaded, such as everything under an Addressables label:
-        /// each type takes the assets of its entry class in the given order, and a type with none serves no entry. The
-        /// result lists what could not be placed, so the game can check its delivered data. Any collection is accepted, such
-        /// as the IList an Addressables label load returns, and it is read once.
+        /// Sorts entries the game already loaded, such as everything under an Addressables label, into a loader for every
+        /// generated type, and changes nothing else: each type takes the assets of its entry class in the given order, and
+        /// a type with none gets a loader that serves no entry. Check the result (Unclaimed, Skipped, EmptyTypes and each
+        /// type's Loader), then call Apply to serve them. Any collection is accepted, such as the IList an Addressables label
+        /// load returns, and it is read once.
         /// </summary>
-        public static OverlayPreloadResult UsePreloaded(IEnumerable<ScriptableObject?> assets)
+        public static OverlayPreload Preload(IEnumerable<ScriptableObject?> assets)
         {
-            var preloaded = new PreloadedOverlayAssets(new List<ScriptableObject?>(assets));
-            foreach (var apply in _preloadedAppliers) apply(preloaded);
-            return preloaded.ToResult();
+            var preload = new OverlayPreload(new List<ScriptableObject?>(assets));
+            foreach (var claim in _preloadClaimers) claim(preload);
+            preload.CollectUnclaimed();
+            return preload;
+        }
+
+        /// <summary>Preload and Apply at once, for a game that serves its delivered entries without checking them first.</summary>
+        public static OverlayPreload UsePreloaded(IEnumerable<ScriptableObject?> assets)
+        {
+            var preload = Preload(assets);
+            preload.Apply();
+            return preload;
         }
     }
 
-    /// <summary>The assets passed to OverlayLoaders.UsePreloaded, from which each generated type claims its own entries.</summary>
-    public sealed class PreloadedOverlayAssets
+    /// <summary>
+    /// Entries a game loaded in advance, sorted into a loader for every generated type by OverlayLoaders.Preload. It changes
+    /// no Active until Apply; one that is never applied changes nothing. It holds references to the assets, so it stays
+    /// valid while the game keeps them loaded (for Addressables, until it releases the load's handle), and Apply can come
+    /// frames later, once the game has checked it. Apply before any handler or Binder reads a row of these types: a row
+    /// read earlier keeps the values of the loader that was active then.
+    /// </summary>
+    public sealed class OverlayPreload
     {
         private readonly IReadOnlyList<ScriptableObject?> _assets;
         private readonly bool[] _claimed;
+        private readonly Dictionary<Type, object> _loaders = new Dictionary<Type, object>();
+        private readonly List<Action> _installs = new List<Action>();
         private readonly List<string> _emptyTypes = new List<string>();
         private readonly List<ScriptableObject> _skipped = new List<ScriptableObject>();
+        private readonly List<ScriptableObject?> _unclaimed = new List<ScriptableObject?>();
 
-        internal PreloadedOverlayAssets(IReadOnlyList<ScriptableObject?> assets)
+        internal OverlayPreload(IReadOnlyList<ScriptableObject?> assets)
         {
             _assets = assets;
             _claimed = new bool[assets.Count];
         }
 
-        /// <summary>A loader over the assets that are entries of TEntry; typeName is reported in EmptyTypes when there are none.</summary>
-        public PreloadedOverlayLoader<TEntry> Claim<TEntry>(string typeName, Func<TEntry, string> instanceIdOf)
+        /// <summary>Assets that are no registered generated type's entry, nulls included, in the given order.</summary>
+        public IReadOnlyList<ScriptableObject?> Unclaimed => _unclaimed;
+
+        /// <summary>Types (the model names the asset folders use) that received no asset; their loader serves no entry.</summary>
+        public IReadOnlyList<string> EmptyTypes => _emptyTypes;
+
+        /// <summary>Entries a type took but does not serve: an empty RawInstanceId, or the RawInstanceId of an earlier entry of the same type, which is served instead.</summary>
+        public IReadOnlyList<ScriptableObject> Skipped => _skipped;
+
+        /// <summary>
+        /// The loader Apply installs for TEntry (a generated &lt;Type&gt;OverlayEntry), to check entries and references between
+        /// types before serving them. Throws InvalidOperationException for a class that is not a generated entry class.
+        /// </summary>
+        public PreloadedOverlayLoader<TEntry> Loader<TEntry>()
+            where TEntry : ScriptableObject
+        {
+            if (_loaders.TryGetValue(typeof(TEntry), out var loader))
+            {
+                return (PreloadedOverlayLoader<TEntry>)loader;
+            }
+            throw new InvalidOperationException(
+                typeof(TEntry).Name + " is not an overlay entry class GS2 Studio generated for this project: pass a generated <Type>OverlayEntry class.");
+        }
+
+        /// <summary>
+        /// Serves every generated type from this preload: replaces each type's Active with its loader, a type with no entry
+        /// included. Calling it again installs the same loaders again, so it changes nothing unless another Apply or Use*
+        /// call, or an assignment to Active, came in between: then this preload's loaders replace those again.
+        /// </summary>
+        public void Apply()
+        {
+            foreach (var install in _installs) install();
+        }
+
+        /// <summary>Takes the assets that are entries of TEntry; install puts its loader in the type's Active when Apply runs.</summary>
+        internal void Claim<TEntry>(string typeName, Func<TEntry, string> instanceIdOf, Action<IOverlayLoader<TEntry>> install)
             where TEntry : ScriptableObject
         {
             var entries = new List<TEntry>();
@@ -97,40 +150,16 @@ namespace GS2Studio.Generated
             }
             var loader = new PreloadedOverlayLoader<TEntry>(entries, instanceIdOf);
             _skipped.AddRange(loader.Skipped);
-            return loader;
+            _loaders[typeof(TEntry)] = loader;
+            _installs.Add(() => install(loader));
         }
 
-        internal OverlayPreloadResult ToResult()
+        internal void CollectUnclaimed()
         {
-            var unclaimed = new List<ScriptableObject?>();
             for (var i = 0; i < _assets.Count; i++)
             {
-                if (!_claimed[i]) unclaimed.Add(_assets[i]);
+                if (!_claimed[i]) _unclaimed.Add(_assets[i]);
             }
-            return new OverlayPreloadResult(unclaimed, _emptyTypes, _skipped);
         }
-    }
-
-    /// <summary>What UsePreloaded could not place. Every generated type's Active is replaced whatever this reports.</summary>
-    public sealed class OverlayPreloadResult
-    {
-        internal OverlayPreloadResult(
-            IReadOnlyList<ScriptableObject?> unclaimed,
-            IReadOnlyList<string> emptyTypes,
-            IReadOnlyList<ScriptableObject> skipped)
-        {
-            Unclaimed = unclaimed;
-            EmptyTypes = emptyTypes;
-            Skipped = skipped;
-        }
-
-        /// <summary>Assets that are no registered generated type's entry, nulls included, in the given order.</summary>
-        public IReadOnlyList<ScriptableObject?> Unclaimed { get; }
-
-        /// <summary>Types (the model names the asset folders use) that received no asset; their Active serves no entry.</summary>
-        public IReadOnlyList<string> EmptyTypes { get; }
-
-        /// <summary>Entries a type took but does not serve: an empty RawInstanceId, or the RawInstanceId of an earlier entry of the same type, which is served instead.</summary>
-        public IReadOnlyList<ScriptableObject> Skipped { get; }
     }
 }

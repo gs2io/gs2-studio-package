@@ -26,7 +26,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -48,9 +48,9 @@ namespace GS2Studio.Generated
             RankingOverlayLoader.Active = new ResourcesOverlayLoader<RankingOverlayEntry>("Ranking");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            RankingOverlayLoader.Active = assets.Claim<RankingOverlayEntry>("Ranking", e => e.RawInstanceId);
+            preload.Claim<RankingOverlayEntry>("Ranking", e => e.RawInstanceId, loader => RankingOverlayLoader.Active = loader);
         }
     }
 }

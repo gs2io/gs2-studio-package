@@ -27,7 +27,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ClaimPreloaded);
         }
 
         private static void ApplyEditor()
@@ -52,10 +52,10 @@ namespace GS2Studio.Generated
             LoginRewardCollectionOverlayLoader.Active = new ResourcesOverlayLoader<LoginRewardCollectionOverlayEntry>("LoginRewardCollection");
         }
 
-        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        private static void ClaimPreloaded(OverlayPreload preload)
         {
-            LoginRewardOverlayLoader.Active = assets.Claim<LoginRewardOverlayEntry>("LoginReward", e => e.RawInstanceId);
-            LoginRewardCollectionOverlayLoader.Active = assets.Claim<LoginRewardCollectionOverlayEntry>("LoginRewardCollection", e => e.RawInstanceId);
+            preload.Claim<LoginRewardOverlayEntry>("LoginReward", e => e.RawInstanceId, loader => LoginRewardOverlayLoader.Active = loader);
+            preload.Claim<LoginRewardCollectionOverlayEntry>("LoginRewardCollection", e => e.RawInstanceId, loader => LoginRewardCollectionOverlayLoader.Active = loader);
         }
     }
 }
