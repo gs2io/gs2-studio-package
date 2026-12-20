@@ -132,6 +132,48 @@ const TransferCode = defineDomainType("TransferCode", {
     },
 });
 
+const AccountNamespaceSetting = defineDomainType("AccountNamespaceSetting", {
+  singleEntry: true,
+  properties: {
+    gracePeriodMinutes: PT.int32().masterData(),
+    loginDuringGracePeriod: PT.enum("reject", "cancel").masterData(),
+    cleanUserDataScope: PT.enum("account", "project", "projectExceptMoney").masterData(),
+  },
+  localizedDisplay: {
+    ja: {
+      label: "アカウントの設定",
+      description:
+        "プレイヤーのアカウントの名前空間の設定です。削除の設定のどれか 1 つでも入れると、プレイヤーがアプリからアカウントの削除を申請できるようになります。すべて空なら申請を断ります。",
+    },
+    en: {
+      label: "Account settings",
+      description:
+        "Settings of the player account namespace. Setting any of the deletion settings lets players request the deletion of their account from the app; while all of them are empty, GS2 refuses requests.",
+    },
+  },
+  localizedProperties: {
+      id: jaEnId("アカウントの設定", "account settings"),
+      gracePeriodMinutes: jaEnField(
+        "猶予期間（分）",
+        "Grace period (minutes)",
+        "申請してから削除されるまでの時間です。この間は申請を取り消せます。空なら 43200 分（30 日）で、最大 131400 分（約 3 か月）です。0 なら次の削除処理で消えます。これだけを入れても、削除の申請は受け付けられます。",
+        "Time from the request until the account is deleted, during which the request can be cancelled. Empty means 43200 minutes (30 days); at most 131400 (about 3 months). 0 deletes it at the next deletion run. Setting it alone also makes GS2 accept deletion requests."
+      ),
+      loginDuringGracePeriod: jaEnField(
+        "猶予期間中のログイン",
+        "Sign-in during the grace period",
+        "reject はログインを断り、cancel は申請を取り消してログインさせます。空なら reject です。これだけを入れても、削除の申請は受け付けられます。",
+        "reject refuses the sign-in; cancel cancels the request and signs the player in. Empty means reject. Setting it alone also makes GS2 accept deletion requests."
+      ),
+      cleanUserDataScope: jaEnField(
+        "削除するデータ",
+        "Data to delete",
+        "猶予期間が過ぎたときに消すユーザーデータです。account は GS2-Account のデータだけ、project はプロジェクトの全サービス、projectExceptMoney は課金通貨（GS2-Money・GS2-Money2）を除く全サービスです。空のまま他の設定を入れると account になります。この行の 3 つの設定がすべて空なら、削除の申請を断ります。",
+        "User data deleted when the grace period ends: account deletes only GS2-Account's data, project every service of the project, projectExceptMoney every service but paid currency (GS2-Money and GS2-Money2). Left empty while another setting is set, it is account. While all three settings of this row are empty, GS2 refuses deletion requests."
+      ),
+    },
+});
+
 const TakeOverTypeModel = defineMasterDataResource({
   model: GS2.account.TakeOverTypeModel,
   mount: TakeOverSetting,
@@ -155,7 +197,7 @@ const TakeOverTypeModel = defineMasterDataResource({
 
 export const foundationCoreIdentity = definePackage({
   id: "foundation-core-identity",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -169,8 +211,9 @@ export const foundationCoreIdentity = definePackage({
         "Sets up player accounts (the GS2-Account namespace) that every game needs to sign players in. It also issues transfer codes (an ID and a password) to take the account over on another device or browser.",
     },
   },
-  domainTypes: [TakeOverSetting, TransferCode],
+  domainTypes: [AccountNamespaceSetting, TakeOverSetting, TransferCode],
   instances: [
+    instance(AccountNamespaceSetting, "accountnamespacesetting", {}),
     instance(TakeOverSetting, "apple", {
     type: 0,
     configurationPath: "https://appleid.apple.com/.well-known/openid-configuration",
@@ -192,6 +235,7 @@ export const foundationCoreIdentity = definePackage({
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.account.Namespace,
+  mount: AccountNamespaceSetting,
   bindings: {
         name: Bind.static("Account"),
         // Keep the issuing device's credentials valid after a transfer-code takeover.
@@ -206,6 +250,15 @@ export const foundationCoreIdentity = definePackage({
           "logSetting"
         ),
         transactionSettingV2: transactionSettingV2(),
+        // With every member unset the deploy leaves the setting out and GS2 refuses deletion requests; with any member
+        // set, GS2 fills the others with its defaults.
+        accountDeletionSetting: {
+          gracePeriodMinutes: Bind.domainProperty(Source.direct(AccountNamespaceSetting, "gracePeriodMinutes")),
+          loginDuringGracePeriod: Bind.domainProperty(
+            Source.direct(AccountNamespaceSetting, "loginDuringGracePeriod")
+          ),
+          cleanUserDataScope: Bind.domainProperty(Source.direct(AccountNamespaceSetting, "cleanUserDataScope")),
+        },
       },
   children: [
     TakeOverTypeModel,

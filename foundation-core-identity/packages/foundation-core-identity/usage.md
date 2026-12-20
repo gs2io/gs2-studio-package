@@ -20,6 +20,42 @@ or Google.
   Do not add a `TakeOverSetting` row with that type.
 - The namespace keeps the account's password when it is taken over (`changePasswordIfTakeOver: false`), so the
   credentials the issuing device saved still work afterwards.
+- The package ships the one `AccountNamespaceSetting` row, `accountnamespacesetting`, which the namespace is made
+  from. Do not suppress it: without it deploy stops, as the namespace has no row to be made from.
+
+## Account deletion
+
+App stores require a game with accounts to let players delete theirs from the app. The three account deletion
+settings of the `accountnamespacesetting` row decide it: while all three are empty, as the package ships them, GS2
+refuses deletion requests, and setting any of them makes GS2 accept them. Choose `cleanUserDataScope`, the user data
+deleted when the grace period ends:
+
+```ts
+overlayInstance(identity.type("AccountNamespaceSetting"), "accountnamespacesetting", {
+  overrides: {
+    cleanUserDataScope: "projectExceptMoney",
+    gracePeriodMinutes: 30 * 24 * 60,
+    loginDuringGracePeriod: "reject",
+  },
+})
+```
+
+- `cleanUserDataScope`: `account` deletes GS2-Account's data only, `project` every service of the project, and
+  `projectExceptMoney` every service but paid currency (GS2-Money and GS2-Money2), whose records you may have to keep.
+- `gracePeriodMinutes`: minutes from the request until the deletion, during which the request can be cancelled. Empty
+  means 43200 (30 days); at most 131400.
+- `loginDuringGracePeriod`: `reject` refuses a sign-in to an account waiting for deletion, `cancel` cancels the request
+  and signs the player in. Empty means `reject`.
+- GS2 fills an empty setting with its default once any of the three is set: either of the last two alone also turns
+  deletion on, with the scope `account`. To stop accepting requests, empty all three.
+- No type of the package has a button for it. Request and cancel through the GS2 SDK from the game's code, with
+  `accounts` as `gs2.Account.Namespace("Account")`:
+  - Requesting, signed in: `var me = await accounts.Me(session).RequestDeletionAsync()`; the
+    `DeletionScheduledAt` of `await me.ModelAsync()` is when the account is deleted, in Unix milliseconds.
+  - Cancelling, during the grace period: `await accounts.Account(userId).CancelDeletionAsync(password)`.
+  - With `reject`, signing in to an account waiting for deletion fails with `AccountAuthenticationRefusedException`.
+    A banned account fails with it too: an empty `BanStatuses` with `Item.DeletionScheduledAt` above 0 tells a
+    waiting deletion and says until when. Offer the player to cancel it or to start over with a new account.
 
 ## In the game
 

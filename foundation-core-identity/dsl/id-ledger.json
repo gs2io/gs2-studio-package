@@ -2,6 +2,9 @@
   "schemaVersion": 1,
   "retired": {},
   "random": {
+    "property:AccountNamespaceSetting.cleanUserDataScope": "prop_0E4SSJS9MJAE0VCPP3PRNEGGCR",
+    "property:AccountNamespaceSetting.gracePeriodMinutes": "prop_2MWEW5509XB3K9KFDWDS743VME",
+    "property:AccountNamespaceSetting.loginDuringGracePeriod": "prop_2JBCVZWV3FBZVRMH78NJDV4817",
     "property:TakeOverSetting.appleKeyId": "prop_6SSER4P8KCWTCGCEHA41KMASPV",
     "property:TakeOverSetting.applePrivateKeyPem": "prop_1MDWB81CEGPC9T41TBZDES74PY",
     "property:TakeOverSetting.appleTeamId": "prop_0KMJV43AM8EPY2W7HSE81ECJ00",
@@ -13,14 +16,16 @@
     "property:TakeOverSetting.type": "prop_4QCBW1JJ874A6NWJKA9KXV0E9D",
     "property:TransferCode.registered": "prop_00D0XSWNPHK742VSBENVHWQX25",
     "property:TransferCode.userIdentifier": "prop_00D0XSWNPHGADEPTVEW5ASX023",
+    "row:[\"foundation-core-identity\",\"type:AccountNamespaceSetting\",\"accountnamespacesetting\"]": "row_2YRV75KZRGBX0ATXN813RW2MKP",
     "row:[\"foundation-core-identity\",\"type:TakeOverSetting\",\"apple\"]": "row_00S01SNZHH4M1H63XE12H2G0SP",
     "row:[\"foundation-core-identity\",\"type:TakeOverSetting\",\"google\"]": "row_0E1BZ05RKKKQT8YBG6NXYEFSXF",
+    "type:AccountNamespaceSetting": "dt_0VM83XCNYVA47AP6C19HE6EEQE",
     "type:TakeOverSetting": "dt_0EKVVXM5E9CF5NK45FPRJVPXD4",
     "type:TransferCode": "dt_00D0XSWNPHPAJEJYNYDWVGREE5"
   },
   "deterministicOverrides": {
-    "master/account:Namespace:unmounted:Account#0": "mdr_37HND2HEE688JVNVPMMV8DJPTB",
-    "master/account:Namespace:unmounted:Account#0/account:TakeOverTypeModel:TakeOverSetting:#0": "mdr_4H5T66ZP9P899T2FK9METQZJ11",
+    "master/account:Namespace:AccountNamespaceSetting:Account#0": "mdr_37HND2HEE688JVNVPMMV8DJPTB",
+    "master/account:Namespace:AccountNamespaceSetting:Account#0/account:TakeOverTypeModel:TakeOverSetting:#0": "mdr_4H5T66ZP9P899T2FK9METQZJ11",
     "user/account:TakeOver:unmounted:#0": "udr_49J77BF0CYAK0A4J2ER727A781"
   }
 }

@@ -14,7 +14,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.18"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-core-identity/packages/foundation-core-identity"

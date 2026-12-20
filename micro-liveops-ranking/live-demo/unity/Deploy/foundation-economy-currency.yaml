@@ -32,10 +32,8 @@ Resources:
       CurrencyUsagePriority: "PrioritizeFree"
       Name: "Currency"
       PlatformSetting:
-        AppleAppStore: {}
         Fake:
           AcceptFakeReceipt: "Accept"
-        GooglePlay: {}
       SharedFreeCurrency: false
       TransactionSettingV2:
         DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"

@@ -1,6 +1,51 @@
 {
   "declaredBindings": [
     {
+      "kind": "domainProperty",
+      "parameterName": "accountDeletionSetting.cleanUserDataScope",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0VM83XCNYVA47AP6C19HE6EEQE"
+          },
+          "propertyId": "prop_0E4SSJS9MJAE0VCPP3PRNEGGCR"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "accountDeletionSetting.gracePeriodMinutes",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0VM83XCNYVA47AP6C19HE6EEQE"
+          },
+          "propertyId": "prop_2MWEW5509XB3K9KFDWDS743VME"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "accountDeletionSetting.loginDuringGracePeriod",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0VM83XCNYVA47AP6C19HE6EEQE"
+          },
+          "propertyId": "prop_2JBCVZWV3FBZVRMH78NJDV4817"
+        }
+      }
+    },
+    {
       "kind": "static",
       "parameterName": "authenticationScript",
       "value": null
@@ -60,5 +105,9 @@
   "location": {
     "modelName": "Namespace",
     "service": "account"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0VM83XCNYVA47AP6C19HE6EEQE"
   }
 }
