@@ -1,0 +1,140 @@
+{
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_6EMYJPEC2SA72AKB0XTT2YC0AW",
+      "localizedDisplay": {
+        "en": {
+          "description": "Product sold on the App Store and Google Play as this bundle. Each purchase verifies a receipt of this product.",
+          "label": "Store product"
+        },
+        "ja": {
+          "description": "このパックとして App Store・Google Play で売る商品です。購入のたびにこの商品のレシートを検証します。",
+          "label": "ストア商品"
+        }
+      },
+      "name": "storeProduct",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_4NXVXK20XP7PQ57S0Y6RYH6CYA"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_5M8KWVC91QAHQSK1ZT34FG7Q79",
+      "localizedDisplay": {
+        "en": {
+          "description": "Schedule during which this bundle is sold. While it is empty, the bundle can be bought at any time.",
+          "label": "Sales period"
+        },
+        "ja": {
+          "description": "このパックを売る期間のスケジュールです。空ならいつでも買えます。",
+          "label": "販売期間"
+        }
+      },
+      "name": "schedule",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_19DA4DB8PDFYRFX34P95AGJYKV"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_5YMRE911WHBNGANH9CYN44Y8EQ",
+      "localizedDisplay": {
+        "en": {
+          "description": "Consume actions run after the receipt is verified, in the same transaction as the purchase, such as a purchase count limit.",
+          "label": "Purchase conditions"
+        },
+        "ja": {
+          "description": "レシートの検証のあとに、購入と同じトランザクションで実行する消費アクションです。購入回数の上限などに使います。",
+          "label": "購入の条件"
+        }
+      },
+      "name": "consumeActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "consumeAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_4DXP11MFR9A6ST3P9MJ4CE3WSP",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions run when the bundle is bought.",
+          "label": "Bundle contents"
+        },
+        "ja": {
+          "description": "購入したときに実行する獲得アクションです。",
+          "label": "パックの中身"
+        }
+      },
+      "name": "acquireActions",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Buy",
+      "parameterOverrides": [
+        {
+          "parameterName": "quantity",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Showcase:DisplayItem.Buy",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_535KRZ0CN7BGABWF8XTZ25WMX1",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_0Y587HZM3KBJ48NVBRAWGJEVPA",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the bundle.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "パックを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A bundle bought with real money: its store product, sales period, purchase conditions and contents.",
+      "label": "Bundle"
+    },
+    "ja": {
+      "description": "現実のお金で買うパックです。ストア商品、販売期間、購入の条件と中身を設定します。",
+      "label": "パック"
+    }
+  },
+  "name": "BundleProduct",
+  "singleEntry": false
+}

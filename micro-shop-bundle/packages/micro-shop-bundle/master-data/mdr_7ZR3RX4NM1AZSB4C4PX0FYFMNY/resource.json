@@ -1,0 +1,39 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "metadata",
+      "value": ""
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0Y587HZM3KBJ48NVBRAWGJEVPA"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    }
+  ],
+  "id": "mdr_7ZR3RX4NM1AZSB4C4PX0FYFMNY",
+  "location": {
+    "modelName": "SalesItem",
+    "service": "showcase"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0Y587HZM3KBJ48NVBRAWGJEVPA"
+  },
+  "parent": {
+    "arrayProperty": "salesItem",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_535KRZ0CN7BGABWF8XTZ25WMX1"
+  }
+}

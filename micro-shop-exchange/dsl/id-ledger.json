@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:ExchangeRate.acquireActions": "prop_4M1074PGQBAEK9G362GHRYHP28",
+    "property:ExchangeRate.consumeActions": "prop_75JSH3J7KRBTDTQHRABC0YY1W1",
+    "property:ExchangeRate.verifyActions": "prop_1SBXREW44JBD4VCPRP8Z0ZXKFD",
+    "type:ExchangeRate": "dt_587P77EK16AA6TM17YRV07V5EE"
+  },
+  "deterministicOverrides": {}
+}

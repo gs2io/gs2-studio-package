@@ -1,0 +1,22 @@
+{
+  "id": "micro-shop-bundle",
+  "name": "micro-shop-bundle",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
+  "dependencies": {
+    "foundation-economy-currency": "github:gs2io/gs2-studio-package",
+    "foundation-economy-schedule": "github:gs2io/gs2-studio-package"
+  },
+  "display": {
+    "en": {
+      "description": "Sells bundles bought with real money, such as a starter pack, each with its own sales period, purchase limits and contents.",
+      "label": "Bundle Shop"
+    },
+    "ja": {
+      "description": "現実のお金で買うパック（スタートダッシュパックなど）を売ります。パックごとに販売期間・購入回数の上限・中身を設定できます。",
+      "label": "パックの売り場"
+    }
+  }
+}

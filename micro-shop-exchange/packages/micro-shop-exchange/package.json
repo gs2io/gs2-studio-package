@@ -1,0 +1,18 @@
+{
+  "id": "micro-shop-exchange",
+  "name": "micro-shop-exchange",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
+  "display": {
+    "en": {
+      "description": "Trades of what a player gives for what the player gets, such as an event exchange, point and ticket exchanges, or using up an item.",
+      "label": "Exchange"
+    },
+    "ja": {
+      "description": "何かを差し出して何かを受け取る交換を扱います。イベントの交換所、ポイントや選択チケットの交換、消耗品の使用などに使えます。",
+      "label": "交換所"
+    }
+  }
+}

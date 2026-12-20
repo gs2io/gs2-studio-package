@@ -1,0 +1,112 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1SBXREW44JBD4VCPRP8Z0ZXKFD",
+      "localizedDisplay": {
+        "en": {
+          "description": "Verify actions checked before the exchange. The exchange is refused when any of them fails.",
+          "label": "Exchange conditions"
+        },
+        "ja": {
+          "description": "交換の前に確かめる検証アクションです。1 つでも通らなければ交換しません。",
+          "label": "交換の条件"
+        }
+      },
+      "name": "verifyActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "verifyAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_75JSH3J7KRBTDTQHRABC0YY1W1",
+      "localizedDisplay": {
+        "en": {
+          "description": "Consume actions run when the player exchanges.",
+          "label": "Cost"
+        },
+        "ja": {
+          "description": "交換のときに実行する消費アクションです。",
+          "label": "差し出すもの"
+        }
+      },
+      "name": "consumeActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "consumeAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_4M1074PGQBAEK9G362GHRYHP28",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions run when the player exchanges.",
+          "label": "Rewards"
+        },
+        "ja": {
+          "description": "交換のときに実行する獲得アクションです。",
+          "label": "受け取るもの"
+        }
+      },
+      "name": "acquireActions",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Exchange",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_587P77EK16AA6TM17YRV07V5EE",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the exchange.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "交換を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "One trade of what the player gives for what the player gets: its conditions, its cost and what it grants.",
+      "label": "Exchange"
+    },
+    "ja": {
+      "description": "差し出すものと受け取るものの組です。交換の条件、支払い、受け取るものを設定します。",
+      "label": "交換"
+    }
+  },
+  "name": "ExchangeRate",
+  "singleEntry": false
+}

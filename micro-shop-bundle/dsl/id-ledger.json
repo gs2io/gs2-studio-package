@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:BundleProduct.acquireActions": "prop_4DXP11MFR9A6ST3P9MJ4CE3WSP",
+    "property:BundleProduct.consumeActions": "prop_5YMRE911WHBNGANH9CYN44Y8EQ",
+    "property:BundleProduct.schedule": "prop_5M8KWVC91QAHQSK1ZT34FG7Q79",
+    "property:BundleProduct.storeProduct": "prop_6EMYJPEC2SA72AKB0XTT2YC0AW",
+    "property:BundleShop.buyScriptId": "prop_42C54XYVSYBF5RD9B11Q7P08KS",
+    "row:[\"micro-shop-bundle\",\"type:BundleShop\",\"bundleshop\"]": "row_3YWYGHF87MAVJTJKKD5QNTKSPJ",
+    "type:BundleProduct": "dt_0Y587HZM3KBJ48NVBRAWGJEVPA",
+    "type:BundleShop": "dt_0GHQQYV1DAA7TA8466PHVACZG2"
+  },
+  "deterministicOverrides": {}
+}

@@ -1,0 +1,30 @@
+{
+  "id": "uic_02MM7V7DN9A1NART6JTA27RQ7F",
+  "items": [
+    {
+      "arguments": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "literal",
+            "value": 1
+          }
+        }
+      ],
+      "componentClassName": "ExchangeButton",
+      "id": "uii_7GQJ1RE2V0A5QRER95ZNDFHDV6",
+      "kind": "buttonAction",
+      "name": "ExchangeRate",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_587P77EK16AA6TM17YRV07V5EE",
+    "propertyPath": []
+  }
+}

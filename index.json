@@ -594,6 +594,44 @@
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-energy/packages/micro-shop-energy"
       }
+    },
+    {
+      "id": "micro-shop-bundle",
+      "role": "shop",
+      "label": {
+        "ja": "パックの売り場",
+        "en": "Bundle Shop"
+      },
+      "description": {
+        "ja": "現実のお金で買うパック（スタートダッシュパックなど）を売ります。パックごとに販売期間・購入回数の上限・中身を設定できます。",
+        "en": "Sells bundles bought with real money, such as a starter pack, each with its own sales period, purchase limits and contents."
+      },
+      "dependsOn": ["foundation-economy-currency", "foundation-economy-schedule"],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
+      "install": {
+        "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-bundle/packages/micro-shop-bundle"
+      }
+    },
+    {
+      "id": "micro-shop-exchange",
+      "role": "shop",
+      "label": {
+        "ja": "交換所",
+        "en": "Exchange"
+      },
+      "description": {
+        "ja": "何かを差し出して何かを受け取る交換を扱います。イベントの交換所、ポイントや選択チケットの交換、消耗品の使用などに使えます。",
+        "en": "Trades of what a player gives for what the player gets, such as an event exchange, point and ticket exchanges, or using up an item."
+      },
+      "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
+      "install": {
+        "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-exchange/packages/micro-shop-exchange"
+      }
     }
   ]
 }

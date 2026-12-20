@@ -1,0 +1,51 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_42C54XYVSYBF5RD9B11Q7P08KS",
+      "localizedDisplay": {
+        "en": {
+          "description": "GRN of the GS2-Script script run for each purchase, such as grn:gs2:{region}:{ownerId}:script:Game:script:BundleBuy. A script that returns permit false refuses the purchase. Make the script in the game's package. While it is empty, no script checks a purchase.",
+          "label": "Buy script"
+        },
+        "ja": {
+          "description": "購入のたびに実行する GS2-Script のスクリプトの GRN（例 grn:gs2:{region}:{ownerId}:script:Game:script:BundleBuy）です。スクリプトが permit に false を返すと購入を断ります。スクリプトはゲームのパッケージで作ります。空なら購入をスクリプトで確かめません。",
+          "label": "購入スクリプト"
+        }
+      },
+      "name": "buyScriptId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_0GHQQYV1DAA7TA8466PHVACZG2",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the bundle shop.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "パックの売り場を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Settings of the bundle shop, the GS2-Showcase namespace. Use it to let a GS2-Script script decide whether each purchase is allowed.",
+      "label": "Bundle shop"
+    },
+    "ja": {
+      "description": "パックの売り場（GS2-Showcase の名前空間）の設定です。購入のたびに GS2-Script のスクリプトで購入を許すかを決めるときに使います。",
+      "label": "パックの売り場"
+    }
+  },
+  "name": "BundleShop",
+  "singleEntry": true
+}

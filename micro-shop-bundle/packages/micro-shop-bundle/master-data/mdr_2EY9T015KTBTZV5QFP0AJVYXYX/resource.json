@@ -1,0 +1,63 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "buyScript.doneTriggerQueueNamespaceId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "buyScript.doneTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "buyScript.doneTriggerTargetType",
+      "value": null
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "buyScript.triggerScriptId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0GHQQYV1DAA7TA8466PHVACZG2"
+          },
+          "propertyId": "prop_42C54XYVSYBF5RD9B11Q7P08KS"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Bundle"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_2EY9T015KTBTZV5QFP0AJVYXYX",
+  "location": {
+    "modelName": "Namespace",
+    "service": "showcase"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0GHQQYV1DAA7TA8466PHVACZG2"
+  }
+}
