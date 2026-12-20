@@ -1,0 +1,188 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_0JKCWZZY91AV8B4C7SXAH43QWG",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more.",
+          "label": "Referral limit",
+          "unit": "players"
+        },
+        "ja": {
+          "description": "1 人のプレイヤーの紹介で成立できる人数です。上限に達した人のコードは、入力を断ります。1 以上にします。",
+          "label": "紹介の上限",
+          "unit": "人"
+        }
+      },
+      "name": "maxReferrals",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_3YRH7GBYJJA71AZE0GWC4XD6MQ",
+      "localizedDisplay": {
+        "en": {
+          "description": "Days the reward messages of a settlement can be received in the inbox. Set 1 to 365.",
+          "label": "Reward expiry",
+          "unit": "days"
+        },
+        "ja": {
+          "description": "成立したときに届く報酬のメッセージを、受信箱で受け取れる日数です。1 から 365 までにします。",
+          "label": "報酬の受け取り期限",
+          "unit": "日"
+        }
+      },
+      "name": "rewardExpireDays",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_5G0104AEDMA5VT6B3064TH7CAB",
+      "localizedDisplay": {
+        "en": {
+          "description": "Content of the message the referred player receives on settlement. It cannot be empty.",
+          "label": "Message to the referred player"
+        },
+        "ja": {
+          "description": "成立したときに、紹介された人の受信箱に届くメッセージの内容です。空にはできません。",
+          "label": "紹介された人へのメッセージ"
+        }
+      },
+      "name": "refereeMessage",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1VYAT59HWBBVFRQM5WFKZSTVDV",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions given when the referred player opens their message.",
+          "label": "Referred player's rewards"
+        },
+        "ja": {
+          "description": "紹介された人がメッセージを開いたときに渡す入手アクションです。",
+          "label": "紹介された人の報酬"
+        }
+      },
+      "name": "refereeRewards",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1FNHXR37CHAFVABGG5NM8DP77J",
+      "localizedDisplay": {
+        "en": {
+          "description": "Content of the message the referrer receives on settlement. It cannot be empty.",
+          "label": "Message to the referrer"
+        },
+        "ja": {
+          "description": "成立したときに、紹介した人の受信箱に届くメッセージの内容です。空にはできません。",
+          "label": "紹介した人へのメッセージ"
+        }
+      },
+      "name": "referrerMessage",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_53R54SC3Z2B3986V1YQ3SJFFMA",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions given when the referrer opens their message.",
+          "label": "Referrer's rewards"
+        },
+        "ja": {
+          "description": "紹介した人がメッセージを開いたときに渡す入手アクションです。",
+          "label": "紹介した人の報酬"
+        }
+      },
+      "name": "referrerRewards",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Enter",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_3MFK5CHCY7ADRSF38NREPJZ67Y",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_1T5B9MCW0BAZZBWHD1K895HMDY",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the friend referral.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "友達紹介を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Sets the limit and the rewards of friend referrals. The package ships this single row, which also holds the operation a player enters a referral code with.",
+      "label": "Friend referral"
+    },
+    "ja": {
+      "description": "友達紹介の上限と報酬を設定します。パッケージが同梱する 1 行だけで、プレイヤーが紹介コードを入れる操作もこの行にあります。",
+      "label": "友達紹介"
+    }
+  },
+  "name": "Referral",
+  "singleEntry": true
+}

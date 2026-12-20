@@ -1,0 +1,22 @@
+{
+  "id": "micro-social-referral",
+  "name": "micro-social-referral",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.12.21"
+  },
+  "dependencies": {
+    "foundation-core-identity": "github:gs2io/gs2-studio-package",
+    "foundation-liveops-inbox": "github:gs2io/gs2-studio-package"
+  },
+  "display": {
+    "en": {
+      "description": "Lets a player enter a friend's referral code, and sends both a reward message once the referred player reaches a milestone the game picks.",
+      "label": "Friend Referral"
+    },
+    "ja": {
+      "description": "プレイヤーが友達の紹介コードを入れ、紹介された人がゲームの決めた節目に着いたら、2 人に報酬のメッセージを送ります。",
+      "label": "友達紹介"
+    }
+  }
+}

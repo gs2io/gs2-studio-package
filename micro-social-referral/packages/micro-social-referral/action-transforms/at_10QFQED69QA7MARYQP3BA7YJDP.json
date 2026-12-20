@@ -1,0 +1,42 @@
+{
+  "category": "acquire",
+  "id": "at_10QFQED69QA7MARYQP3BA7YJDP",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_3E8X9ZF80KAXJTRW4RD2SA1DQ7",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "SettleReferral",
+  "outputs": [
+    {
+      "actionName": "Gs2Script:InvokeScript",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "static",
+          "parameterName": "scriptId",
+          "value": "grn:gs2:{region}:{ownerId}:script:ReferralScript:script:SettleReferral"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "args",
+          "value": "{\"userId\":\"#{userId}\"}"
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_3E8X9ZF80KAXJTRW4RD2SA1DQ7",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": []
+}

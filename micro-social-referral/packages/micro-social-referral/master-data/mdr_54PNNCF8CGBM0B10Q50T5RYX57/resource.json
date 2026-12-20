@@ -1,0 +1,74 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "metadata",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_6TBN9B5AJ0BKZ823HRN30RW6ME"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+                },
+                "propertyId": "prop_1FNHXR37CHAFVABGG5NM8DP77J"
+              }
+            }
+          }
+        },
+        {
+          "parameterName": "expireDays",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_6TBN9B5AJ0BKZ823HRN30RW6ME"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+                },
+                "propertyId": "prop_3YRH7GBYJJA71AZE0GWC4XD6MQ"
+              }
+            }
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_7DVPXYKCMX8GQ8HZV2NGV1VFXA",
+        "transformPackageId": "foundation-liveops-inbox"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_54PNNCF8CGBM0B10Q50T5RYX57",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_6TBN9B5AJ0BKZ823HRN30RW6ME"
+  }
+}

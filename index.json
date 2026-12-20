@@ -632,6 +632,25 @@
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-energy/packages/micro-shop-energy"
       }
+    },
+    {
+      "id": "micro-social-referral",
+      "role": "social",
+      "label": {
+        "ja": "友達紹介",
+        "en": "Friend Referral"
+      },
+      "description": {
+        "ja": "プレイヤーが友達の紹介コードを入れ、紹介された人がゲームの決めた節目に着いたら、2 人に報酬のメッセージを送ります。",
+        "en": "Lets a player enter a friend's referral code, and sends both a reward message once the referred player reaches a milestone the game picks."
+      },
+      "dependsOn": ["foundation-core-identity", "foundation-liveops-inbox"],
+      "engines": {
+        "gs2studio": ">=2026.12.21"
+      },
+      "install": {
+        "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-social-referral/packages/micro-social-referral"
+      }
     }
   ]
 }

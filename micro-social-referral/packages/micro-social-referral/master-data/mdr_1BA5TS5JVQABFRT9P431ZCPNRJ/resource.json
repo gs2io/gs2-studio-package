@@ -1,0 +1,51 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "defaultExperience",
+      "value": 0
+    },
+    {
+      "kind": "static",
+      "parameterName": "defaultRankCap",
+      "value": 2
+    },
+    {
+      "kind": "static",
+      "parameterName": "maxRankCap",
+      "value": 2
+    },
+    {
+      "kind": "static",
+      "parameterName": "metadata",
+      "value": ""
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "referredBy"
+    },
+    {
+      "kind": "static",
+      "parameterName": "rankThreshold.metadata",
+      "value": ""
+    },
+    {
+      "kind": "static",
+      "parameterName": "rankThreshold.values",
+      "value": [
+        1000000000,
+        2000000000
+      ]
+    }
+  ],
+  "id": "mdr_1BA5TS5JVQABFRT9P431ZCPNRJ",
+  "location": {
+    "modelName": "ExperienceModel",
+    "service": "experience"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_11RZ8Z8ECRAANVN7WJ4SP7C7W8"
+  }
+}

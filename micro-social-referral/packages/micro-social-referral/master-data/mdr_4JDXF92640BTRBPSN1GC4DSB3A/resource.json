@@ -1,0 +1,28 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "metadata",
+      "value": ""
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "referral"
+    },
+    {
+      "kind": "static",
+      "parameterName": "resetType",
+      "value": "notReset"
+    }
+  ],
+  "id": "mdr_4JDXF92640BTRBPSN1GC4DSB3A",
+  "location": {
+    "modelName": "LimitModel",
+    "service": "limit"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_0QZ0WGCFNKAHRVABAPSZWWEHW3"
+  }
+}

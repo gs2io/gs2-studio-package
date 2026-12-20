@@ -1,0 +1,19 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Referral"
+    }
+  ],
+  "id": "mdr_0MSF9TVCSYBAJ8C1N9J4P38VMY",
+  "location": {
+    "modelName": "Namespace",
+    "service": "lock"
+  }
+}

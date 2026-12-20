@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:Referral.maxReferrals": "prop_0JKCWZZY91AV8B4C7SXAH43QWG",
+    "property:Referral.refereeMessage": "prop_5G0104AEDMA5VT6B3064TH7CAB",
+    "property:Referral.refereeRewards": "prop_1VYAT59HWBBVFRQM5WFKZSTVDV",
+    "property:Referral.referrerMessage": "prop_1FNHXR37CHAFVABGG5NM8DP77J",
+    "property:Referral.referrerRewards": "prop_53R54SC3Z2B3986V1YQ3SJFFMA",
+    "property:Referral.rewardExpireDays": "prop_3YRH7GBYJJA71AZE0GWC4XD6MQ",
+    "row:[\"micro-social-referral\",\"type:Referral\",\"referral\"]": "row_45SWG8BVQWB6ZTVM6KGYQB4Z6W",
+    "transform:SettleReferral": "at_10QFQED69QA7MARYQP3BA7YJDP",
+    "type:Referral": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+  },
+  "deterministicOverrides": {}
+}

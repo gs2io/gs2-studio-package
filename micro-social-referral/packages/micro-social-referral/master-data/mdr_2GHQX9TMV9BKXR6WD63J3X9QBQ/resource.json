@@ -1,0 +1,33 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "description",
+      "value": "Checks a referral code before the exchange records it."
+    },
+    {
+      "kind": "static",
+      "parameterName": "disableStringNumberToNumber",
+      "value": true
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "EnterReferralCode"
+    },
+    {
+      "file": "script.lua",
+      "kind": "staticFile",
+      "parameterName": "script"
+    }
+  ],
+  "id": "mdr_2GHQX9TMV9BKXR6WD63J3X9QBQ",
+  "location": {
+    "modelName": "Script",
+    "service": "script"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_66AY8KYZ85BVBS7RE41J68MMRW"
+  }
+}

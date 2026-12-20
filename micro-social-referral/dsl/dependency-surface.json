@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "packageId": "micro-social-referral",
+  "types": {
+    "Referral": {
+      "id": "dt_1T5B9MCW0BAZZBWHD1K895HMDY",
+      "singleEntry": true,
+      "singleEntryRowId": "referral",
+      "shippedRowIds": [
+        "referral"
+      ],
+      "canonicalPackageId": "micro-social-referral",
+      "canonicalTypeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY",
+      "delegatedActions": {
+        "Enter": {
+          "targetResource": {
+            "sourcePackageId": "micro-social-referral",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_3MFK5CHCY7ADRSF38NREPJZ67Y"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "ReferralHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "transaction.AcquireAction",
+          "transaction.ConsumeAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "maxReferrals": "prop_0JKCWZZY91AV8B4C7SXAH43QWG",
+        "refereeMessage": "prop_5G0104AEDMA5VT6B3064TH7CAB",
+        "refereeRewards": "prop_1VYAT59HWBBVFRQM5WFKZSTVDV",
+        "referrerMessage": "prop_1FNHXR37CHAFVABGG5NM8DP77J",
+        "referrerRewards": "prop_53R54SC3Z2B3986V1YQ3SJFFMA",
+        "rewardExpireDays": "prop_3YRH7GBYJJA71AZE0GWC4XD6MQ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the friend referral."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "友達紹介を一意に識別します。"
+            }
+          }
+        },
+        "maxReferrals": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referral limit",
+              "description": "How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more.",
+              "unit": "players"
+            },
+            "ja": {
+              "label": "紹介の上限",
+              "description": "1 人のプレイヤーの紹介で成立できる人数です。上限に達した人のコードは、入力を断ります。1 以上にします。",
+              "unit": "人"
+            }
+          }
+        },
+        "refereeMessage": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Message to the referred player",
+              "description": "Content of the message the referred player receives on settlement. It cannot be empty."
+            },
+            "ja": {
+              "label": "紹介された人へのメッセージ",
+              "description": "成立したときに、紹介された人の受信箱に届くメッセージの内容です。空にはできません。"
+            }
+          }
+        },
+        "refereeRewards": {
+          "type": "list<acquireAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referred player's rewards",
+              "description": "Acquire actions given when the referred player opens their message."
+            },
+            "ja": {
+              "label": "紹介された人の報酬",
+              "description": "紹介された人がメッセージを開いたときに渡す入手アクションです。"
+            }
+          }
+        },
+        "referrerMessage": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Message to the referrer",
+              "description": "Content of the message the referrer receives on settlement. It cannot be empty."
+            },
+            "ja": {
+              "label": "紹介した人へのメッセージ",
+              "description": "成立したときに、紹介した人の受信箱に届くメッセージの内容です。空にはできません。"
+            }
+          }
+        },
+        "referrerRewards": {
+          "type": "list<acquireAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referrer's rewards",
+              "description": "Acquire actions given when the referrer opens their message."
+            },
+            "ja": {
+              "label": "紹介した人の報酬",
+              "description": "紹介した人がメッセージを開いたときに渡す入手アクションです。"
+            }
+          }
+        },
+        "rewardExpireDays": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Reward expiry",
+              "description": "Days the reward messages of a settlement can be received in the inbox. Set 1 to 365.",
+              "unit": "days"
+            },
+            "ja": {
+              "label": "報酬の受け取り期限",
+              "description": "成立したときに届く報酬のメッセージを、受信箱で受け取れる日数です。1 から 365 までにします。",
+              "unit": "日"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "SettleReferral": "at_10QFQED69QA7MARYQP3BA7YJDP"
+  },
+  "actionTransformSignatures": {
+    "SettleReferral": {
+      "category": "acquire",
+      "parameters": {}
+    }
+  },
+  "masterDataResources": {
+    "experience.ExperienceModel": "mdr_1BA5TS5JVQABFRT9P431ZCPNRJ",
+    "experience.Namespace": "mdr_11RZ8Z8ECRAANVN7WJ4SP7C7W8",
+    "limit.LimitModel": "mdr_4JDXF92640BTRBPSN1GC4DSB3A",
+    "limit.Namespace": "mdr_0QZ0WGCFNKAHRVABAPSZWWEHW3",
+    "lock.Namespace": "mdr_0MSF9TVCSYBAJ8C1N9J4P38VMY",
+    "script.Namespace": "mdr_66AY8KYZ85BVBS7RE41J68MMRW"
+  },
+  "usageNotes": "# micro-social-referral\n\nFriend referrals: a player enters the referral code of the friend who invited them, and when the referred player\nreaches a milestone the game picks, both get a reward message in their inbox. The single `Referral` row holds the limit\nand both sides' messages and rewards. The referral code is the referrer's GS2 user ID.\n\nThe package is not the operator's serial codes (`micro-liveops-serial-code`): a referral code belongs to a player, and\nthe reward goes to two players.\n\n## How a referral goes\n\n1. The referred player enters the code with the `Enter` operation of the `Referral` row, which exchanges the rate model\n   `enter` of the GS2-Exchange namespace `Referral` with the code in the exchange config `referrer`. A GS2-Script checks\n   the code first and refuses: a code that is not a lowercase user ID, the player's own code, a code of no account, the\n   code of a player the referred player referred, the code of a player whose referrals reached `maxReferrals`, and any\n   code once the player was referred, as well as an entry within 10 seconds of the player's last entry that passed\n   those checks. When it lets the code in, GS2 records the referrer for the player, where no client can write.\n2. The game puts the transform `SettleReferral` into the acquire actions of its milestone. When it runs for a player who\n   was referred, has not settled and whose referrer is below the limit, it counts the referral and sends both players\n   their message. In every other case it gives nothing and succeeds, so it does not stop the milestone. The one\n   exception is two settlements counting the same counter at once (two milestones of the player at the same moment, or\n   two referred players of a referrer one below the limit): GS2 refuses the transaction of the later one, milestone and\n   all, and when it is sent again the settlement finds the player settled or the referrer at the limit.\n3. Each player opens their message in the inbox (`foundation-liveops-inbox`) to receive the rewards, within\n   `rewardExpireDays` days.\n\nA referred player settles once. A referrer is paid for at most `maxReferrals` referrals; the code of a referrer at the\nlimit is refused.\n\n## In the DSL\n\n- The package ships the `Referral` row `referral` (it is single entry). Change its values with\n  `overlayInstance(referral.type(\"Referral\"), \"referral\", { overrides: { ... } })`:\n  - `maxReferrals`: how many referrals of one player can settle, 1 or more;\n  - `rewardExpireDays`: the days the messages can be received, 1 to 365;\n  - `refereeMessage` and `referrerMessage`: the text of each side's message, which cannot be empty.\n- Give the rewards in an overlay of `Referral` with `actionPropertyTransforms`, appending to `refereeRewards` (the\n  referred player's) and `referrerRewards` (the referrer's), and set the overlay's own properties in the same\n  `overlayInstance`:\n\n  ```ts\n  const Referral = defineOverlayDomainType(\"Referral\", referral.overlay(\"Referral\"), {\n    properties: {\n      refereeCoins: PT.int32().masterData().required(),\n      referrerCoins: PT.int32().masterData().required(),\n    },\n    actionPropertyTransforms: prop => [\n      { targetProperty: \"refereeRewards\", mode: \"append\",\n        ...currency.transformCall(\"DepositFreeCurrency\", { slot: { kind: \"static\", value: 0 }, count: prop(\"refereeCoins\") }) },\n      { targetProperty: \"referrerRewards\", mode: \"append\",\n        ...currency.transformCall(\"DepositFreeCurrency\", { slot: { kind: \"static\", value: 0 }, count: prop(\"referrerCoins\") }) },\n    ],\n  });\n  ```\n\n- A reward runs for the player who opens the message: write the player as `#{userId}`, as transforms do. A reward with\n  any other placeholder would take its value from the client that opens the message. A message holds at most 100\n  rewards, and its text at most 4096 bytes.\n- A row that breaks these rules, or the limits of the row's values above, cannot be sent: every code entry fails with a\n  server error that sending again does not fix, and every settlement gives nothing. Try a code entry after changing the\n  row.\n- Put `referral.transformProgram(\"SettleReferral\", {})` into an acquire action list of the milestone, such as the\n  `firstCompleteAcquireActions` of a quest, the `completeAcquireActions` of a mission, or the `acquireActions` of an\n  exchange that ends the tutorial. Any transaction GS2 issues from master data can run it; a client cannot run it\n  alone.\n- A settlement happens only when the transform runs after the code was entered. When the milestone happens once (the\n  end of the tutorial), offer the code entry only before it, or also put the transform into a milestone that repeats\n  (a quest clear): once a player is settled, it gives nothing. Each run is one run of a GS2-Script, billed as such,\n  for every player who reaches the milestone, referred or not.\n- The transform also gives nothing when GS2 could not read the referral state at that moment; it has counted nothing\n  then, and the next milestone that runs it tries again. The result of the action in the transaction names why it gave\n  nothing: `notReferred`, `settled`, `referrerAtLimit`, `mutual`, `referredTwice`, `misconfigured`, `unread` and\n  `noPlayer` count and send nothing. Two outcomes are left after a write that cannot be taken back, both only when GS2\n  changed between the script's reads and its writes or failed in between: `referrerNotCounted` (the player is settled\n  and nothing is sent) and `notSent` (both are counted and a message failed to send).\n- The code entry looks the referrer up in the GS2-Account namespace `Account` of `foundation-core-identity`. Keep its\n  `differentUserIdForLoginAndDataRetention` off: with it on, the user ID a player has in the game is not the account's\n  user ID, and every code is refused.\n- The names `Referral` (GS2-Exchange, GS2-Experience, GS2-Limit and GS2-Lock), `ReferralReward` (GS2-Exchange) and\n  `ReferralScript` (GS2-Script) are the package's: give no namespace of your own those names in those services.\n\n## In the game\n\n- A player's referral code is their user ID (the session's `UserId`), a lowercase UUID. Showing it shorter is the\n  game's work: for example, the 16 bytes of the UUID in base58 make 22 characters. Turn the entered code back into the\n  lowercase UUID before sending it; the check refuses anything else, capitals included.\n- Send the code with the generated `Enter` of the `Referral` row, whose `config` is one entry with the key `referrer`\n  and the user ID as its value: from a binder of\n  `DefaultReferralBinderFactory.Instance.CreateAsync(new ReferralId(\"referral\"), gs2, session)`, call\n  `Enter(new[] { new EzConfig { Key = \"referrer\", Value = userId } })`. A refused code fails with\n  `exchange.exchange.exchangeTriggerScript.error.deny`, which does not tell which check refused it; the game can check\n  the form and the player's own code before sending. When GS2 could not read the referral state, it fails with a server\n  error that is worth sending again.\n- The messages arrive in the inbox of `foundation-liveops-inbox`; the player reads them as any other message.\n- To show whether the player was referred, or how many of their referrals settled, read GS2 from code: the GS2-Experience\n  statuses of `referredBy` in the namespace `Referral` (one per referrer, its `propertyId` the referrer's user ID), and\n  the GS2-Limit counters of `referral` in the namespace `Referral` (`settled` of the referred player, `referrals` of the\n  referrer). The package has no row for them.\n\n## What a client cannot do\n\n- Settle without the milestone: GS2-Script has no API a client may call, so only a transaction GS2 issues from master\n  data runs `SettleReferral`.\n- Take the rewards: they are rate models of the GS2-Exchange namespace `ReferralReward`, where GS2 refuses a client's\n  exchange (`enableDirectExchange` is off); only the settlement reads them.\n- Record a referrer without the check: no client can raise a GS2-Experience experience. Statuses of experience 0 do\n  pile up (a client can make its own, and every player who enters a code leaves one among the referrer's), so the\n  checks read another player's state by its key and read all of a player's own records. A player with more than 10,000\n  statuses in `referredBy` cannot enter a code (a server error) or settle.\n- A client can count up its own GS2-Limit counters, as GS2 lets any client do, but only to its own loss: a referred\n  player who counts up `settled` gives up the reward, and a referrer who counts up `referrals` gives up referrals.\n- A client can release its own GS2-Lock mutex and enter two codes at once. A player recorded with more than one\n  referrer never settles. Two players who enter each other's code at the same moment both get in, and neither settles.\n"
+}

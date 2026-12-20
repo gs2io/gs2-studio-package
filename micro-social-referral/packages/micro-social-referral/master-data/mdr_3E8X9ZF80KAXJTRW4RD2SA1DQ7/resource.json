@@ -1,0 +1,33 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "description",
+      "value": "Settles the referral of the player whose transaction runs it, when one is due."
+    },
+    {
+      "kind": "static",
+      "parameterName": "disableStringNumberToNumber",
+      "value": true
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "SettleReferral"
+    },
+    {
+      "file": "script.lua",
+      "kind": "staticFile",
+      "parameterName": "script"
+    }
+  ],
+  "id": "mdr_3E8X9ZF80KAXJTRW4RD2SA1DQ7",
+  "location": {
+    "modelName": "Script",
+    "service": "script"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_66AY8KYZ85BVBS7RE41J68MMRW"
+  }
+}
