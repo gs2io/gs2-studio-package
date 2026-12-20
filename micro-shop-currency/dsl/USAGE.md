@@ -54,7 +54,7 @@ showcase, listing the products priced in that currency.
 - `Buy` confirms the store order only after GS2 has granted it. When the game stops in between, the order stays
   pending in the store: a game that starts Unity IAP itself at launch receives it then (`Buy` starts Unity IAP only
   when it buys). Grant such an order, or a purchase the game made through its own store code, with the generated
-  `BuyWithReceipt(receipt, transactionId, config)` of the same binder (GS2 Studio 2026.12.21 or later generates it),
+  `BuyWithReceipt(receipt, transactionId, config)` of the same binder (GS2 Studio 2026.12.22 or later generates it),
   which starts no purchase: pass the store's unified receipt (`Store`, `Payload` and `TransactionID`), its transaction
   id and the same `config` as for `Buy`, then confirm the order in the store once it returns.
   - A receipt GS2 has already granted is granted once only. Sent again with the same transaction id and the same
