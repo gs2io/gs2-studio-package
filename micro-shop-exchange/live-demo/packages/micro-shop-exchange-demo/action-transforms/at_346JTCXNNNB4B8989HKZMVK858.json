@@ -1,0 +1,99 @@
+{
+  "category": "acquire",
+  "id": "at_346JTCXNNNB4B8989HKZMVK858",
+  "name": "ExchangeReward",
+  "outputs": [
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "rewardCount",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "itemName",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "rewardItem"
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "rewardCount"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_4AHYMDX4JN8BHV2Q0MHBGXCA0Z",
+          "transformPackageId": "foundation-economy-inventory"
+        }
+      },
+      "kind": "delegation"
+    },
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "staminaRecovery",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "energy",
+            "source": {
+              "kind": "static",
+              "value": "stamina"
+            }
+          },
+          {
+            "parameterName": "value",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "staminaRecovery"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_36P63PCH949RGSG69SRSAWWKR0",
+          "transformPackageId": "foundation-economy-energy"
+        }
+      },
+      "kind": "delegation"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "rewardItem",
+      "required": false,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_47E751540GQRMAWTXYFT9376WH"
+      }
+    },
+    {
+      "name": "rewardCount",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "name": "staminaRecovery",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

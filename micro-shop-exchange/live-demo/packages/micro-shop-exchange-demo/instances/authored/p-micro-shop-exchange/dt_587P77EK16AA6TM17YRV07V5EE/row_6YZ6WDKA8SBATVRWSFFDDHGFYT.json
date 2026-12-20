@@ -1,0 +1,11 @@
+{
+  "id": "trade_ether",
+  "rowKey": "row_6YZ6WDKA8SBATVRWSFFDDHGFYT",
+  "values": {
+    "prop_0C6PSQY8APBKVTT15F5ZGSN86D": 3,
+    "prop_1NFZTTC923BB8SQQ3KYCYWQ60B": "ether",
+    "prop_3G7BHA12XZAS1AK9643MNW9W1W": 1,
+    "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4": "trade",
+    "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6": "potion"
+  }
+}

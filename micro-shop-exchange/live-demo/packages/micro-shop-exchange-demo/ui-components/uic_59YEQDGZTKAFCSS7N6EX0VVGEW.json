@@ -1,0 +1,30 @@
+{
+  "id": "uic_59YEQDGZTKAFCSS7N6EX0VVGEW",
+  "items": [
+    {
+      "componentClassName": "RuleLabel",
+      "id": "uii_6DJ58R7PB0BR08FHMMKGMTZ6Z8",
+      "kind": "templateLabel",
+      "name": "StarterGift",
+      "sources": [],
+      "template": "Take one of the 3 starter gifts below. They count up one counter that stops at 1, so GS2 refuses the others. Start over clears the counter."
+    },
+    {
+      "arguments": [],
+      "componentClassName": "StartOverButton",
+      "id": "uii_5XM016QAQGADXVZ805EHN1N93D",
+      "kind": "buttonAction",
+      "name": "StarterGift",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_448MGJ7CWMA3DAKQXT8QA431S5",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_743E1724MHA8MBYVG88B0EZJ18",
+    "propertyPath": []
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "anchorTimestamp",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "days",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "metadata",
+      "value": ""
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_743E1724MHA8MBYVG88B0EZJ18"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "resetDayOfMonth",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "resetDayOfWeek",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "resetHour",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "resetType",
+      "value": "notReset"
+    }
+  ],
+  "id": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
+  "location": {
+    "modelName": "LimitModel",
+    "service": "limit"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_743E1724MHA8MBYVG88B0EZJ18"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_57M1AX9DW3BM0RMVPN49Y67EA3"
+  }
+}

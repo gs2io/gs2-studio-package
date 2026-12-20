@@ -1,0 +1,47 @@
+{
+  "declared": [],
+  "delegatedActions": [
+    {
+      "methodName": "StartOver",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_448MGJ7CWMA3DAKQXT8QA431S5",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_743E1724MHA8MBYVG88B0EZJ18",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the starter gift.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "はじめの贈り物を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "The limit that lets a player take one of the three starter gifts, and the press that clears it.",
+      "label": "Starter gift"
+    },
+    "ja": {
+      "description": "3 つの候補から 1 つだけ受け取れる贈り物の、回数制限と選び直しです。",
+      "label": "はじめの贈り物"
+    }
+  },
+  "name": "StarterGift",
+  "singleEntry": true
+}

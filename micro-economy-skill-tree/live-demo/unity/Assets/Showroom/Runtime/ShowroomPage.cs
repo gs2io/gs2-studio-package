@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Gs2.Core.Exception;
+using GS2Studio.Generated.Runtime;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,6 +22,8 @@ namespace GS2Studio.Showroom
 
         private bool _mirroring;
 
+        private Gs2Exception _lastLoggedError;
+
         private void Start()
         {
             SetStatus("Connecting...");
@@ -31,11 +34,21 @@ namespace GS2Studio.Showroom
         private void OnEnable()
         {
             Application.logMessageReceived += OnUnityLogged;
+            Gs2StudioActionFailures.Failed += OnActionFailed;
         }
 
         private void OnDisable()
         {
             Application.logMessageReceived -= OnUnityLogged;
+            Gs2StudioActionFailures.Failed -= OnActionFailed;
+        }
+
+        // A button inside a list item prefab cannot wire its OnFailed to this scene object, so its refusals reach the page
+        // only through the generated failure event. A button the page wired directly has just logged the same error.
+        private void OnActionFailed(MonoBehaviour button, Gs2Exception error, Func<IEnumerator> retry)
+        {
+            if (ReferenceEquals(error, _lastLoggedError)) return;
+            LogError(error, retry);
         }
 
         private void OnUnityLogged(string condition, string stackTrace, LogType type)
@@ -89,6 +102,7 @@ namespace GS2Studio.Showroom
         // The SDK event supplies a retry callback, but this page has no retry control.
         public void LogError(Gs2Exception error, Func<IEnumerator> retry)
         {
+            _lastLoggedError = error;
             // Formatting must not throw and lose the failure message at the event boundary.
             Log(ShowroomErrors.Describe(error));
         }

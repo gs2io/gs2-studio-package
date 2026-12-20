@@ -1,0 +1,46 @@
+{
+  "category": "acquire",
+  "id": "at_7VS0DEQP9NAZBVWZNJWKF3HJ9Z",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "ClearStarterGift",
+  "outputs": [
+    {
+      "actionName": "Gs2Limit:DeleteCounterByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "limitName",
+          "value": "startergift"
+        },
+        {
+          "kind": "static",
+          "parameterName": "counterName",
+          "value": "startergift"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": []
+}

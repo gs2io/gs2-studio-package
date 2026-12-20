@@ -1,0 +1,18 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Ll]ogs/
+[Uu]serSettings/
+*.csproj
+*.sln
+
+# Keep Unity's local resolution output separate from the authored dependency manifest.
+Packages/packages-lock.json
+
+# Unity Purchasing regenerates this configuration from the installed package.
+Assets/Resources/BillingMode.json
+Assets/Resources/BillingMode.json.meta
+
+# Keep machine-local Package Manager preferences out of the shared demo.
+ProjectSettings/PackageManagerSettings.asset

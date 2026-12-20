@@ -1,0 +1,41 @@
+{
+  "sections": {
+    "Item#Your items": {
+      "axis": "InventoryInventoryUser",
+      "empty": "No items yet. Take a starter gift below.",
+      "rows": ["ItemStockLabel", "ItemGainButton"]
+    },
+    "Energy#Your stamina": {
+      "key": {
+        "id": "stamina"
+      },
+      "rows": [
+        "EnergyNextRecoveryValue",
+        {
+          "component": "EnergyStaminaGauge",
+          "caption": "EnergyStaminaLabel"
+        },
+        "EnergySpendButton"
+      ],
+      "toggles": {
+        "EnergyFullActiveToggle": ["EnergyNextRecoveryValue"]
+      }
+    },
+    "StarterGift#Starter gift": {
+      "rows": ["StarterGiftRuleLabel", "StarterGiftStartOverButton"]
+    },
+    "ExchangeRate#Exchanges": {
+      "rows": [
+        "ExchangeRateGiftLabel",
+        "ExchangeRateTradeLabel",
+        "ExchangeRateDrinkLabel",
+        "ExchangeRateExchangeButton"
+      ],
+      "toggles": {
+        "ExchangeRateNotGiftActiveToggle": ["ExchangeRateGiftLabel"],
+        "ExchangeRateNotTradeActiveToggle": ["ExchangeRateTradeLabel"],
+        "ExchangeRateNotDrinkActiveToggle": ["ExchangeRateDrinkLabel"]
+      }
+    }
+  }
+}

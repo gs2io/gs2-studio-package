@@ -1,0 +1,65 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  ExchangeCurrentRateMaster_Exchange:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "Exchange"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "gift_elixir"
+            timingType: "immediate"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Limit:CountUpByUserId"
+                request: "{\"countUpValue\":1,\"counterName\":\"startergift\",\"limitName\":\"startergift\",\"maxValue\":1,\"namespaceName\":\"ExchangeStarterGift\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"elixir\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+          - name: "gift_ether"
+            timingType: "immediate"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Limit:CountUpByUserId"
+                request: "{\"countUpValue\":1,\"counterName\":\"startergift\",\"limitName\":\"startergift\",\"maxValue\":1,\"namespaceName\":\"ExchangeStarterGift\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":2,\"itemName\":\"ether\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+          - name: "gift_potion"
+            timingType: "immediate"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Limit:CountUpByUserId"
+                request: "{\"countUpValue\":1,\"counterName\":\"startergift\",\"limitName\":\"startergift\",\"maxValue\":1,\"namespaceName\":\"ExchangeStarterGift\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":6,\"itemName\":\"potion\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+          - name: "trade_ether"
+            timingType: "immediate"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":3,\"itemName\":\"potion\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"ether\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+          - name: "use_ether"
+            timingType: "immediate"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":1,\"itemName\":\"ether\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Stamina:RecoverStaminaByUserId"
+                request: "{\"namespaceName\":\"Energy\",\"recoverValue\":20,\"staminaName\":\"stamina\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_Exchange"
+  ExchangeNamespace_Exchange:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "Exchange"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
