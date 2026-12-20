@@ -174,6 +174,124 @@
           }
         }
       }
+    },
+    "SubscriptionStore": {
+      "id": "dt_0J03DNXM2XBWTT2HFK7GNC6625",
+      "singleEntry": true,
+      "singleEntryRowId": "subscriptionstore",
+      "shippedRowIds": [
+        "subscriptionstore"
+      ],
+      "canonicalPackageId": "micro-shop-subscription",
+      "canonicalTypeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625",
+      "generatedHandlers": [],
+      "mountedBy": {
+        "masterData": [
+          "money2.Namespace"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "appleAppStoreBundleId": "prop_1RJ2X50SDTBS998QPHK8NBB5P1",
+        "appleAppStoreIssuerId": "prop_594CPNSPGQAJ9VKBS2B6AGTGHG",
+        "appleAppStoreKeyId": "prop_0W2XQ46JRNAV99BTBW0PHVJ0PC",
+        "appleAppStorePrivateKeyPem": "prop_7Y249RH3E5BGMSHF1TC5WZGZBM",
+        "googlePlayPackageName": "prop_7Z22RZ9TABB41ADGR752HBPMAE",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "appleAppStoreBundleId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "App Store bundle ID",
+              "description": "Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, subscriptions bought on the App Store cannot be assigned."
+            },
+            "ja": {
+              "label": "App Store のバンドル ID",
+              "description": "App Store で売るアプリのバンドル ID（例 com.example.game）です。App Store Connect のアプリの「App 情報」にあります。空なら App Store で買ったサブスクリプションを割り当てられません。"
+            }
+          }
+        },
+        "appleAppStoreIssuerId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "App Store issuer ID",
+              "description": "Issuer ID of the In-App Purchase key, shown in Users and Access > Integrations > In-App Purchase in App Store Connect. GS2 asks the App Store Server API for a subscription's state with this key. While it is empty, subscriptions bought on the App Store cannot be assigned."
+            },
+            "ja": {
+              "label": "App Store の Issuer ID",
+              "description": "App 内課金の鍵の Issuer ID です。App Store Connect の「ユーザとアクセス」→「統合」→「App 内課金」にあります。GS2 はこの鍵で App Store Server API に契約の状態を問い合わせます。空なら App Store で買ったサブスクリプションを割り当てられません。"
+            }
+          }
+        },
+        "appleAppStoreKeyId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "App Store key ID",
+              "description": "ID of the key made in Users and Access > Integrations > In-App Purchase in App Store Connect. While it is empty, subscriptions bought on the App Store cannot be assigned."
+            },
+            "ja": {
+              "label": "App Store のキー ID",
+              "description": "App Store Connect の「ユーザとアクセス」→「統合」→「App 内課金」で作った鍵の ID です。空なら App Store で買ったサブスクリプションを割り当てられません。"
+            }
+          }
+        },
+        "appleAppStorePrivateKeyPem": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "App Store private key (PEM)",
+              "description": "The whole .p8 file of the key, line breaks included: without them GS2 cannot read the key, and assigning a subscription fails though deploy passes. A Studio table cell drops line breaks, so set it in a DSL overlay. It is a secret that goes into the DSL, the project files and the deploy templates: keep their repository private. The generated game code never holds it. While it is empty, App Store subscriptions cannot be assigned."
+            },
+            "ja": {
+              "label": "App Store の秘密鍵（PEM）",
+              "description": "その鍵を作ったときにダウンロードした .p8 ファイルの全文です（最初の行から最後の行まで、改行も含めて）。改行が消えると GS2 は鍵を読めず、配備は通っても加入の割り当てで失敗します。Studio の表のセルは改行を受け付けないので、DSL の上書きに改行（\\n）を含めて書いてください。秘密の値で、入れると DSL・プロジェクトのファイル・配備のテンプレートに入ります。それらを置くリポジトリを公開しないでください。ゲームのコードには入りません。空なら App Store で買ったサブスクリプションを割り当てられません。"
+            }
+          }
+        },
+        "googlePlayPackageName": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Google Play package name",
+              "description": "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned."
+            },
+            "ja": {
+              "label": "Google Play のパッケージ名",
+              "description": "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the subscription store."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "サブスクリプションのストアを一意に識別します。"
+            }
+          }
+        }
+      }
     }
   },
   "shippedRowsOfDependencyTypes": {},
@@ -182,5 +300,6 @@
   "masterDataResources": {
     "money2.Namespace": "mdr_1EWQQMHD9XBEFTRKZV5TGG814D",
     "money2.StoreSubscriptionContentModel": "mdr_125MHEE6BZBRB90GGBPD1JQ9DZ"
-  }
+  },
+  "usageNotes": "# micro-shop-subscription\n\nSubscriptions sold on the App Store and Google Play, such as a monthly pass, in the GS2 Money2 namespace\n`Subscription`. Each `StoreSubscription` row is one subscription product: GS2 pulls the row's `renewalTrigger`, a\ntrigger of `foundation-economy-schedule`, for the period the player holds it, and the row's `status` and `expiresAt`\nshow the player's subscription.\n\n## Store settings\n\nThe package ships the one `SubscriptionStore` row, `subscriptionstore`, which the namespace is made from. Its store\nsettings are empty, so GS2 cannot assign a subscription bought on either store to a player. Before selling, set the\nsettings of each store the game sells on in an overlay of the row:\n\n```ts\nimport appStoreKey from \"./AuthKey_2X9R4HXF34.p8?raw\";\n\noverlayInstance(subscription.type(\"SubscriptionStore\"), \"subscriptionstore\", {\n  overrides: {\n    appleAppStoreBundleId: \"com.example.game\",\n    appleAppStoreIssuerId: \"57246542-96fe-1a63-e053-0824d011072a\",\n    appleAppStoreKeyId: \"2X9R4HXF34\",\n    appleAppStorePrivateKeyPem: appStoreKey,\n    googlePlayPackageName: \"com.example.game\",\n  },\n})\n```\n\n- App Store: GS2 asks the App Store Server API for a subscription's state when it assigns it, takes it over to another\n  player, and handles the App Store's notifications. Set the bundle ID and an In-App Purchase key, made in Users and\n  Access > Integrations > In-App Purchase in App Store Connect: its issuer ID, its key ID, and the contents of the\n  `.p8` file downloaded when it was made.\n- Write the private key with its line breaks, as the whole `.p8` file: GS2 cannot read it without them, and deploy\n  does not catch it, so assigning a subscription fails. A cell of the Studio table takes no line break, so set it in\n  the DSL: import the file's text with `?raw`, as above, or write `\\n` in a string.\n- The private key is a secret, and the overlay puts it in your DSL and project files and in the deploy templates made\n  from them. Do not publish the repository that holds them. It never reaches the game: the generated code has no value\n  of this row.\n- Google Play: GS2 asks Google Play for a subscription's state with its own service account, by the package name. Set\n  `googlePlayPackageName`, and give the app access in Play Console to GS2's service account of the region the project\n  deploys to, `api-access@gs2-{region}-live.iam.gserviceaccount.com` (such as\n  `api-access@gs2-ap-northeast-1-live.iam.gserviceaccount.com`). Subscriptions need no license key.\n- Leave the settings of a store the game does not sell on empty.\n\n## Store notifications\n\nRenewals, cancellations and refunds reach GS2 as the stores' notifications. Set them in each store, with `{region}`\nthe region the project deploys to and `{ownerId}` the GS2 owner ID:\n\n- App Store Connect, App Store Server Notifications version 2, for both the production and the sandbox server:\n  `https://money2.{region}.gen2.gs2io.com/{ownerId}/Subscription/AppleAppStore/notification`.\n- Play Console, real-time developer notifications, topic name: `projects/gs2-{region}-live/topics/topic-google-play`.\n  GS2 delivers a notification to the namespace whose `googlePlayPackageName` is the notification's package name.\n\n## Testing\n\nGS2 assigns no subscription from a fake receipt, so the namespace refuses them. Test subscriptions with the App Store\nsandbox or Google Play license testers, with the same store settings as production.\n"
 }

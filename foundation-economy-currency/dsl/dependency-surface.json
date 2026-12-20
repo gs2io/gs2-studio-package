@@ -20,10 +20,28 @@
       },
       "uiComponents": {},
       "properties": {
+        "appleAppStoreBundleId": "prop_78V4WE9ANTA6GTEP044CKABQ3N",
         "enableFakeReceipt": "prop_3R4QYS0D4H9YBXXNSJX2T04BAQ",
+        "googlePlayPackageName": "prop_4GWANFH521AP8R039MBWYA01MY",
+        "googlePlayPublicKey": "prop_1ZA78QREEXAA0ANSQDGKBT36E6",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
       },
       "propertyDetails": {
+        "appleAppStoreBundleId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "App Store bundle ID",
+              "description": "Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, App Store receipts cannot be verified and App Store purchases are refused."
+            },
+            "ja": {
+              "label": "App Store のバンドル ID",
+              "description": "App Store で売るアプリのバンドル ID（例 com.example.game）です。App Store Connect のアプリの「App 情報」にあります。空なら App Store のレシートを検証できず、App Store での購入を断ります。"
+            }
+          }
+        },
         "enableFakeReceipt": {
           "type": "enum<Accept|Reject>",
           "requirement": "always",
@@ -36,6 +54,36 @@
             "ja": {
               "label": "テストレシート",
               "description": "テスト購入用の偽レシートを受け付けるかを設定します。"
+            }
+          }
+        },
+        "googlePlayPackageName": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Google Play package name",
+              "description": "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. Set it together with the license public key. While it is empty, Google Play receipts cannot be verified and Google Play purchases are refused."
+            },
+            "ja": {
+              "label": "Google Play のパッケージ名",
+              "description": "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。ライセンス公開鍵と一緒に入れます。空なら Google Play のレシートを検証できず、Google Play での購入を断ります。"
+            }
+          }
+        },
+        "googlePlayPublicKey": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Google Play license public key",
+              "description": "The license key (a Base64 string) in the app's Monetization setup in Play Console. It is a public key, not a secret. While it is empty, the signature of Google Play receipts cannot be verified and Google Play purchases are refused."
+            },
+            "ja": {
+              "label": "Google Play のライセンス公開鍵",
+              "description": "Play Console のアプリの「収益化のセットアップ」にあるライセンス鍵（Base64 の文字列）です。公開鍵なので秘密ではありません。空なら Google Play のレシートの署名を検証できず、Google Play での購入を断ります。"
             }
           }
         },
@@ -336,5 +384,5 @@
     "money2.Namespace": "mdr_2E7WSMWGBTATQSVTMCW3T2R2AJ",
     "money2.StoreContentModel": "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX"
   },
-  "usageNotes": "# foundation-economy-currency\n\nAn in-game currency (coins) in GS2 Money2 wallets, with free and paid balances kept apart. Each wallet slot is one\nbalance; a `Wallet` row's id is its slot as a decimal string (slot 0 is `\"0\"`).\n\n## In the DSL\n\n- Using the wallet as it is needs no row and no UI: declare the dependency and call its transforms.\n  - `DepositFreeCurrency` gives free coins (a reward), `DepositCurrency` gives paid coins at a price.\n  - `WithdrawCurrency` spends free coins first and then paid ones (`paidOnly: true` spends paid only);\n    `WithdrawPaidCurrency` spends paid coins only.\n  - These four take the wallet `slot`. Use one slot for the game's coins and the same slot in the game.\n- Append them to another package's action lists in an overlay, such as a quest's `completeAcquireActions` or a shop\n  product's `consumeActions`, with `currency.transformCall(...)`.\n\n## In the game\n\n- Place a `WalletHandler` whose Inspector field `_slot` is the slot (`0` for slot 0), and put the package's labels\n  below it: `WalletFreeBalanceLabel`, `WalletPaidBalanceLabel`, and `WalletTotalBalanceLabel`, which shows free and\n  paid together, the amount `WithdrawCurrency` can spend.\n- When a type has labels for the parts of one amount and one for their total, show the total unless the user asks for\n  a part: here `WalletTotalBalanceLabel`, not the free or paid balance alone.\n- To allow a button only while the player can pay, read the same row from an `interactable` on the button's type:\n  `UiCond.gte(UiSource.rowProp(currency.type(\"Wallet\"), \"0\", \"total\"), UiSource.prop(\"<price>\"))`.\n"
+  "usageNotes": "# foundation-economy-currency\n\nAn in-game currency (coins) in GS2 Money2 wallets, with free and paid balances kept apart. Each wallet slot is one\nbalance; a `Wallet` row's id is its slot as a decimal string (slot 0 is `\"0\"`).\n\n## In the DSL\n\n- Using the wallet as it is needs no row and no UI: declare the dependency and call its transforms.\n  - `DepositFreeCurrency` gives free coins (a reward), `DepositCurrency` gives paid coins at a price.\n  - `WithdrawCurrency` spends free coins first and then paid ones (`paidOnly: true` spends paid only);\n    `WithdrawPaidCurrency` spends paid coins only.\n  - These four take the wallet `slot`. Use one slot for the game's coins and the same slot in the game.\n- Append them to another package's action lists in an overlay, such as a quest's `completeAcquireActions` or a shop\n  product's `consumeActions`, with `currency.transformCall(...)`.\n\n## Selling on the stores\n\nThe package ships the one `CurrencyStore` row, `currencystore`, which the GS2 Money2 namespace is made from. Its store\nsettings are empty, so GS2 refuses App Store and Google Play receipts, and `VerifyReceipt` fails for any real\npurchase. Before selling on a store, set that store's settings in an overlay of the row:\n\n```ts\noverlayInstance(currency.type(\"CurrencyStore\"), \"currencystore\", {\n  overrides: {\n    appleAppStoreBundleId: \"com.example.game\",\n    googlePlayPackageName: \"com.example.game\",\n    googlePlayPublicKey: \"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...\",\n  },\n})\n```\n\n- `appleAppStoreBundleId`: the app's bundle ID, in the App Information of App Store Connect.\n- `googlePlayPackageName` and `googlePlayPublicKey`: the app's package name, and the license key (a Base64 string) in\n  the app's Monetization setup in Play Console. Set both: GS2 refuses Google Play receipts while either is empty. The\n  key is public, not a secret.\n- Leave the settings of a store the game does not sell on empty. `enableFakeReceipt` stays `Reject` in production:\n  `Accept` lets anyone receive paid currency with a fake receipt.\n\n## In the game\n\n- Place a `WalletHandler` whose Inspector field `_slot` is the slot (`0` for slot 0), and put the package's labels\n  below it: `WalletFreeBalanceLabel`, `WalletPaidBalanceLabel`, and `WalletTotalBalanceLabel`, which shows free and\n  paid together, the amount `WithdrawCurrency` can spend.\n- When a type has labels for the parts of one amount and one for their total, show the total unless the user asks for\n  a part: here `WalletTotalBalanceLabel`, not the free or paid balance alone.\n- To allow a button only while the player can pay, read the same row from an `interactable` on the button's type:\n  `UiCond.gte(UiSource.rowProp(currency.type(\"Wallet\"), \"0\", \"total\"), UiSource.prop(\"<price>\"))`.\n"
 }

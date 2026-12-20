@@ -92,9 +92,65 @@ const ConsumeItemTransform = defineActionTransform("ConsumeItem", {
   ],
 });
 
+const VerifyItemCountReachedTransform = defineActionTransform("VerifyItemCountReached", {
+  category: "verify",
+  parameters: {
+    itemName: { type: PT.ref(Item) },
+    count: {
+      type: PT.int64(),
+      description:
+        "Passes while the player owns at least this many of the item. An item the player has never owned counts as 0.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Inventory:VerifySimpleItemByUserId",
+    resource: () => SimpleItemModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      inventoryName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      itemName: OutputMap.parameter("itemName"),
+      verifyType: OutputMap.static("greaterEqual"),
+      count: OutputMap.parameter("count"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
+const VerifyItemCountBelowTransform = defineActionTransform("VerifyItemCountBelow", {
+  category: "verify",
+  parameters: {
+    itemName: { type: PT.ref(Item) },
+    count: {
+      type: PT.int64(),
+      description:
+        "Passes while the player owns fewer of the item than this. An item the player has never owned counts as 0, so 1 passes only while the player owns none.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Inventory:VerifySimpleItemByUserId",
+    resource: () => SimpleItemModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      inventoryName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      itemName: OutputMap.parameter("itemName"),
+      verifyType: OutputMap.static("less"),
+      count: OutputMap.parameter("count"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
 export const foundationEconomyInventory = definePackage({
   id: "foundation-economy-inventory",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: { label: "アイテム", description: "プレイヤーが所持するアイテムの在庫を管理します。" },
@@ -133,7 +189,12 @@ export const foundationEconomyInventory = definePackage({
       },
 }),
   ],
-  actionTransforms: [AcquireItemTransform, ConsumeItemTransform],
+  actionTransforms: [
+    AcquireItemTransform,
+    ConsumeItemTransform,
+    VerifyItemCountReachedTransform,
+    VerifyItemCountBelowTransform,
+  ],
   uiComponents: [
     defineUiComponent(Item, {
   items: [

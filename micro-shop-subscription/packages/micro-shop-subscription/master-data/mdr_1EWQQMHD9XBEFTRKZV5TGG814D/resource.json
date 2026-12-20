@@ -26,15 +26,69 @@
       "value": "Subscription"
     },
     {
-      "kind": "static",
-      "parameterName": "platformSetting.appleAppStore",
-      "value": {
-        "bundleId": null,
-        "issuerId": null,
-        "keyId": null,
-        "privateKeyPem": null,
-        "sharedSecretKey": null
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.appleAppStore.bundleId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
+          },
+          "propertyId": "prop_1RJ2X50SDTBS998QPHK8NBB5P1"
+        }
       }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.appleAppStore.issuerId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
+          },
+          "propertyId": "prop_594CPNSPGQAJ9VKBS2B6AGTGHG"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.appleAppStore.keyId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
+          },
+          "propertyId": "prop_0W2XQ46JRNAV99BTBW0PHVJ0PC"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.appleAppStore.privateKeyPem",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
+          },
+          "propertyId": "prop_7Y249RH3E5BGMSHF1TC5WZGZBM"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "platformSetting.appleAppStore.sharedSecretKey",
+      "value": null
     },
     {
       "kind": "static",
@@ -42,12 +96,24 @@
       "value": "Reject"
     },
     {
-      "kind": "static",
-      "parameterName": "platformSetting.googlePlay",
-      "value": {
-        "packageName": null,
-        "publicKey": null
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.googlePlay.packageName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
+          },
+          "propertyId": "prop_7Z22RZ9TABB41ADGR752HBPMAE"
+        }
       }
+    },
+    {
+      "kind": "static",
+      "parameterName": "platformSetting.googlePlay.publicKey",
+      "value": null
     },
     {
       "kind": "static",
@@ -99,5 +165,9 @@
   "location": {
     "modelName": "Namespace",
     "service": "money2"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
   }
 }

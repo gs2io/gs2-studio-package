@@ -21,6 +21,21 @@ namespace GS2Studio.Generated.CurrencyStore
         /// Whether fake receipts used for test purchases are accepted.
         /// </summary>
         string EnableFakeReceipt { get; }
+
+        /// <summary>
+        /// Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, App Store receipts cannot be verified and App Store purchases are refused.
+        /// </summary>
+        string? AppleAppStoreBundleId { get; }
+
+        /// <summary>
+        /// Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. Set it together with the license public key. While it is empty, Google Play receipts cannot be verified and Google Play purchases are refused.
+        /// </summary>
+        string? GooglePlayPackageName { get; }
+
+        /// <summary>
+        /// The license key (a Base64 string) in the app's Monetization setup in Play Console. It is a public key, not a secret. While it is empty, the signature of Google Play receipts cannot be verified and Google Play purchases are refused.
+        /// </summary>
+        string? GooglePlayPublicKey { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -28,6 +43,9 @@ namespace GS2Studio.Generated.CurrencyStore
     {
         new CurrencyStoreId Id { get; set; }
         new string EnableFakeReceipt { get; set; }
+        new string? AppleAppStoreBundleId { get; set; }
+        new string? GooglePlayPackageName { get; set; }
+        new string? GooglePlayPublicKey { get; set; }
     }
 
     internal sealed class MutableCurrencyStore : IMutableCurrencyStore
@@ -35,5 +53,11 @@ namespace GS2Studio.Generated.CurrencyStore
         public CurrencyStoreId Id { get; set; }
 
         public string EnableFakeReceipt { get; set; } = string.Empty;
+
+        public string? AppleAppStoreBundleId { get; set; }
+
+        public string? GooglePlayPackageName { get; set; }
+
+        public string? GooglePlayPublicKey { get; set; }
     }
 }

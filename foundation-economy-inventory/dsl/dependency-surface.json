@@ -82,7 +82,9 @@
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {
     "AcquireItem": "at_4AHYMDX4JN8BHV2Q0MHBGXCA0Z",
-    "ConsumeItem": "at_5MZS971WV985R8Q1TP98MGN18Y"
+    "ConsumeItem": "at_5MZS971WV985R8Q1TP98MGN18Y",
+    "VerifyItemCountBelow": "at_6T3450F7N0ACNA23212C4FJ5CX",
+    "VerifyItemCountReached": "at_0CZ09KW9GYBPHSBHSX5BSYBWFE"
   },
   "actionTransformSignatures": {
     "AcquireItem": {
@@ -110,6 +112,34 @@
           "required": true
         }
       }
+    },
+    "VerifyItemCountBelow": {
+      "category": "verify",
+      "parameters": {
+        "itemName": {
+          "type": "ref<Item>",
+          "required": true
+        },
+        "count": {
+          "type": "int64",
+          "required": true,
+          "description": "Passes while the player owns fewer of the item than this. An item the player has never owned counts as 0, so 1 passes only while the player owns none."
+        }
+      }
+    },
+    "VerifyItemCountReached": {
+      "category": "verify",
+      "parameters": {
+        "itemName": {
+          "type": "ref<Item>",
+          "required": true
+        },
+        "count": {
+          "type": "int64",
+          "required": true,
+          "description": "Passes while the player owns at least this many of the item. An item the player has never owned counts as 0."
+        }
+      }
     }
   },
   "masterDataResources": {
@@ -117,5 +147,5 @@
     "inventory.SimpleInventoryModel": "mdr_5FVCJFNG0N9MFTSN24Q5SJ2C0G",
     "inventory.SimpleItemModel": "mdr_2MZFS2Y6618P68QQHD5XJHVFV5"
   },
-  "usageNotes": "# foundation-economy-inventory\n\nItems a player owns, counted per kind, in one GS2 simple inventory. Each `Item` row is a kind of item; its id is the\nGS2 item name.\n\n## In the DSL\n\n- The package ships no item. Author at least one `Item` row, such as `instance(inventory.type(\"Item\"), \"potion\", {})`,\n  or an overlay of `Item` when you add properties to it (a display name, a price): GS2 refuses an inventory with no\n  item, and the build stops with an error until one exists.\n- Give items with the transform `AcquireItem` and spend them with `ConsumeItem`; their `itemName` is the row id. GS2\n  refuses to consume more than the player owns, and the whole transaction fails.\n- For a button that uses an item (consume it, gain something) or buys one (pay, gain the item), give `Item` a\n  GS2-Exchange rate model in your own package, with `ConsumeItem` or the price in its `consumeActions` and the gain\n  or `AcquireItem` in its `acquireActions`, and a delegated action `Gs2Exchange:RateModel.Exchange` that a button\n  calls: see \"Delegated actions\" and \"Passing a row's values to a dependency's rate model\" (`example-item-sample`) in\n  the REFERENCE.md of `gs2-studio-dsl`. Set `transactionSettingV2()` on the exchange namespace, so that GS2 runs both\n  sides or neither. A rate model mounted on `Item` and named by the row id is one per item, and GS2 keeps one rate\n  model per name in a namespace, so put the use rate models and the buy rate models in two exchange namespaces.\n\n## In the game\n\n- Place an `ItemHandler` whose Inspector field `_id` is the row id, and put the package's items below it:\n  `ItemStockLabel` shows `{id} x{count}`, `ItemCountValue` the count alone, and `ItemOwnedInteractable` enables its\n  target while the player owns at least one.\n"
+  "usageNotes": "# foundation-economy-inventory\n\nItems a player owns, counted per kind, in one GS2 simple inventory. Each `Item` row is a kind of item; its id is the\nGS2 item name.\n\n## In the DSL\n\n- The package ships no item. Author at least one `Item` row, such as `instance(inventory.type(\"Item\"), \"potion\", {})`,\n  or an overlay of `Item` when you add properties to it (a display name, a price): GS2 refuses an inventory with no\n  item, and the build stops with an error until one exists.\n- Give items with the transform `AcquireItem` and spend them with `ConsumeItem`; their `itemName` is the row id. GS2\n  refuses to consume more than the player owns, and the whole transaction fails.\n- To require a count without spending it, put a verify transform in an action list of verify actions, such as the\n  `verifyActions` of a GS2-Exchange rate model in your own package or of a `micro-economy-character-grade`\n  `CharacterGradePromotion` row: `VerifyItemCountReached` passes while the player owns at least `count` of\n  `itemName`, and `VerifyItemCountBelow` while the player owns fewer than `count`. An item never owned counts as 0.\n  GS2 refuses the whole transaction when a check fails, before anything is spent. The count does not grow with the\n  exchange's count: an exchange of 3 still checks `count` as given.\n- For a button that uses an item (consume it, gain something) or buys one (pay, gain the item), give `Item` a\n  GS2-Exchange rate model in your own package, with `ConsumeItem` or the price in its `consumeActions` and the gain\n  or `AcquireItem` in its `acquireActions`, and a delegated action `Gs2Exchange:RateModel.Exchange` that a button\n  calls: see \"Delegated actions\" and \"Passing a row's values to a dependency's rate model\" (`example-item-sample`) in\n  the REFERENCE.md of `gs2-studio-dsl`. Set `transactionSettingV2()` on the exchange namespace, so that GS2 runs both\n  sides or neither. A rate model mounted on `Item` and named by the row id is one per item, and GS2 keeps one rate\n  model per name in a namespace, so put the use rate models and the buy rate models in two exchange namespaces.\n\n## In the game\n\n- Place an `ItemHandler` whose Inspector field `_id` is the row id, and put the package's items below it:\n  `ItemStockLabel` shows `{id} x{count}`, `ItemCountValue` the count alone, and `ItemOwnedInteractable` enables its\n  target while the player owns at least one.\n"
 }

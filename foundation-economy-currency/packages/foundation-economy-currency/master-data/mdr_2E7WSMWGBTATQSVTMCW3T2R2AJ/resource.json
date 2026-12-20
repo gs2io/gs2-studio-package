@@ -26,15 +26,39 @@
       "value": "Currency"
     },
     {
-      "kind": "static",
-      "parameterName": "platformSetting.appleAppStore",
-      "value": {
-        "bundleId": null,
-        "issuerId": null,
-        "keyId": null,
-        "privateKeyPem": null,
-        "sharedSecretKey": null
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.appleAppStore.bundleId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2X6G49X3GPEBFY4C5FVR08QQYY"
+          },
+          "propertyId": "prop_78V4WE9ANTA6GTEP044CKABQ3N"
+        }
       }
+    },
+    {
+      "kind": "static",
+      "parameterName": "platformSetting.appleAppStore.issuerId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "platformSetting.appleAppStore.keyId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "platformSetting.appleAppStore.privateKeyPem",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "platformSetting.appleAppStore.sharedSecretKey",
+      "value": null
     },
     {
       "kind": "domainProperty",
@@ -52,11 +76,33 @@
       }
     },
     {
-      "kind": "static",
-      "parameterName": "platformSetting.googlePlay",
-      "value": {
-        "packageName": null,
-        "publicKey": null
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.googlePlay.packageName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2X6G49X3GPEBFY4C5FVR08QQYY"
+          },
+          "propertyId": "prop_4GWANFH521AP8R039MBWYA01MY"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "platformSetting.googlePlay.publicKey",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_2X6G49X3GPEBFY4C5FVR08QQYY"
+          },
+          "propertyId": "prop_1ZA78QREEXAA0ANSQDGKBT36E6"
+        }
       }
     },
     {

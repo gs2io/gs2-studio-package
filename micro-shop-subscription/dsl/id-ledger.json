@@ -10,7 +10,14 @@
     "property:StoreSubscription.rollupHour": "prop_00D033GGSVBD5YJ273A72E5PQ1",
     "property:StoreSubscription.status": "prop_00D033GGSVBDYMEZGHGPV44S50",
     "property:StoreSubscription.triggerExtendMode": "prop_00D033GGSVFR969HA1TD6S77GD",
-    "type:StoreSubscription": "dt_00D033GGSVFVRGCZ20B4GJXGF5"
+    "property:SubscriptionStore.appleAppStoreBundleId": "prop_1RJ2X50SDTBS998QPHK8NBB5P1",
+    "property:SubscriptionStore.appleAppStoreIssuerId": "prop_594CPNSPGQAJ9VKBS2B6AGTGHG",
+    "property:SubscriptionStore.appleAppStoreKeyId": "prop_0W2XQ46JRNAV99BTBW0PHVJ0PC",
+    "property:SubscriptionStore.appleAppStorePrivateKeyPem": "prop_7Y249RH3E5BGMSHF1TC5WZGZBM",
+    "property:SubscriptionStore.googlePlayPackageName": "prop_7Z22RZ9TABB41ADGR752HBPMAE",
+    "row:[\"micro-shop-subscription\",\"type:SubscriptionStore\",\"subscriptionstore\"]": "row_1THPXNPKW1B6H8NR0YKK086J6D",
+    "type:StoreSubscription": "dt_00D033GGSVFVRGCZ20B4GJXGF5",
+    "type:SubscriptionStore": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
   },
   "deterministicOverrides": {
     "user/money2:SubscriptionStatus:StoreSubscription:#0": "udr_4NXPTMBAEMAJAA663MW7WBS4BW"

@@ -1,0 +1,139 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1RJ2X50SDTBS998QPHK8NBB5P1",
+      "localizedDisplay": {
+        "en": {
+          "description": "Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, subscriptions bought on the App Store cannot be assigned.",
+          "label": "App Store bundle ID"
+        },
+        "ja": {
+          "description": "App Store で売るアプリのバンドル ID（例 com.example.game）です。App Store Connect のアプリの「App 情報」にあります。空なら App Store で買ったサブスクリプションを割り当てられません。",
+          "label": "App Store のバンドル ID"
+        }
+      },
+      "name": "appleAppStoreBundleId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_594CPNSPGQAJ9VKBS2B6AGTGHG",
+      "localizedDisplay": {
+        "en": {
+          "description": "Issuer ID of the In-App Purchase key, shown in Users and Access > Integrations > In-App Purchase in App Store Connect. GS2 asks the App Store Server API for a subscription's state with this key. While it is empty, subscriptions bought on the App Store cannot be assigned.",
+          "label": "App Store issuer ID"
+        },
+        "ja": {
+          "description": "App 内課金の鍵の Issuer ID です。App Store Connect の「ユーザとアクセス」→「統合」→「App 内課金」にあります。GS2 はこの鍵で App Store Server API に契約の状態を問い合わせます。空なら App Store で買ったサブスクリプションを割り当てられません。",
+          "label": "App Store の Issuer ID"
+        }
+      },
+      "name": "appleAppStoreIssuerId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_0W2XQ46JRNAV99BTBW0PHVJ0PC",
+      "localizedDisplay": {
+        "en": {
+          "description": "ID of the key made in Users and Access > Integrations > In-App Purchase in App Store Connect. While it is empty, subscriptions bought on the App Store cannot be assigned.",
+          "label": "App Store key ID"
+        },
+        "ja": {
+          "description": "App Store Connect の「ユーザとアクセス」→「統合」→「App 内課金」で作った鍵の ID です。空なら App Store で買ったサブスクリプションを割り当てられません。",
+          "label": "App Store のキー ID"
+        }
+      },
+      "name": "appleAppStoreKeyId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_7Y249RH3E5BGMSHF1TC5WZGZBM",
+      "localizedDisplay": {
+        "en": {
+          "description": "The whole .p8 file of the key, line breaks included: without them GS2 cannot read the key, and assigning a subscription fails though deploy passes. A Studio table cell drops line breaks, so set it in a DSL overlay. It is a secret that goes into the DSL, the project files and the deploy templates: keep their repository private. The generated game code never holds it. While it is empty, App Store subscriptions cannot be assigned.",
+          "label": "App Store private key (PEM)"
+        },
+        "ja": {
+          "description": "その鍵を作ったときにダウンロードした .p8 ファイルの全文です（最初の行から最後の行まで、改行も含めて）。改行が消えると GS2 は鍵を読めず、配備は通っても加入の割り当てで失敗します。Studio の表のセルは改行を受け付けないので、DSL の上書きに改行（\\n）を含めて書いてください。秘密の値で、入れると DSL・プロジェクトのファイル・配備のテンプレートに入ります。それらを置くリポジトリを公開しないでください。ゲームのコードには入りません。空なら App Store で買ったサブスクリプションを割り当てられません。",
+          "label": "App Store の秘密鍵（PEM）"
+        }
+      },
+      "name": "appleAppStorePrivateKeyPem",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_7Z22RZ9TABB41ADGR752HBPMAE",
+      "localizedDisplay": {
+        "en": {
+          "description": "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned.",
+          "label": "Google Play package name"
+        },
+        "ja": {
+          "description": "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。",
+          "label": "Google Play のパッケージ名"
+        }
+      },
+      "name": "googlePlayPackageName",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_0J03DNXM2XBWTT2HFK7GNC6625",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the subscription store.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "サブスクリプションのストアを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "App Store and Google Play settings of the subscription namespace. While a store's settings are empty, subscriptions bought on that store cannot be assigned to players.",
+      "label": "Subscription store"
+    },
+    "ja": {
+      "description": "サブスクリプションの名前空間の、App Store・Google Play の設定です。ストアの設定が空なら、そのストアで買ったサブスクリプションをプレイヤーに割り当てられません。",
+      "label": "サブスクリプションのストア"
+    }
+  },
+  "name": "SubscriptionStore",
+  "singleEntry": true
+}

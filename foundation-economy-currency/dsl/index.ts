@@ -104,16 +104,20 @@ const CurrencyStore = defineDomainType("CurrencyStore", {
   singleEntry: true,
   properties: {
     enableFakeReceipt: PT.enum("Accept", "Reject").masterData().required(),
+    appleAppStoreBundleId: PT.string().masterData(),
+    googlePlayPackageName: PT.string().masterData(),
+    googlePlayPublicKey: PT.string().masterData(),
   },
   localizedDisplay: {
     ja: {
       label: "通貨ストア",
-      description: "レシート検証とテスト購入に関する通貨ストア設定を管理します。",
+      description:
+        "テスト購入を受け付けるかと、App Store・Google Play のレシートを検証するためのアプリの設定です。ストアの設定が空なら、そのストアで買った通貨を受け取れません。",
     },
     en: {
       label: "Currency store",
       description:
-        "Configures receipt validation and test-purchase behavior for the currency store.",
+        "Whether test purchases are accepted, and the app settings App Store and Google Play receipts are verified with. While a store's settings are empty, currency bought on that store cannot be received.",
     },
   },
   localizedProperties: {
@@ -123,6 +127,24 @@ const CurrencyStore = defineDomainType("CurrencyStore", {
         "Test receipts",
         "テスト購入用の偽レシートを受け付けるかを設定します。",
         "Whether fake receipts used for test purchases are accepted."
+      ),
+      appleAppStoreBundleId: jaEnField(
+        "App Store のバンドル ID",
+        "App Store bundle ID",
+        "App Store で売るアプリのバンドル ID（例 com.example.game）です。App Store Connect のアプリの「App 情報」にあります。空なら App Store のレシートを検証できず、App Store での購入を断ります。",
+        "Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, App Store receipts cannot be verified and App Store purchases are refused."
+      ),
+      googlePlayPackageName: jaEnField(
+        "Google Play のパッケージ名",
+        "Google Play package name",
+        "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。ライセンス公開鍵と一緒に入れます。空なら Google Play のレシートを検証できず、Google Play での購入を断ります。",
+        "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. Set it together with the license public key. While it is empty, Google Play receipts cannot be verified and Google Play purchases are refused."
+      ),
+      googlePlayPublicKey: jaEnField(
+        "Google Play のライセンス公開鍵",
+        "Google Play license public key",
+        "Play Console のアプリの「収益化のセットアップ」にあるライセンス鍵（Base64 の文字列）です。公開鍵なので秘密ではありません。空なら Google Play のレシートの署名を検証できず、Google Play での購入を断ります。",
+        "The license key (a Base64 string) in the app's Monetization setup in Play Console. It is a public key, not a secret. While it is empty, the signature of Google Play receipts cannot be verified and Google Play purchases are refused."
       ),
     },
 });
@@ -138,18 +160,21 @@ const Namespace = defineMasterDataResource({
       changeSubscriptionStatusNotification: Bind.null(),
       currencyUsagePriority: Bind.static("PrioritizeFree"),
       ...Bind.nulls("depositBalanceScript", "logSetting"),
+      // With every member of a store unset the deploy leaves that store out, and GS2 refuses its receipts.
       platformSetting: {
-        appleAppStore: Bind.static({
-          bundleId: null,
-          issuerId: null,
-          keyId: null,
-          privateKeyPem: null,
-          sharedSecretKey: null,
-        }),
+        appleAppStore: {
+          bundleId: Bind.domainProperty(Source.direct(CurrencyStore, "appleAppStoreBundleId")),
+          // GS2 verifies a consumable's receipt by its signature and the bundle ID. The legacy receipt check takes the
+          // shared secret only as an option, and the App Store Server API keys are for subscriptions.
+          ...Bind.nulls("issuerId", "keyId", "privateKeyPem", "sharedSecretKey"),
+        },
         fake: {
           acceptFakeReceipt: Bind.domainProperty(Source.direct(CurrencyStore, "enableFakeReceipt")),
         },
-        googlePlay: Bind.static({ packageName: null, publicKey: null }),
+        googlePlay: {
+          packageName: Bind.domainProperty(Source.direct(CurrencyStore, "googlePlayPackageName")),
+          publicKey: Bind.domainProperty(Source.direct(CurrencyStore, "googlePlayPublicKey")),
+        },
       },
       renewScript: Bind.null(),
       sharedFreeCurrency: Bind.static(false),
@@ -314,7 +339,7 @@ const VerifyReceiptTransform = defineActionTransform("VerifyReceipt", {
 
 export const foundationEconomyCurrency = definePackage({
   id: "foundation-economy-currency",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

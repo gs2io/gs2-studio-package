@@ -5,6 +5,7 @@ import {
   definePackage,
   defineUserDataResource,
   dependencyPackage,
+  instance,
   PT,
   Source,
   transactionSettingV2,
@@ -15,6 +16,8 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import scheduleSurface from "../../foundation-economy-schedule/dsl/dependency-surface.json";
+
+import usageNotes from "./USAGE.md?raw";
 
 const schedule = dependencyPackage(scheduleSurface);
 
@@ -97,6 +100,62 @@ const StoreSubscription = defineDomainType("StoreSubscription", {
     },
 });
 
+const SubscriptionStore = defineDomainType("SubscriptionStore", {
+  singleEntry: true,
+  properties: {
+    appleAppStoreBundleId: PT.string().masterData(),
+    appleAppStoreIssuerId: PT.string().masterData(),
+    appleAppStoreKeyId: PT.string().masterData(),
+    appleAppStorePrivateKeyPem: PT.string().masterData(),
+    googlePlayPackageName: PT.string().masterData(),
+  },
+  localizedDisplay: {
+    ja: {
+      label: "サブスクリプションのストア",
+      description:
+        "サブスクリプションの名前空間の、App Store・Google Play の設定です。ストアの設定が空なら、そのストアで買ったサブスクリプションをプレイヤーに割り当てられません。",
+    },
+    en: {
+      label: "Subscription store",
+      description:
+        "App Store and Google Play settings of the subscription namespace. While a store's settings are empty, subscriptions bought on that store cannot be assigned to players.",
+    },
+  },
+  localizedProperties: {
+      id: jaEnId("サブスクリプションのストア", "subscription store"),
+      appleAppStoreBundleId: jaEnField(
+        "App Store のバンドル ID",
+        "App Store bundle ID",
+        "App Store で売るアプリのバンドル ID（例 com.example.game）です。App Store Connect のアプリの「App 情報」にあります。空なら App Store で買ったサブスクリプションを割り当てられません。",
+        "Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, subscriptions bought on the App Store cannot be assigned."
+      ),
+      appleAppStoreIssuerId: jaEnField(
+        "App Store の Issuer ID",
+        "App Store issuer ID",
+        "App 内課金の鍵の Issuer ID です。App Store Connect の「ユーザとアクセス」→「統合」→「App 内課金」にあります。GS2 はこの鍵で App Store Server API に契約の状態を問い合わせます。空なら App Store で買ったサブスクリプションを割り当てられません。",
+        "Issuer ID of the In-App Purchase key, shown in Users and Access > Integrations > In-App Purchase in App Store Connect. GS2 asks the App Store Server API for a subscription's state with this key. While it is empty, subscriptions bought on the App Store cannot be assigned."
+      ),
+      appleAppStoreKeyId: jaEnField(
+        "App Store のキー ID",
+        "App Store key ID",
+        "App Store Connect の「ユーザとアクセス」→「統合」→「App 内課金」で作った鍵の ID です。空なら App Store で買ったサブスクリプションを割り当てられません。",
+        "ID of the key made in Users and Access > Integrations > In-App Purchase in App Store Connect. While it is empty, subscriptions bought on the App Store cannot be assigned."
+      ),
+      appleAppStorePrivateKeyPem: jaEnField(
+        "App Store の秘密鍵（PEM）",
+        "App Store private key (PEM)",
+        "その鍵を作ったときにダウンロードした .p8 ファイルの全文です（最初の行から最後の行まで、改行も含めて）。改行が消えると GS2 は鍵を読めず、配備は通っても加入の割り当てで失敗します。Studio の表のセルは改行を受け付けないので、DSL の上書きに改行（\\n）を含めて書いてください。秘密の値で、入れると DSL・プロジェクトのファイル・配備のテンプレートに入ります。それらを置くリポジトリを公開しないでください。ゲームのコードには入りません。空なら App Store で買ったサブスクリプションを割り当てられません。",
+        "The whole .p8 file of the key, line breaks included: without them GS2 cannot read the key, and assigning a subscription fails though deploy passes. A Studio table cell drops line breaks, so set it in a DSL overlay. It is a secret that goes into the DSL, the project files and the deploy templates: keep their repository private. The generated game code never holds it. While it is empty, App Store subscriptions cannot be assigned."
+      ),
+      googlePlayPackageName: jaEnField(
+        "Google Play のパッケージ名",
+        "Google Play package name",
+        "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。",
+        "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned."
+      ),
+    },
+});
+
 const StoreSubscriptionContentModel = defineMasterDataResource({
   model: GS2.money2.StoreSubscriptionContentModel,
   mount: StoreSubscription,
@@ -127,7 +186,8 @@ const StoreSubscriptionContentModel = defineMasterDataResource({
 
 export const microShopSubscription = definePackage({
   id: "micro-shop-subscription",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: {
       label: "サブスクリプション",
@@ -143,23 +203,36 @@ export const microShopSubscription = definePackage({
   dependencies: {
     "foundation-economy-schedule": "github:gs2io/gs2-studio-package",
   },
-  domainTypes: [StoreSubscription],
+  domainTypes: [SubscriptionStore, StoreSubscription],
+  instances: [
+    instance(SubscriptionStore, "subscriptionstore", {}),
+  ],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.money2.Namespace,
+  mount: SubscriptionStore,
   bindings: {
         name: Bind.static("Subscription"),
         currencyUsagePriority: Bind.static("PrioritizeFree"),
         sharedFreeCurrency: Bind.static(false),
+        // With every member of a store unset the deploy leaves that store out, and GS2 refuses its subscriptions.
         platformSetting: {
-          appleAppStore: Bind.static({
-            bundleId: null,
-            issuerId: null,
-            keyId: null,
-            privateKeyPem: null,
-            sharedSecretKey: null,
-          }),
-          googlePlay: Bind.static({ packageName: null, publicKey: null }),
+          appleAppStore: {
+            bundleId: Bind.domainProperty(Source.direct(SubscriptionStore, "appleAppStoreBundleId")),
+            // GS2 reads a subscription through the App Store Server API with this key and never reads the shared secret.
+            issuerId: Bind.domainProperty(Source.direct(SubscriptionStore, "appleAppStoreIssuerId")),
+            keyId: Bind.domainProperty(Source.direct(SubscriptionStore, "appleAppStoreKeyId")),
+            privateKeyPem: Bind.domainProperty(
+              Source.direct(SubscriptionStore, "appleAppStorePrivateKeyPem")
+            ),
+            sharedSecretKey: Bind.null(),
+          },
+          googlePlay: {
+            packageName: Bind.domainProperty(Source.direct(SubscriptionStore, "googlePlayPackageName")),
+            // Assigning a subscription never reads the license key.
+            publicKey: Bind.null(),
+          },
+          // GS2 assigns no subscription from a fake receipt, so the namespace refuses them.
           fake: { acceptFakeReceipt: Bind.static("Reject") },
         },
         ...Bind.nulls(

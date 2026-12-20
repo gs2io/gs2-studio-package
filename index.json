@@ -550,6 +550,9 @@
         "en": "Handles recurring store purchases such as a monthly pass, pulling a schedule trigger on each renewal and tracking who currently holds it."
       },
       "dependsOn": ["foundation-economy-schedule"],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-subscription/packages/micro-shop-subscription"
       }

@@ -24,6 +24,72 @@
           "Reject"
         ]
       }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_78V4WE9ANTA6GTEP044CKABQ3N",
+      "localizedDisplay": {
+        "en": {
+          "description": "Bundle ID of the app sold on the App Store, such as com.example.game, shown in the app's App Information in App Store Connect. While it is empty, App Store receipts cannot be verified and App Store purchases are refused.",
+          "label": "App Store bundle ID"
+        },
+        "ja": {
+          "description": "App Store で売るアプリのバンドル ID（例 com.example.game）です。App Store Connect のアプリの「App 情報」にあります。空なら App Store のレシートを検証できず、App Store での購入を断ります。",
+          "label": "App Store のバンドル ID"
+        }
+      },
+      "name": "appleAppStoreBundleId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_4GWANFH521AP8R039MBWYA01MY",
+      "localizedDisplay": {
+        "en": {
+          "description": "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. Set it together with the license public key. While it is empty, Google Play receipts cannot be verified and Google Play purchases are refused.",
+          "label": "Google Play package name"
+        },
+        "ja": {
+          "description": "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。ライセンス公開鍵と一緒に入れます。空なら Google Play のレシートを検証できず、Google Play での購入を断ります。",
+          "label": "Google Play のパッケージ名"
+        }
+      },
+      "name": "googlePlayPackageName",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1ZA78QREEXAA0ANSQDGKBT36E6",
+      "localizedDisplay": {
+        "en": {
+          "description": "The license key (a Base64 string) in the app's Monetization setup in Play Console. It is a public key, not a secret. While it is empty, the signature of Google Play receipts cannot be verified and Google Play purchases are refused.",
+          "label": "Google Play license public key"
+        },
+        "ja": {
+          "description": "Play Console のアプリの「収益化のセットアップ」にあるライセンス鍵（Base64 の文字列）です。公開鍵なので秘密ではありません。空なら Google Play のレシートの署名を検証できず、Google Play での購入を断ります。",
+          "label": "Google Play のライセンス公開鍵"
+        }
+      },
+      "name": "googlePlayPublicKey",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
     }
   ],
   "delegatedActions": [],
@@ -41,11 +107,11 @@
   "kind": "local",
   "localizedDisplay": {
     "en": {
-      "description": "Configures receipt validation and test-purchase behavior for the currency store.",
+      "description": "Whether test purchases are accepted, and the app settings App Store and Google Play receipts are verified with. While a store's settings are empty, currency bought on that store cannot be received.",
       "label": "Currency store"
     },
     "ja": {
-      "description": "レシート検証とテスト購入に関する通貨ストア設定を管理します。",
+      "description": "テスト購入を受け付けるかと、App Store・Google Play のレシートを検証するためのアプリの設定です。ストアの設定が空なら、そのストアで買った通貨を受け取れません。",
       "label": "通貨ストア"
     }
   },

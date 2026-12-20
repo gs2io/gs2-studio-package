@@ -20,7 +20,10 @@
     "transform:WithdrawPaidCurrency:parameter:slot": "param_01M2G43PKBQJ60Q2H330MTFY0E"
   },
   "random": {
+    "property:CurrencyStore.appleAppStoreBundleId": "prop_78V4WE9ANTA6GTEP044CKABQ3N",
     "property:CurrencyStore.enableFakeReceipt": "prop_3R4QYS0D4H9YBXXNSJX2T04BAQ",
+    "property:CurrencyStore.googlePlayPackageName": "prop_4GWANFH521AP8R039MBWYA01MY",
+    "property:CurrencyStore.googlePlayPublicKey": "prop_1ZA78QREEXAA0ANSQDGKBT36E6",
     "property:StoreProduct.appleAppStoreProductId": "prop_2GHK1DAZ80TETBDER3P5PF6XKA",
     "property:StoreProduct.googlePlayProductId": "prop_7TADZ4DEA40BBKZ46GN2R05E4J",
     "property:Wallet.free": "prop_1MXFHCN7EY8JQ8GF8CAMDGTH78",

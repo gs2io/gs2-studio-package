@@ -10,6 +10,12 @@ GS2 item name.
   item, and the build stops with an error until one exists.
 - Give items with the transform `AcquireItem` and spend them with `ConsumeItem`; their `itemName` is the row id. GS2
   refuses to consume more than the player owns, and the whole transaction fails.
+- To require a count without spending it, put a verify transform in an action list of verify actions, such as the
+  `verifyActions` of a GS2-Exchange rate model in your own package or of a `micro-economy-character-grade`
+  `CharacterGradePromotion` row: `VerifyItemCountReached` passes while the player owns at least `count` of
+  `itemName`, and `VerifyItemCountBelow` while the player owns fewer than `count`. An item never owned counts as 0.
+  GS2 refuses the whole transaction when a check fails, before anything is spent. The count does not grow with the
+  exchange's count: an exchange of 3 still checks `count` as given.
 - For a button that uses an item (consume it, gain something) or buys one (pay, gain the item), give `Item` a
   GS2-Exchange rate model in your own package, with `ConsumeItem` or the price in its `consumeActions` and the gain
   or `AcquireItem` in its `acquireActions`, and a delegated action `Gs2Exchange:RateModel.Exchange` that a button
