@@ -3,7 +3,7 @@
   "name": "micro-social-referral",
   "version": "0.0.1",
   "engines": {
-    "gs2studio": ">=2026.12.24"
+    "gs2studio": ">=2026.12.25"
   },
   "dependencies": {
     "foundation-core-identity": "github:gs2io/gs2-studio-package",
