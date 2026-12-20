@@ -58,6 +58,7 @@ namespace GS2Studio.Generated.MissionCollection
         MissionCollectionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
         Task Receive(string[] missionTaskNames, Gs2.Unity.Gs2Mission.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
         Task<GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(CancellationToken cancellationToken = default);
+        Task<GS2Studio.Generated.VerifiedMission.IReadOnlyVerifiedMissionBinderCollection> GetVerifiedMissions(CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -246,6 +247,8 @@ namespace GS2Studio.Generated.MissionCollection
         internal bool _mounted;
         private GS2Studio.Generated.Mission.MissionBinderCollection? _missionsRoot;
         private Task<GS2Studio.Generated.Mission.MissionBinderCollection>? _missionsRootTask;
+        private GS2Studio.Generated.VerifiedMission.VerifiedMissionBinderCollection? _verifiedMissionsRoot;
+        private Task<GS2Studio.Generated.VerifiedMission.VerifiedMissionBinderCollection>? _verifiedMissionsRootTask;
 
         private readonly Gs2Bind.Gs2Mission.MissionGroupModelLoader __missionMissionNamespaceMissionGroupModelLoader;
         private readonly Gs2Bind.Gs2Mission.CompleteLoader __userdataMissionMissionMissionGroupModelLoader;
@@ -395,6 +398,7 @@ namespace GS2Studio.Generated.MissionCollection
 
             _unsubscribers.Clear();
             _missionsRoot?.Dispose();
+            _verifiedMissionsRoot?.Dispose();
 
             GC.SuppressFinalize(this);
         }
@@ -412,6 +416,13 @@ namespace GS2Studio.Generated.MissionCollection
         {
             ThrowIfDisposed();
             var root = await EnsureMissionsRootAsync(cancellationToken);
+            return root.WhereMissionCollection(_model.Id);
+        }
+
+        public async Task<GS2Studio.Generated.VerifiedMission.IReadOnlyVerifiedMissionBinderCollection> GetVerifiedMissions(CancellationToken cancellationToken = default)
+        {
+            ThrowIfDisposed();
+            var root = await EnsureVerifiedMissionsRootAsync(cancellationToken);
             return root.WhereMissionCollection(_model.Id);
         }
         #endregion
@@ -443,6 +454,37 @@ namespace GS2Studio.Generated.MissionCollection
         private async Task<GS2Studio.Generated.Mission.MissionBinderCollection> BuildMissionsRootAsync(CancellationToken cancellationToken)
         {
             var root = await GS2Studio.Generated.Mission.MissionBinderCollection.CreateFromMissionMissionMasterDataAsync(_gs2, _session, _model.Id, cancellationToken);
+            try { root.SubscribeFromMissionMissionMasterData(); }
+            catch { root.Dispose(); throw; }
+            return root;
+        }
+
+        private async Task<GS2Studio.Generated.VerifiedMission.VerifiedMissionBinderCollection> EnsureVerifiedMissionsRootAsync(CancellationToken cancellationToken)
+        {
+            if (_verifiedMissionsRootTask == null)
+            {
+                _verifiedMissionsRootTask = BuildVerifiedMissionsRootAsync(cancellationToken);
+            }
+            var task = _verifiedMissionsRootTask;
+            GS2Studio.Generated.VerifiedMission.VerifiedMissionBinderCollection root;
+            try
+            {
+                root = await task;
+            }
+            catch
+            {
+                if (ReferenceEquals(_verifiedMissionsRootTask, task)) _verifiedMissionsRootTask = null;
+                throw;
+            }
+
+            if (_disposed) { root.Dispose(); ThrowIfDisposed(); }
+            _verifiedMissionsRoot = root;
+            return _verifiedMissionsRoot;
+        }
+
+        private async Task<GS2Studio.Generated.VerifiedMission.VerifiedMissionBinderCollection> BuildVerifiedMissionsRootAsync(CancellationToken cancellationToken)
+        {
+            var root = await GS2Studio.Generated.VerifiedMission.VerifiedMissionBinderCollection.CreateFromMissionMissionMasterDataAsync(_gs2, _session, _model.Id, cancellationToken);
             try { root.SubscribeFromMissionMissionMasterData(); }
             catch { root.Dispose(); throw; }
             return root;

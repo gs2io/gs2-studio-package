@@ -1,0 +1,49 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "challengePeriodEventId",
+      "value": null
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_4HMJGV00EBA85RH07FMX7EXZ4W"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "targetCounter",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "verifyCompleteType",
+      "value": "verifyActions"
+    }
+  ],
+  "id": "mdr_7JS863S2F1BPETZFJ81VGEPKJ6",
+  "location": {
+    "modelName": "MissionTaskModel",
+    "service": "mission"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_4HMJGV00EBA85RH07FMX7EXZ4W"
+  },
+  "parent": {
+    "arrayProperty": "tasks",
+    "index": 1,
+    "kind": "arrayElement",
+    "parentId": "mdr_6TZWN38W1Y9BNAEXRSX3X8EJYM"
+  }
+}

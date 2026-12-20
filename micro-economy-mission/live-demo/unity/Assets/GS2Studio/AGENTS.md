@@ -356,6 +356,8 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `StoreProductPricesHandler`: `_storeProduct`, `_currencyType`
 - `TriggerHandler`: `_id` = `happy-hour`
 - `TriggerPullHandler`: `_id` = `happy-hour`
+- `VerifiedMissionHandler`: `_id`, `_missionCollection`
+- `VerifiedMissionListHandler`: `_missionCollection`
 - `WalletHandler`: `_slot` = `0`
 
 Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
@@ -373,6 +375,7 @@ Button actions, condition components and the other components that read a row of
 - `Schedule`: active toggles `ScheduleAbsoluteActiveToggle`, `ScheduleRelativeActiveToggle`
 - `Trigger`: button actions `TriggerClearButton`, `TriggerExtendButton`; interactables `TriggerTriggeredInteractable`; active toggles `TriggerTriggeredActiveToggle`
 - `TriggerPull`: button actions `TriggerPullPullButton`
+- `VerifiedMission`: active toggles `VerifiedMissionReceivedActiveToggle`
 
 Properties only the rows of some lists get: a row a `<Type>Handler` loads by its id never gets them and keeps their
 default values. Show them only in the items of the lists named, and do not read them from that handler's `Model`.

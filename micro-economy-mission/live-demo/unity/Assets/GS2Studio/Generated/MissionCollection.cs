@@ -19,7 +19,7 @@ namespace GS2Studio.Generated.MissionCollection
         MissionCollectionId Id { get; }
 
         /// <summary>
-        /// Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too.
+        /// Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too. It does not limit verified missions, which can be received whenever their conditions pass.
         /// </summary>
         ScheduleId? Schedule { get; }
 

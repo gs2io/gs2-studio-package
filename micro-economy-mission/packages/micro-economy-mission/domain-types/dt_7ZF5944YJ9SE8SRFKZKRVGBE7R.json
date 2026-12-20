@@ -5,11 +5,11 @@
       "id": "prop_4SWXMEBZDC8Y2G8NHXBQSMNEXJ",
       "localizedDisplay": {
         "en": {
-          "description": "Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too.",
+          "description": "Period in which this group's missions can be completed. A counter rising outside it completes nothing. A reward already completed can be received outside it too. It does not limit verified missions, which can be received whenever their conditions pass.",
           "label": "Completion period"
         },
         "ja": {
-          "description": "このグループのミッションを達成できる期間です。期間外のカウンターの上昇では達成になりません。達成済みの報酬は期間外でも受け取れます。",
+          "description": "このグループのミッションを達成できる期間です。期間外のカウンターの上昇では達成になりません。達成済みの報酬は期間外でも受け取れます。検証型ミッションには効かず、条件を満たせば期間外でも受け取れます。",
           "label": "達成できる期間"
         }
       },

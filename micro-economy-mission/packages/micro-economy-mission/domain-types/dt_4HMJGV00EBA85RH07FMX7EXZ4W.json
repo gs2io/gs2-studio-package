@@ -1,0 +1,132 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_7VZ0FA60THBZCSPB3DXF9K0XD1",
+      "localizedDisplay": {
+        "en": {
+          "description": "Mission group this mission belongs to. Its row id must differ from those of the group's other missions, counter missions included.",
+          "label": "Mission group"
+        },
+        "ja": {
+          "description": "このミッションが属するグループです。行 ID は、同じグループのミッション（カウンターで達成するものも含む）と重ならないようにします。",
+          "label": "ミッショングループ"
+        }
+      },
+      "name": "missionCollection",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_7ZF5944YJ9SE8SRFKZKRVGBE7R"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1A9NQPQ9K2ABW9RY3F8T1MAA27",
+      "localizedDisplay": {
+        "en": {
+          "description": "Verify actions run when the reward is received. The reward is received only when every one of them passes. Left empty, anyone can receive it at any time.",
+          "label": "Conditions"
+        },
+        "ja": {
+          "description": "報酬を受け取るときに実行する検証アクションです。すべて通ったときだけ受け取れます。空のままだと、誰でもいつでも受け取れます。",
+          "label": "達成条件"
+        }
+      },
+      "name": "verifyActions",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "verifyAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_2Y3PP1HWXDADBRPV3MBZNHHJ1W",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions executed when the reward is received.",
+          "label": "Completion rewards"
+        },
+        "ja": {
+          "description": "報酬を受け取ったときに実行する獲得アクションです。",
+          "label": "完了報酬"
+        }
+      },
+      "name": "completeAcquireActions",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "userData",
+      "id": "prop_3EPSZ6Y3BCAAPB3KFXS4FF3E0C",
+      "localizedDisplay": {
+        "en": {
+          "description": "Whether the player has claimed the reward.",
+          "label": "Reward claimed"
+        },
+        "ja": {
+          "description": "プレイヤーが報酬を受け取ったかを示します。",
+          "label": "報酬受取済み"
+        }
+      },
+      "name": "received",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Receive",
+      "parameterOverrides": [],
+      "targetActionKey": "Gs2Mission:MissionTaskModel.Complete",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_7JS863S2F1BPETZFJ81VGEPKJ6",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_4HMJGV00EBA85RH07FMX7EXZ4W",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the verified mission.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "検証型ミッションを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A mission completed by verify actions checked when its reward is received, for a condition on a state such as a level, an item count or a score.",
+      "label": "Verified mission"
+    },
+    "ja": {
+      "description": "報酬を受け取るときに、検証アクションで達成を確かめるミッションです。レベル・所持数・スコアなどの状態を条件にします。",
+      "label": "検証型ミッション"
+    }
+  },
+  "name": "VerifiedMission",
+  "singleEntry": false
+}
