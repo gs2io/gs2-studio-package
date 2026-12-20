@@ -1,10 +1,10 @@
 -- Shared by the code entry and settlement scripts of micro-social-referral, after a header that names what the package
 -- deploys. Who referred a player is a GS2-Experience status per referrer, its propertyId the referrer's user ID and its
--- experience 1. No client can raise an experience, but statuses of experience 0 pile up: a client can make any number of
--- its own, and reading another player's status by its key makes one when there is none. So only the player's own records
--- are listed, every page of them, and another player's state is read by its key. What a settlement does for one side is
--- a rate model of the reward namespace, which no client can exchange: count up the side's counter (refused past
--- maxValue), then send the side's message.
+-- experience 1. No client can raise an experience, but a client can make any number of its own statuses of experience 0,
+-- and reading a status by its key makes one when there is none. So records are only listed, every page of them, and no
+-- script reads another player's status by its key: only a player's own client can make their list long. What a
+-- settlement does for one side is a rate model of the reward namespace, which no client can exchange: count up the side's
+-- counter (refused past maxValue), then send the side's message.
 
 -- Pages of statuses read before giving up; each holds 1000.
 local MAX_STATUS_PAGES = 10
@@ -45,19 +45,18 @@ local function referrers_of(user_id)
     return nil
 end
 
--- Whether referrer_id referred user_id, or nil when it could not be read. GS2 makes the status with experience 0 when
--- there is none, which counts as not referred.
+-- Whether referrer_id referred user_id, or nil when it could not be read.
 local function referred_by(user_id, referrer_id)
-    local read = gs2('experience').get_status_by_user_id({
-        namespaceName = NAMESPACE,
-        experienceName = REFERRED_BY,
-        userId = user_id,
-        propertyId = referrer_id,
-    })
-    if read.isError then
+    local referrers = referrers_of(user_id)
+    if referrers == nil then
         return nil
     end
-    return (read.result.item.experienceValue or 0) >= 1
+    for _, referrer in ipairs(referrers) do
+        if referrer == referrer_id then
+            return true
+        end
+    end
+    return false
 end
 
 local function decode(text)
@@ -117,7 +116,7 @@ local function side_of(name)
 end
 
 -- Whether the side's counter of user_id reached its maxValue, or nil when it could not be read. GS2 makes the counter
--- with no count when there is none.
+-- with no count when there is none; the name is fixed, so that makes at most one counter per player.
 local function at_limit(side, user_id)
     local read = gs2('limit').get_counter_by_user_id({
         namespaceName = side.count_up.namespaceName,

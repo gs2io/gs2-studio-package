@@ -16,8 +16,9 @@ the reward goes to two players.
    code once the player was referred, as well as an entry within 10 seconds of the player's last entry that passed
    those checks. When it lets the code in, GS2 records the referrer for the player, where no client can write.
 2. The game puts the transform `SettleReferral` into the acquire actions of its milestone. When it runs for a player who
-   was referred, has not settled and whose referrer is below the limit, it counts the referral and sends both players
-   their message. In every other case it gives nothing and succeeds, so it does not stop the milestone. The one
+   was referred and has not settled, it counts the player and sends the player their message, and does the same for
+   the referrer while the referrer is below the limit; a referrer at the limit gets nothing, and the referred player is
+   paid all the same. In every other case it gives nothing and succeeds, so it does not stop the milestone. The one
    exception is two settlements counting the same counter at once (two milestones of the player at the same moment, or
    two referred players of a referrer one below the limit): GS2 refuses the transaction of the later one, milestone and
    all, and when it is sent again the settlement finds the player settled or the referrer at the limit.
@@ -26,6 +27,10 @@ the reward goes to two players.
 
 A referred player settles once. A referrer is paid for at most `maxReferrals` referrals; the code of a referrer at the
 limit is refused.
+
+The rewards can be farmed with accounts of one's own: each new account that enters a player's code and reaches the
+milestone gets the referred player's reward once, and the player collects the referrer's reward up to `maxReferrals`
+times. Pick a milestone that takes real play, and size both rewards to it.
 
 ## In the DSL
 
@@ -63,16 +68,23 @@ limit is refused.
   `firstCompleteAcquireActions` of a quest, the `completeAcquireActions` of a mission, or the `acquireActions` of an
   exchange that ends the tutorial. Any transaction GS2 issues from master data can run it; a client cannot run it
   alone.
+- Give the milestone's namespace `transactionSettingV2()`. With it, the settlement's counts and messages commit with the
+  milestone and are dropped when its transaction fails, and a settlement that GS2 refuses takes the milestone with it
+  (see above). Without it, they are written at once and stay even when the milestone fails afterwards.
 - A settlement happens only when the transform runs after the code was entered. When the milestone happens once (the
   end of the tutorial), offer the code entry only before it, or also put the transform into a milestone that repeats
   (a quest clear): once a player is settled, it gives nothing. Each run is one run of a GS2-Script, billed as such,
   for every player who reaches the milestone, referred or not.
 - The transform also gives nothing when GS2 could not read the referral state at that moment; it has counted nothing
-  then, and the next milestone that runs it tries again. The result of the action in the transaction names why it gave
-  nothing: `notReferred`, `settled`, `referrerAtLimit`, `mutual`, `referredTwice`, `misconfigured`, `unread` and
-  `noPlayer` count and send nothing. Two outcomes are left after a write that cannot be taken back, both only when GS2
-  changed between the script's reads and its writes or failed in between: `referrerNotCounted` (the player is settled
-  and nothing is sent) and `notSent` (both are counted and a message failed to send).
+  then, and the next milestone that runs it tries again. The result of the action in the transaction names what it did:
+  - `paid`: both sides counted and sent their message;
+  - `referrerNotCounted`: the player was counted and sent their message; the referrer was at the limit (or GS2 failed
+    to count the referrer) and got nothing;
+  - `notReferred`, `settled`, `mutual`, `referredTwice`, `misconfigured`, `unread`, `noPlayer`: nothing was counted or
+    sent;
+  - `refereeNotCounted`: GS2 refused to count the player, who settled since the script read them (or GS2 failed);
+    nothing was counted or sent;
+  - `notSent`: the counts were made, but a message failed to send; it is not sent again.
 - The code entry looks the referrer up in the GS2-Account namespace `Account` of `foundation-core-identity`. Keep its
   `differentUserIdForLoginAndDataRetention` off: with it on, the user ID a player has in the game is not the account's
   user ID, and every code is refused.
@@ -90,7 +102,8 @@ limit is refused.
   `Enter(new[] { new EzConfig { Key = "referrer", Value = userId } })`. A refused code fails with
   `exchange.exchange.exchangeTriggerScript.error.deny`, which does not tell which check refused it; the game can check
   the form and the player's own code before sending. When GS2 could not read the referral state, it fails with a server
-  error that is worth sending again.
+  error that is worth sending again. An entry within 10 seconds of an entry that passed the checks is refused too, also
+  when that exchange failed afterwards: after a failed entry, wait 10 seconds before sending the code again.
 - The messages arrive in the inbox of `foundation-liveops-inbox`; the player reads them as any other message.
 - To show whether the player was referred, or how many of their referrals settled, read GS2 from code: the GS2-Experience
   statuses of `referredBy` in the namespace `Referral` (one per referrer, its `propertyId` the referrer's user ID), and
@@ -103,11 +116,13 @@ limit is refused.
   data runs `SettleReferral`.
 - Take the rewards: they are rate models of the GS2-Exchange namespace `ReferralReward`, where GS2 refuses a client's
   exchange (`enableDirectExchange` is off); only the settlement reads them.
-- Record a referrer without the check: no client can raise a GS2-Experience experience. Statuses of experience 0 do
-  pile up (a client can make its own, and every player who enters a code leaves one among the referrer's), so the
-  checks read another player's state by its key and read all of a player's own records. A player with more than 10,000
-  statuses in `referredBy` cannot enter a code (a server error) or settle.
+- Record a referrer without the check: no client can raise a GS2-Experience experience. A client can make any number
+  of its own statuses of experience 0, so the checks list a player's records, every page, and never read a status by
+  its key, which would make one among another player's records. Only a player's own client can make their list long: a
+  player with more than 10,000 statuses in `referredBy` cannot enter a code or settle, and their code cannot be entered
+  (a server error each).
 - A client can count up its own GS2-Limit counters, as GS2 lets any client do, but only to its own loss: a referred
-  player who counts up `settled` gives up the reward, and a referrer who counts up `referrals` gives up referrals.
+  player who counts up `settled` gives up the reward, and a referrer who counts up `referrals` gives up their own
+  rewards and the entries of their code. Players the referrer referred are paid all the same.
 - A client can release its own GS2-Lock mutex and enter two codes at once. A player recorded with more than one
   referrer never settles. Two players who enter each other's code at the same moment both get in, and neither settles.

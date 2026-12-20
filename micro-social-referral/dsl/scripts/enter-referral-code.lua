@@ -44,7 +44,6 @@ local function permitted()
     if account.result.item == nil then
         return false
     end
-    -- Before the mutual check, which leaves a status of experience 0 among the referrer's records.
     local full = at_limit(referrer_side(), referrer)
     if full == nil then
         unread()

@@ -252,9 +252,9 @@ function rewardRateModel(
   });
 }
 
-// Goes into the acquire actions of the game's milestone. It gives nothing, and succeeds, unless the player was referred,
-// is not settled yet and the referrer is below the limit. A client cannot call GS2-Script, so only a transaction GS2
-// issues from master data runs it.
+// Goes into the acquire actions of the game's milestone. It gives nothing, and succeeds, unless the player was referred
+// and is not settled yet; a referrer at the limit goes without, and the player is paid all the same. A client cannot
+// call GS2-Script, so only a transaction GS2 issues from master data runs it.
 const SettleReferralTransform = defineActionTransform("SettleReferral", {
   category: "acquire",
   parameters: {},

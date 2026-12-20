@@ -1,15 +1,15 @@
 -- Run by the acquire action of the transform SettleReferral, inside the transaction of a milestone of the game, for the
 -- player in args.userId. It settles the player's referral when the player was referred by exactly one player, has not
--- settled, is not also that player's referrer, and the referrer is below the limit: it counts both sides up and sends
--- both reward messages. Otherwise it counts and sends nothing; its reads may leave a status of experience 0 or a counter
--- without a count, which GS2 makes for a key it does not find.
+-- settled and is not also that player's referrer: it counts the player and sends the player's reward message, and does
+-- the same for the referrer while the referrer is below the limit. Otherwise it counts and sends nothing; its reads may
+-- leave the player's own counter without a count, which GS2 makes for a key it does not find.
 --
--- Under transactionSettingV2 these writes commit with the milestone's transaction, and are dropped when it fails. Neither
--- an error nor fail() stops that transaction or takes back a write made before it, so everything is read and checked
--- before the first write, and the outcome only goes into the result. GS2 checks a count up's limit again when the
--- transaction commits: when another transaction counted the same counter in between (two milestones of the player at
--- once, or two referred players of a referrer one below the limit), it refuses the later commit, milestone and all, and
--- that milestone sent again finds the player settled or the referrer at the limit.
+-- When the milestone's namespace has transactionSettingV2, these writes commit with its transaction and are dropped
+-- when it fails. Neither an error nor fail() stops that transaction or takes back a write made before it, so everything
+-- is read and checked before the first write, and the outcome only goes into the result. GS2 checks a count up's limit
+-- again when the transaction commits: when another transaction counted the same counter in between (two milestones of
+-- the player at once, or two referred players of a referrer one below the limit), it refuses the later commit,
+-- milestone and all, and that milestone sent again finds the player settled or the referrer at the limit.
 
 local function count_up(side, user_id)
     local request = side.count_up
@@ -83,23 +83,21 @@ local function settle()
     if referrer_side == nil then
         return referrer_reason
     end
-    local full = at_limit(referrer_side, referrer)
-    if full == nil then
-        return 'unread'
-    end
-    if full then
-        return 'referrerAtLimit'
-    end
 
     -- First write: GS2 refuses it when the player settled since the read, and nothing is written then.
     if not count_up(referee_side, me) then
         return 'refereeNotCounted'
     end
-    -- GS2 refuses this when the referrer reached the limit since the read: the player stays settled with nothing sent.
-    if not count_up(referrer_side, referrer) then
-        return 'referrerNotCounted'
-    end
+    -- GS2 refuses this when the referrer is at the limit, which the referrer's own client can reach by counting up its
+    -- counter. Only the referrer goes without: the player is paid all the same.
+    local referrer_counted = count_up(referrer_side, referrer)
     local referee_sent = send(referee_side, me)
+    if not referrer_counted then
+        if referee_sent then
+            return 'referrerNotCounted'
+        end
+        return 'notSent'
+    end
     local referrer_sent = send(referrer_side, referrer)
     if referee_sent and referrer_sent then
         return 'paid'
