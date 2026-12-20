@@ -243,7 +243,7 @@ const VerifyCollectionItemOwnedTransform = defineActionTransform("VerifyCollecti
 
 export const foundationEconomyCollection = definePackage({
   id: "foundation-economy-collection",
-  version: "0.0.1",
+  version: "0.0.2",
   usageNotes,
   display: {
     ja: {

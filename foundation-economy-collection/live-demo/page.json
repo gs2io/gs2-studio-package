@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "CollectionItem#Collection book": {
+      "axis": "InventoryCollection_ItemModelMaster",
+      "rows": [
+        "CollectionItemOwnedLabel",
+        "CollectionItemNotOwnedLabel",
+        "CollectionItemRuleLabel",
+        "CollectionItemGetOneButton",
+        "CollectionItemGetThreeButton",
+        "CollectionItemUpgradeButton",
+        "CollectionItemStartOverButton"
+      ],
+      "toggles": {
+        "CollectionItemOwnedActiveToggle": ["CollectionItemNotOwnedLabel"],
+        "CollectionItemNotOwnedActiveToggle": ["CollectionItemOwnedLabel"]
+      }
+    }
+  }
+}

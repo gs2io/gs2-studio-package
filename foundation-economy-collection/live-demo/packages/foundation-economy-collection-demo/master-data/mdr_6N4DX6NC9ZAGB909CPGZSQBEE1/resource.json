@@ -1,0 +1,44 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "acquireAwaitScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "exchangeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "incrementalExchangeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "CollectionStartOver"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_6N4DX6NC9ZAGB909CPGZSQBEE1",
+  "location": {
+    "modelName": "Namespace",
+    "service": "exchange"
+  }
+}

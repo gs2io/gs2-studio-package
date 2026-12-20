@@ -1,0 +1,59 @@
+{
+  "category": "acquire",
+  "id": "at_5YZ1D1FKBMB9T8WDWTXF564WB0",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_0ZFQE30BZNAAKBNHG32NBRPMS0",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "AcquireCollectionStar",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:AcquireSimpleItemsByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "acquireCounts[0].itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "acquireCounts[0].count",
+          "value": 1
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_0ZFQE30BZNAAKBNHG32NBRPMS0",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    }
+  ]
+}
