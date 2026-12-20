@@ -375,7 +375,6 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 model.ErrorMicro = source.ErrorVersion.Micro;
                 model.ErrorMinor = source.ErrorVersion.Minor;
                 model.NeedSignature = source.NeedSignature;
-                model.SignatureKeyId = source.SignatureKeyId;
                 model.WarningMajor = source.WarningVersion.Major;
                 model.WarningMicro = source.WarningVersion.Micro;
                 model.WarningMinor = source.WarningVersion.Minor;
@@ -386,7 +385,6 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 model.ErrorMicro = default;
                 model.ErrorMinor = default;
                 model.NeedSignature = default;
-                model.SignatureKeyId = default;
                 model.WarningMajor = default;
                 model.WarningMicro = default;
                 model.WarningMinor = default;

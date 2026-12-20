@@ -369,6 +369,7 @@ Properties no generated code writes: GS2 does not return them to the game, or no
 reads them from a handler's `Model` or a list item always gets their default values. Do not show them or make the game
 depend on them; read such a value through the GS2 SDK where the SDK returns it.
 
+- `EmbeddedVersion`: `SignatureKeyId`
 - `Maintenance`: `Metadata`, `Schedule`, `DenySecurityPolicyId`, `AllowUserIds`
 - `Schedule`: `AnchorTimestamp`, `ActiveDays`, `InactiveDays`
 
