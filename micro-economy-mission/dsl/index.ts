@@ -444,7 +444,7 @@ const IncreaseMissionCounterTransform = defineActionTransform("IncreaseMissionCo
 
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

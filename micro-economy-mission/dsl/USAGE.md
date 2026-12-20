@@ -135,8 +135,10 @@ runs in the GS2-Mission namespace `Mission`.
   id and put `MissionCollectionNextResetCountdown` below it to show the time left. GS2 returns it for a player who has
   completed nothing yet too. A group whose `scope` is `notReset` never resets, and GS2 gives it a time in 2099: do not
   show a countdown for it.
-  A `MissionCollectionListHandler` whose `_axis` is `MissionMissionMaster` does not read it, and one whose `_axis` is
-  `MissionMissionUser` lists only the groups GS2 has a record of for the player: use the handler of the one row.
+  A `MissionCollectionListHandler` whose `_axis` is `MissionMissionMaster` reads it for every group (code generated
+  by GS2 Studio 2026.12.26 or later; earlier releases leave it unset there), and one whose `_axis` is
+  `MissionMissionUser` lists only the groups GS2 has a record of for the player. Put the countdown below the handler
+  of the one row all the same, as the next point says.
 - GS2 works `nextResetAt` out when it returns the row, so it is the value of the time the row was read: passing it
   changes no row. The package's `NextResetCountdown` reads the group again when it reaches zero (`invalidateAtZero`),
   once for each `nextResetAt`, also when it is shown again after the time has passed, and a little later again while

@@ -32,7 +32,6 @@ namespace GS2Studio.Generated.MissionCollection
         Full,
 
         /// <summary>Built by the MissionMission master-data list axis.</summary>
-        [Gs2SkipsLoaders("UserdataMissionMissionMissionGroupModel")]
         MissionMissionMaster,
 
         /// <summary>Built by the MissionMission user-data list axis.</summary>
@@ -48,7 +47,6 @@ namespace GS2Studio.Generated.MissionCollection
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Mission.CompleteLoader</c> load on <c>__userdataMissionMissionMissionGroupModelLoader</c> or its composition from a list item. False means this path does not supply <c>NextResetAt</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>MissionMissionMaster: does not supply SDK backing key missionGroupName.</remarks>
         bool LoadedUserdataMissionMissionMissionGroupModel { get; }
     }
 
@@ -256,14 +254,16 @@ namespace GS2Studio.Generated.MissionCollection
         private readonly MissionCollectionMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataMissionMissionMissionGroupModelLoader</c> reads.</summary>
-        /// <remarks>MissionMissionMaster: does not supply SDK backing key missionGroupName.</remarks>
-        private bool Runs__userdataMissionMissionMissionGroupModelLoader => _mountSurfaceValue is MissionCollectionMountSurface.Full;
+        private bool Runs__userdataMissionMissionMissionGroupModelLoader => _mountSurfaceValue is MissionCollectionMountSurface.Full or MissionCollectionMountSurface.MissionMissionMaster;
+
+        /// <summary>On these paths the row comes from a copy of the master list <c>__userdataMissionMissionMissionGroupModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
+        private bool LoadsOrNull__userdataMissionMissionMissionGroupModelLoader => _mountSurfaceValue is MissionCollectionMountSurface.MissionMissionMaster;
 
         /// <inheritdoc />
         public override MissionCollectionMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataMissionMissionMissionGroupModel => _mountSurfaceValue is MissionCollectionMountSurface.Full or MissionCollectionMountSurface.MissionMissionUser;
+        public override bool LoadedUserdataMissionMissionMissionGroupModel => _mountSurfaceValue is MissionCollectionMountSurface.Full or MissionCollectionMountSurface.MissionMissionMaster or MissionCollectionMountSurface.MissionMissionUser;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal MissionCollectionBinder(
@@ -310,7 +310,7 @@ namespace GS2Studio.Generated.MissionCollection
             var _missionMissionNamespaceMissionGroupModel = await __missionMissionNamespaceMissionGroupModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyMissionMissionNamespaceMissionGroupModel(_model, _missionMissionNamespaceMissionGroupModel);
-            var _userdataMissionMissionMissionGroupModel = Runs__userdataMissionMissionMissionGroupModelLoader ? await __userdataMissionMissionMissionGroupModelLoader.Load(_gs2, _session) : null;
+            var _userdataMissionMissionMissionGroupModel = Runs__userdataMissionMissionMissionGroupModelLoader ? (LoadsOrNull__userdataMissionMissionMissionGroupModelLoader ? await __userdataMissionMissionMissionGroupModelLoader.LoadOrNull(_gs2, _session) : await __userdataMissionMissionMissionGroupModelLoader.Load(_gs2, _session)) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataMissionMissionMissionGroupModelLoader)
             {

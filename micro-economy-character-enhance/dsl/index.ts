@@ -260,7 +260,7 @@ const EnhanceCharacterTransform = defineActionTransform("EnhanceCharacter", {
 
 export const microEconomyCharacterEnhance = definePackage({
   id: "micro-economy-character-enhance",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {

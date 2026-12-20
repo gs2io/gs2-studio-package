@@ -35,7 +35,7 @@ namespace GS2Studio.Generated.Energy
         Full,
 
         /// <summary>Built by the StaminaEnergy master-data list axis.</summary>
-        [Gs2SkipsLoaders("ExchangeEnergyRecoverNamespaceRateModel", "TransactionAcquireAction", "ExchangeEnergyConsumeNamespaceRateModel", "TransactionConsumeAction", "UserdataStaminaEnergyStaminaModel")]
+        [Gs2SkipsLoaders("ExchangeEnergyRecoverNamespaceRateModel", "TransactionAcquireAction", "ExchangeEnergyConsumeNamespaceRateModel", "TransactionConsumeAction")]
         StaminaEnergyMaster,
 
         /// <summary>Built by the ExchangeEnergyRecover master-data list axis.</summary>
@@ -92,7 +92,6 @@ namespace GS2Studio.Generated.Energy
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Stamina.StaminaLoader</c> load on <c>__userdataStaminaEnergyStaminaModelLoader</c> or its composition from a list item. False means this path does not supply <c>CurrentMaximumValue</c>, <c>NextRecoveredAt</c>, <c>CurrentValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>StaminaEnergyMaster: does not supply SDK backing key staminaName.</remarks>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key staminaName.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key staminaName.</remarks>
         bool LoadedUserdataStaminaEnergyStaminaModel { get; }
@@ -397,10 +396,12 @@ namespace GS2Studio.Generated.Energy
         private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.ExchangeEnergyConsumeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataStaminaEnergyStaminaModelLoader</c> reads.</summary>
-        /// <remarks>StaminaEnergyMaster: does not supply SDK backing key staminaName.</remarks>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key staminaName.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key staminaName.</remarks>
-        private bool Runs__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is EnergyMountSurface.Full;
+        private bool Runs__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.StaminaEnergyMaster;
+
+        /// <summary>On these paths the row comes from a copy of the master list <c>__userdataStaminaEnergyStaminaModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
+        private bool LoadsOrNull__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is EnergyMountSurface.StaminaEnergyMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__staminaEnergyNamespaceStaminaModelLoader</c> reads.</summary>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
@@ -423,7 +424,7 @@ namespace GS2Studio.Generated.Energy
         public override bool LoadedTransactionConsumeAction => Runs__transactionConsumeActionLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataStaminaEnergyStaminaModel => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.StaminaEnergyUser;
+        public override bool LoadedUserdataStaminaEnergyStaminaModel => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.StaminaEnergyMaster or EnergyMountSurface.StaminaEnergyUser;
 
         /// <inheritdoc />
         public override bool LoadedStaminaEnergyNamespaceStaminaModel => Runs__staminaEnergyNamespaceStaminaModelLoader;
@@ -508,7 +509,7 @@ namespace GS2Studio.Generated.Energy
             if (_transactionConsumeAction != null)
             {
             }
-            var _userdataStaminaEnergyStaminaModel = Runs__userdataStaminaEnergyStaminaModelLoader ? await __userdataStaminaEnergyStaminaModelLoader.Load(_gs2, _session) : null;
+            var _userdataStaminaEnergyStaminaModel = Runs__userdataStaminaEnergyStaminaModelLoader ? (LoadsOrNull__userdataStaminaEnergyStaminaModelLoader ? await __userdataStaminaEnergyStaminaModelLoader.LoadOrNull(_gs2, _session) : await __userdataStaminaEnergyStaminaModelLoader.Load(_gs2, _session)) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataStaminaEnergyStaminaModelLoader)
             {
