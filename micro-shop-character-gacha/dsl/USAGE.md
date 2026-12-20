@@ -44,9 +44,9 @@ within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
   - The list keeps every draw until it is cleared: clear it before the first attempt of each draw.
   - A draw that failed with its result unknown (`RecommendRetry` true) is sent again with the same `duplicationAvoider`
     (the Unity guide's "When an action fails"). Do not clear the list before such a retry: for 3 minutes after the SDK
-    puts a transaction's prizes in the list, it does not put them in again when a retry returns them, so a list cleared
-    before the retry stays empty. A retry sent more than 3 minutes after the previous attempt ended puts them in again:
-    clear the list before such a retry.
+    first puts a transaction's prizes in the list, it does not put them in again when a retry returns them, so a list
+    cleared before the retry stays empty. A retry sent more than 3 minutes after the prizes were first put in puts them
+    in again: clear the list before such a retry.
   - `PrizeId` is the `CharacterRate` row id, whose `character` is the drawn kind. Each prize's `AcquireActions` are the
     grants GS2 ran for it.
   - To name the drawn character, read its kind's id with `CharacterRateOverlayLoader.Active?.Get(prize.PrizeId)?.Character.Value` (null when no asset

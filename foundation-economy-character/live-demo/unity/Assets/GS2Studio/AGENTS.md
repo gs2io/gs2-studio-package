@@ -27,8 +27,8 @@ folder of the package DSL directory (`dsl init` writes it).
   GS2 receives (the entry's `RawInstanceId`: the id the GS2 Studio project gives the row, composed from its key values
   for a composite-key type), not the asset's file name: the loader maps the id to the file name itself.
 - To deliver those assets apart from the build (Addressables, the game's own download), load the assets of every type
-  first, then pass them all to `OverlayLoaders.UsePreloaded(...)` (`OverlayLoaders` is in the namespace prefix itself,
-  the part before `.<Type>` in "This project"). It replaces the loader of every type at once, a
+  first, then pass them all to `OverlayLoaders.UsePreloaded(...)` (in `Generated/OverlayLoaders/OverlayLoaders.cs`, in
+  the namespace that file declares). It replaces the loader of every type at once, a
   type that got no asset included, and returns the assets no type took (`Unclaimed`), the types that got none
   (`EmptyTypes`) and the assets it left out (`Skipped`: an empty or repeated row id). Check that `Unclaimed` and
   `Skipped` are empty. A type added to or removed from the DSL needs no change to that code.
@@ -230,7 +230,8 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   signing in again fails the same way while the build is outdated or GS2 is under maintenance. Tell them apart by type
   before splitting by `RecommendRetry`: `MaintenanceException` first, to show the maintenance notice, then
   `UpgradeRequiredException`, by its error code (send the player to the update, or run the version check again when the
-  proof is missing). Retry neither automatically. `surfaces/foundation-liveops-version.md` names the codes. The types
+  proof is missing). Retry neither automatically. In a project with `foundation-liveops-version`,
+  `surfaces/foundation-liveops-version.md` names the codes. The types
   need io.gs2.csharp.sdk 2026.12.22 (`UpgradeRequiredException`) and 2026.12.24 (`MaintenanceException`) or later in
   `Packages/manifest.json`: an earlier one passes a 426 as an `UnknownException`, whose `RecommendRetry` is true.
 - A failure of sign-in itself is not sent back to sign-in, which would sign in again and fail the same way: see
@@ -256,11 +257,11 @@ the script's own to get right:
 - An operation of several actions keeps a key for each and, when tried again, skips the actions that already passed
   instead of starting over. Started over, a check placed before an action that already passed can refuse, because that
   action has already changed what the check reads (a balance it spent, for example).
-- For 3 minutes after the SDK applies a transaction's results to its cache, it does not apply them again when another
-  attempt with the same key returns them. What a script reads from the cache after an action, such as the prizes a
-  lottery drew, therefore comes from the first attempt that was answered: clear it before the first attempt of an
-  operation, not before its retries. A retry sent more than 3 minutes after the previous attempt ended applies the
-  results again: clear it before such a retry.
+- For 3 minutes after the SDK first applies a transaction's results to its cache, it does not apply them again when
+  another attempt with the same key returns them. What a script reads from the cache after an action, such as what
+  the transaction granted, therefore comes from the first attempt that was answered: clear it before the first attempt
+  of an operation, not before its retries. A retry sent more than 3 minutes after the results were first applied
+  applies them again: clear it before such a retry.
 
 ## Sign-in
 
@@ -296,10 +297,15 @@ the script's own to get right:
   scene as after a refusal, and first stop everything the game runs for the current player: dispose the Binders and
   Binder collections its scripts created, and stop or finish work that still sends for that player, such as a save in
   progress or a retry it keeps. Then call `ClearCache()`, `Logout()` and, to drop the saved account, the store's
-  `Forget()`, and sign in again. Anything left running keeps the old session and can write the old player's data after
+  `Forget()`, and sign in again. Before signing in again with the same `Gs2AutoLoginAction`, set its `userId`
+  and `password` to null (or to the account taken over): it keeps them in memory and signs in with them again, and
+  `Forget()` removes only what the store saved. Anything left running keeps the old session and can write the old player's data after
   the switch: `Logout()` does not stop it, and neither does it move the handlers of a scene that stays loaded to the new
   session, so load the scenes that hold handlers again after signing in. When the project's version gate checks every
   call (`foundation-liveops-version`), run the version check again for the new player: its proof names the player.
+- A sign-in that fails with `AccountAuthenticationRefusedException` was refused for a banned account or for one waiting
+  to be deleted. `surfaces/foundation-core-identity.md` says how to tell them apart and how to let the player cancel the
+  deletion or start over. Do not retry it.
 - In a project with `foundation-liveops-version`, a maintenance that stops every call also stops sign-in, which fails
   with `MaintenanceException`, unless the `VersionGate` row's `enforcementExemptSecurityPolicyId` allows the calls a
   client makes before the version check (`surfaces/foundation-liveops-version.md`). With it set, the player signs in
@@ -360,7 +366,7 @@ the script's own to get right:
   Binders find them in the SDK cache instead of sending a request each. A handler starts reading as soon as it can, so
   activate the GameObjects that hold handlers, or load the game's scenes, only after both calls finish. Make the calls
   after sign-in, after the version check when the project's version gate checks every call (before it, GS2 refuses
-  them with status 426), and after fixing the master data when the game fixes it. Run both at once:
+  the player's data with status 426), and after fixing the master data when the game fixes it. Run both at once:
 
   ```csharp
   // using System.Linq; using Cysharp.Threading.Tasks; using Gs2.Unity.Util; using GS2Studio.Generated.Runtime;
