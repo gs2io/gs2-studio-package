@@ -20,6 +20,8 @@
     "property:EmbeddedVersion.errorMajor": "prop_0ZP0B813EK60XZBRG80Q1FSRXN",
     "property:EmbeddedVersion.errorMicro": "prop_3JBFJEQGKAFGB7G2D6HZSKBQQK",
     "property:EmbeddedVersion.errorMinor": "prop_2X33JSM8QFZPQE0N0D37ES51G1",
+    "property:EmbeddedVersion.needSignature": "prop_0KYDG98045ATNS66RVE1TTJKG4",
+    "property:EmbeddedVersion.signatureKeyId": "prop_59GTZCGAFHBZ09M1BWKRDN7KMT",
     "property:EmbeddedVersion.warningMajor": "prop_4PT78T02KWA1HPEZ8MCP0VX5H6",
     "property:EmbeddedVersion.warningMicro": "prop_4NEC0PH7FVMSYG63VYH3WFP9SX",
     "property:EmbeddedVersion.warningMinor": "prop_5RDYW3PXBDRRF7AYDRV6MT5KQP",

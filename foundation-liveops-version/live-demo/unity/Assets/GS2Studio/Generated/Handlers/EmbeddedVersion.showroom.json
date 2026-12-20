@@ -41,6 +41,8 @@
   ],
   "locales": [],
   "listOnlyProperties": [],
-  "unwrittenProperties": [],
+  "unwrittenProperties": [
+    "SignatureKeyId"
+  ],
   "components": []
 }

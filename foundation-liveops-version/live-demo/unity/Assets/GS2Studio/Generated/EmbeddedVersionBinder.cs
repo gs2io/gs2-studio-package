@@ -61,6 +61,10 @@ namespace GS2Studio.Generated.EmbeddedVersion
         public int ErrorMinor => _model.ErrorMinor;
         /// <inheritdoc cref="EmbeddedVersion.ErrorMicro" />
         public int ErrorMicro => _model.ErrorMicro;
+        /// <inheritdoc cref="EmbeddedVersion.NeedSignature" />
+        public bool NeedSignature => _model.NeedSignature;
+        /// <inheritdoc cref="EmbeddedVersion.SignatureKeyId" />
+        public string? SignatureKeyId => _model.SignatureKeyId;
 
         private protected ReadOnlyEmbeddedVersionBinder(MutableEmbeddedVersion model, Gs2Domain gs2, IGameSession session)
         {
@@ -179,6 +183,20 @@ namespace GS2Studio.Generated.EmbeddedVersion
                     get => __setErrorMicro ? __valueErrorMicro : __scopeOwner.Value.ErrorMicro;
                     set { __setErrorMicro = true; __valueErrorMicro = value; }
                 }
+                internal bool __setNeedSignature;
+                internal bool __valueNeedSignature = default!;
+                public bool NeedSignature
+                {
+                    get => __setNeedSignature ? __valueNeedSignature : __scopeOwner.Value.NeedSignature;
+                    set { __setNeedSignature = true; __valueNeedSignature = value; }
+                }
+                internal bool __setSignatureKeyId;
+                internal string? __valueSignatureKeyId = default!;
+                public string? SignatureKeyId
+                {
+                    get => __setSignatureKeyId ? __valueSignatureKeyId : __scopeOwner.Value.SignatureKeyId;
+                    set { __setSignatureKeyId = true; __valueSignatureKeyId = value; }
+                }
             }
             public Changes CreateChanges()
             {
@@ -196,6 +214,8 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 if (changes.__setErrorMajor) { _owner._model.ErrorMajor = changes.__valueErrorMajor; changes.__setErrorMajor = false; }
                 if (changes.__setErrorMinor) { _owner._model.ErrorMinor = changes.__valueErrorMinor; changes.__setErrorMinor = false; }
                 if (changes.__setErrorMicro) { _owner._model.ErrorMicro = changes.__valueErrorMicro; changes.__setErrorMicro = false; }
+                if (changes.__setNeedSignature) { _owner._model.NeedSignature = changes.__valueNeedSignature; changes.__setNeedSignature = false; }
+                if (changes.__setSignatureKeyId) { _owner._model.SignatureKeyId = changes.__valueSignatureKeyId; changes.__setSignatureKeyId = false; }
                 return true;
             }
         }
@@ -354,6 +374,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 model.ErrorMajor = source.ErrorVersion.Major;
                 model.ErrorMicro = source.ErrorVersion.Micro;
                 model.ErrorMinor = source.ErrorVersion.Minor;
+                model.NeedSignature = source.NeedSignature;
                 model.WarningMajor = source.WarningVersion.Major;
                 model.WarningMicro = source.WarningVersion.Micro;
                 model.WarningMinor = source.WarningVersion.Minor;
@@ -363,6 +384,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 model.ErrorMajor = default;
                 model.ErrorMicro = default;
                 model.ErrorMinor = default;
+                model.NeedSignature = default;
                 model.WarningMajor = default;
                 model.WarningMicro = default;
                 model.WarningMinor = default;

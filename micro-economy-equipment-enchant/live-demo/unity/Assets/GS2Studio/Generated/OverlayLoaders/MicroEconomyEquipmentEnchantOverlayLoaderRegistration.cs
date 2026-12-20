@@ -27,7 +27,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
         }
 
         private static void ApplyEditor()
@@ -50,6 +50,12 @@ namespace GS2Studio.Generated
         {
             EquipmentEnchantOptionOverlayLoader.Active = new ResourcesOverlayLoader<EquipmentEnchantOptionOverlayEntry>("EquipmentEnchantOption");
             EquipmentEnchantSlotChanceOverlayLoader.Active = new ResourcesOverlayLoader<EquipmentEnchantSlotChanceOverlayEntry>("EquipmentEnchantSlotChance");
+        }
+
+        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        {
+            EquipmentEnchantOptionOverlayLoader.Active = assets.Claim<EquipmentEnchantOptionOverlayEntry>("EquipmentEnchantOption", e => e.RawInstanceId);
+            EquipmentEnchantSlotChanceOverlayLoader.Active = assets.Claim<EquipmentEnchantSlotChanceOverlayEntry>("EquipmentEnchantSlotChance", e => e.RawInstanceId);
         }
     }
 }

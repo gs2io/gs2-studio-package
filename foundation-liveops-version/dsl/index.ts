@@ -1,5 +1,6 @@
 import {
   Bind,
+  Cond,
   defineDomainType,
   defineMasterDataResource,
   definePackage,
@@ -156,6 +157,8 @@ const EmbeddedVersion = defineDomainType("EmbeddedVersion", {
     errorMajor: PT.int32().masterData().required(),
     errorMinor: PT.int32().masterData().required(),
     errorMicro: PT.int32().masterData().required(),
+    needSignature: PT.bool().masterData().required(),
+    signatureKeyId: PT.string().masterData().requiredWhen(Cond.eq("needSignature", true)),
   },
   localizedDisplay: {
     ja: {
@@ -206,6 +209,18 @@ const EmbeddedVersion = defineDomainType("EmbeddedVersion", {
         "Required micro version",
         "申告されたバージョンがこれ以下のとき利用を拒否するバージョンのマイクロ値です。",
         "Micro component of the version at or below which a reported version is refused."
+      ),
+      needSignature: jaEnField(
+        "署名を求める",
+        "Require a signature",
+        "有効にすると、クライアントは申告するバージョンと一緒に、GS2-Version の CalculateSignature が作った本文（body）と署名（signature）を送る必要があり、GS2 は本文に書かれたバージョンで確認します。署名の無い申告と、署名が合わない申告は拒否されます。無効にすると、申告されたバージョンをそのまま使います。",
+        "When on, the client must send, with the version it reports, the body and signature that GS2-Version's CalculateSignature made, and GS2 checks the version written in the body. A report without a signature, or with one that does not match, is refused. When off, GS2 takes the reported version as it is."
+      ),
+      signatureKeyId: jaEnField(
+        "署名の鍵",
+        "Signature key",
+        "署名を求めるときに必要な、署名を作って確かめる GS2-Key の鍵です。grn:gs2:{region}:{ownerId}:key:<ネームスペース名>:key:<鍵の名前> の形式で指定します。どのプロジェクトにも最初からある鍵は grn:gs2:{region}:{ownerId}:key:default:key:default です。署名を求めないときは指定できません。",
+        "GS2-Key key that makes and verifies the signatures, needed when a signature is required, as grn:gs2:{region}:{ownerId}:key:<namespace name>:key:<key name>. The key every project has from the start is grn:gs2:{region}:{ownerId}:key:default:key:default. It cannot be set when no signature is required."
       ),
     },
 });
@@ -345,7 +360,7 @@ const AcceptVersion = defineUserDataResource({
 
 export const foundationLiveopsVersion = definePackage({
   id: "foundation-liveops-version",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {
@@ -389,7 +404,8 @@ export const foundationLiveopsVersion = definePackage({
             name: Bind.domainProperty(Source.direct(EmbeddedVersion, "id")),
             scope: Bind.static("passive"),
             type: Bind.static("simple"),
-            needSignature: Bind.static(false),
+            needSignature: Bind.domainProperty(Source.direct(EmbeddedVersion, "needSignature")),
+            signatureKeyId: Bind.domainProperty(Source.direct(EmbeddedVersion, "signatureKeyId")),
             warningVersion: {
               major: Bind.domainProperty(Source.direct(EmbeddedVersion, "warningMajor")),
               minor: Bind.domainProperty(Source.direct(EmbeddedVersion, "warningMinor")),
