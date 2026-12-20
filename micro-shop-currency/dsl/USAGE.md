@@ -51,3 +51,13 @@ showcase, listing the products priced in that currency.
   does. Without it, call the generated `BuyWithFakeReceipt(config)` of the same binder instead, with the same `config`
   and no store product id; it needs io.gs2.bind 2026.12.1 or later, which `codegen unity` asks for when it generates
   the method.
+- `Buy` confirms the store order only after GS2 has granted it. When the game stops in between, the order stays
+  pending in the store: a game that starts Unity IAP itself at launch receives it then (`Buy` starts Unity IAP only
+  when it buys). Grant such an order, or a purchase the game made through its own store code, with the generated
+  `BuyWithReceipt(receipt, transactionId, config)` of the same binder, which starts no purchase: pass the store's
+  unified receipt (`Store`, `Payload` and `TransactionID`), its transaction id and the same `config` as for `Buy`, then
+  confirm the order in the store once it returns.
+  - A receipt GS2 has already granted is granted once only. Sent again with the same transaction id and the same
+    receipt within an hour of the grant, GS2 answers with the first result; otherwise it refuses with
+    `money2.event.transactionId.error.alreadyExists`, also when the receipt was granted to another account on the
+    device. Either way the order was granted: confirm it in the store, and do not show the purchase as failed.
