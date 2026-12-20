@@ -8,6 +8,7 @@ import {
   definePackage,
   dependencyPackage,
   instance,
+  luaScript,
   OutputMap,
   PT,
   scriptGrn,
@@ -48,21 +49,22 @@ const ACCOUNT_NAMESPACE = "Account";
 // exchange records the referrer only after the script returns.
 const ENTER_LOCK_SECONDS = 10;
 
-// The scripts take the names the package deploys from this header, so the two cannot drift apart.
-const scriptHeader = [
-  `local NAMESPACE = '${NAMESPACE}'`,
-  `local REWARD_NAMESPACE = '${REWARD_NAMESPACE}'`,
-  `local ACCOUNT_NAMESPACE = '${ACCOUNT_NAMESPACE}'`,
-  `local ENTER_RATE = '${ENTER_RATE}'`,
-  `local REFEREE_RATE = '${REFEREE_RATE}'`,
-  `local REFERRER_RATE = '${REFERRER_RATE}'`,
-  `local REFERRED_BY = '${REFERRED_BY}'`,
-  `local ENTER_LOCK_SECONDS = ${ENTER_LOCK_SECONDS}`,
-  "",
-].join("\n");
-
+// The scripts take the names the package deploys from these constants, so the two cannot drift apart.
 function script(body: string): string {
-  return scriptHeader + referralLua + "\n" + body;
+  return luaScript({
+    constants: {
+      NAMESPACE,
+      REWARD_NAMESPACE,
+      ACCOUNT_NAMESPACE,
+      ENTER_RATE,
+      REFEREE_RATE,
+      REFERRER_RATE,
+      REFERRED_BY,
+      ENTER_LOCK_SECONDS,
+    },
+    libs: [referralLua],
+    body,
+  });
 }
 
 const Referral = defineDomainType("Referral", {
