@@ -101,6 +101,10 @@ runs in the GS2-Mission namespace `Mission`.
 - In a group that resets, a verified mission can be received again after each reset while its conditions still pass:
   a daily group's "own 10 potions" pays every day the player still owns them. Put a one-time reward in a `notReset`
   group.
+- Keep verified missions in groups of their own. The generated lists read every task of a group: `MissionListHandler`
+  and `MissionCollection`'s `GetMissions()` list a group's verified missions too, and `VerifiedMissionListHandler` and
+  `GetVerifiedMissions()` list its counter missions, as rows without their own values. In a group that holds only one kind, each list shows
+  only that kind.
 
 ## In the game
 
