@@ -53,6 +53,7 @@ namespace GS2Studio.Generated.Schedule
     {
         ScheduleBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
         Task<GS2Studio.Generated.Gacha.IReadOnlyGachaBinderCollection> GetGachas(CancellationToken cancellationToken = default);
+        Task<GS2Studio.Generated.GachaOffer.IReadOnlyGachaOfferBinderCollection> GetGachaOffers(CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -381,6 +382,8 @@ namespace GS2Studio.Generated.Schedule
         internal bool _mounted;
         private GS2Studio.Generated.Gacha.GachaBinderCollection? _gachasRoot;
         private Task<GS2Studio.Generated.Gacha.GachaBinderCollection>? _gachasRootTask;
+        private GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection? _gachaOffersRoot;
+        private Task<GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection>? _gachaOffersRootTask;
 
         private readonly Gs2Bind.Gs2Schedule.EventLoader __scheduleScheduleNamespaceEventLoader;
         private readonly Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
@@ -531,6 +534,7 @@ namespace GS2Studio.Generated.Schedule
 
             _unsubscribers.Clear();
             _gachasRoot?.Dispose();
+            _gachaOffersRoot?.Dispose();
 
             GC.SuppressFinalize(this);
         }
@@ -540,6 +544,13 @@ namespace GS2Studio.Generated.Schedule
         {
             ThrowIfDisposed();
             var root = await EnsureGachasRootAsync(cancellationToken);
+            return root.WhereSchedule(_model.Id);
+        }
+
+        public async Task<GS2Studio.Generated.GachaOffer.IReadOnlyGachaOfferBinderCollection> GetGachaOffers(CancellationToken cancellationToken = default)
+        {
+            ThrowIfDisposed();
+            var root = await EnsureGachaOffersRootAsync(cancellationToken);
             return root.WhereSchedule(_model.Id);
         }
         #endregion
@@ -572,6 +583,37 @@ namespace GS2Studio.Generated.Schedule
         {
             var root = await GS2Studio.Generated.Gacha.GachaBinderCollection.CreateFromShowcaseCharacterGacha_SalesItemMasterDataAsync(_gs2, _session, cancellationToken);
             try { root.SubscribeFromShowcaseCharacterGacha_SalesItemMasterData(); }
+            catch { root.Dispose(); throw; }
+            return root;
+        }
+
+        private async Task<GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection> EnsureGachaOffersRootAsync(CancellationToken cancellationToken)
+        {
+            if (_gachaOffersRootTask == null)
+            {
+                _gachaOffersRootTask = BuildGachaOffersRootAsync(cancellationToken);
+            }
+            var task = _gachaOffersRootTask;
+            GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection root;
+            try
+            {
+                root = await task;
+            }
+            catch
+            {
+                if (ReferenceEquals(_gachaOffersRootTask, task)) _gachaOffersRootTask = null;
+                throw;
+            }
+
+            if (_disposed) { root.Dispose(); ThrowIfDisposed(); }
+            _gachaOffersRoot = root;
+            return _gachaOffersRoot;
+        }
+
+        private async Task<GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection> BuildGachaOffersRootAsync(CancellationToken cancellationToken)
+        {
+            var root = await GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection.CreateFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(_gs2, _session, cancellationToken);
+            try { root.SubscribeFromShowcaseCharacterGacha_DisplayItemMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
         }

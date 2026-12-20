@@ -1,0 +1,68 @@
+{
+  "category": "acquire",
+  "id": "at_2F4AA5JJZ7BPJV1AVPT2DF197J",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "DrawGacha",
+  "outputs": [
+    {
+      "actionName": "Gs2Lottery:DrawByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "lotteryName",
+          "sourceParameter": "gacha"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "count",
+          "sourceParameter": "count"
+        },
+        {
+          "kind": "static",
+          "parameterName": "config",
+          "value": null
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "gacha",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_1G91WTZCFR536CEWSHPAK07H4R"
+      }
+    },
+    {
+      "name": "count",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

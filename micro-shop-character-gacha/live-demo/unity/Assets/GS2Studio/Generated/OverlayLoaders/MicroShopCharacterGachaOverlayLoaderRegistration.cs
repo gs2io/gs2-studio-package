@@ -8,6 +8,8 @@
 #nullable enable
 using UnityEngine;
 using GS2Studio.Generated.CharacterRate;
+using GS2Studio.Generated.GachaOffer;
+using GS2Studio.Generated.GachaPoolRarityRate;
 using GS2Studio.Generated.GachaRarityRate;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -34,6 +36,8 @@ namespace GS2Studio.Generated
         {
 #if UNITY_EDITOR
             CharacterRateOverlayLoader.Active = new EditorOverlayLoader<CharacterRateOverlayEntry>();
+            GachaOfferOverlayLoader.Active = new EditorOverlayLoader<GachaOfferOverlayEntry>();
+            GachaPoolRarityRateOverlayLoader.Active = new EditorOverlayLoader<GachaPoolRarityRateOverlayEntry>();
             GachaRarityRateOverlayLoader.Active = new EditorOverlayLoader<GachaRarityRateOverlayEntry>();
 #endif
         }
@@ -42,6 +46,8 @@ namespace GS2Studio.Generated
         {
 #if UNITY_ADDRESSABLES
             CharacterRateOverlayLoader.Active = new AddressablesOverlayLoader<CharacterRateOverlayEntry>("CharacterRate");
+            GachaOfferOverlayLoader.Active = new AddressablesOverlayLoader<GachaOfferOverlayEntry>("GachaOffer");
+            GachaPoolRarityRateOverlayLoader.Active = new AddressablesOverlayLoader<GachaPoolRarityRateOverlayEntry>("GachaPoolRarityRate");
             GachaRarityRateOverlayLoader.Active = new AddressablesOverlayLoader<GachaRarityRateOverlayEntry>("GachaRarityRate");
 #endif
         }
@@ -49,6 +55,8 @@ namespace GS2Studio.Generated
         private static void ApplyResources()
         {
             CharacterRateOverlayLoader.Active = new ResourcesOverlayLoader<CharacterRateOverlayEntry>("CharacterRate");
+            GachaOfferOverlayLoader.Active = new ResourcesOverlayLoader<GachaOfferOverlayEntry>("GachaOffer");
+            GachaPoolRarityRateOverlayLoader.Active = new ResourcesOverlayLoader<GachaPoolRarityRateOverlayEntry>("GachaPoolRarityRate");
             GachaRarityRateOverlayLoader.Active = new ResourcesOverlayLoader<GachaRarityRateOverlayEntry>("GachaRarityRate");
         }
     }

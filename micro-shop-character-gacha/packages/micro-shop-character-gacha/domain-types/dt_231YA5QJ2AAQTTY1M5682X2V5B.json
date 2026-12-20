@@ -1,0 +1,99 @@
+{
+  "compositeKey": [
+    "prop_0ZQQDC5RNDAYA9ACCRVFQF445S",
+    "prop_54MW9JXYB3BVXVF4XMHVTP3N00"
+  ],
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_0ZQQDC5RNDAYA9ACCRVFQF445S",
+      "localizedDisplay": {
+        "en": {
+          "description": "Guaranteed pool to which this rarity rate applies.",
+          "label": "Guaranteed pool"
+        },
+        "ja": {
+          "description": "この排出率を適用する確定枠の抽選です。",
+          "label": "確定枠の抽選"
+        }
+      },
+      "name": "pool",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_5HRXSV7PS9ARHV64ZPW9SP7925"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_54MW9JXYB3BVXVF4XMHVTP3N00",
+      "localizedDisplay": {
+        "en": {
+          "description": "Gacha rarity whose rate is configured.",
+          "label": "Rarity"
+        },
+        "ja": {
+          "description": "排出率を設定するガチャレアリティです。",
+          "label": "レアリティ"
+        }
+      },
+      "name": "rarity",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_479NFNV95H92HYQE8252JBRZ9Z"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_13DYHK8VYCB088AFJ43ZXGERNF",
+      "localizedDisplay": {
+        "en": {
+          "description": "Relative weight used to draw this rarity.",
+          "label": "Draw weight"
+        },
+        "ja": {
+          "description": "このレアリティが選ばれる相対的な重みです。",
+          "label": "抽選重み"
+        }
+      },
+      "name": "weight",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_231YA5QJ2AAQTTY1M5682X2V5B",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the pool rarity draw rate.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "確定枠のレアリティ排出率を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Configures the draw rate for each rarity tier in a guaranteed pool.",
+      "label": "Pool rarity rate"
+    },
+    "ja": {
+      "description": "確定枠の抽選で各レアリティが選ばれる排出率を設定します。",
+      "label": "確定枠のレアリティ排出率"
+    }
+  },
+  "name": "GachaPoolRarityRate",
+  "singleEntry": false
+}

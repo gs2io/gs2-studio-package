@@ -13,6 +13,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.CharacterRate;
 using GS2Studio.Generated.Character;
+using GS2Studio.Generated.GachaPoolRarityRate;
+using GS2Studio.Generated.GachaPool;
 using GS2Studio.Generated.GachaRarityRate;
 using GS2Studio.Generated.Gacha;
 

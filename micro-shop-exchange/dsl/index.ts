@@ -5,6 +5,7 @@ import {
   defineMasterDataResource,
   definePackage,
   defineUiComponent,
+  instance,
   PT,
   Source,
   transactionSettingV2,
@@ -17,6 +18,34 @@ import { GS2 } from "gs2-studio-dsl/gs2";
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import usageNotes from "./USAGE.md?raw";
+
+const ExchangeShop = defineDomainType("ExchangeShop", {
+  singleEntry: true,
+  properties: {
+    exchangeScriptId: PT.string().masterData(),
+  },
+  localizedDisplay: {
+    ja: {
+      label: "交換所の設定",
+      description:
+        "交換所（GS2-Exchange の名前空間）の設定です。交換のたびに GS2-Script のスクリプトで交換を許すかを決めるときに使います。",
+    },
+    en: {
+      label: "Exchange settings",
+      description:
+        "Settings of the exchange, the GS2-Exchange namespace. Use it to let a GS2-Script script decide whether each exchange is allowed.",
+    },
+  },
+  localizedProperties: {
+    id: jaEnId("交換所の設定", "exchange settings"),
+    exchangeScriptId: jaEnField(
+      "交換スクリプト",
+      "Exchange script",
+      "交換のたびに、交換の前に実行する GS2-Script のスクリプトの GRN（例 grn:gs2:{region}:{ownerId}:script:Game:script:ExchangeCheck）です。どの交換でも同じスクリプトが走るので、スクリプトの中で交換の名前（args.rateModel.name）を見て分けます。スクリプトが permit に false を返すと交換を断ります。スクリプトはゲームのパッケージで作ります。空なら交換をスクリプトで確かめません。",
+      "GRN of the GS2-Script script run before each exchange, such as grn:gs2:{region}:{ownerId}:script:Game:script:ExchangeCheck. Every exchange runs the same script, so the script tells them apart by the exchange's name (args.rateModel.name). A script that returns permit false refuses the exchange. Make the script in the game's package. While it is empty, no script checks an exchange."
+    ),
+  },
+});
 
 const ExchangeRate = defineDomainType("ExchangeRate", {
   properties: {
@@ -114,7 +143,8 @@ export const microShopExchange = definePackage({
         "Trades of what a player gives for what the player gets, such as an event exchange, point and ticket exchanges, or using up an item.",
     },
   },
-  domainTypes: [ExchangeRate],
+  domainTypes: [ExchangeShop, ExchangeRate],
+  instances: [instance(ExchangeShop, "exchangeshop", {})],
   // The caller passes how many times to exchange; GS2-Exchange multiplies every action of the rate by it.
   delegatedActions: [
     {
@@ -126,9 +156,16 @@ export const microShopExchange = definePackage({
   masterDataResources: [
     defineMasterDataResource({
       model: GS2.exchange.Namespace,
+      mount: ExchangeShop,
       bindings: {
         name: Bind.static("Exchange"),
-        ...Bind.nulls("acquireAwaitScript", "exchangeScript", "incrementalExchangeScript", "logSetting"),
+        ...Bind.nulls("acquireAwaitScript"),
+        // With no script the whole setting is unset, and the deploy leaves it out.
+        exchangeScript: {
+          triggerScriptId: Bind.domainProperty(Source.direct(ExchangeShop, "exchangeScriptId")),
+          ...Bind.nulls("doneTriggerTargetType", "doneTriggerScriptId", "doneTriggerQueueNamespaceId"),
+        },
+        ...Bind.nulls("incrementalExchangeScript", "logSetting"),
         transactionSettingV2: transactionSettingV2(),
       },
       children: [RateModel],

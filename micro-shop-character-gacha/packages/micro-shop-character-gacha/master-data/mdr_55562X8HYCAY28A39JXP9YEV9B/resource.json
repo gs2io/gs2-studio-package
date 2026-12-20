@@ -1,0 +1,74 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "pool",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_6FSB5CA23AAZVVVGPXH5SFTN7N"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_4S9KXC53PGAWTR8JN0DA76V424"
+                },
+                "propertyId": "prop_7H7E1S6E4FBX0VZR8S0GYBDG4D"
+              }
+            }
+          }
+        },
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_6FSB5CA23AAZVVVGPXH5SFTN7N"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_4S9KXC53PGAWTR8JN0DA76V424"
+                },
+                "propertyId": "prop_59RMKNZKXAADNTGT7BZC4T5WCH"
+              }
+            }
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_2929HV70ETBERTPMVD680QJBBB",
+        "transformPackageId": "micro-shop-character-gacha"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_55562X8HYCAY28A39JXP9YEV9B",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_4S9KXC53PGAWTR8JN0DA76V424"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 1,
+    "kind": "arrayElement",
+    "parentId": "mdr_6FSB5CA23AAZVVVGPXH5SFTN7N"
+  }
+}

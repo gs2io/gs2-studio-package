@@ -16,6 +16,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.CharacterRate;
 using GS2Studio.Generated.Character;
+using GS2Studio.Generated.GachaPoolRarityRate;
+using GS2Studio.Generated.GachaPool;
 using GS2Studio.Generated.GachaRarityRate;
 using GS2Studio.Generated.Gacha;
 
@@ -25,6 +27,7 @@ namespace GS2Studio.Generated.GachaRarity
     public interface IReadOnlyGachaRarityBinder : GachaRarity
     {
         Task<ICharacterRateBinder> GetCharacterRate(CharacterId character, CancellationToken cancellationToken = default);
+        Task<IGachaPoolRarityRateBinder> GetGachaPoolRarityRate(GachaPoolId pool, CancellationToken cancellationToken = default);
         Task<IGachaRarityRateBinder> GetGachaRarityRate(GachaId gacha, CancellationToken cancellationToken = default);
     }
 
@@ -70,6 +73,12 @@ namespace GS2Studio.Generated.GachaRarity
         {
             ThrowIfDisposedForNavigation();
             return await CharacterRateBinder.CreateAsync(_model.Id, character, _gs2, _session, cancellationToken);
+        }
+
+        public async Task<IGachaPoolRarityRateBinder> GetGachaPoolRarityRate(GachaPoolId pool, CancellationToken cancellationToken = default)
+        {
+            ThrowIfDisposedForNavigation();
+            return await GachaPoolRarityRateBinder.CreateAsync(pool, _model.Id, _gs2, _session, cancellationToken);
         }
 
         public async Task<IGachaRarityRateBinder> GetGachaRarityRate(GachaId gacha, CancellationToken cancellationToken = default)

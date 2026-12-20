@@ -1,0 +1,51 @@
+{
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_5WG16E3D60BSST72MA21H9FAWM",
+      "localizedDisplay": {
+        "en": {
+          "description": "GRN of the GS2-Script script run before each exchange, such as grn:gs2:{region}:{ownerId}:script:Game:script:ExchangeCheck. Every exchange runs the same script, so the script tells them apart by the exchange's name (args.rateModel.name). A script that returns permit false refuses the exchange. Make the script in the game's package. While it is empty, no script checks an exchange.",
+          "label": "Exchange script"
+        },
+        "ja": {
+          "description": "交換のたびに、交換の前に実行する GS2-Script のスクリプトの GRN（例 grn:gs2:{region}:{ownerId}:script:Game:script:ExchangeCheck）です。どの交換でも同じスクリプトが走るので、スクリプトの中で交換の名前（args.rateModel.name）を見て分けます。スクリプトが permit に false を返すと交換を断ります。スクリプトはゲームのパッケージで作ります。空なら交換をスクリプトで確かめません。",
+          "label": "交換スクリプト"
+        }
+      },
+      "name": "exchangeScriptId",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_0Q77DMXY67AMSAAZ0CP164T0V1",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the exchange settings.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "交換所の設定を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Settings of the exchange, the GS2-Exchange namespace. Use it to let a GS2-Script script decide whether each exchange is allowed.",
+      "label": "Exchange settings"
+    },
+    "ja": {
+      "description": "交換所（GS2-Exchange の名前空間）の設定です。交換のたびに GS2-Script のスクリプトで交換を許すかを決めるときに使います。",
+      "label": "交換所の設定"
+    }
+  },
+  "name": "ExchangeShop",
+  "singleEntry": true
+}

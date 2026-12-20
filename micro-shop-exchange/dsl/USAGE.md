@@ -140,7 +140,8 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
   - Event exchange, 10 event medals for a potion while the player holds the event pass:
     `instance(ExchangeRate, "event_potion", { requiredItem: "event_pass", costItem: "event_medal", costCount: 10, rewardItem: "potion", rewardItemCount: 1 })`.
   - Gacha pity: the gacha grants a pity point with each draw (`micro-shop-character-gacha`'s `drawAcquireActions`,
-    `AcquireItem` of `pity_point`), and one row per character the points buy:
+    `AcquireItem` of `pity_point`; an offer of the gacha grants the points of all its draws in its own
+    `acquireActions`), and one row per character the points buy:
     `instance(ExchangeRate, "pity_knight", { costItem: "pity_point", costCount: 200, rewardCharacter: "knight" })`.
   - Selection ticket, one row per character the ticket can be traded for:
     `instance(ExchangeRate, "ticket_knight", { costItem: "ssr_ticket", costCount: 1, rewardCharacter: "knight" })`.
@@ -151,6 +152,8 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
     the same for each other candidate.
   - Using up an item, a drink that recovers 100 stamina:
     `instance(ExchangeRate, "drink", { costItem: "drink", costCount: 1, staminaRecovery: 100 })`.
+- The namespace is made from the package's one `ExchangeShop` row, `exchangeshop`: do not suppress it, or the exchange
+  is not deployed. Its `exchangeScriptId` runs a script before each exchange (below).
 - Do not sell for real money here: verify no store receipt in a rate's actions. GS2-Exchange multiplies a rate's
   actions by `count`, but a receipt verification counts once, so a rate that verifies a receipt would grant `count`
   times its rewards for one payment. A receipt in any rate also makes the generated `Exchange` of every
@@ -167,3 +170,41 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
   exchanged with `count` 2 counts its counter up by 2, which is over its maximum of 1, so GS2 refuses it.
 - To show a row's cost or reward, give the property `.assetDelivery()` in the overlay: the game reads it from the
   row's asset. An action list cannot be shown.
+
+## Checking an exchange with a script
+
+A check the actions cannot make, such as refusing a drink while it would recover stamina past the most the player may
+hold, goes in a GS2-Script script that GS2-Exchange runs before the exchange.
+
+1. Write the script in the game's package (a `GS2.script.Namespace` and its `GS2.script.Script` resource).
+2. Set its GRN on the package's one `ExchangeShop` row:
+   `overlayInstance(exchange.type("ExchangeShop"), "exchangeshop", { overrides: { exchangeScriptId: scriptGrn("Game", "ExchangeCheck") } })`.
+   While `exchangeScriptId` is empty, no script runs.
+
+GS2 runs the one script before every exchange of the namespace, whichever row is exchanged. Tell the rows apart by
+`args.rateModel.name`, the row's id, and permit the rows the script does not check as they are.
+
+- `args.rateModel.name` is the row's id, `args.count` the count the exchange was called with, `args.userId` the player
+  and `args.config` the list of `{ key, value }` entries the exchange sends.
+- It sets `result = { permit = <true or false> }`. A refused exchange runs no action. `result` may also set `rate`,
+  which multiplies the row's rewards; leave it out to grant them as they are.
+
+The drink of the game above, `drink`, recovers 100 stamina, and the stamina may overflow up to 200. This script
+refuses the drink unless all 100 fit, and refuses a count other than 1, so that the check is about one drink:
+
+```lua
+local function allow()
+  if args.rateModel.name ~= "drink" then return true end
+  if args.count ~= 1 then return false end
+  local r = gs2("stamina").get_stamina_by_user_id({
+    namespaceName = "Energy", staminaName = "stamina", userId = args.userId,
+  })
+  if r.isError then fail(r.statusCode, r.errorMessage) end
+  -- value includes what is above the normal maximum.
+  return r.result.item.value <= 100
+end
+result = { permit = allow() }
+```
+
+`Energy` is `foundation-economy-energy`'s namespace and `stamina` the `Energy` row. Build the script's text in the DSL
+from the same constants the `drink` row and the `Energy` row use, so that the limit follows them.

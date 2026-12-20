@@ -1,0 +1,37 @@
+{
+  "actionProgram": {
+    "kind": "domainProperty",
+    "source": {
+      "scopes": [
+        {
+          "kind": "parent",
+          "parentResourceId": "mdr_6FSB5CA23AAZVVVGPXH5SFTN7N"
+        }
+      ],
+      "terminal": {
+        "kind": "direct",
+        "mountPath": {
+          "kind": "local",
+          "typeId": "dt_4S9KXC53PGAWTR8JN0DA76V424"
+        },
+        "propertyId": "prop_7G5KW139WZBD9S696JK93EQ42C"
+      }
+    }
+  },
+  "declaredBindings": [],
+  "id": "mdr_750P7SDQCRBP18X2KMHPY78QSQ",
+  "location": {
+    "modelName": "ConsumeAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_4S9KXC53PGAWTR8JN0DA76V424"
+  },
+  "parent": {
+    "arrayProperty": "consumeActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_6FSB5CA23AAZVVVGPXH5SFTN7N"
+  }
+}

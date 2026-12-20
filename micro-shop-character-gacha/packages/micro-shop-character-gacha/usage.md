@@ -2,7 +2,9 @@
 
 A gacha that draws characters of `foundation-economy-character`. A `Gacha` row is one gacha (a GS2 showcase display
 item and lottery model); `GachaRarityRate` rows weight its rarities and `CharacterRate` rows weight the characters
-within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
+within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`. A `GachaOffer` row sells a gacha another way,
+such as ten draws at once with a guaranteed draw, a daily discount or a ticket; a `GachaPool` row is a draw no display
+item sells by itself, for those guaranteed draws.
 
 ## In the DSL
 
@@ -22,9 +24,141 @@ within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
 - Each drawn character is also registered in `foundation-economy-character-dictionary`'s book: the draw runs
   `MarkCharacterDictionary` with `AcquireCharacter`.
 
+### Selling a gacha in more ways
+
+- A `Gacha` row is sold by itself: one purchase is one draw for its `consumeActions`. Each `GachaOffer` row sells a
+  gacha once more, as one more display item of the same showcase `Showcase`. One purchase of an offer draws its `gacha`
+  `drawCount` times, then its `guaranteedPool` `guaranteedCount` times, then grants the offer's own `acquireActions`,
+  for the offer's own `consumeActions`, all in one GS2 transaction. `schedule` limits when the offer is sold; an offer
+  without one is sold at any time, whatever the gacha's own `schedule`.
+- An offer runs neither the gacha's `consumeActions` nor its `drawAcquireActions`: GS2 cannot repeat an action list
+  per draw inside one purchase. Give the offer's totals in its `acquireActions` instead, such as 10 pity points or a
+  mission counter raised by 10 for ten draws. The gacha bought by itself still runs its `drawAcquireActions` per draw.
+- A guaranteed draw comes from a `GachaPool` row, such as `rare_or_above`. Author the pool row and one
+  `GachaPoolRarityRate` row per rarity it draws, `<pool>.<rarity>` (such as `rare_or_above.rare`), with `pool`,
+  `rarity` and `weight`. The pool draws a rarity by those weights, then a character of it by the same `CharacterRate`
+  rows as every gacha. No display item sells a pool by itself. An offer without `guaranteedPool` has no guaranteed draw.
+- Ids: an offer's id is its display item's id in the same showcase as the `Gacha` rows, and a pool's id names a
+  lottery and a prize table in the same namespace as the `Gacha` and `GachaRarity` rows. Use ids no other row of those
+  types uses (such as `standard_10` for the ten draws of `standard`): the deploy refuses two rows with one id there.
+- Fill an offer's `consumeActions` and `acquireActions` in an overlay of `GachaOffer` with `actionPropertyTransforms`.
+  One overlay attaches one transform to each list, so the costs of the different offers go in one transform of the
+  game's package whose outputs each have a condition (`gs2-studio-dsl` reference, "Bundling several actions"). This game
+  sells `standard` for 10 coins a draw by itself, and adds ten draws with one rare or above guaranteed, a daily discount
+  and a ticket; every draw gives a pity point:
+
+  ```ts
+  const ref = (packageId: string, transformId: string) => ({ transformPackageId: packageId, transformId });
+  const param = (sourceParameter: string) => ({ kind: "parameter" as const, sourceParameter });
+
+  const OfferCost = defineActionTransform("OfferCost", {
+    category: "consume",
+    parameters: {
+      coins: { type: PT.int32(), required: false },
+      ticket: { type: PT.ref(inventory.type("Item")), required: false },
+      dailyCounter: { type: PT.ref(limit.type("UsageLimitCounter")), required: false },
+    },
+    outputs: [
+      {
+        kind: "delegation",
+        target: ref(currency.packageId, currency.transformId("WithdrawCurrency")),
+        conditions: [{ sourceParameter: "coins", operator: "gt", value: 0 }],
+        arguments: { slot: { kind: "static", value: 0 }, count: param("coins") },
+      },
+      {
+        kind: "delegation",
+        target: ref(inventory.packageId, inventory.transformId("ConsumeItem")),
+        conditions: [{ sourceParameter: "ticket", operator: "neq", value: "" }],
+        arguments: { itemName: param("ticket"), count: { kind: "static", value: 1 } },
+      },
+      {
+        kind: "delegation",
+        target: ref(limit.packageId, limit.transformId("CountUpUsageLimit")),
+        conditions: [{ sourceParameter: "dailyCounter", operator: "neq", value: "" }],
+        arguments: {
+          limit: { kind: "static", value: "daily" },
+          counter: param("dailyCounter"),
+          countUpValue: { kind: "static", value: 1 },
+          maxValue: { kind: "static", value: 1 },
+        },
+      },
+    ],
+  });
+
+  const GachaOffer = defineOverlayDomainType("GachaOffer", gacha.overlay("GachaOffer"), {
+    properties: {
+      coins: PT.int32(),
+      ticket: PT.ref(inventory.type("Item")),
+      dailyCounter: PT.ref(limit.type("UsageLimitCounter")),
+      pityPoints: PT.int32().required(),
+    },
+    actionPropertyTransforms: prop => [
+      {
+        targetProperty: "consumeActions",
+        mode: "append",
+        transform: OfferCost,
+        arguments: [
+          { parameterName: "coins", source: prop("coins") },
+          { parameterName: "ticket", source: prop("ticket") },
+          { parameterName: "dailyCounter", source: prop("dailyCounter") },
+        ],
+      },
+      {
+        targetProperty: "acquireActions",
+        mode: "append",
+        ...inventory.transformCall("AcquireItem", {
+          itemName: { kind: "static", value: "pity_point" },
+          count: prop("pityPoints"),
+        }),
+      },
+    ],
+  });
+  ```
+
+  Register `OfferCost` in `actionTransforms` and the overlay in `domainTypes`, then author the pool and the offers. The
+  daily discount needs a `UsageLimit` row `daily` and a `UsageLimitCounter` row for the offer:
+
+  ```ts
+  instance(limit.type("UsageLimit"), "daily", { resetType: "daily", resetHour: 0 }),
+  instance(limit.type("UsageLimitCounter"), "standard_daily", { limit: "daily" }),
+  instance(gacha.type("GachaPool"), "rare_or_above", {}),
+  instance(gacha.type("GachaPoolRarityRate"), "rare_or_above.rare", {
+    [gacha.propertyId("GachaPoolRarityRate", "pool")]: "rare_or_above",
+    [gacha.propertyId("GachaPoolRarityRate", "rarity")]: "rare",
+    [gacha.propertyId("GachaPoolRarityRate", "weight")]: 1,
+  }),
+  instance(GachaOffer, "standard_10", {
+    gacha: "standard", drawCount: 9, guaranteedPool: "rare_or_above", guaranteedCount: 1,
+    coins: 90, pityPoints: 10,
+  }),
+  instance(GachaOffer, "standard_daily", {
+    gacha: "standard", drawCount: 1, coins: 5, dailyCounter: "standard_daily", pityPoints: 1,
+  }),
+  instance(GachaOffer, "standard_ticket", { gacha: "standard", drawCount: 1, ticket: "gacha_ticket", pityPoints: 1 }),
+  ```
+
+- Pay for offers with in-game currency (`WithdrawCurrency` with `paidOnly: true` for paid currency only). Sell for
+  real money with `micro-shop-bundle`, whose packs can grant currency.
+- `DrawGacha` and `DrawGachaPool` are the draws an offer runs.
+
+### Pity
+
+- Give a pity point with each draw: `AcquireItem` of an item such as `pity_point` in the gacha's `drawAcquireActions`
+  (the gacha bought by itself), and the offer's total in its `acquireActions`.
+- Trade the points with `micro-shop-exchange`: one `ExchangeRate` row per character the points buy, costing the points
+  and granting the character (its usage notes show the row).
+
 ## In the game
 
-- Draw with the generated `Buy` method of the gacha's binder, or a button of your own that calls it.
+- Draw with the generated `Buy` method of the gacha's binder, or a button of your own that calls it. Buy an offer with
+  `Buy()` of its `GachaOfferBinder` (below a `GachaOfferHandler` whose `_id` is the offer's row id): one call is one
+  purchase, and `drawCount` says how many draws it gives.
+- Once the project has offers or pools, the generated lists mix them with the gachas: a list reads every display item
+  of the showcase or every lottery of the namespace, whichever type made it. `GachaListHandler` and `ScheduleBinder`'s
+  `GetGachas()` then list offers (and, read from the lotteries, pools) as gachas, and `GachaOfferListHandler` and
+  `GachaPoolListHandler` list the gachas too. A gacha's offers come right from `GetGachaOffers()` of its `GachaBinder`
+  (or `GachaOfferListByGachaHandler`): it lists only the offers whose `gacha` is that gacha. Show each gacha with a
+  `GachaHandler` whose `_id` the game sets, and its offers through `GetGachaOffers()`; a pool needs no handler.
 - `Buy` returns nothing. To show what was drawn, read the drawn prizes the GS2 SDK keeps for the lottery namespace:
 
   ```csharp
@@ -40,7 +174,8 @@ within a rarity. The draw runs in GS2-Lottery namespace `CharacterGacha`.
   - `gs2` is `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`; `gachaHandler` is a `GachaHandler` whose `_id` is the
     gacha's row id.
   - Pass the lottery namespace `CharacterGacha`; no session is needed to read.
-  - The list keeps every draw until it is cleared: clear it before each draw.
+  - The list keeps every draw until it is cleared: clear it before each draw. An offer's purchase adds all its draws,
+    the guaranteed ones too.
   - `PrizeId` is the `CharacterRate` row id, whose `character` is the drawn kind. Each prize's `AcquireActions` are the
     grants GS2 ran for it.
   - To name the drawn character, read its kind's id with `CharacterRateOverlayLoader.Active?.Get(prize.PrizeId)?.Character.Value` (null when no asset

@@ -1,0 +1,28 @@
+{
+  "declared": [],
+  "delegatedActions": [],
+  "id": "dt_5HRXSV7PS9ARHV64ZPW9SP7925",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the guaranteed pool.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "確定枠の抽選を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A draw that is never sold by itself, for the guaranteed draws of an offer, such as one draw of SR or above. Its pool rarity rates weight its rarities.",
+      "label": "Guaranteed pool"
+    },
+    "ja": {
+      "description": "単体では売らない抽選です。売り方の確定枠（SR 以上 1 回など）で引きます。レアリティの重みは確定枠のレアリティ排出率で設定します。",
+      "label": "確定枠の抽選"
+    }
+  },
+  "name": "GachaPool",
+  "singleEntry": false
+}

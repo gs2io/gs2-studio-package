@@ -350,6 +350,9 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `CharacterRecruitHandler`: `_id` = `archer` or `healer` or `knight` or `mage`
 - `CurrencyTypeHandler`: `_id` = `JPY` or `USD` or `XXX`
 - `GachaHandler`: `_id` = `standard`
+- `GachaOfferHandler`: `_id`
+- `GachaPoolHandler`: `_id`
+- `GachaPoolRarityRateHandler`: `_pool`, `_rarity`
 - `GachaRarityHandler`: `_id` = `common` or `rare`
 - `GachaRarityRateHandler`: `_gacha`, `_rarity`
 - `ScheduleHandler`: `_id` = `closed-season` or `guild-season` or `happy-hour` or `open-season` or `ranking-contest`, `_trigger` = `happy-hour` or `ranking-contest`

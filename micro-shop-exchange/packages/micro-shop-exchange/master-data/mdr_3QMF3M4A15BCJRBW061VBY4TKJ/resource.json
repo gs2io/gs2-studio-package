@@ -7,8 +7,33 @@
     },
     {
       "kind": "static",
-      "parameterName": "exchangeScript",
+      "parameterName": "exchangeScript.doneTriggerQueueNamespaceId",
       "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "exchangeScript.doneTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "exchangeScript.doneTriggerTargetType",
+      "value": null
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "exchangeScript.triggerScriptId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0Q77DMXY67AMSAAZ0CP164T0V1"
+          },
+          "propertyId": "prop_5WG16E3D60BSST72MA21H9FAWM"
+        }
+      }
     },
     {
       "kind": "static",
@@ -40,5 +65,9 @@
   "location": {
     "modelName": "Namespace",
     "service": "exchange"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0Q77DMXY67AMSAAZ0CP164T0V1"
   }
 }

@@ -5,7 +5,10 @@
     "property:ExchangeRate.acquireActions": "prop_4M1074PGQBAEK9G362GHRYHP28",
     "property:ExchangeRate.consumeActions": "prop_75JSH3J7KRBTDTQHRABC0YY1W1",
     "property:ExchangeRate.verifyActions": "prop_1SBXREW44JBD4VCPRP8Z0ZXKFD",
-    "type:ExchangeRate": "dt_587P77EK16AA6TM17YRV07V5EE"
+    "property:ExchangeShop.exchangeScriptId": "prop_5WG16E3D60BSST72MA21H9FAWM",
+    "row:[\"micro-shop-exchange\",\"type:ExchangeShop\",\"exchangeshop\"]": "row_47DT48JH8AAPQ8AK8PVXX68SJB",
+    "type:ExchangeRate": "dt_587P77EK16AA6TM17YRV07V5EE",
+    "type:ExchangeShop": "dt_0Q77DMXY67AMSAAZ0CP164T0V1"
   },
   "deterministicOverrides": {}
 }
