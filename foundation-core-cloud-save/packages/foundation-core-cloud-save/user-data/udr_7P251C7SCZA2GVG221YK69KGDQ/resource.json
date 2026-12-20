@@ -1,0 +1,83 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperties",
+      "parameterName": "generation",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_10ER8BYJNDBD69TRHNDC53V66R"
+            },
+            "propertyId": "prop_0JRX4ZXGQVBXY8JYEQ95C0F46B"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_10ER8BYJNDBD69TRHNDC53V66R"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "domainProperties",
+      "parameterName": "status",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_10ER8BYJNDBD69TRHNDC53V66R"
+            },
+            "propertyId": "prop_3P24B3TZT3AD9BKEKK1WT9WKZF"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "domainProperties",
+      "parameterName": "updatedAt",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_10ER8BYJNDBD69TRHNDC53V66R"
+            },
+            "propertyId": "prop_3TVP8B34G4BPKSA0V83AQ0VSE4"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "skip",
+      "parameterName": "userId"
+    }
+  ],
+  "id": "udr_7P251C7SCZA2GVG221YK69KGDQ",
+  "location": {
+    "modelName": "DataObject",
+    "service": "datastore"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_10ER8BYJNDBD69TRHNDC53V66R"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "category": "verify",
+  "id": "at_43AETH0SR5BD5AA51N2E057V61",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "VerifyCollectionItemOwned",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:VerifyItemSetByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "verifyType",
+          "value": "greaterEqual"
+        },
+        {
+          "kind": "static",
+          "parameterName": "itemSetName",
+          "value": null
+        },
+        {
+          "kind": "static",
+          "parameterName": "count",
+          "value": 1
+        },
+        {
+          "kind": "static",
+          "parameterName": "multiplyValueSpecifyingQuantity",
+          "value": true
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "description": "Kind that passes while the player owns it. The check grows with the count of the exchange or purchase it is in, and a player owns at most one of a kind, so it passes only for a count of 1.",
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    }
+  ]
+}

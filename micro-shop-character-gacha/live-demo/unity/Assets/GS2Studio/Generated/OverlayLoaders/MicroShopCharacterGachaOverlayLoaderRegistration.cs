@@ -29,7 +29,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
         }
 
         private static void ApplyEditor()
@@ -58,6 +58,14 @@ namespace GS2Studio.Generated
             GachaOfferOverlayLoader.Active = new ResourcesOverlayLoader<GachaOfferOverlayEntry>("GachaOffer");
             GachaPoolRarityRateOverlayLoader.Active = new ResourcesOverlayLoader<GachaPoolRarityRateOverlayEntry>("GachaPoolRarityRate");
             GachaRarityRateOverlayLoader.Active = new ResourcesOverlayLoader<GachaRarityRateOverlayEntry>("GachaRarityRate");
+        }
+
+        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        {
+            CharacterRateOverlayLoader.Active = assets.Claim<CharacterRateOverlayEntry>("CharacterRate", e => e.RawInstanceId);
+            GachaOfferOverlayLoader.Active = assets.Claim<GachaOfferOverlayEntry>("GachaOffer", e => e.RawInstanceId);
+            GachaPoolRarityRateOverlayLoader.Active = assets.Claim<GachaPoolRarityRateOverlayEntry>("GachaPoolRarityRate", e => e.RawInstanceId);
+            GachaRarityRateOverlayLoader.Active = assets.Claim<GachaRarityRateOverlayEntry>("GachaRarityRate", e => e.RawInstanceId);
         }
     }
 }

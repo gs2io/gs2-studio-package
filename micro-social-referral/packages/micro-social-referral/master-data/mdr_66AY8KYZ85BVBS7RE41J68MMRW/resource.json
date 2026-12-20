@@ -1,0 +1,29 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "ReferralScript"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_66AY8KYZ85BVBS7RE41J68MMRW",
+  "location": {
+    "modelName": "Namespace",
+    "service": "script"
+  }
+}

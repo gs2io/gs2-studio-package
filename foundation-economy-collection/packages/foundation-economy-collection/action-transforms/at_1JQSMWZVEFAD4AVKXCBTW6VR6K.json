@@ -1,0 +1,78 @@
+{
+  "category": "verify",
+  "id": "at_1JQSMWZVEFAD4AVKXCBTW6VR6K",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_2910GF3JJBBKXBYGFBZGTPBBBF",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "VerifyCollectionPieces",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:VerifySimpleItemByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "verifyType",
+          "value": "greaterEqual"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "count",
+          "sourceParameter": "count"
+        },
+        {
+          "kind": "static",
+          "parameterName": "multiplyValueSpecifyingQuantity",
+          "value": false
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_2910GF3JJBBKXBYGFBZGTPBBBF",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    },
+    {
+      "description": "Passes while the player owns at least this many pieces of the kind. A kind the player has no piece of counts as 0.",
+      "name": "count",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ]
+}

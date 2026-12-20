@@ -1,0 +1,74 @@
+{
+  "actionProgram": {
+    "actionName": "Gs2Limit:CountUpByUserId",
+    "kind": "concrete",
+    "requestBindings": [
+      {
+        "kind": "static",
+        "parameterName": "countUpValue",
+        "value": 1
+      },
+      {
+        "kind": "static",
+        "parameterName": "counterName",
+        "value": "referrals"
+      },
+      {
+        "kind": "resourceKey",
+        "parameterName": "limitName"
+      },
+      {
+        "kind": "domainProperty",
+        "parameterName": "maxValue",
+        "source": {
+          "scopes": [
+            {
+              "kind": "parent",
+              "parentResourceId": "mdr_6TBN9B5AJ0BKZ823HRN30RW6ME"
+            }
+          ],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+            },
+            "propertyId": "prop_0JKCWZZY91AV8B4C7SXAH43QWG"
+          }
+        }
+      },
+      {
+        "kind": "resourceKey",
+        "parameterName": "namespaceName"
+      },
+      {
+        "kind": "placeholder",
+        "parameterName": "userId",
+        "value": "#{userId}"
+      }
+    ]
+  },
+  "declaredBindings": [],
+  "id": "mdr_2E998R6R2JB6199H27B57FCGB5",
+  "location": {
+    "modelName": "ConsumeAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+  },
+  "parent": {
+    "arrayProperty": "consumeActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_6TBN9B5AJ0BKZ823HRN30RW6ME"
+  },
+  "resourceLinks": {
+    "resourceRef": {
+      "kind": "local",
+      "resourceId": "mdr_4JDXF92640BTRBPSN1GC4DSB3A",
+      "resourceKind": "masterData"
+    }
+  }
+}

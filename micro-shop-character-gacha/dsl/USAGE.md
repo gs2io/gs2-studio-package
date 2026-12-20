@@ -162,8 +162,9 @@ item sells by itself, for those guaranteed draws.
 - `Buy` returns nothing. To show what was drawn, read the drawn prizes the GS2 SDK keeps for the lottery namespace:
 
   ```csharp
-  gs2.Lottery.ClearDrawnResult("CharacterGacha");
-  await gachaHandler.Binder!.Buy(quantity: 1);
+  var duplicationAvoider = System.Guid.NewGuid().ToString(); // one key for this draw and every retry of it
+  gs2.Lottery.ClearDrawnResult("CharacterGacha");              // before the first attempt only
+  await gachaHandler.Binder!.Buy(quantity: 1, duplicationAvoider: duplicationAvoider);
   await foreach (var prize in gs2.Lottery.Namespace("CharacterGacha").DrawnPrizesAsync())
   {
       // prize.PrizeId is the CharacterRate row id of the drawn character, such as "rare.mage".
@@ -174,8 +175,13 @@ item sells by itself, for those guaranteed draws.
   - `gs2` is `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`; `gachaHandler` is a `GachaHandler` whose `_id` is the
     gacha's row id.
   - Pass the lottery namespace `CharacterGacha`; no session is needed to read.
-  - The list keeps every draw until it is cleared: clear it before each draw. An offer's purchase adds all its draws,
-    the guaranteed ones too.
+  - The list keeps every draw until it is cleared: clear it before the first attempt of each draw. An offer's purchase
+    adds all its draws, the guaranteed ones too.
+  - A draw that failed with its result unknown (`RecommendRetry` true) is sent again with the same `duplicationAvoider`
+    (the Unity guide's "When an action fails"). Do not clear the list before such a retry: for 3 minutes after the SDK
+    first puts a transaction's prizes in the list, it does not put them in again when a retry returns them, so a list
+    cleared before the retry stays empty. A retry sent more than 3 minutes after the prizes were first put in puts them
+    in again: clear the list before such a retry.
   - `PrizeId` is the `CharacterRate` row id, whose `character` is the drawn kind. Each prize's `AcquireActions` are the
     grants GS2 ran for it.
   - To name the drawn character, read its kind's id with `CharacterRateOverlayLoader.Active?.Get(prize.PrizeId)?.Character.Value` (null when no asset

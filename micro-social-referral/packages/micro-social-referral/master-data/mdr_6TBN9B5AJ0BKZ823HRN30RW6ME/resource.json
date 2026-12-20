@@ -1,0 +1,27 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "referrer"
+    },
+    {
+      "kind": "static",
+      "parameterName": "timingType",
+      "value": "immediate"
+    }
+  ],
+  "id": "mdr_6TBN9B5AJ0BKZ823HRN30RW6ME",
+  "location": {
+    "modelName": "RateModel",
+    "service": "exchange"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_5TWSF10S9XARTAEC1NH188YS2N"
+  }
+}

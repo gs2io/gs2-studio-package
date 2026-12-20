@@ -1,0 +1,74 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "allowMultipleStacks",
+      "value": false
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "metadata",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+          },
+          "propertyId": "prop_6HAE30GBBFAASABTMXNDV874M6"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "sortValue",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+          },
+          "propertyId": "prop_62CD5FSJSRA9RB07W770JYPPR9"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "stackingLimit",
+      "value": 1
+    }
+  ],
+  "id": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+  "location": {
+    "modelName": "ItemModel",
+    "service": "inventory"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+  },
+  "parent": {
+    "arrayProperty": "itemModels",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_5APWH82W3CBW4AS7ARRYJWY4ZR"
+  }
+}

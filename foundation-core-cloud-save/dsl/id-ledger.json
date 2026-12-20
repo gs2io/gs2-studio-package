@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:CloudSaveData.generation": "prop_0JRX4ZXGQVBXY8JYEQ95C0F46B",
+    "property:CloudSaveData.status": "prop_3P24B3TZT3AD9BKEKK1WT9WKZF",
+    "property:CloudSaveData.updatedAt": "prop_3TVP8B34G4BPKSA0V83AQ0VSE4",
+    "type:CloudSaveData": "dt_10ER8BYJNDBD69TRHNDC53V66R"
+  },
+  "deterministicOverrides": {}
+}

@@ -1,0 +1,59 @@
+{
+  "actionProgram": {
+    "actionName": "Gs2Experience:AddExperienceByUserId",
+    "kind": "concrete",
+    "requestBindings": [
+      {
+        "kind": "resourceKey",
+        "parameterName": "experienceName"
+      },
+      {
+        "kind": "static",
+        "parameterName": "experienceValue",
+        "value": 1
+      },
+      {
+        "kind": "resourceKey",
+        "parameterName": "namespaceName"
+      },
+      {
+        "kind": "placeholder",
+        "parameterName": "propertyId",
+        "value": "#{referrer}"
+      },
+      {
+        "kind": "static",
+        "parameterName": "truncateExperienceWhenRankUp",
+        "value": false
+      },
+      {
+        "kind": "placeholder",
+        "parameterName": "userId",
+        "value": "#{userId}"
+      }
+    ]
+  },
+  "declaredBindings": [],
+  "id": "mdr_5HQ4XSFNYRA58V320QFV8S6DYC",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_3MFK5CHCY7ADRSF38NREPJZ67Y"
+  },
+  "resourceLinks": {
+    "resourceRef": {
+      "kind": "local",
+      "resourceId": "mdr_1BA5TS5JVQABFRT9P431ZCPNRJ",
+      "resourceKind": "masterData"
+    }
+  }
+}

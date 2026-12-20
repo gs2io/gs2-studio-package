@@ -131,6 +131,56 @@
         "kind": "primitive",
         "primitiveType": "int32"
       }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_0KYDG98045ATNS66RVE1TTJKG4",
+      "localizedDisplay": {
+        "en": {
+          "description": "When on, the client must send, with the version it reports, the body and signature that GS2-Version's CalculateSignature made, and GS2 checks the version written in the body. A report without a signature, or with one that does not match, is refused. When off, GS2 takes the reported version as it is.",
+          "label": "Require a signature"
+        },
+        "ja": {
+          "description": "有効にすると、クライアントは申告するバージョンと一緒に、GS2-Version の CalculateSignature が作った本文（body）と署名（signature）を送る必要があり、GS2 は本文に書かれたバージョンで確認します。署名の無い申告と、署名が合わない申告は拒否されます。無効にすると、申告されたバージョンをそのまま使います。",
+          "label": "署名を求める"
+        }
+      },
+      "name": "needSignature",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_59GTZCGAFHBZ09M1BWKRDN7KMT",
+      "localizedDisplay": {
+        "en": {
+          "description": "GS2-Key key that makes and verifies the signatures, needed when a signature is required, as grn:gs2:{region}:{ownerId}:key:<namespace name>:key:<key name>. The key every project has from the start is grn:gs2:{region}:{ownerId}:key:default:key:default. It cannot be set when no signature is required.",
+          "label": "Signature key"
+        },
+        "ja": {
+          "description": "署名を求めるときに必要な、署名を作って確かめる GS2-Key の鍵です。grn:gs2:{region}:{ownerId}:key:<ネームスペース名>:key:<鍵の名前> の形式で指定します。どのプロジェクトにも最初からある鍵は grn:gs2:{region}:{ownerId}:key:default:key:default です。署名を求めないときは指定できません。",
+          "label": "署名の鍵"
+        }
+      },
+      "name": "signatureKeyId",
+      "requirement": {
+        "condition": {
+          "kind": "eq",
+          "propertyName": "needSignature",
+          "value": true
+        },
+        "kind": "conditional",
+        "requiredWhenMet": true
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
     }
   ],
   "delegatedActions": [],

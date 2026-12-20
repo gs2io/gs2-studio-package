@@ -54,6 +54,9 @@ function reportedVersion(prefix: "warning" | "error", value: Triple) {
   };
 }
 
+// The demo reports its versions unsigned, so a picked version passes as it is.
+const unsigned = { [version.propertyId("EmbeddedVersion", "needSignature")]: false };
+
 export const foundationLiveopsVersionDemo = definePackage({
   id: "foundation-liveops-version-demo",
   version: "0.0.1",
@@ -91,10 +94,12 @@ export const foundationLiveopsVersionDemo = definePackage({
     ...agreementVersion("error", [0, 0, 0]),
   }),
     instance(EmbeddedVersion, "app", {
+    ...unsigned,
     ...reportedVersion("warning", APP_WARNING),
     ...reportedVersion("error", APP_ERROR),
   }),
     instance(EmbeddedVersion, "asset", {
+    ...unsigned,
     ...reportedVersion("warning", ASSET_WARNING),
     ...reportedVersion("error", ASSET_ERROR),
   }),

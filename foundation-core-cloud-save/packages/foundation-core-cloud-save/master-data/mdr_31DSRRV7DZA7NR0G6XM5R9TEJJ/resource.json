@@ -1,0 +1,34 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "doneUploadScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "CloudSave"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_31DSRRV7DZA7NR0G6XM5R9TEJJ",
+  "location": {
+    "modelName": "Namespace",
+    "service": "datastore"
+  }
+}

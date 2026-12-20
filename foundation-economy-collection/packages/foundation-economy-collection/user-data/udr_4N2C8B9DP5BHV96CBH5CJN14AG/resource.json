@@ -1,0 +1,64 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperties",
+      "parameterName": "count",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+            },
+            "propertyId": "prop_6BY0KAK4QKB4YBA1FV9440DG9D"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "skip",
+      "parameterName": "inventoryName"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "itemName"
+    },
+    {
+      "kind": "domainProperties",
+      "parameterName": "itemSetId",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+            },
+            "propertyId": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "skip",
+      "parameterName": "name"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "sortValue"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "userId"
+    }
+  ],
+  "id": "udr_4N2C8B9DP5BHV96CBH5CJN14AG",
+  "linkedMasterResourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+  "location": {
+    "modelName": "ItemSet",
+    "service": "inventory"
+  }
+}

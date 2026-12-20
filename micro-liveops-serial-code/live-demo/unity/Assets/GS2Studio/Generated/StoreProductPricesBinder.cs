@@ -33,6 +33,15 @@ namespace GS2Studio.Generated.StoreProductPrices
         StoreProductPricesBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
         Task Buy(string storeProductId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
         /// <summary>
+        /// Grants a store receipt the game already holds, as <see cref="Buy"/> does once Unity IAP completes a purchase, without starting a new one:
+        /// an order Unity IAP reports as pending at startup because the game stopped before granting it, or a purchase the game's own store code made.
+        /// <paramref name="receipt"/> is the store's unified receipt JSON (Unity IAP's <c>Store</c>, <c>Payload</c> and <c>TransactionID</c>), as the purchase through Unity IAP sends it.
+        /// <paramref name="transactionId"/> is the store transaction identifier: sent again with the same one, GS2 answers with the first result.
+        /// This method does not confirm the store order: confirm it once this returns.
+        /// GS2 refuses a receipt it already granted with <c>money2.event.transactionId.error.alreadyExists</c>; confirm the order then too.
+        /// </summary>
+        Task BuyWithReceipt(string receipt, string transactionId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
+        /// <summary>
         /// Runs <see cref="Buy"/> with a fake store receipt instead of a purchase through Unity IAP, to test it without the store.
         /// GS2-Money2 accepts the receipt only while its namespace's <c>acceptFakeReceipt</c> is <c>Accept</c> (<c>enableFakeReceipt</c> of the currency package's store).
         /// Set it back to <c>Reject</c> before the game is released: while it is <c>Accept</c>, anyone can buy for free.
@@ -355,6 +364,20 @@ namespace GS2Studio.Generated.StoreProductPrices
         {
             EnsureActionContext();
             await new Gs2Bind.Gs2Showcase.DisplayItemLoader("ShopCurrency", _model.CurrencyType, _model.Id).BuyIncludePaidProduct(_gs2, _session, storeProductId: storeProductId, quantity: 1, config: config);
+        }
+
+        /// <summary>
+        /// Grants a store receipt the game already holds, as <see cref="Buy"/> does once Unity IAP completes a purchase, without starting a new one:
+        /// an order Unity IAP reports as pending at startup because the game stopped before granting it, or a purchase the game's own store code made.
+        /// <paramref name="receipt"/> is the store's unified receipt JSON (Unity IAP's <c>Store</c>, <c>Payload</c> and <c>TransactionID</c>), as the purchase through Unity IAP sends it.
+        /// <paramref name="transactionId"/> is the store transaction identifier: sent again with the same one, GS2 answers with the first result.
+        /// This method does not confirm the store order: confirm it once this returns.
+        /// GS2 refuses a receipt it already granted with <c>money2.event.transactionId.error.alreadyExists</c>; confirm the order then too.
+        /// </summary>
+        public async Task BuyWithReceipt(string receipt, string transactionId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("ShopCurrency", _model.CurrencyType, _model.Id).Buy(_gs2, _session, quantity: 1, config: (config ?? System.Array.Empty<Gs2.Unity.Gs2Showcase.Model.EzConfig>()).Append(new Gs2.Unity.Gs2Showcase.Model.EzConfig { Key = "receipt", Value = receipt }).ToArray(), duplicationAvoider: transactionId);
         }
 
         /// <summary>

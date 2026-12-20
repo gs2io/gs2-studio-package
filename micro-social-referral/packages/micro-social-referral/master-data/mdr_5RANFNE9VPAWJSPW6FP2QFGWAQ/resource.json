@@ -1,0 +1,59 @@
+{
+  "actionProgram": {
+    "actionName": "Gs2Limit:CountUpByUserId",
+    "kind": "concrete",
+    "requestBindings": [
+      {
+        "kind": "static",
+        "parameterName": "countUpValue",
+        "value": 1
+      },
+      {
+        "kind": "static",
+        "parameterName": "counterName",
+        "value": "settled"
+      },
+      {
+        "kind": "resourceKey",
+        "parameterName": "limitName"
+      },
+      {
+        "kind": "static",
+        "parameterName": "maxValue",
+        "value": 1
+      },
+      {
+        "kind": "resourceKey",
+        "parameterName": "namespaceName"
+      },
+      {
+        "kind": "placeholder",
+        "parameterName": "userId",
+        "value": "#{userId}"
+      }
+    ]
+  },
+  "declaredBindings": [],
+  "id": "mdr_5RANFNE9VPAWJSPW6FP2QFGWAQ",
+  "location": {
+    "modelName": "ConsumeAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+  },
+  "parent": {
+    "arrayProperty": "consumeActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_1RSHMQE74KB0JS0HVZEH6TRGFJ"
+  },
+  "resourceLinks": {
+    "resourceRef": {
+      "kind": "local",
+      "resourceId": "mdr_4JDXF92640BTRBPSN1GC4DSB3A",
+      "resourceKind": "masterData"
+    }
+  }
+}
