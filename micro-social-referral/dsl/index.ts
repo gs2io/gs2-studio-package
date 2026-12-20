@@ -197,7 +197,7 @@ const EnterRateModel = defineMasterDataResource({
 // What a settlement does for one side, read by the settlement script: count the side's counter up, which GS2 refuses
 // past maxValue, then send the side's message, its first acquire action, with the rest as the acquire actions GS2 runs
 // when the player opens it. The script does this for the side's player; nothing exchanges the rate model.
-// The rewards are the property itself, not an argument of the inbox's SendMessageWithReward: before GS2 Studio 2026.12.27
+// The rewards are the property itself, not an argument of the inbox's SendMessageWithReward: before GS2 Studio 2026.12.28
 // a transform argument took the property's own value, without the actions an overlay appends to it.
 // `limit` is the counter's maxValue: a number, or the Referral property that holds it.
 function rewardRateModel(
