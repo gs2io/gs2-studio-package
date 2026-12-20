@@ -26,7 +26,7 @@ namespace GS2Studio.Generated
         {
             if (_registered) return;
             _registered = true;
-            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources);
+            OverlayLoaders.RegisterPackage(ApplyEditor, ApplyAddressables, ApplyResources, ApplyPreloaded);
         }
 
         private static void ApplyEditor()
@@ -46,6 +46,11 @@ namespace GS2Studio.Generated
         private static void ApplyResources()
         {
             UsageLimitCounterOverlayLoader.Active = new ResourcesOverlayLoader<UsageLimitCounterOverlayEntry>("UsageLimitCounter");
+        }
+
+        private static void ApplyPreloaded(PreloadedOverlayAssets assets)
+        {
+            UsageLimitCounterOverlayLoader.Active = assets.Claim<UsageLimitCounterOverlayEntry>("UsageLimitCounter", e => e.RawInstanceId);
         }
     }
 }

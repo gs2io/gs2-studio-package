@@ -18,11 +18,20 @@ folder of the package DSL directory (`dsl init` writes it).
 - `Runtime/Gs2StudioActionFailures.cs`: the static event every button action also sends its failures to
   (see "When an action fails").
 - `Runtime/Gs2StudioNamespaces.json`: the GS2 namespaces the project deploys, which "This project" lists.
+- `Runtime/Gs2StudioNamespaces.cs`: the same namespaces as constants by service (such as
+  `Gs2StudioNamespaces.Gs2Exchange.<Name>`), and `MasterDataTargets`, those whose master data a script can read in one
+  request (see "Scripts that call the GS2 SDK"). It is absent when deploy cannot tell what a package creates.
 - `<Type>OverlayEntry.cs`, `<Type>OverlayLoader.cs` and `Resources/Overlays/<Type>/`: one asset per row of a type
   with `assetDelivery` properties, in the type's namespace with its handlers ("This project" names it). Read a row's
   entry with `<Type>OverlayLoader.Active.Get(rowId)`, passing the row id
   GS2 receives (the entry's `RawInstanceId`: the id the GS2 Studio project gives the row, composed from its key values
   for a composite-key type), not the asset's file name: the loader maps the id to the file name itself.
+- To deliver those assets apart from the build (Addressables, the game's own download), load the assets of every type
+  first, then pass them all to `OverlayLoaders.UsePreloaded(...)` (`OverlayLoaders` is in the namespace prefix itself,
+  the part before `.<Type>` in "This project"). It replaces the loader of every type at once, a
+  type that got no asset included, and returns the assets no type took (`Unclaimed`), the types that got none
+  (`EmptyTypes`) and the assets it left out (`Skipped`: an empty or repeated row id). Check that `Unclaimed` and
+  `Skipped` are empty. A type added to or removed from the DSL needs no change to that code.
 
 ## Scene
 
@@ -217,12 +226,41 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   `Gs2ClientHolder.Instance.Gs2.ClearCache()` and `Gs2GameSessionHolder.Instance.Logout()`, and sign in again
   through `Gs2AutoLoginAction`. Signing in again in the same scene needs io.gs2.bind 2026.12.3 or later: with an
   earlier one, `Gs2GameSessionHolder` stops its dispatch loop at `Logout()`, so load the sign-in scene again.
+- `UpgradeRequiredException` (status 426) and `MaintenanceException`, a kind of it, have `RecommendRetry` false too, but
+  signing in again fails the same way while the build is outdated or GS2 is under maintenance. Tell them apart by type
+  before splitting by `RecommendRetry`: `MaintenanceException` first, to show the maintenance notice, then
+  `UpgradeRequiredException`, by its error code (send the player to the update, or run the version check again when the
+  proof is missing). Retry neither automatically. `surfaces/foundation-liveops-version.md` names the codes. The types
+  need io.gs2.csharp.sdk 2026.12.22 (`UpgradeRequiredException`) and 2026.12.24 (`MaintenanceException`) or later in
+  `Packages/manifest.json`: an earlier one passes a 426 as an `UnknownException`, whose `RecommendRetry` is true.
 - A failure of sign-in itself is not sent back to sign-in, which would sign in again and fail the same way: see
   "Sign-in".
 - Do not call `Invalidate()` or `Reload()` in either case. Allow a button only while its action can succeed (see
   "Screen states"), so that the refusals the game expects do not happen. Show one no condition can prevent (starting
   outside a period) by its error code, which a package's notes name, without returning to sign-in. Buttons log GS2's
   answers as warnings (`<Button>: <Method> failed: ...`) and only other exceptions, which are faults, as errors.
+
+A script that calls a Binder method or the SDK itself gets the same exceptions and handles them the same way. These are
+the script's own to get right:
+
+- `RecommendAutoRetry` is true for a failure that usually passes when sent again a moment later (a time-out, a server
+  error, `ConflictException`, `QuotaLimitExceededException`). Send such a failure again after a short wait, a few times
+  (twice, for example), and only then ask the player as for `RecommendRetry` true. When `RecommendRetry` is true and
+  `RecommendAutoRetry` false (such as no connection), ask the player at once. A Binder method does not send a failure
+  again by itself, and neither does a generated button: it passes the failure to `OnFailed` at once.
+- A generated Binder method that takes `duplicationAvoider` (most of those that write through GS2) sends it as the
+  duplication key. Make one key for each operation the player starts (`System.Guid.NewGuid().ToString()`), keep it, and
+  pass it to every attempt of that operation: GS2 carries the operation out once, and for an hour after it succeeded
+  answers an attempt with the same key and the same arguments with the first result. A purchase through the platform
+  store and its `...WithReceipt` method take no key: the store transaction id keys them.
+- An operation of several actions keeps a key for each and, when tried again, skips the actions that already passed
+  instead of starting over. Started over, a check placed before an action that already passed can refuse, because that
+  action has already changed what the check reads (a balance it spent, for example).
+- For 3 minutes after the SDK applies a transaction's results to its cache, it does not apply them again when another
+  attempt with the same key returns them. What a script reads from the cache after an action, such as the prizes a
+  lottery drew, therefore comes from the first attempt that was answered: clear it before the first attempt of an
+  operation, not before its retries. A retry sent more than 3 minutes after the previous attempt ended applies the
+  results again: clear it before such a retry.
 
 ## Sign-in
 
@@ -254,6 +292,18 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   device.
 - To keep several accounts on one device (save slots, or a second player while testing), use a `Gs2PlayerPrefsAccountStore` with
   another `keyPrefix` (`gs2.account` by default): the saved account of the first stays.
+- To switch the player on a device (take over another account, start over as a new player), go back to the sign-in
+  scene as after a refusal, and first stop everything the game runs for the current player: dispose the Binders and
+  Binder collections its scripts created, and stop or finish work that still sends for that player, such as a save in
+  progress or a retry it keeps. Then call `ClearCache()`, `Logout()` and, to drop the saved account, the store's
+  `Forget()`, and sign in again. Anything left running keeps the old session and can write the old player's data after
+  the switch: `Logout()` does not stop it, and neither does it move the handlers of a scene that stays loaded to the new
+  session, so load the scenes that hold handlers again after signing in. When the project's version gate checks every
+  call (`foundation-liveops-version`), run the version check again for the new player: its proof names the player.
+- In a project with `foundation-liveops-version`, a maintenance that stops every call also stops sign-in, which fails
+  with `MaintenanceException`, unless the `VersionGate` row's `enforcementExemptSecurityPolicyId` allows the calls a
+  client makes before the version check (`surfaces/foundation-liveops-version.md`). With it set, the player signs in
+  and the version check's result lists the maintenance for the game to show.
 - Once `Gs2GameSessionHolder.Instance.Initialized` is true, `Gs2GameSessionHolder.Instance.GameSession.UserId` is the
   signed-in player's user ID.
 - The client ID and secret: LLM.md "8. The game's GS2 client credentials".
@@ -304,7 +354,59 @@ or the player sees it twice. Tell failures apart by the exception's `RecommendRe
   `await UniTask.SwitchToMainThread()`. Do not call it inside `Task.Run` or on another thread: in Unity the SDK
   sends its HTTP requests with `UnityWebRequest`, which Unity allows only on the main thread, so such a call fails.
 - The name of a GS2 namespace a script passes to the SDK is the one the project deploys, which "This project" lists by
-  package.
+  package. Use the constants of `Generated/Runtime/Gs2StudioNamespaces.cs` instead of writing the name: a namespace
+  the DSL no longer has then fails to compile instead of failing at run time.
+- Read the player's data and the master data in one call each before the handlers start, so that the handlers and
+  Binders find them in the SDK cache instead of sending a request each. A handler starts reading as soon as it can, so
+  activate the GameObjects that hold handlers, or load the game's scenes, only after both calls finish. Make the calls
+  after sign-in, after the version check when the project's version gate checks every call (before it, GS2 refuses
+  them with status 426), and after fixing the master data when the game fixes it. Run both at once:
+
+  ```csharp
+  // using System.Linq; using Cysharp.Threading.Tasks; using Gs2.Unity.Util; using GS2Studio.Generated.Runtime;
+  var gs2 = Gs2ClientHolder.Instance.Gs2;
+  var session = Gs2GameSessionHolder.Instance.GameSession;
+  var targets = Gs2StudioNamespaces.MasterDataTargets
+      .Select(t => new Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget { Service = t.Service, NamespaceName = t.NamespaceName })
+      .ToArray();
+  await UniTask.WhenAll(gs2.LoadUserDataAsync(session), gs2.LoadMasterDataAsync(targets));
+  ```
+
+  With UniTask installed (see above), the SDK's `...Async` methods return `UniTask`, so join them with
+  `UniTask.WhenAll`, not `Task.WhenAll`. `GS2Studio.Generated.Runtime` is the default runtime namespace; use the one
+  `Gs2StudioNamespaces.cs` declares.
+
+  - Both need io.gs2.unity.sdk 2026.12.19 or later (and the io.gs2.csharp.sdk it declares) in
+    `Packages/manifest.json`, which `codegen unity` does not raise for them.
+  - `MasterDataTargets` holds only the services whose master data GS2 can read this way: GS2 refuses the whole request
+    when one target names another service. It takes at most 100 targets: split a longer list into several calls.
+  - Master data read this way stays in the cache until it is read again: a deploy that changes master data reaches a
+    running game only when it calls `LoadMasterDataAsync` again, such as at the next sign-in. When the game fixes the
+    master data at a time (LLM.md "9. Changes after a deploy"), read it after fixing.
+  - On a GS2 project whose data store cannot be read this way, `LoadUserDataAsync` fails with a `BadRequestException`
+    whose error code starts with `distributor.userDataEntry.dataStoreKeyScheme.` (`...error.unsupported` for the older
+    layout). Then leave it out: the handlers read each row when they need it.
+- Do not call `ClearCache()` to refresh what a screen shows: it drops every cached row, and each handler and Binder then
+  sends its own request again. Handlers and Binders follow the results of actions by themselves. Call it only when
+  returning to sign-in (see "When an action fails" and "Sign-in").
+
+## Scripts that build the scene or read rows without the Inspector
+
+A game can create the GS2 objects and read rows from its own scripts instead of placing generated components.
+
+- Add the components of "Scene" to a GameObject that is not active yet, set their fields (`Gs2ClientHolder`'s
+  environments and active environment name, `Gs2AutoLoginAction.accountNamespace` and `persistAccount`), then activate
+  it: `AddComponent` on an active GameObject runs `Awake` and `OnEnable` at once, before the script sets anything.
+  Add listeners through the event properties (`Gs2AutoLoginAction.OnAutoLoginCompleteEvent.AddListener(...)`, from
+  io.gs2.bind 2026.12.3) and remove them when the listener goes away.
+- Read a row with its Binder factory (`Default<Type>BinderFactory.Instance.CreateAsync(...)`, or `CreateScopedAsync` for
+  a type read under a parent row) and a list with `<Type>BinderCollection.CreateFrom...Async(...)`, passing
+  `Gs2ClientHolder.Instance.Gs2` and the game session. `Subscribe` tells the script after each change; dispose each
+  Binder and collection when the script no longer needs it. As with handlers, do not call `Reload` or `Invalidate`
+  after an action.
+- A generated method whose name contains a resource id (when one type reads two resources of the same kind) keeps that
+  name for good, so that scenes saved with it keep working. Call such methods from one class of the game and give them
+  the game's own names there.
 
 ## Verify
 
@@ -351,7 +453,7 @@ Button actions, condition components and the other components that read a row of
 
 - `Item`: button actions `ItemGainButton`, `ItemSpendButton`; interactables `ItemOwnedInteractable`
 
-Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount` and `Gs2StudioActionFailures`.
+Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount`, `Gs2StudioActionFailures` and `Gs2StudioNamespaces`.
 
 GS2 namespaces this project deploys, by package: the names a script passes when it calls the GS2 SDK directly. A
 script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2Friend` namespace `Friend` is
@@ -359,6 +461,9 @@ script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2
 
 - `foundation-economy-inventory`: `Gs2Inventory` namespace `Inventory`
 - `foundation-economy-inventory-demo`: `Gs2Exchange` namespace `ItemGain`, `Gs2Exchange` namespace `ItemSpend`
+
+The same names are constants of `Gs2StudioNamespaces`, by service, such as `Gs2StudioNamespaces.Gs2Friend.Friend`:
+pass those instead of string literals, so a namespace the DSL renames or removes stops the build instead of the game.
 
 No template label of this project is fixed text, so the game supplies its headings (see "Language").
 

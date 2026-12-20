@@ -8,7 +8,7 @@
 // The type/instance pair must be project-wide unique because addresses do not include a package key.
 // Generated assets live under Resources; moving them requires coordinating with subsequent asset generation.
 // Cache handles so repeated binder lookups do not acquire additional references.
-// Release cached handles at the owning lifecycle boundary; a pre-warmed custom Active avoids synchronous waiting.
+// Release cached handles at the owning lifecycle boundary; OverlayLoaders.UsePreloaded serves entries loaded in advance without synchronous waiting.
 
 #nullable enable
 
@@ -80,7 +80,7 @@ namespace GS2Studio.Generated
             _handles.Clear();
         }
 
-        /// <summary>No enumeration label is configured; collections need a custom Active that can enumerate their overlay entries.</summary>
+        /// <summary>Always empty: addresses cannot be enumerated. To list rows, load the entries of every type first (for example by an Addressables label) and pass them together to OverlayLoaders.UsePreloaded, which leaves a type it gets no entries for empty.</summary>
         public IReadOnlyList<TEntry> GetAll()
         {
             return Array.Empty<TEntry>();
