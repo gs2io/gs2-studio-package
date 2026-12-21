@@ -44,8 +44,8 @@ const CloudSaveData = defineDomainType("CloudSaveData", {
     generation: jaEnField(
       "世代",
       "Generation",
-      "保存のたびに変わる、データの版の識別子です。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。",
-      "Identifier of the data's version, changed by each save. Empty until the session saves, loads or lists the data."
+      "保存のたびに変わる、データの版の識別子です。保存が終わっていない間と、このセッションでまだ保存・読み込み・一覧の取得をしていない間は空です。",
+      "Identifier of the data's version, changed by each save. Empty while a save has not finished, and until the session saves, loads or lists the data."
     ),
     updatedAt: jaEnField(
       "更新日時",
@@ -58,7 +58,7 @@ const CloudSaveData = defineDomainType("CloudSaveData", {
 
 export const foundationCoreCloudSave = definePackage({
   id: "foundation-core-cloud-save",
-  version: "0.0.1",
+  version: "0.0.2",
   usageNotes,
   display: {
     ja: {

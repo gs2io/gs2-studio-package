@@ -1,0 +1,73 @@
+{
+  "id": "uic_24VRA8MPWCBFQVXFEBDSYV9MYF",
+  "items": [
+    {
+      "componentClassName": "NameLabel",
+      "id": "uii_216MCVRWZTB5C8QVT0N5K69MCW",
+      "kind": "templateLabel",
+      "name": "CloudSaveData",
+      "sources": [
+        {
+          "key": "id",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+          }
+        }
+      ],
+      "template": "{id}"
+    },
+    {
+      "componentClassName": "StatusLabel",
+      "id": "uii_3HPQQN43G7AY39VRGVK2Q50GJ7",
+      "kind": "templateLabel",
+      "name": "CloudSaveData",
+      "sources": [
+        {
+          "key": "status",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_3P24B3TZT3AD9BKEKK1WT9WKZF"
+          }
+        }
+      ],
+      "template": "{status}"
+    },
+    {
+      "componentClassName": "GenerationLabel",
+      "id": "uii_61ZQAHG473B6FSS80J2VY2TSH2",
+      "kind": "templateLabel",
+      "name": "CloudSaveData",
+      "sources": [
+        {
+          "key": "generation",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_0JRX4ZXGQVBXY8JYEQ95C0F46B"
+          }
+        }
+      ],
+      "template": "{generation}"
+    },
+    {
+      "componentClassName": "UpdatedAtLabel",
+      "id": "uii_6DAJ3PGCE8AFWVB0RCJKXD7RPY",
+      "kind": "templateLabel",
+      "name": "CloudSaveData",
+      "sources": [
+        {
+          "key": "updatedAt",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_3TVP8B34G4BPKSA0V83AQ0VSE4"
+          }
+        }
+      ],
+      "template": "{updatedAt}"
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_5SXA30KV55ADPS9QAHF0HE09VP",
+    "propertyPath": []
+  }
+}

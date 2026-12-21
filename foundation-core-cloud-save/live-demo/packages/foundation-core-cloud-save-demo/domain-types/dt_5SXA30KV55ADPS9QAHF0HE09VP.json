@@ -1,0 +1,17 @@
+{
+  "actionPropertyTransforms": [],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [],
+  "delegatedActions": [],
+  "id": "dt_5SXA30KV55ADPS9QAHF0HE09VP",
+  "kind": "overlay",
+  "name": "CloudSaveData",
+  "renamedInheritedProperties": {},
+  "singleEntry": false,
+  "source": {
+    "domainTypeId": "dt_10ER8BYJNDBD69TRHNDC53V66R",
+    "packageId": "foundation-core-cloud-save"
+  }
+}

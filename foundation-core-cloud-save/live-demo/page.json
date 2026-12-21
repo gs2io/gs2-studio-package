@@ -1,0 +1,19 @@
+{
+  "sections": {
+    "CloudSaveData#Your settings": {
+      "key": {
+        "id": "settings"
+      },
+      "rows": [
+        "CloudSaveSettingsPanel",
+        "CloudSaveDataStatusLabel",
+        "CloudSaveDataGenerationLabel",
+        "CloudSaveDataUpdatedAtLabel"
+      ]
+    },
+    "CloudSaveData#Your data on GS2": {
+      "empty": "GS2 holds no data for you yet.",
+      "rows": ["CloudSaveDataNameLabel", "CloudSaveDataStatusLabel", "CloudSaveDataUpdatedAtLabel"]
+    }
+  }
+}
