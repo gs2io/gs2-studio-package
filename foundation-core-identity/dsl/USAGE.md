@@ -14,6 +14,9 @@ or Google.
   in `overlayInstances: [...]`:
   - `overlayInstance(identity.type("TakeOverSetting"), "apple", { overrides: { clientId: "<id>", ... } })`
   - `overlayInstance(identity.type("TakeOverSetting"), "google", { suppressed: true })`
+- Settings that differ between development and the released game take `byProfile({ development: "<value>", release:
+  "<value>" })` (GS2 Studio 2026.12.28 or later). `project check --release` and the `--release` of `deploy` and `sync`
+  refuse a release build that still holds `dummy` in any of them.
 - GS2 refuses an ID-and-password transfer code for a `type` that has a `TakeOverSetting` row: registering one fails
   with `account.takeOver.takeOver.error.create.deny`. Types `0` and `1` are for Apple and Google only.
 - Use type `1024` for ID-and-password codes: the package's `TRANSFER_CODE_TAKE_OVER_TYPE`, which the live demo uses.

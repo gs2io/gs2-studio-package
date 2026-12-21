@@ -24,13 +24,19 @@ showcase, listing the products priced in that currency.
 - Every currency type needs at least one price: a showcase with no product cannot be deployed, and the build names
   the currency type. Give each one a price, or remove a currency type the game does not sell in:
   `overlayInstance(shop.type("CurrencyType"), "XXX", { suppressed: true })` removes its showcase too.
-- `XXX` is the ISO 4217 code for no currency. The package's live demos use it for test purchases with fake receipts;
-  a game that sells only in real currencies removes it.
-- To try purchases in the Unity editor, accept fake receipts in the game's package:
-  `overlayInstance(currency.type("CurrencyStore"), "currencystore", { overrides: { enableFakeReceipt: "Accept" } })`,
-  and buy at the `XXX` price (see "In the game").
-- With `Accept`, anyone can buy every product for free. Set it back to `Reject` (remove the overlay) before the game is
-  released; `dsl build` and `project check` warn while it is `Accept`.
+- `XXX` is the ISO 4217 code for no currency. The package's live demos use it for test purchases with fake receipts.
+  A game that keeps it for development leaves it out of the release build, with each product's `XXX` price (GS2
+  Studio 2026.12.28 or later): `overlayInstance(shop.type("CurrencyType"), "XXX", { suppressed: byProfile({
+  development: false, release: true }) })`, and in each product row `prices: [{ currencyType: "JPY", price: 160 },
+  ...developmentOnly([{ currencyType: "XXX", price: 1 }])]`. A price in a currency type the release build leaves
+  out keeps the release build from being sent.
+- To try purchases in the Unity editor, accept fake receipts in the development build only:
+  `overlayInstance(currency.type("CurrencyStore"), "currencystore", { overrides: { enableFakeReceipt: byProfile({
+  development: "Accept", release: "Reject" }) } })`, and buy at the `XXX` price (see "In the game").
+- With `Accept`, anyone can buy every product for free. `dsl build --profile release` builds the release build with
+  `Reject`, and `project check --release` and the `--release` of `deploy` and `sync` refuse a build that accepts fake
+  receipts. With a GS2 Studio before 2026.12.28, set it back to `Reject` (remove the overlay) before the game is
+  released.
 
 ## In the game
 
