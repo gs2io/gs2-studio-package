@@ -57,6 +57,8 @@ namespace GS2Studio.Generated.EnergyProduct
         public EnergyId Energy => _model.Energy;
         /// <inheritdoc cref="EnergyProduct.RecoveryValue" />
         public int RecoveryValue => _model.RecoveryValue;
+        /// <inheritdoc cref="EnergyProduct.MaxValueBeforeRefill" />
+        public int? MaxValueBeforeRefill => _model.MaxValueBeforeRefill;
         /// <inheritdoc cref="EnergyProduct.Cost" />
         public int Cost => _model.Cost;
 
@@ -149,6 +151,13 @@ namespace GS2Studio.Generated.EnergyProduct
                     get => __setRecoveryValue ? __valueRecoveryValue : __scopeOwner.Value.RecoveryValue;
                     set { __setRecoveryValue = true; __valueRecoveryValue = value; }
                 }
+                internal bool __setMaxValueBeforeRefill;
+                internal int? __valueMaxValueBeforeRefill = default!;
+                public int? MaxValueBeforeRefill
+                {
+                    get => __setMaxValueBeforeRefill ? __valueMaxValueBeforeRefill : __scopeOwner.Value.MaxValueBeforeRefill;
+                    set { __setMaxValueBeforeRefill = true; __valueMaxValueBeforeRefill = value; }
+                }
                 internal bool __setCost;
                 internal int __valueCost = default!;
                 public int Cost
@@ -169,6 +178,7 @@ namespace GS2Studio.Generated.EnergyProduct
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setEnergy) { _owner._model.Energy = changes.__valueEnergy; changes.__setEnergy = false; }
                 if (changes.__setRecoveryValue) { _owner._model.RecoveryValue = changes.__valueRecoveryValue; changes.__setRecoveryValue = false; }
+                if (changes.__setMaxValueBeforeRefill) { _owner._model.MaxValueBeforeRefill = changes.__valueMaxValueBeforeRefill; changes.__setMaxValueBeforeRefill = false; }
                 if (changes.__setCost) { _owner._model.Cost = changes.__valueCost; changes.__setCost = false; }
                 return true;
             }
@@ -215,6 +225,7 @@ namespace GS2Studio.Generated.EnergyProduct
         private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
         private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEnergyProductNamespaceRateModelLoader;
         private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader __transactionConsumeActionLoader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader __transactionVerifyActionLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EnergyProductBinder(
@@ -223,13 +234,15 @@ namespace GS2Studio.Generated.EnergyProduct
             IGameSession session,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeEnergyProductNamespaceRateModel_1 = null,
-            string? __sdk__transactionConsumeAction_1 = null
+            string? __sdk__transactionConsumeAction_1 = null,
+            string? __sdk__transactionVerifyAction_1 = null
         ) : base(model, gs2, session)
         {
 
             __transactionAcquireActionLoader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __exchangeEnergyProductNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__exchangeEnergyProductNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyProductNamespaceRateModel_1!));
             __transactionConsumeActionLoader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
+            __transactionVerifyActionLoader = new Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!), 0);
         }
 
 
@@ -248,10 +261,11 @@ namespace GS2Studio.Generated.EnergyProduct
             CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeEnergyProductNamespaceRateModel_1 = null,
-            string? __sdk__transactionConsumeAction_1 = null)
+            string? __sdk__transactionConsumeAction_1 = null,
+            string? __sdk__transactionVerifyAction_1 = null)
         {
             var model = CreateModel(id);
-            var binder = new EnergyProductBinder(model, gs2, session, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__exchangeEnergyProductNamespaceRateModel_1: __sdk__exchangeEnergyProductNamespaceRateModel_1, __sdk__transactionConsumeAction_1: __sdk__transactionConsumeAction_1);
+            var binder = new EnergyProductBinder(model, gs2, session, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__exchangeEnergyProductNamespaceRateModel_1: __sdk__exchangeEnergyProductNamespaceRateModel_1, __sdk__transactionConsumeAction_1: __sdk__transactionConsumeAction_1, __sdk__transactionVerifyAction_1: __sdk__transactionVerifyAction_1);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -274,6 +288,12 @@ namespace GS2Studio.Generated.EnergyProduct
             if (_transactionConsumeAction != null)
             {
             }
+            var _transactionVerifyAction = await __transactionVerifyActionLoader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_transactionVerifyAction != null)
+            {
+            }
+            EnergyProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _model.Energy = new EnergyId(string.Empty);
             if (_transactionAcquireAction != null) RestoreEnergy(_model, _transactionAcquireAction.Action, _transactionAcquireAction.Request);
             _model.RecoveryValue = default;
@@ -305,6 +325,7 @@ namespace GS2Studio.Generated.EnergyProduct
                     if (value != null) RestoreEnergy(_model, value.Action, value.Request);
                     _model.RecoveryValue = default;
                     if (value != null) RestoreRecoveryValue(_model, value.Action, value.Request);
+                    EnergyProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                     return Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -318,6 +339,7 @@ namespace GS2Studio.Generated.EnergyProduct
                     if (value != null)
                     {
                     }
+                    EnergyProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                     return Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -339,6 +361,21 @@ namespace GS2Studio.Generated.EnergyProduct
                             if (__action != null && RestoreCost(_model, __action.Action, __action.Request)) break;
                         }
                     }
+                    EnergyProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            _unsubscribers.Add(__transactionVerifyActionLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
+                    {
+                    }
+                    EnergyProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                     return Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -351,6 +388,7 @@ namespace GS2Studio.Generated.EnergyProduct
             __transactionAcquireActionLoader.Invalidate(_gs2, _session);
             __exchangeEnergyProductNamespaceRateModelLoader.Invalidate(_gs2, _session);
             __transactionConsumeActionLoader.Invalidate(_gs2, _session);
+            __transactionVerifyActionLoader.Invalidate(_gs2, _session);
         }
 
         private void ThrowIfDisposed()

@@ -19,6 +19,7 @@
     "property:Energy.useOverflow": "prop_0DZD8RYHVEY4B0DGB0K83K7DNX",
     "transform:ConsumeEnergy": "at_47WTKN8BDJ9YBR6F7R4JYSKMFY",
     "transform:RecoveryEnergy": "at_36P63PCH949RGSG69SRSAWWKR0",
+    "transform:VerifyEnergyValueAtMost": "at_3TXTKDKFE8AHXT0T6HZQ3GSJY7",
     "type:Energy": "dt_6Q9B985K9SXB6NC60YCTW3PKBZ"
   },
   "deterministicOverrides": {

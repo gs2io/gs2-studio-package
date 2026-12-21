@@ -47,6 +47,30 @@
       }
     },
     {
+      "bindingHint": "assetDelivery",
+      "id": "prop_6SJXW2VDZ8A0XBVKVKVKCDAP4T",
+      "localizedDisplay": {
+        "en": {
+          "description": "The product can be bought only while the stamina is at most this. Set it to what the stamina can hold minus the recovery amount, so that no refill is cut off at the maximum. Leave it empty for no limit. A negative value refuses every purchase.",
+          "label": "Most stamina to buy at",
+          "unit": "points"
+        },
+        "ja": {
+          "description": "スタミナがこの値以下のときだけ購入できます。回復で上限を超えて切り捨てられないよう、保持できる量から回復量を引いた値にします。空欄なら制限しません。負の値ではいつも購入できません。",
+          "label": "購入できるスタミナの上限",
+          "unit": "ポイント"
+        }
+      },
+      "name": "maxValueBeforeRefill",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
       "bindingHint": "masterData",
       "id": "prop_1TVQ7F0MKR9R2QQCXBW07X78X6",
       "localizedDisplay": {

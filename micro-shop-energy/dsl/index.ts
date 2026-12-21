@@ -2,6 +2,7 @@ import {
   ActionProgram,
   Arg,
   Bind,
+  defineActionTransform,
   defineDomainType,
   defineMasterDataResource,
   definePackage,
@@ -27,6 +28,7 @@ const EnergyProduct = defineDomainType("EnergyProduct", {
   properties: {
     energy: PT.ref(energy.type("Energy")).masterData().required(),
     recoveryValue: PT.int32().masterData().required(),
+    maxValueBeforeRefill: PT.int32().assetDelivery(),
     consumeActions: PT.listOf(PT.consumeAction()).masterData().required(),
   },
   localizedDisplay: {
@@ -54,6 +56,13 @@ const EnergyProduct = defineDomainType("EnergyProduct", {
         "Amount of stamina restored by purchasing this product.",
         { ja: "ポイント", en: "points" }
       ),
+      maxValueBeforeRefill: jaEnField(
+        "購入できるスタミナの上限",
+        "Most stamina to buy at",
+        "スタミナがこの値以下のときだけ購入できます。回復で上限を超えて切り捨てられないよう、保持できる量から回復量を引いた値にします。空欄なら制限しません。負の値ではいつも購入できません。",
+        "The product can be bought only while the stamina is at most this. Set it to what the stamina can hold minus the recovery amount, so that no refill is cut off at the maximum. Leave it empty for no limit. A negative value refuses every purchase.",
+        { ja: "ポイント", en: "points" }
+      ),
       consumeActions: jaEnField(
         "購入コスト",
         "Purchase costs",
@@ -63,6 +72,30 @@ const EnergyProduct = defineDomainType("EnergyProduct", {
     },
 });
 
+// Refuses the purchase while the stamina is above the product's limit, and checks nothing for a product without one.
+// The condition holds for every int32, so it only leaves the output out when the product gives no limit: a limit the
+// product sets applies as written, a negative one refusing every purchase.
+const INT32_MIN = -2147483648;
+
+const VerifyRefillFitsTransform = defineActionTransform("VerifyRefillFits", {
+  category: "verify",
+  parameters: {
+    energy: { type: PT.ref(energy.type("Energy")) },
+    maxValueBeforeRefill: { type: PT.int32(), required: false },
+  },
+  outputs: [
+    {
+      kind: "delegation",
+      target: { transformPackageId: energy.packageId, transformId: energy.transformId("VerifyEnergyValueAtMost") },
+      conditions: [{ sourceParameter: "maxValueBeforeRefill", operator: "gte", value: INT32_MIN }],
+      arguments: {
+        energy: { kind: "parameter", sourceParameter: "energy" },
+        value: { kind: "parameter", sourceParameter: "maxValueBeforeRefill" },
+      },
+    },
+  ],
+});
+
 const RateModel = defineMasterDataResource({
   model: GS2.exchange.RateModel,
   mount: EnergyProduct,
@@ -70,6 +103,19 @@ const RateModel = defineMasterDataResource({
       name: Bind.domainProperty(Source.direct(EnergyProduct, "id")),
     },
   arrayChildren: {
+    verifyActions: [
+      defineMasterDataResource({
+        model: GS2.transaction.VerifyAction,
+        mount: EnergyProduct,
+        actionProgram: ActionProgram.transform(VerifyRefillFitsTransform, [
+          Arg.domainProperty("energy", Source.parent(Source.direct(EnergyProduct, "energy"))),
+          Arg.domainProperty(
+            "maxValueBeforeRefill",
+            Source.parent(Source.direct(EnergyProduct, "maxValueBeforeRefill"))
+          ),
+        ]),
+      }),
+    ],
     acquireActions: [
       defineMasterDataResource({
   model: GS2.transaction.AcquireAction,
@@ -97,7 +143,7 @@ const RateModel = defineMasterDataResource({
 
 export const microShopEnergy = definePackage({
   id: "micro-shop-energy",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: { label: "スタミナショップ", description: "スタミナを回復する商品を販売します。" },
@@ -107,6 +153,7 @@ export const microShopEnergy = definePackage({
     [energy.packageId]: "github:gs2io/gs2-studio-package",
   },
   domainTypes: [EnergyProduct],
+  actionTransforms: [VerifyRefillFitsTransform],
   masterDataResources: [
     defineMasterDataResource({
   model: GS2.exchange.Namespace,

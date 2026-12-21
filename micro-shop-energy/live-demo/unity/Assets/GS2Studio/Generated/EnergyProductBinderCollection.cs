@@ -428,7 +428,7 @@ namespace GS2Studio.Generated.EnergyProduct
         {
             var model = EnergyProductBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EnergyProductId) : new EnergyProductId(item.Name)));
             ApplyExchangeEnergyProductMasterItemTo(model, item);
-            var binder = new EnergyProductBinder(model, _gs2, _session, __sdk__transactionAcquireAction_1: item.Name, __sdk__exchangeEnergyProductNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction_1: item.Name);
+            var binder = new EnergyProductBinder(model, _gs2, _session, __sdk__transactionAcquireAction_1: item.Name, __sdk__exchangeEnergyProductNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction_1: item.Name, __sdk__transactionVerifyAction_1: item.Name);
             try { await binder.MountAsync(cancellationToken); return binder; }
             catch { binder.Dispose(); throw; }
         }

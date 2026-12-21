@@ -1,0 +1,58 @@
+{
+  "category": "verify",
+  "id": "at_4PS901N7QNA21TF4R9TS0VTR9W",
+  "name": "VerifyRefillFits",
+  "outputs": [
+    {
+      "conditions": [
+        {
+          "operator": "gte",
+          "sourceParameter": "maxValueBeforeRefill",
+          "value": -2147483648
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "energy",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "energy"
+            }
+          },
+          {
+            "parameterName": "value",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "maxValueBeforeRefill"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_3TXTKDKFE8AHXT0T6HZQ3GSJY7",
+          "transformPackageId": "foundation-economy-energy"
+        }
+      },
+      "kind": "delegation"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "energy",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_6Q9B985K9SXB6NC60YCTW3PKBZ"
+      }
+    },
+    {
+      "name": "maxValueBeforeRefill",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

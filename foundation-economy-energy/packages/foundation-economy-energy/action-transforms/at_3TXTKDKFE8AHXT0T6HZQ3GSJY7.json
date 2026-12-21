@@ -1,0 +1,75 @@
+{
+  "category": "verify",
+  "id": "at_3TXTKDKFE8AHXT0T6HZQ3GSJY7",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "VerifyEnergyValueAtMost",
+  "outputs": [
+    {
+      "actionName": "Gs2Stamina:VerifyStaminaValueByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "staminaName",
+          "sourceParameter": "energy"
+        },
+        {
+          "kind": "static",
+          "parameterName": "verifyType",
+          "value": "lessEqual"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "value",
+          "sourceParameter": "value"
+        },
+        {
+          "kind": "static",
+          "parameterName": "multiplyValueSpecifyingQuantity",
+          "value": false
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "description": "Id of the Energy row, which is the GS2 Stamina model name.",
+      "name": "energy",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_6Q9B985K9SXB6NC60YCTW3PKBZ"
+      }
+    },
+    {
+      "description": "Passes while the player's stamina, what is above the maximum included, is at most this. The check does not grow with the count of the exchange or purchase it is in.",
+      "name": "value",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

@@ -29,6 +29,11 @@ namespace GS2Studio.Generated.EnergyProduct
         int RecoveryValue { get; }
 
         /// <summary>
+        /// The product can be bought only while the stamina is at most this. Set it to what the stamina can hold minus the recovery amount, so that no refill is cut off at the maximum. Leave it empty for no limit. A negative value refuses every purchase.
+        /// </summary>
+        int? MaxValueBeforeRefill { get; }
+
+        /// <summary>
         /// Free currency spent to buy this product.
         /// </summary>
         int Cost { get; }
@@ -40,6 +45,7 @@ namespace GS2Studio.Generated.EnergyProduct
         new EnergyProductId Id { get; set; }
         new EnergyId Energy { get; set; }
         new int RecoveryValue { get; set; }
+        new int? MaxValueBeforeRefill { get; set; }
         new int Cost { get; set; }
     }
 
@@ -50,6 +56,8 @@ namespace GS2Studio.Generated.EnergyProduct
         public EnergyId Energy { get; set; }
 
         public int RecoveryValue { get; set; }
+
+        public int? MaxValueBeforeRefill { get; set; }
 
         public int Cost { get; set; }
     }

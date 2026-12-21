@@ -32,6 +32,11 @@ the `Energy` row it refills (`energy`) and by how much (`recoveryValue`).
   coins first; `WithdrawPaidCurrency` takes paid coins only.
 - Declare `foundation-economy-currency` as a dependency too. `slot` is the wallet slot whose coins pay; the game
   shows the same slot with a `WalletHandler`.
+- A refill above what the stamina can hold is cut off (`overflowedMaximum` when the stamina sets `useOverflow`, the
+  player's maximum otherwise), and the player still pays the full price. To refuse such a purchase instead, give the
+  product `maxValueBeforeRefill`: what the stamina can hold minus `recoveryValue`. GS2 then refuses the purchase while
+  the stamina is above it, and nothing is charged. A product without it is sold at any stamina. A negative value, a
+  refill larger than the stamina can hold, refuses every purchase.
 
 ## In the game
 
@@ -41,9 +46,9 @@ the `Energy` row it refills (`energy`) and by how much (`recoveryValue`).
 - Put the button below a handler of the product: an `EnergyProductListItemHandler` in the item prefab of an
   `EnergyProductListHandler`, or of an `EnergyProductListByEnergyHandler` below the `EnergyHandler` of the stamina it
   refills.
-- The refill stops at the stamina's maximum (`overflowedMaximum` when the stamina sets `useOverflow`), so a purchase
-  at the maximum still charges the full price. Allow the button only while the player can pay, with an
-  `interactable` on `EnergyProduct`, such as
-  `UiCond.gte(UiSource.rowProp(currency.type("Wallet"), "0", "total"), UiSource.prop("priceCoins"))`.
+- Allow the button only while the player can pay, with an `interactable` on `EnergyProduct`, such as
+  `UiCond.gte(UiSource.rowProp(currency.type("Wallet"), "0", "total"), UiSource.prop("priceCoins"))`. A purchase GS2
+  refuses, for too few coins or a stamina above `maxValueBeforeRefill`, reaches the button's `OnFailed`.
+  `maxValueBeforeRefill` is delivered to the game with the product, so the game can say why before the press.
 - The button text is not part of the package. Show the price and the amount with a `templateLabel` of your own on
   `EnergyProduct`.

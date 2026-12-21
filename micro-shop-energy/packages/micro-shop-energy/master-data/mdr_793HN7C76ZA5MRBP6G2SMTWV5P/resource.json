@@ -1,0 +1,74 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "energy",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_2SJK4B40HKKNMMEXDSYAGF78QE"
+                },
+                "propertyId": "prop_01M3YJ1DNJ3MS5AZDA6EMDZJTA"
+              }
+            }
+          }
+        },
+        {
+          "parameterName": "maxValueBeforeRefill",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_2SJK4B40HKKNMMEXDSYAGF78QE"
+                },
+                "propertyId": "prop_6SJXW2VDZ8A0XBVKVKVKCDAP4T"
+              }
+            }
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_4PS901N7QNA21TF4R9TS0VTR9W",
+        "transformPackageId": "micro-shop-energy"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_793HN7C76ZA5MRBP6G2SMTWV5P",
+  "location": {
+    "modelName": "VerifyAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_2SJK4B40HKKNMMEXDSYAGF78QE"
+  },
+  "parent": {
+    "arrayProperty": "verifyActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B"
+  }
+}

@@ -22,13 +22,23 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
 
   const ExchangeCondition = defineActionTransform("ExchangeCondition", {
     category: "verify",
-    parameters: { requiredItem: { type: PT.ref(inventory.type("Item")), required: false } },
+    parameters: {
+      requiredItem: { type: PT.ref(inventory.type("Item")), required: false },
+      staminaAtMost: { type: PT.int32(), required: false },
+    },
     outputs: [
       {
         kind: "delegation",
         target: ref(inventory.packageId, inventory.transformId("VerifyItemCountReached")),
         conditions: [{ sourceParameter: "requiredItem", operator: "neq", value: "" }],
         arguments: { itemName: param("requiredItem"), count: { kind: "static", value: 1 } },
+      },
+      {
+        kind: "delegation",
+        target: ref(energy.packageId, energy.transformId("VerifyEnergyValueAtMost")),
+        // Holds for every int32: only a row that leaves staminaAtMost empty gets no check.
+        conditions: [{ sourceParameter: "staminaAtMost", operator: "gte", value: -2147483648 }],
+        arguments: { energy: { kind: "static", value: "stamina" }, value: param("staminaAtMost") },
       },
     ],
   });
@@ -101,13 +111,17 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
       rewardItemCount: PT.int32(),
       rewardCharacter: PT.ref(character.type("Character")),
       staminaRecovery: PT.int32(),
+      staminaAtMost: PT.int32(),
     },
     actionPropertyTransforms: prop => [
       {
         targetProperty: "verifyActions",
         mode: "append",
         transform: ExchangeCondition,
-        arguments: [{ parameterName: "requiredItem", source: prop("requiredItem") }],
+        arguments: [
+          { parameterName: "requiredItem", source: prop("requiredItem") },
+          { parameterName: "staminaAtMost", source: prop("staminaAtMost") },
+        ],
       },
       {
         targetProperty: "consumeActions",
@@ -150,8 +164,12 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
     `UsageLimitCounter` row `starter_choice` with `limit: "once"`:
     `instance(ExchangeRate, "starter_knight", { choiceCounter: "starter_choice", rewardCharacter: "knight" })`, and
     the same for each other candidate.
-  - Using up an item, a drink that recovers 100 stamina:
-    `instance(ExchangeRate, "drink", { costItem: "drink", costCount: 1, staminaRecovery: 100 })`.
+  - Using up an item, a drink that recovers 100 stamina, of a stamina that may overflow up to 200:
+    `instance(ExchangeRate, "drink", { costItem: "drink", costCount: 1, staminaRecovery: 100, staminaAtMost: 100 })`.
+    `staminaAtMost` (200 minus the 100 it recovers) refuses the drink while the stamina is above 100, so that no
+    recovery is cut off at the 200 and the drink is not used up for less (`VerifyEnergyValueAtMost` is in
+    `foundation-economy-energy` 0.0.4 and later). The check is not multiplied by `count`: keep the drink to one per
+    exchange (below).
 - The namespace is made from the package's one `ExchangeShop` row, `exchangeshop`: do not suppress it, or the exchange
   is not deployed. Its `exchangeScriptId` runs a script before each exchange (below).
 - Do not sell for real money here: verify no store receipt in a rate's actions. GS2-Exchange multiplies a rate's
@@ -173,8 +191,8 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
 
 ## Checking an exchange with a script
 
-A check the actions cannot make, such as refusing a drink while it would recover stamina past the most the player may
-hold, goes in a GS2-Script script that GS2-Exchange runs before the exchange.
+A check the actions cannot make, such as keeping a row to one per exchange, goes in a GS2-Script script that
+GS2-Exchange runs before the exchange.
 
 1. Write the script in the game's package (a `GS2.script.Namespace` and its `GS2.script.Script` resource).
 2. Set its GRN on the package's one `ExchangeShop` row:
@@ -189,22 +207,9 @@ GS2 runs the one script before every exchange of the namespace, whichever row is
 - It sets `result = { permit = <true or false> }`. A refused exchange runs no action. `result` may also set `rate`,
   which multiplies the row's rewards; leave it out to grant them as they are.
 
-The drink of the game above, `drink`, recovers 100 stamina, and the stamina may overflow up to 200. This script
-refuses the drink unless all 100 fit, and refuses a count other than 1, so that the check is about one drink:
+The drink of the game above, `drink`, checks the stamina once whatever `count` is. This script refuses a count other
+than 1 for it, so that the check is about one drink, and permits every other row:
 
 ```lua
-local function allow()
-  if args.rateModel.name ~= "drink" then return true end
-  if args.count ~= 1 then return false end
-  local r = gs2("stamina").get_stamina_by_user_id({
-    namespaceName = "Energy", staminaName = "stamina", userId = args.userId,
-  })
-  if r.isError then fail(r.statusCode, r.errorMessage) end
-  -- value includes what is above the normal maximum.
-  return r.result.item.value <= 100
-end
-result = { permit = allow() }
+result = { permit = args.rateModel.name ~= "drink" or args.count == 1 }
 ```
-
-`Energy` is `foundation-economy-energy`'s namespace and `stamina` the `Energy` row. Build the script's text in the DSL
-from the same constants the `drink` row and the `Energy` row use, so that the limit follows them.

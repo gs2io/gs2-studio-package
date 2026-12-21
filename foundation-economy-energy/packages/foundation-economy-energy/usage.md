@@ -37,6 +37,12 @@ Stamina that recovers over time. Each `Energy` row is one stamina; its id is the
 - Time-based recovery stops at `currentMaximumValue`. `RecoveryEnergy` goes above it, up to `overflowedMaximum`, only
   when `useOverflow` is `true`. `currentValue` is everything the player holds, including what is above
   `currentMaximumValue`: GS2's `overflowValue` is the part of it above the maximum, not an amount on top of it.
+- A refill above what the stamina can hold is cut off: `RecoveryEnergy` stops at `overflowedMaximum` when
+  `useOverflow` is `true`, and at the player's `currentMaximumValue` otherwise.
+- `VerifyEnergyValueAtMost` (`energy`, `value`) passes while `currentValue` is at most `value`. Put it in the verify
+  actions of an exchange that refills stamina, with what the stamina can hold minus the refill, so that GS2 refuses
+  the exchange rather than cut the refill off. It checks the same value whatever the count of the exchange, so keep
+  such an exchange to a count of 1.
 
 ## In the game
 

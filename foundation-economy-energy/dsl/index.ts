@@ -164,6 +164,33 @@ const RecoveryEnergyTransform = defineActionTransform("RecoveryEnergy", {
   ],
 });
 
+const VerifyEnergyValueAtMostTransform = defineActionTransform("VerifyEnergyValueAtMost", {
+  category: "verify",
+  parameters: {
+    energy: { type: PT.ref(Energy), description: ENERGY_PARAMETER },
+    value: {
+      type: PT.int32(),
+      description:
+        "Passes while the player's stamina, what is above the maximum included, is at most this. The check does not grow with the count of the exchange or purchase it is in.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Stamina:VerifyStaminaValueByUserId",
+    resource: () => StaminaModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      staminaName: OutputMap.parameter("energy"),
+      verifyType: OutputMap.static("lessEqual"),
+      value: OutputMap.parameter("value"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
 export const foundationEconomyEnergy = definePackage({
   id: "foundation-economy-energy",
   version: "0.0.4",
@@ -201,7 +228,7 @@ export const foundationEconomyEnergy = definePackage({
       },
 }),
   ],
-  actionTransforms: [ConsumeEnergyTransform, RecoveryEnergyTransform],
+  actionTransforms: [ConsumeEnergyTransform, RecoveryEnergyTransform, VerifyEnergyValueAtMostTransform],
   uiComponents: [
     defineUiComponent(Energy, {
   items: [

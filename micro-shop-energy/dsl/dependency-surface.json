@@ -34,7 +34,8 @@
         "masterData": [
           "exchange.RateModel",
           "transaction.AcquireAction",
-          "transaction.ConsumeAction"
+          "transaction.ConsumeAction",
+          "transaction.VerifyAction"
         ],
         "userData": []
       },
@@ -50,6 +51,7 @@
         "consumeActions": "prop_1TVQ7F0MKR9R2QQCXBW07X78X6",
         "energy": "prop_01M3YJ1DNJ3MS5AZDA6EMDZJTA",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "maxValueBeforeRefill": "prop_6SJXW2VDZ8A0XBVKVKVKCDAP4T",
         "recoveryValue": "prop_11FCJPVBK2AQFDD6DXHKWSV827"
       },
       "propertyDetails": {
@@ -98,6 +100,23 @@
             }
           }
         },
+        "maxValueBeforeRefill": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Most stamina to buy at",
+              "description": "The product can be bought only while the stamina is at most this. Set it to what the stamina can hold minus the recovery amount, so that no refill is cut off at the maximum. Leave it empty for no limit. A negative value refuses every purchase.",
+              "unit": "points"
+            },
+            "ja": {
+              "label": "購入できるスタミナの上限",
+              "description": "スタミナがこの値以下のときだけ購入できます。回復で上限を超えて切り捨てられないよう、保持できる量から回復量を引いた値にします。空欄なら制限しません。負の値ではいつも購入できません。",
+              "unit": "ポイント"
+            }
+          }
+        },
         "recoveryValue": {
           "type": "int32",
           "requirement": "always",
@@ -119,13 +138,30 @@
     }
   },
   "shippedRowsOfDependencyTypes": {},
-  "actionTransforms": {},
-  "actionTransformSignatures": {},
+  "actionTransforms": {
+    "VerifyRefillFits": "at_4PS901N7QNA21TF4R9TS0VTR9W"
+  },
+  "actionTransformSignatures": {
+    "VerifyRefillFits": {
+      "category": "verify",
+      "parameters": {
+        "energy": {
+          "type": "ref<foundation-economy-energy:Energy>",
+          "required": true
+        },
+        "maxValueBeforeRefill": {
+          "type": "int32",
+          "required": false
+        }
+      }
+    }
+  },
   "masterDataResources": {
     "exchange.Namespace": "mdr_5TPJBX6WSR9GE8M0HGEBNTKSRW",
     "exchange.RateModel": "mdr_25CQKDMHCC8HNA1RJYJ3PVGC8B",
     "transaction.AcquireAction": "mdr_062JQMMH7R8WD9JCTBTFANJ7NV",
-    "transaction.ConsumeAction": "mdr_3Z0XQX69768KHAMF86H3KJB4MV"
+    "transaction.ConsumeAction": "mdr_3Z0XQX69768KHAMF86H3KJB4MV",
+    "transaction.VerifyAction": "mdr_793HN7C76ZA5MRBP6G2SMTWV5P"
   },
-  "usageNotes": "# micro-shop-energy\n\nA shop of products that refill a stamina of `foundation-economy-energy`. Each `EnergyProduct` row is one product:\nthe `Energy` row it refills (`energy`) and by how much (`recoveryValue`).\n\n## In the DSL\n\n- The package ships no product and no price. Author each product with\n  `instance(shop.type(\"EnergyProduct\"), \"<id>\", { energy: \"<Energy row id>\", recoveryValue: <n> })`, or with an\n  overlay of the type when you add properties to it.\n- A product costs what its `consumeActions` consume, and nothing when that list is empty. To charge coins of\n  `foundation-economy-currency`, add a price property in an overlay and append that package's `WithdrawCurrency` to\n  `consumeActions`:\n\n  ```ts\n  const EnergyProduct = defineOverlayDomainType(\"EnergyProduct\", shop.overlay(\"EnergyProduct\"), {\n    properties: { priceCoins: PT.int32().assetDelivery().required() },\n    actionPropertyTransforms: prop => [\n      {\n        targetProperty: \"consumeActions\",\n        mode: \"append\",\n        ...currency.transformCall(\"WithdrawCurrency\", {\n          slot: { kind: \"static\", value: 0 },\n          count: prop(\"priceCoins\"),\n        }),\n      },\n    ],\n  });\n  ```\n\n  `.assetDelivery()` lets the game show the price and compare it with the wallet. `WithdrawCurrency` uses free\n  coins first; `WithdrawPaidCurrency` takes paid coins only.\n- Declare `foundation-economy-currency` as a dependency too. `slot` is the wallet slot whose coins pay; the game\n  shows the same slot with a `WalletHandler`.\n\n## In the game\n\n- Use the package's `EnergyProductBuyButton` (surface key `BuyButton`) for the purchase; do not write one. One press\n  runs the product's `consumeActions` and the refill in one GS2 transaction: when GS2 refuses the charge (too few\n  coins), nothing is refilled.\n- Put the button below a handler of the product: an `EnergyProductListItemHandler` in the item prefab of an\n  `EnergyProductListHandler`, or of an `EnergyProductListByEnergyHandler` below the `EnergyHandler` of the stamina it\n  refills.\n- The refill stops at the stamina's maximum (`overflowedMaximum` when the stamina sets `useOverflow`), so a purchase\n  at the maximum still charges the full price. Allow the button only while the player can pay, with an\n  `interactable` on `EnergyProduct`, such as\n  `UiCond.gte(UiSource.rowProp(currency.type(\"Wallet\"), \"0\", \"total\"), UiSource.prop(\"priceCoins\"))`.\n- The button text is not part of the package. Show the price and the amount with a `templateLabel` of your own on\n  `EnergyProduct`.\n"
+  "usageNotes": "# micro-shop-energy\n\nA shop of products that refill a stamina of `foundation-economy-energy`. Each `EnergyProduct` row is one product:\nthe `Energy` row it refills (`energy`) and by how much (`recoveryValue`).\n\n## In the DSL\n\n- The package ships no product and no price. Author each product with\n  `instance(shop.type(\"EnergyProduct\"), \"<id>\", { energy: \"<Energy row id>\", recoveryValue: <n> })`, or with an\n  overlay of the type when you add properties to it.\n- A product costs what its `consumeActions` consume, and nothing when that list is empty. To charge coins of\n  `foundation-economy-currency`, add a price property in an overlay and append that package's `WithdrawCurrency` to\n  `consumeActions`:\n\n  ```ts\n  const EnergyProduct = defineOverlayDomainType(\"EnergyProduct\", shop.overlay(\"EnergyProduct\"), {\n    properties: { priceCoins: PT.int32().assetDelivery().required() },\n    actionPropertyTransforms: prop => [\n      {\n        targetProperty: \"consumeActions\",\n        mode: \"append\",\n        ...currency.transformCall(\"WithdrawCurrency\", {\n          slot: { kind: \"static\", value: 0 },\n          count: prop(\"priceCoins\"),\n        }),\n      },\n    ],\n  });\n  ```\n\n  `.assetDelivery()` lets the game show the price and compare it with the wallet. `WithdrawCurrency` uses free\n  coins first; `WithdrawPaidCurrency` takes paid coins only.\n- Declare `foundation-economy-currency` as a dependency too. `slot` is the wallet slot whose coins pay; the game\n  shows the same slot with a `WalletHandler`.\n- A refill above what the stamina can hold is cut off (`overflowedMaximum` when the stamina sets `useOverflow`, the\n  player's maximum otherwise), and the player still pays the full price. To refuse such a purchase instead, give the\n  product `maxValueBeforeRefill`: what the stamina can hold minus `recoveryValue`. GS2 then refuses the purchase while\n  the stamina is above it, and nothing is charged. A product without it is sold at any stamina. A negative value, a\n  refill larger than the stamina can hold, refuses every purchase.\n\n## In the game\n\n- Use the package's `EnergyProductBuyButton` (surface key `BuyButton`) for the purchase; do not write one. One press\n  runs the product's `consumeActions` and the refill in one GS2 transaction: when GS2 refuses the charge (too few\n  coins), nothing is refilled.\n- Put the button below a handler of the product: an `EnergyProductListItemHandler` in the item prefab of an\n  `EnergyProductListHandler`, or of an `EnergyProductListByEnergyHandler` below the `EnergyHandler` of the stamina it\n  refills.\n- Allow the button only while the player can pay, with an `interactable` on `EnergyProduct`, such as\n  `UiCond.gte(UiSource.rowProp(currency.type(\"Wallet\"), \"0\", \"total\"), UiSource.prop(\"priceCoins\"))`. A purchase GS2\n  refuses, for too few coins or a stamina above `maxValueBeforeRefill`, reaches the button's `OnFailed`.\n  `maxValueBeforeRefill` is delivered to the game with the product, so the game can say why before the press.\n- The button text is not part of the package. Show the price and the amount with a `templateLabel` of your own on\n  `EnergyProduct`.\n"
 }

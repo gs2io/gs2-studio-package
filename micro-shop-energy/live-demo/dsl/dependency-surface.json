@@ -57,6 +57,7 @@
         "cost": "prop_00D0S4EG729BGHQ7R4RK1959TA",
         "energy": "prop_01M3YJ1DNJ3MS5AZDA6EMDZJTA",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "maxValueBeforeRefill": "prop_6SJXW2VDZ8A0XBVKVKVKCDAP4T",
         "recoveryValue": "prop_11FCJPVBK2AQFDD6DXHKWSV827"
       },
       "propertyDetails": {
@@ -119,6 +120,23 @@
             "ja": {
               "label": "ID",
               "description": "スタミナ商品を一意に識別します。"
+            }
+          }
+        },
+        "maxValueBeforeRefill": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Most stamina to buy at",
+              "description": "The product can be bought only while the stamina is at most this. Set it to what the stamina can hold minus the recovery amount, so that no refill is cut off at the maximum. Leave it empty for no limit. A negative value refuses every purchase.",
+              "unit": "points"
+            },
+            "ja": {
+              "label": "購入できるスタミナの上限",
+              "description": "スタミナがこの値以下のときだけ購入できます。回復で上限を超えて切り捨てられないよう、保持できる量から回復量を引いた値にします。空欄なら制限しません。負の値ではいつも購入できません。",
+              "unit": "ポイント"
             }
           }
         },
