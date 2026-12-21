@@ -37,7 +37,8 @@ package when a player owns at most one of each kind.
 
 ## Upgrading a kind with its pieces
 
-The package has no type for an upgrade (a limit break, an awakening). Make one an exchange that checks, spends and
+`micro-economy-collection-grade` raises a kind's grade (a limit break, an awakening) one step at a time for pieces of
+the kind, with the checks below built in. For an upgrade of another shape, make it an exchange that checks, spends and
 gives: an `ExchangeRate` row of `micro-shop-exchange`, or a GS2-Exchange rate model of your own package.
 
 - `verifyActions`: `VerifyCollectionItemOwned`, so that pieces of a kind the player does not own cannot be spent, and
@@ -48,19 +49,6 @@ gives: an `ExchangeRate` row of `micro-shop-exchange`, or a GS2-Exchange rate mo
 GS2 runs every check before anything is spent, and refuses the whole exchange when a check fails. The game cannot keep
 the count at 1 by itself: a modified client sends any count it likes, and the other checks do not grow with it, so
 without `VerifyCollectionItemOwned` an exchange of 3 spends and gives three upgrades for the checks of one.
-
-An upgrade in steps, such as an awakening from step 0 to 3, keeps each kind's step as an item of
-`foundation-economy-inventory`: an `Item` row per kind, such as `card1.step`, whose count is the step. Make one exchange
-per kind and step, such as `card1.step1` for the upgrade from step 1 to 2:
-
-- `verifyActions`: `VerifyCollectionItemOwned` of `card1`, `VerifyItemCountReached` of `card1.step` with `count` 1,
-  and `VerifyItemCountBelow` of `card1.step` with `count` 2, so that it passes only at step 1 exactly. The upgrade
-  from step 0 needs only `VerifyItemCountBelow` with `count` 1.
-- `consumeActions`: `ConsumeCollectionPieces` of `card1` with the step's cost.
-- `acquireActions`: `AcquireItem` of `card1.step` with `count` 1.
-
-`VerifyCollectionItemOwned` keeps each exchange to one step: without it, an exchange of 2 at step 1 passes the step
-checks once and raises two steps. Write no exchange from the last step, so that the step stops there.
 
 ## In the game
 

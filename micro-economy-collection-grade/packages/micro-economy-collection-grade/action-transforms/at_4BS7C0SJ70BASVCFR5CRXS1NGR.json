@@ -1,0 +1,78 @@
+{
+  "category": "verify",
+  "id": "at_4BS7C0SJ70BASVCFR5CRXS1NGR",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_4MN9AHBNCDBADRRTTCXTEBFQ3A",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "VerifyCollectionGradeEquals",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:VerifySimpleItemByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "verifyType",
+          "value": "equal"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "count",
+          "sourceParameter": "grade"
+        },
+        {
+          "kind": "static",
+          "parameterName": "multiplyValueSpecifyingQuantity",
+          "value": false
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_4MN9AHBNCDBADRRTTCXTEBFQ3A",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    },
+    {
+      "description": "Passes while the kind's grade is exactly this. A kind never raised is at 0.",
+      "name": "grade",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ]
+}

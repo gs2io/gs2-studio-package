@@ -1,0 +1,79 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "acquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "bigItemAcquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "bigItemConsumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "consumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "CollectionGrade"
+    },
+    {
+      "kind": "static",
+      "parameterName": "overflowScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemAcquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemConsumeScript.doneTriggerQueueNamespaceId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemConsumeScript.doneTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemConsumeScript.doneTriggerTargetType",
+      "value": "none"
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemConsumeScript.triggerScriptId",
+      "value": "grn:gs2:{region}:{ownerId}:script:CollectionGradeScript:script:RefuseGradeConsume"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_1R38NC4TXHBPH8CNCZXE3SBD8T",
+  "location": {
+    "modelName": "Namespace",
+    "service": "inventory"
+  }
+}

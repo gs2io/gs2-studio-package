@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:CollectionGradeUp.acquireActions": "prop_7YM58YA7B2A4HB8TER9Y86CEVE",
+    "property:CollectionGradeUp.consumeActions": "prop_3JE47RS08EAEJ8EC98MT57WW24",
+    "property:CollectionGradeUp.fromGrade": "prop_0V9497SYDCAZG9RP7PSTX6ZRWJ",
+    "property:CollectionGradeUp.item": "prop_5142CCQZ3VAHJ9NW2VQBZK8K9W",
+    "property:CollectionGradeUp.pieces": "prop_3Y4X9HFVGAB77RDYJMR8CFJJD5",
+    "property:CollectionGradeUp.verifyActions": "prop_1P2Q29Z03HBD3T72MVGT2H2WR1",
+    "property:CollectionItem.grade": "prop_6NF3AMKSTCB9ASD3RV0E2QX205",
+    "transform:RaiseCollectionGrade": "at_2KHRCH7SM8BQ4VM6PMZ358B389",
+    "transform:VerifyCollectionGradeEquals": "at_4BS7C0SJ70BASVCFR5CRXS1NGR",
+    "type:CollectionGradeUp": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ",
+    "type:CollectionItem": "dt_568EDV95SMAYH8C6JNPHHSSCP7"
+  },
+  "deterministicOverrides": {}
+}

@@ -1,0 +1,29 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "CollectionGradeScript"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_7D20P6AC9YBA497R40GHFS84J6",
+  "location": {
+    "modelName": "Namespace",
+    "service": "script"
+  }
+}

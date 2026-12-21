@@ -1,0 +1,52 @@
+{
+  "actionPropertyTransforms": [],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [
+    {
+      "bindingHint": "userData",
+      "id": "prop_6NF3AMKSTCB9ASD3RV0E2QX205",
+      "localizedDisplay": {
+        "en": {
+          "description": "The kind's current grade, 0 until it is first raised.",
+          "label": "Current grade",
+          "unit": "grades"
+        },
+        "ja": {
+          "description": "この種類のいまのグレードです。一度も上げていなければ 0 です。",
+          "label": "現在グレード",
+          "unit": "段階"
+        }
+      },
+      "name": "grade",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_568EDV95SMAYH8C6JNPHHSSCP7",
+  "kind": "overlay",
+  "localizedDisplay": {
+    "en": {
+      "description": "Tracks the current grade (limit break, awakening step) of each kind a player owns.",
+      "label": "Collection item"
+    },
+    "ja": {
+      "description": "プレイヤーが持つ種類ごとの現在のグレード（凸・覚醒の段）を管理します。",
+      "label": "コレクション"
+    }
+  },
+  "name": "CollectionItem",
+  "renamedInheritedProperties": {},
+  "singleEntry": false,
+  "source": {
+    "domainTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+    "packageId": "foundation-economy-collection"
+  }
+}

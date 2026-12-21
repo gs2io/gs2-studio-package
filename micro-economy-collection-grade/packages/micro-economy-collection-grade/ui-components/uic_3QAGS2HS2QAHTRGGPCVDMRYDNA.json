@@ -1,0 +1,22 @@
+{
+  "id": "uic_3QAGS2HS2QAHTRGGPCVDMRYDNA",
+  "items": [
+    {
+      "arguments": [],
+      "componentClassName": "UpgradeButton",
+      "id": "uii_4E8FNZWYNDBM8SQYDBNTCXNQ80",
+      "kind": "buttonAction",
+      "name": "CollectionGradeUp",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_17RQRC23PHB4CTKF2W3AYMSZHM",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ",
+    "propertyPath": []
+  }
+}

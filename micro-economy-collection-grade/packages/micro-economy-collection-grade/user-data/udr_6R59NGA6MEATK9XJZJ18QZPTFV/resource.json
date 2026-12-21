@@ -1,0 +1,35 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperties",
+      "parameterName": "count",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_568EDV95SMAYH8C6JNPHHSSCP7"
+            },
+            "propertyId": "prop_6NF3AMKSTCB9ASD3RV0E2QX205"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "skip",
+      "parameterName": "itemName"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "userId"
+    }
+  ],
+  "id": "udr_6R59NGA6MEATK9XJZJ18QZPTFV",
+  "linkedMasterResourceId": "mdr_4MN9AHBNCDBADRRTTCXTEBFQ3A",
+  "location": {
+    "modelName": "SimpleItem",
+    "service": "inventory"
+  }
+}

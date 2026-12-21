@@ -1,0 +1,190 @@
+{
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_5142CCQZ3VAHJ9NW2VQBZK8K9W",
+      "localizedDisplay": {
+        "en": {
+          "description": "The kind whose grade this row raises (a CollectionItem row of foundation-economy-collection).",
+          "label": "Kind"
+        },
+        "ja": {
+          "description": "グレードを上げる種類（foundation-economy-collection の CollectionItem の行）です。",
+          "label": "対象の種類"
+        }
+      },
+      "name": "item",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_0V9497SYDCAZG9RP7PSTX6ZRWJ",
+      "localizedDisplay": {
+        "en": {
+          "description": "The grade this row raises from. Only a kind at exactly this grade is raised, by one. A kind never raised is at 0. Write no row from the last grade.",
+          "label": "From grade",
+          "unit": "grades"
+        },
+        "ja": {
+          "description": "この行で上げられる、上げる前のグレードです。種類のグレードがちょうどこの値のときだけ、1 つ上げられます。一度も上げていない種類は 0 です。最後のグレードからの行は書きません。",
+          "label": "上げる前のグレード",
+          "unit": "段階"
+        }
+      },
+      "name": "fromGrade",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_3Y4X9HFVGAB77RDYJMR8CFJJD5",
+      "localizedDisplay": {
+        "en": {
+          "description": "Pieces of the kind spent to raise the grade. Set 1 or more.",
+          "label": "Pieces",
+          "unit": "pieces"
+        },
+        "ja": {
+          "description": "グレードを上げるときに払う、その種類の欠片の数です。1 以上を書きます。",
+          "label": "必要な欠片",
+          "unit": "個"
+        }
+      },
+      "name": "pieces",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_1P2Q29Z03HBD3T72MVGT2H2WR1",
+      "localizedDisplay": {
+        "en": {
+          "description": "Verify actions checked before the grade is raised. The package already checks that the player owns the kind and that its grade is the row's from grade: add only conditions of your own.",
+          "label": "Extra conditions"
+        },
+        "ja": {
+          "description": "グレードを上げる前に確かめる検証アクションです。種類を持っていることと、グレードが上げる前のグレードと一致することはパッケージが確かめるので、それ以外の条件を書きます。",
+          "label": "追加の条件"
+        }
+      },
+      "name": "verifyActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "verifyAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_3JE47RS08EAEJ8EC98MT57WW24",
+      "localizedDisplay": {
+        "en": {
+          "description": "Consume actions paid besides the pieces.",
+          "label": "Extra costs"
+        },
+        "ja": {
+          "description": "欠片のほかに払う消費アクションです。",
+          "label": "追加の代価"
+        }
+      },
+      "name": "consumeActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "consumeAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_7YM58YA7B2A4HB8TER9Y86CEVE",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions given besides the grade when it is raised.",
+          "label": "Extra rewards"
+        },
+        "ja": {
+          "description": "グレードを上げたときに、グレードのほかに渡す入手アクションです。",
+          "label": "追加の報酬"
+        }
+      },
+      "name": "acquireActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Upgrade",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_17RQRC23PHB4CTKF2W3AYMSZHM",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the grade up.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "グレードアップを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Defines the pieces, and any extra conditions, costs and rewards, of raising one kind from one grade to the next.",
+      "label": "Grade up"
+    },
+    "ja": {
+      "description": "ある種類を、あるグレードから 1 つ上げるときの欠片の数と、追加の条件・代価・報酬を設定します。",
+      "label": "グレードアップ"
+    }
+  },
+  "name": "CollectionGradeUp",
+  "singleEntry": false
+}

@@ -1,0 +1,59 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "itemName",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_17RQRC23PHB4CTKF2W3AYMSZHM"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ"
+                },
+                "propertyId": "prop_5142CCQZ3VAHJ9NW2VQBZK8K9W"
+              }
+            }
+          }
+        },
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_2KHRCH7SM8BQ4VM6PMZ358B389",
+        "transformPackageId": "micro-economy-collection-grade"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_4ASAJ0W12AA589BXAD49BNRKZT",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_17RQRC23PHB4CTKF2W3AYMSZHM"
+  }
+}

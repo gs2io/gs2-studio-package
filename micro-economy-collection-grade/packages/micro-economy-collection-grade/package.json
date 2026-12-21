@@ -1,0 +1,21 @@
+{
+  "id": "micro-economy-collection-grade",
+  "name": "micro-economy-collection-grade",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
+  "dependencies": {
+    "foundation-economy-collection": "github:gs2io/gs2-studio-package"
+  },
+  "display": {
+    "en": {
+      "description": "Raises the grade (limit break, awakening step) of each collection kind one step at a time for its pieces, with per-step pieces and extra costs.",
+      "label": "Collection Grades"
+    },
+    "ja": {
+      "description": "コレクションの種類ごとに、欠片を払ってグレード（凸・覚醒の段）を 1 つずつ上げます。段ごとに必要な欠片と追加の代価を設定できます。",
+      "label": "コレクションのグレードアップ"
+    }
+  }
+}

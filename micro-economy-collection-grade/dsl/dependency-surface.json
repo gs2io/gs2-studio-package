@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "packageId": "micro-economy-collection-grade",
+  "types": {
+    "CollectionGradeUp": {
+      "id": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-economy-collection-grade",
+      "canonicalTypeId": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ",
+      "delegatedActions": {
+        "Upgrade": {
+          "targetResource": {
+            "sourcePackageId": "micro-economy-collection-grade",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_17RQRC23PHB4CTKF2W3AYMSZHM"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "CollectionGradeUpHandler",
+        "CollectionGradeUpListHandler",
+        "CollectionGradeUpListItemHandler",
+        "CollectionGradeUpListByItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "transaction.AcquireAction",
+          "transaction.ConsumeAction",
+          "transaction.VerifyAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {
+        "UpgradeButton": {
+          "kind": "buttonAction",
+          "name": "CollectionGradeUp",
+          "packageId": "micro-economy-collection-grade",
+          "method": "Upgrade"
+        }
+      },
+      "properties": {
+        "acquireActions": "prop_7YM58YA7B2A4HB8TER9Y86CEVE",
+        "consumeActions": "prop_3JE47RS08EAEJ8EC98MT57WW24",
+        "fromGrade": "prop_0V9497SYDCAZG9RP7PSTX6ZRWJ",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "item": "prop_5142CCQZ3VAHJ9NW2VQBZK8K9W",
+        "pieces": "prop_3Y4X9HFVGAB77RDYJMR8CFJJD5",
+        "verifyActions": "prop_1P2Q29Z03HBD3T72MVGT2H2WR1"
+      },
+      "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Extra rewards",
+              "description": "Acquire actions given besides the grade when it is raised."
+            },
+            "ja": {
+              "label": "追加の報酬",
+              "description": "グレードを上げたときに、グレードのほかに渡す入手アクションです。"
+            }
+          }
+        },
+        "consumeActions": {
+          "type": "list<consumeAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Extra costs",
+              "description": "Consume actions paid besides the pieces."
+            },
+            "ja": {
+              "label": "追加の代価",
+              "description": "欠片のほかに払う消費アクションです。"
+            }
+          }
+        },
+        "fromGrade": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "From grade",
+              "description": "The grade this row raises from. Only a kind at exactly this grade is raised, by one. A kind never raised is at 0. Write no row from the last grade.",
+              "unit": "grades"
+            },
+            "ja": {
+              "label": "上げる前のグレード",
+              "description": "この行で上げられる、上げる前のグレードです。種類のグレードがちょうどこの値のときだけ、1 つ上げられます。一度も上げていない種類は 0 です。最後のグレードからの行は書きません。",
+              "unit": "段階"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the grade up."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "グレードアップを一意に識別します。"
+            }
+          }
+        },
+        "item": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Kind",
+              "description": "The kind whose grade this row raises (a CollectionItem row of foundation-economy-collection)."
+            },
+            "ja": {
+              "label": "対象の種類",
+              "description": "グレードを上げる種類（foundation-economy-collection の CollectionItem の行）です。"
+            }
+          }
+        },
+        "pieces": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Pieces",
+              "description": "Pieces of the kind spent to raise the grade. Set 1 or more.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "必要な欠片",
+              "description": "グレードを上げるときに払う、その種類の欠片の数です。1 以上を書きます。",
+              "unit": "個"
+            }
+          }
+        },
+        "verifyActions": {
+          "type": "list<verifyAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Extra conditions",
+              "description": "Verify actions checked before the grade is raised. The package already checks that the player owns the kind and that its grade is the row's from grade: add only conditions of your own."
+            },
+            "ja": {
+              "label": "追加の条件",
+              "description": "グレードを上げる前に確かめる検証アクションです。種類を持っていることと、グレードが上げる前のグレードと一致することはパッケージが確かめるので、それ以外の条件を書きます。"
+            }
+          }
+        }
+      }
+    },
+    "CollectionItem": {
+      "id": "dt_568EDV95SMAYH8C6JNPHHSSCP7",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "foundation-economy-collection",
+      "canonicalTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+      "sort": {
+        "key": "sort",
+        "direction": "asc"
+      },
+      "generatedHandlers": [
+        "CollectionItemHandler",
+        "CollectionItemListHandler",
+        "CollectionItemListItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "inventory.SimpleItemModel"
+        ],
+        "userData": [
+          "inventory.SimpleItem"
+        ]
+      },
+      "uiComponents": {},
+      "properties": {
+        "grade": "prop_6NF3AMKSTCB9ASD3RV0E2QX205",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "owned": "prop_6BY0KAK4QKB4YBA1FV9440DG9D",
+        "pieces": "prop_1FGA9MKSR4B6AAMZ11W78W053V",
+        "piecesPerDuplicate": "prop_6HAE30GBBFAASABTMXNDV874M6",
+        "propertyId": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4",
+        "sort": "prop_62CD5FSJSRA9RB07W770JYPPR9"
+      },
+      "propertyDetails": {
+        "grade": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Current grade",
+              "description": "The kind's current grade, 0 until it is first raised.",
+              "unit": "grades"
+            },
+            "ja": {
+              "label": "現在グレード",
+              "description": "この種類のいまのグレードです。一度も上げていなければ 0 です。",
+              "unit": "段階"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the collection item kind."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "コレクションの種類を一意に識別します。"
+            }
+          }
+        },
+        "owned": {
+          "type": "int64",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Owned",
+              "description": "1 while the player owns the kind, empty otherwise."
+            },
+            "ja": {
+              "label": "所持数",
+              "description": "この種類を持っていれば 1、持っていなければ空です。"
+            }
+          }
+        },
+        "pieces": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Pieces",
+              "description": "Number of pieces of this kind the player owns.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "欠片の数",
+              "description": "この種類の欠片を持っている数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "piecesPerDuplicate": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Pieces per duplicate",
+              "description": "Pieces given in place of each duplicate of a kind the player already owns. Set a whole number of 1 or more: acquiring a duplicate of a kind with another value fails.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "被り 1 体ぶんの欠片",
+              "description": "すでに持っている種類を入手したときに、1 体ぶんの代わりに渡す欠片の数です。1 以上の整数を入れます。それ以外の値の種類は、被ったときに入手ごと失敗します。",
+              "unit": "個"
+            }
+          }
+        },
+        "propertyId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Owned item ID",
+              "description": "Identifier of the owned item of this kind (its GS2-Inventory item set GRN), to point at it from a formation and the like. Empty while the player does not own the kind."
+            },
+            "ja": {
+              "label": "所持品 ID",
+              "description": "持っているこの種類の識別子（GS2-Inventory のアイテムセットの GRN）です。編成などで持っている 1 体を指すときに使います。持っていなければ空です。"
+            }
+          }
+        },
+        "sort": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Sort order",
+              "description": "Value used to order the kinds in lists."
+            },
+            "ja": {
+              "label": "表示順",
+              "description": "一覧で使う並び順の値です。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "RaiseCollectionGrade": "at_2KHRCH7SM8BQ4VM6PMZ358B389",
+    "VerifyCollectionGradeEquals": "at_4BS7C0SJ70BASVCFR5CRXS1NGR"
+  },
+  "actionTransformSignatures": {
+    "RaiseCollectionGrade": {
+      "category": "acquire",
+      "parameters": {
+        "itemName": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "required": true
+        },
+        "count": {
+          "type": "int32",
+          "required": true,
+          "description": "Grades to add to the kind."
+        }
+      }
+    },
+    "VerifyCollectionGradeEquals": {
+      "category": "verify",
+      "parameters": {
+        "itemName": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "required": true
+        },
+        "grade": {
+          "type": "int64",
+          "required": true,
+          "description": "Passes while the kind's grade is exactly this. A kind never raised is at 0."
+        }
+      }
+    }
+  },
+  "masterDataResources": {
+    "exchange.Namespace": "mdr_1DY29WDM3AA13SQMNQJAX0JFPD",
+    "exchange.RateModel": "mdr_17RQRC23PHB4CTKF2W3AYMSZHM",
+    "inventory.Namespace": "mdr_1R38NC4TXHBPH8CNCZXE3SBD8T",
+    "inventory.SimpleInventoryModel": "mdr_3TA44Y7SGGBFB8CGSB9VWJ21XA",
+    "inventory.SimpleItemModel": "mdr_4MN9AHBNCDBADRRTTCXTEBFQ3A",
+    "script.Namespace": "mdr_7D20P6AC9YBA497R40GHFS84J6",
+    "script.Script": "mdr_45AK27B6SNAK2S75700EDJR2BN"
+  },
+  "usageNotes": "# micro-economy-collection-grade\n\nGrades of the kinds of `foundation-economy-collection` (a limit break, an awakening, a bloom), raised one at a time\nfor pieces of the kind. Each `CollectionGradeUp` row is the raise of one kind from one grade to the next; the overlay\nof `CollectionItem` adds the kind's current `grade`. GS2 keeps the grades in the GS2-Inventory namespace\n`CollectionGrade` and runs the raises in the GS2-Exchange namespace `CollectionGradeUp`, with a GS2-Script namespace\n`CollectionGradeScript`: give no namespace of your own those names.\n\n## In the DSL\n\n- A kind starts at grade 0. Author one `CollectionGradeUp` row per kind and grade it can be raised from, with `item`\n  (the `CollectionItem` row id), `fromGrade` and `pieces`, and the id `<kind>.<fromGrade>` (the game finds a kind's\n  next raise by that id), such as\n  `instance(grade.type(\"CollectionGradeUp\"), \"card1.0\", { item: \"card1\", fromGrade: 0, pieces: 10 })` and\n  `instance(grade.type(\"CollectionGradeUp\"), \"card1.1\", { item: \"card1\", fromGrade: 1, pieces: 20 })` for two grades.\n  Write no row from the last grade: a grade without a row cannot be raised from, which is what stops the kind there.\n- Build the rows in the DSL from the kinds and a cost table, such as\n  `cards.flatMap(card => costs.map((pieces, fromGrade) => instance(...)))`.\n- Before anything is spent, a raise checks that the player owns the kind and that the kind's grade equals the row's\n  `fromGrade`. It then spends `pieces` pieces of the kind and raises the grade by one. You add no such check of your\n  own: a raise never skips a grade, never raises a kind the player does not own, and runs once per call even when a\n  modified client sends another count.\n- A grade only goes up. The package refuses every consumption of its grade inventory, so a player cannot lower a grade\n  with GS2-Inventory's own consume API to raise it, and earn its rewards, again. The same refusal stops GS2 from taking a\n  grade back: give no grade (`RaiseCollectionGrade`) as the reward of a purchase or exchange that may be undone.\n- Extra conditions, costs and rewards go in the row's `verifyActions`, `consumeActions` and `acquireActions`: append\n  them in an overlay of `CollectionGradeUp` with `actionPropertyTransforms`, such as `foundation-economy-currency`'s\n  `WithdrawCurrency` for a coin cost or `micro-economy-mission`'s `IncreaseMissionCounter` to count raises. An overlay\n  attaches one transform per action property and every row gets it: give the values it reads as properties of your\n  overlay.\n\n## In the game\n\n- Raise a grade with the package's `CollectionGradeUpUpgradeButton` (surface key `UpgradeButton` on\n  `CollectionGradeUp`), which calls the generated method `Upgrade` of the row. It takes no argument.\n- Put the button below a `CollectionGradeUpHandler` whose `_id` is the kind's next raise: `<kind>.<grade>`, from the\n  `grade` of the kind's `CollectionItem` row (0 until the first raise). Set it at run time with the handler's\n  `SetKeys`, and again after each raise, when `grade` has gone up. A kind with no row whose `fromGrade` is its `grade`\n  is at its last grade: hide the button there. The kind's rows, with their `fromGrade`, are listed by a\n  `CollectionGradeUpListByItemHandler` below the kind's `CollectionItemHandler`.\n- GS2 refuses a raise of a kind the player does not own, of a kind at another grade than the row's, and one the player\n  cannot pay; nothing is spent, and the refusal reaches the button's `OnFailed`.\n- A `CollectionItemHandler` placed with a kind's `_id` reads the kind's `grade`, as it reads `owned` and `pieces`, with\n  code generated by GS2 Studio 2026.12.29 or later.\n"
+}

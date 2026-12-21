@@ -1,0 +1,28 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "description",
+      "value": "Refuses every consumption of a collection grade, so that a grade only goes up."
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "RefuseGradeConsume"
+    },
+    {
+      "file": "script.lua",
+      "kind": "staticFile",
+      "parameterName": "script"
+    }
+  ],
+  "id": "mdr_45AK27B6SNAK2S75700EDJR2BN",
+  "location": {
+    "modelName": "Script",
+    "service": "script"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_7D20P6AC9YBA497R40GHFS84J6"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "CollectionGrade"
+    }
+  ],
+  "id": "mdr_3TA44Y7SGGBFB8CGSB9VWJ21XA",
+  "location": {
+    "modelName": "SimpleInventoryModel",
+    "service": "inventory"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_1R38NC4TXHBPH8CNCZXE3SBD8T"
+  }
+}
