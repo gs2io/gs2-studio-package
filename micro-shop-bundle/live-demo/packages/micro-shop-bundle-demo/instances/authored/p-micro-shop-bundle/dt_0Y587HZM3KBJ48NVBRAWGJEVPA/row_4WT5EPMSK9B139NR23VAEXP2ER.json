@@ -1,0 +1,12 @@
+{
+  "id": "happy_hour_pack",
+  "rowKey": "row_4WT5EPMSK9B139NR23VAEXP2ER",
+  "values": {
+    "prop_0XQEPCGZYVB8Q89H9VFQRRNMSY": "elixir x1, 300 coins",
+    "prop_2ZC63WFG6FBJBT8CZ0FN2PPVX1": "On sale only during your happy hour (5 minutes from Pull below), as often as you like.",
+    "prop_3RXNF1A5X6ARYTJB5R1A28A013": 1,
+    "prop_4QX5VBSSHXA1Z8S8R83YC3ZPRD": 300,
+    "prop_5M8KWVC91QAHQSK1ZT34FG7Q79": "happy-hour",
+    "prop_6EMYJPEC2SA72AKB0XTT2YC0AW": "happy_hour_pack"
+  }
+}

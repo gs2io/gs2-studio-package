@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "PurchaseLimit#How buying works": {
+      "rows": ["PurchaseLimitRuleLabel", "PurchaseLimitStartOverButton"]
+    },
+    "BundleProduct#Starter pack": {
+      "key": {
+        "id": "starter_pack"
+      },
+      "rows": ["BundleProductContentsLabel", "BundleProductTermsLabel", "BundleProductBuyButton"]
+    },
+    "BundleProduct#Happy-hour pack": {
+      "key": {
+        "id": "happy_hour_pack"
+      },
+      "rows": ["BundleProductContentsLabel", "BundleProductTermsLabel", "BundleProductBuyButton"]
+    },
+    "BundleProduct#Potion pack": {
+      "key": {
+        "id": "potion_pack"
+      },
+      "rows": ["BundleProductContentsLabel", "BundleProductTermsLabel", "BundleProductBuyButton"]
+    },
+    "TriggerPull#Start your happy hour": {
+      "rows": [
+        {
+          "component": "TriggerPullPullButton",
+          "caption": "TriggerPullNameLabel"
+        }
+      ]
+    },
+    "Trigger#Your happy hour": {
+      "axis": "ScheduleScheduleUser",
+      "empty": "No happy hour yet. Start one above.",
+      "rows": ["TriggerNameLabel", "TriggerExpiresInValue", "TriggerClearButton"],
+      "toggles": {
+        "TriggerTriggeredInteractable": ["TriggerClearButton"]
+      }
+    },
+    "Item#Your items": {
+      "axis": "InventoryInventoryMaster",
+      "rows": ["ItemStockLabel"]
+    },
+    "Wallet#Your coins": {
+      "key": {
+        "slot": 0
+      },
+      "rows": ["WalletTotalBalanceLabel"]
+    },
+    "Schedule": {
+      "rows": []
+    },
+    "StoreProduct": {
+      "rows": []
+    },
+    "StoreProductPrices": {
+      "rows": []
+    },
+    "CurrencyType": {
+      "rows": []
+    },
+    "FreeDeposit": {
+      "rows": []
+    },
+    "PaidDeposit": {
+      "rows": []
+    }
+  }
+}

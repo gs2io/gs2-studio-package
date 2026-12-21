@@ -463,7 +463,7 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `CurrencyTypeHandler`: `_id` = `JPY` or `USD` or `XXX`
 - `SkillNodeHandler`: `_id` = `first` or `last` or `left` or `right`, `_owner`
 - `SkillNodeListHandler`: `_owner`
-- `StoreProductHandler`: `_id` = `coin_large` or `coin_medium` or `coin_small`
+- `StoreProductHandler`: `_id` = `coin_large` or `coin_medium` or `coin_small` or `happy_hour_pack` or `potion_pack` or ...
 - `StoreProductListHandler`: `_showcaseName`
 - `StoreProductPricesHandler`: `_storeProduct`, `_currencyType`
 - `WalletHandler`: `_slot` = `0`

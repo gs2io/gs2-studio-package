@@ -1,0 +1,70 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  ShowcaseCurrentShowcaseMaster_Bundle:
+    Type: "GS2::Showcase::CurrentShowcaseMaster"
+    Properties:
+      NamespaceName: "Bundle"
+      Settings:
+        version: "2019-04-04"
+        showcases:
+          - name: "Bundle"
+            displayItems:
+              - displayItemId: "happy_hour_pack"
+                type: "salesItem"
+                salesPeriodEventId: "grn:gs2:{region}:{ownerId}:schedule:Schedule:event:happy-hour"
+                salesItem:
+                  metadata: ""
+                  name: "happy_hour_pack"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"happy_hour_pack\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                      request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"elixir\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":300,\"currency\":\"\",\"price\":0}],\"namespaceName\":\"Currency\",\"slot\":0,\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "potion_pack"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "potion_pack"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"potion_pack\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                      request: "{\"acquireCounts\":[{\"count\":3,\"itemName\":\"potion\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "starter_pack"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "starter_pack"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"starter_pack\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                    - action: "Gs2Limit:CountUpByUserId"
+                      request: "{\"countUpValue\":1,\"counterName\":\"starter_pack\",\"limitName\":\"purchaselimit\",\"maxValue\":1,\"namespaceName\":\"BundlePurchaseLimit\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                      request: "{\"acquireCounts\":[{\"count\":5,\"itemName\":\"potion\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+                    - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                      request: "{\"acquireCounts\":[{\"count\":2,\"itemName\":\"ether\"}],\"inventoryName\":\"Inventory\",\"namespaceName\":\"Inventory\",\"userId\":\"#{userId}\"}"
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":100,\"currency\":\"\",\"price\":0}],\"namespaceName\":\"Currency\",\"slot\":0,\"userId\":\"#{userId}\"}"
+                  bonuses: []
+        randomShowcases: []
+      Mode: "direct"
+    DependsOn:
+      - "ShowcaseNamespace_Bundle"
+  ShowcaseNamespace_Bundle:
+    Type: "GS2::Showcase::Namespace"
+    Properties:
+      Name: "Bundle"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false

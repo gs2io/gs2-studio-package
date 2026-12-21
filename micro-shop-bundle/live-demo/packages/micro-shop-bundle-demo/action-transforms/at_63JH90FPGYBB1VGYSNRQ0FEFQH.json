@@ -1,0 +1,79 @@
+{
+  "category": "consume",
+  "id": "at_63JH90FPGYBB1VGYSNRQ0FEFQH",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_5BXQ1JM4YCBPJRFN4BR6SX6GXP",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "CountUpPurchase",
+  "outputs": [
+    {
+      "actionName": "Gs2Limit:CountUpByUserId",
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "maxPurchases",
+          "value": 0
+        }
+      ],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "limitName",
+          "value": "purchaselimit"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "counterName",
+          "sourceParameter": "bundle"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "static",
+          "parameterName": "countUpValue",
+          "value": 1
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "maxValue",
+          "sourceParameter": "maxPurchases"
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_5BXQ1JM4YCBPJRFN4BR6SX6GXP",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "bundle",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "name": "maxPurchases",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

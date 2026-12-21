@@ -1,0 +1,30 @@
+{
+  "id": "uic_3X5720W0R3A30BQXNN8G10XB8Y",
+  "items": [
+    {
+      "componentClassName": "RuleLabel",
+      "id": "uii_392G2VG3YAA7YRF1XT1PA8EZEJ",
+      "kind": "templateLabel",
+      "name": "PurchaseLimit",
+      "sources": [],
+      "template": "Buy sends a test receipt, so no money moves. In one transaction GS2-Money2 verifies the receipt, GS2-Showcase checks the sales period, GS2-Limit counts the purchase and the contents are granted; if any step refuses, nothing is granted. Start over deletes the purchase counts."
+    },
+    {
+      "arguments": [],
+      "componentClassName": "StartOverButton",
+      "id": "uii_5VRS6GFG0RB9CAK84F1V92ZKMK",
+      "kind": "buttonAction",
+      "name": "PurchaseLimit",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_352AVTP3M2ABA85JKY7N4MKBVN",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_4VJFY5B672AVTSPG7F21QG4MMN",
+    "propertyPath": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "uic_7STWH1XZWVBMXS84J3TYEYNP2N",
+  "items": [
+    {
+      "componentClassName": "ContentsLabel",
+      "id": "uii_7C54SGFKMYA5RSRASEAJGTAJTQ",
+      "kind": "templateLabel",
+      "name": "BundleProduct",
+      "sources": [
+        {
+          "key": "contents",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_0XQEPCGZYVB8Q89H9VFQRRNMSY"
+          }
+        }
+      ],
+      "template": "{contents}"
+    },
+    {
+      "componentClassName": "TermsLabel",
+      "id": "uii_30QVJVEN56B85T6XCEK7HSH8XB",
+      "kind": "templateLabel",
+      "name": "BundleProduct",
+      "sources": [
+        {
+          "key": "terms",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_2ZC63WFG6FBJBT8CZ0FN2PPVX1"
+          }
+        }
+      ],
+      "template": "{terms}"
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_2NDDA46HNFBVCAF6A0J2FD97TK",
+    "propertyPath": []
+  }
+}

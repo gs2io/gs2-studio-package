@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "packageId": "micro-shop-bundle-demo",
+  "types": {
+    "BundleProduct": {
+      "id": "dt_2NDDA46HNFBVCAF6A0J2FD97TK",
+      "singleEntry": false,
+      "shippedRowIds": [
+        "happy_hour_pack",
+        "potion_pack",
+        "starter_pack"
+      ],
+      "canonicalPackageId": "micro-shop-bundle",
+      "canonicalTypeId": "dt_0Y587HZM3KBJ48NVBRAWGJEVPA",
+      "delegatedActions": {
+        "Buy": {
+          "targetResource": {
+            "sourcePackageId": "micro-shop-bundle",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_535KRZ0CN7BGABWF8XTZ25WMX1"
+          },
+          "targetActionKey": "Gs2Showcase:DisplayItem.Buy",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "BundleProductHandler",
+        "BundleProductListHandler",
+        "BundleProductListItemHandler",
+        "BundleProductListByStoreProductHandler",
+        "BundleProductListByScheduleHandler"
+      ],
+      "mountedBy": {
+        "masterData": [],
+        "userData": []
+      },
+      "uiComponents": {
+        "ContentsLabel": {
+          "kind": "templateLabel",
+          "name": "BundleProduct",
+          "packageId": "micro-shop-bundle-demo",
+          "template": "{contents}"
+        },
+        "TermsLabel": {
+          "kind": "templateLabel",
+          "name": "BundleProduct",
+          "packageId": "micro-shop-bundle-demo",
+          "template": "{terms}"
+        }
+      },
+      "properties": {
+        "acquireActions": "prop_4DXP11MFR9A6ST3P9MJ4CE3WSP",
+        "coins": "prop_4QX5VBSSHXA1Z8S8R83YC3ZPRD",
+        "consumeActions": "prop_5YMRE911WHBNGANH9CYN44Y8EQ",
+        "contents": "prop_0XQEPCGZYVB8Q89H9VFQRRNMSY",
+        "elixirs": "prop_3RXNF1A5X6ARYTJB5R1A28A013",
+        "ethers": "prop_7AE2R4QR2MBKS8HNFYM7P1SPTV",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "maxPurchases": "prop_15KPV8BK5RAC4TKMAKWMWTHPRS",
+        "potions": "prop_7NQCB73DYHBJ5S1XAMPDP8T78Z",
+        "schedule": "prop_5M8KWVC91QAHQSK1ZT34FG7Q79",
+        "storeProduct": "prop_6EMYJPEC2SA72AKB0XTT2YC0AW",
+        "terms": "prop_2ZC63WFG6FBJBT8CZ0FN2PPVX1"
+      },
+      "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Bundle contents",
+              "description": "Acquire actions run when the bundle is bought."
+            },
+            "ja": {
+              "label": "パックの中身",
+              "description": "購入したときに実行する獲得アクションです。"
+            }
+          }
+        },
+        "coins": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Coins",
+              "description": "How many free coins the bundle grants.",
+              "unit": "coins"
+            },
+            "ja": {
+              "label": "コイン",
+              "description": "パックに入る無償のコインの数です。",
+              "unit": "枚"
+            }
+          }
+        },
+        "consumeActions": {
+          "type": "list<consumeAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Purchase conditions",
+              "description": "Consume actions run after the receipt is verified, in the same transaction as the purchase, such as a purchase count limit."
+            },
+            "ja": {
+              "label": "購入の条件",
+              "description": "レシートの検証のあとに、購入と同じトランザクションで実行する消費アクションです。購入回数の上限などに使います。"
+            }
+          }
+        },
+        "contents": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Contents",
+              "description": "The bundle's contents as the page shows them, the same as the counts below."
+            },
+            "ja": {
+              "label": "中身の説明",
+              "description": "画面に出すパックの中身です。下の数と同じものを書きます。"
+            }
+          }
+        },
+        "elixirs": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Elixirs",
+              "description": "How many elixirs the bundle grants.",
+              "unit": "items"
+            },
+            "ja": {
+              "label": "エリクサー",
+              "description": "パックに入るエリクサーの数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "ethers": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Ethers",
+              "description": "How many ethers the bundle grants.",
+              "unit": "items"
+            },
+            "ja": {
+              "label": "エーテル",
+              "description": "パックに入るエーテルの数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the bundle."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "パックを一意に識別します。"
+            }
+          }
+        },
+        "maxPurchases": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Purchase limit",
+              "description": "How many times a player can buy the bundle. While it is empty, the bundle can be bought any number of times."
+            },
+            "ja": {
+              "label": "購入回数の上限",
+              "description": "1 人が買える回数です。空なら何度でも買えます。"
+            }
+          }
+        },
+        "potions": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Potions",
+              "description": "How many potions the bundle grants.",
+              "unit": "items"
+            },
+            "ja": {
+              "label": "ポーション",
+              "description": "パックに入るポーションの数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "schedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Sales period",
+              "description": "Schedule during which this bundle is sold. While it is empty, the bundle can be bought at any time."
+            },
+            "ja": {
+              "label": "販売期間",
+              "description": "このパックを売る期間のスケジュールです。空ならいつでも買えます。"
+            }
+          }
+        },
+        "storeProduct": {
+          "type": "ref<foundation-economy-currency:StoreProduct>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Store product",
+              "description": "Product sold on the App Store and Google Play as this bundle. Each purchase verifies a receipt of this product."
+            },
+            "ja": {
+              "label": "ストア商品",
+              "description": "このパックとして App Store・Google Play で売る商品です。購入のたびにこの商品のレシートを検証します。"
+            }
+          }
+        },
+        "terms": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Terms",
+              "description": "The sales period and the purchase limit as the page shows them."
+            },
+            "ja": {
+              "label": "販売条件の説明",
+              "description": "画面に出す販売期間と購入回数の上限です。"
+            }
+          }
+        }
+      }
+    },
+    "PurchaseLimit": {
+      "id": "dt_4VJFY5B672AVTSPG7F21QG4MMN",
+      "singleEntry": true,
+      "singleEntryRowId": "purchaselimit",
+      "shippedRowIds": [
+        "purchaselimit"
+      ],
+      "canonicalPackageId": "micro-shop-bundle-demo",
+      "canonicalTypeId": "dt_4VJFY5B672AVTSPG7F21QG4MMN",
+      "delegatedActions": {
+        "StartOver": {
+          "targetResource": {
+            "sourcePackageId": "micro-shop-bundle-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_352AVTP3M2ABA85JKY7N4MKBVN"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "PurchaseLimitHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "limit.LimitModel",
+          "transaction.AcquireAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {
+        "RuleLabel": {
+          "kind": "templateLabel",
+          "name": "PurchaseLimit",
+          "packageId": "micro-shop-bundle-demo",
+          "template": "Buy sends a test receipt, so no money moves. In one transaction GS2-Money2 verifies the receipt, GS2-Showcase checks the sales period, GS2-Limit counts the purchase and the contents are granted; if any step refuses, nothing is granted. Start over deletes the purchase counts."
+        },
+        "StartOverButton": {
+          "kind": "buttonAction",
+          "name": "PurchaseLimit",
+          "packageId": "micro-shop-bundle-demo",
+          "method": "StartOver"
+        }
+      },
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the purchase limit."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "購入回数の上限を一意に識別します。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "BundleContents": "at_1D186XR62MATG85M9E8CQXP26V",
+    "ClearPurchases": "at_1FX0YT9WR4AKZS3MZ6M6ZHV9C4",
+    "CountUpPurchase": "at_63JH90FPGYBB1VGYSNRQ0FEFQH"
+  },
+  "actionTransformSignatures": {
+    "BundleContents": {
+      "category": "acquire",
+      "parameters": {
+        "potions": {
+          "type": "int32",
+          "required": false
+        },
+        "ethers": {
+          "type": "int32",
+          "required": false
+        },
+        "elixirs": {
+          "type": "int32",
+          "required": false
+        },
+        "coins": {
+          "type": "int32",
+          "required": false
+        }
+      }
+    },
+    "ClearPurchases": {
+      "category": "acquire",
+      "parameters": {}
+    },
+    "CountUpPurchase": {
+      "category": "consume",
+      "parameters": {
+        "bundle": {
+          "type": "string",
+          "required": true
+        },
+        "maxPurchases": {
+          "type": "int32",
+          "required": false
+        }
+      }
+    }
+  },
+  "masterDataResources": {
+    "exchange.Namespace": "mdr_10N6DJVQ69BC1RX5VGG0M3B7GZ",
+    "exchange.RateModel": "mdr_352AVTP3M2ABA85JKY7N4MKBVN",
+    "limit.LimitModel": "mdr_5BXQ1JM4YCBPJRFN4BR6SX6GXP",
+    "limit.Namespace": "mdr_1AEPPHVC8ZB76S2ZE48BMTJ119",
+    "transaction.AcquireAction": "mdr_1VZM6VWN4SB1EBN51M5KNTHX07"
+  }
+}

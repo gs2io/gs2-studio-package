@@ -166,7 +166,10 @@
     "foundation-economy-currency:dt_4NXVXK20XP7PQ57S0Y6RYH6CYA": [
       "coin_large",
       "coin_medium",
-      "coin_small"
+      "coin_small",
+      "happy_hour_pack",
+      "potion_pack",
+      "starter_pack"
     ]
   },
   "actionTransforms": {},
