@@ -301,6 +301,8 @@ const GachaOffer = defineDomainType("GachaOffer", {
   },
 });
 
+// A gacha's lottery leaves its metadata to the composite-key sidecar a game's overlay may need; the pools' lotteries in the
+// same lottery list carry their own fixed metadata, by which generated lists tell the two apart.
 const LotteryModel = defineMasterDataResource({
   model: GS2.lottery.LotteryModel,
   mount: Gacha,
@@ -393,6 +395,7 @@ const PoolLotteryModel = defineMasterDataResource({
   mount: GachaPool,
   bindings: {
     name: Bind.domainProperty(Source.direct(GachaPool, "id")),
+    metadata: Bind.static("gachaPool"),
     prizeTableName: Bind.domainProperty(Source.direct(GachaPool, "id")),
     method: Bind.static("prize_table"),
     mode: Bind.static("normal"),
@@ -468,6 +471,8 @@ const DrawGachaPool = defineActionTransform("DrawGachaPool", {
   ],
 });
 
+// A gacha's sales item leaves its metadata to the composite-key sidecar a game's overlay may need; the offers' display items
+// in the same showcase carry their own fixed metadata, by which generated lists tell the two apart.
 const DisplayItem = defineMasterDataResource({
   model: GS2.showcase.DisplayItem,
   mount: Gacha,
@@ -553,7 +558,7 @@ const OfferDisplayItem = defineMasterDataResource({
         model: GS2.showcase.SalesItem,
         mount: GachaOffer,
         bindings: {
-          metadata: Bind.static(""),
+          metadata: Bind.static("gachaOffer"),
           name: Bind.domainProperty(Source.direct(GachaOffer, "id")),
         },
         arrayChildren: {
@@ -619,7 +624,7 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCharacterGacha = definePackage({
   id: "micro-shop-character-gacha",
-  version: "0.0.9",
+  version: "0.0.10",
   usageNotes,
   display: {
     ja: {

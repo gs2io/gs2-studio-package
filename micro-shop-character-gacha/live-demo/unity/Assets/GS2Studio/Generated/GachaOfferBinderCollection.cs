@@ -374,6 +374,8 @@ namespace GS2Studio.Generated.GachaOffer
         private async Task ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems(IList<Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems", updateVersion)) return;
+            // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
+            items = items.Where(item => string.Equals(item.SalesItem?.Metadata, "gachaOffer", StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
@@ -577,6 +579,8 @@ namespace GS2Studio.Generated.GachaOffer
         private async Task ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems(IList<Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems", updateVersion)) return;
+            // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
+            items = items.Where(item => string.Equals(item.SalesItem?.Metadata, "gachaOffer", StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {

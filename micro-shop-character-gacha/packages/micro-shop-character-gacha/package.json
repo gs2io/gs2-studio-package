@@ -1,7 +1,7 @@
 {
   "id": "micro-shop-character-gacha",
   "name": "micro-shop-character-gacha",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "engines": {
     "gs2studio": ">=2026.11.22"
   },

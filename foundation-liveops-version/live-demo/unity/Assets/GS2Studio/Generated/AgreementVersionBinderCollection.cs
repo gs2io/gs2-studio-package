@@ -317,6 +317,8 @@ namespace GS2Studio.Generated.AgreementVersion
         private async Task ReconcileFromVersionVersionMasterItems(IList<Gs2.Unity.Gs2Version.Model.EzVersionModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionMasterItems", updateVersion)) return;
+            // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
+            items = items.Where(item => string.Equals(item.Scope, "active", StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
