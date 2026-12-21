@@ -72,9 +72,33 @@ times. Pick a milestone that takes real play, and size both rewards to it.
   milestone and are dropped when its transaction fails, and a settlement that GS2 refuses takes the milestone with it
   (see above). Without it, they are written at once and stay even when the milestone fails afterwards.
 - A settlement happens only when the transform runs after the code was entered. When the milestone happens once (the
-  end of the tutorial), offer the code entry only before it, or also put the transform into a milestone that repeats
-  (a quest clear): once a player is settled, it gives nothing. Each run is one run of a GS2-Script, billed as such,
-  for every player who reaches the milestone, referred or not.
+  end of the tutorial), a player who passed it before entering a code would never settle. Choose one:
+  - offer the code entry only before the milestone;
+  - also put the transform into a milestone that repeats (a quest clear): once a player is settled, it gives nothing;
+  - in addition to the milestone's transform, give the game its own GS2-Exchange rate model that settles. Its verify
+    actions check that the player passed the milestone, and its acquire actions hold
+    `referral.transformProgram("SettleReferral", {})`. Give its namespace `transactionSettingV2()` and let clients
+    exchange it (leave `enableDirectExchange` on). The client exchanges it right after `Enter` succeeds. However often
+    it is exchanged, a player who was not referred or has settled gets nothing.
+    - The verify must read a state no client can write, such as `Gs2Mission:VerifyCompleteByUserId` on the
+      milestone's mission, `Gs2Mission:VerifyCounterValueByUserId` on a mission counter that only the milestone's
+      transaction counts up, `Gs2Inventory:VerifySimpleItemByUserId` on an item the player gets only at the milestone,
+      or `Gs2Experience:VerifyRankByUserId` on a rank the milestone raises. Do not verify a GS2-Limit counter (any client
+      counts up its own counters with `CountUp`, and passes the maximum itself), nor other states a client writes for
+      itself, such as GS2-Friend follows or GS2-Formation forms. Without such a verify, any player could settle at once,
+      right after entering a code, without playing to the milestone.
+    - Keep `SettleReferral` in the milestone too. For a player who enters the code before the milestone, the verify
+      refuses the exchange right after `Enter`, which is the expected answer, and the milestone settles them later.
+    - When GS2 could not read the referral state (`unread`), the exchange succeeds and gives nothing. Read `settled`
+      after the exchange and send it again while it is 0, or exchange it again at the next start while the player is
+      referred and not settled.
+    - A player past the milestone can exchange it any number of times, and each exchange is one run of a GS2-Script.
+      To cap the runs, put a count up of a counter of the game's own, with a maximum, into its consume actions.
+    - It changes what a referral is: a player who passed the milestone long ago can be referred at any time and
+      settles at once, so players who already play can pay each other rewards by trading codes. Size the rewards to
+      that.
+
+  Each run of the transform is one run of a GS2-Script, billed as such, referred player or not.
 - The transform also gives nothing when GS2 could not read the referral state at that moment; it has counted nothing
   then, and the next milestone that runs it tries again. The result of the action in the transaction names what it did:
   - `paid`: both sides counted and sent their message;
@@ -109,11 +133,30 @@ times. Pick a milestone that takes real play, and size both rewards to it.
   statuses of `referredBy` in the namespace `Referral` (one per referrer, its `propertyId` the referrer's user ID), and
   the GS2-Limit counters of `referral` in the namespace `Referral` (`settled` of the referred player, `referrals` of the
   referrer). The package has no row for them.
+- A referral message has no kind: its text is the `metadata` the inbox shows (see the usage notes of
+  `foundation-liveops-inbox`), and the package tags it with nothing. A game that shows how many of the player's
+  referrals settled does not tell them from the message text. Read `referrals` again whenever a message arrives, and
+  when the player opens the inbox, whatever the messages say. A message arrives while the game runs when the inbox's
+  namespace notifies the player (its `ReceiveNotification`, which `foundation-liveops-inbox` sets from 0.0.4). In
+  Unity, `ItemAdded` of the generated `MessageListHandler` (or GS2-Inbox's `OnReceiveNotification`) fires for such a
+  message. `ItemAdded` also fires once for each message already in the inbox when the list first loads: gather those
+  into one read.
+- Before each read, `Invalidate()` that one counter, then read it with `ModelAsync()`: in Unity,
+  `gs2.Limit.Namespace("Referral").Me(session).Counter("referral", "referrals")`. The count changes inside another
+  player's transaction, which the SDK's cache does not know of, so while the counter is in the cache, `ModelAsync()`
+  alone returns the old count. After the `Invalidate()` it reads GS2, and the reads after it get the new count from
+  the cache. Do not call `ClearCache()` for it: that drops the whole cache. GS2 answers a counter not counted yet with
+  a count of 0; read a `NotFoundException` as 0 too. The count never goes down (the limit model does not reset, and
+  nothing in the package counts it down), so when reads overlap, keep the larger value.
+- The generated `Referral` binder does not read `maxReferrals` back: its `MaxReferrals` is always 0. A game that shows
+  the limit takes it from its own DSL, or reads the `maxValue` of the `Gs2Limit:CountUpByUserId` consume action of the
+  rate model `referrer` in the GS2-Exchange namespace `ReferralReward`, as the live demo does.
 
 ## What a client cannot do
 
 - Settle without the milestone: GS2-Script has no API a client may call, so only a transaction GS2 issues from master
-  data runs `SettleReferral`.
+  data runs `SettleReferral`: the milestone's, or a settling exchange whose verify actions GS2 checks first, as long as
+  they read a state no client can write (see the settling exchange above).
 - Take the rewards: they are rate models of the GS2-Exchange namespace `ReferralReward`, where GS2 refuses a client's
   exchange (`enableDirectExchange` is off); only the settlement reads them.
 - Record a referrer without the check: no client can raise a GS2-Experience experience. A client can make any number

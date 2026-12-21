@@ -1,0 +1,29 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_10QFQED69QA7MARYQP3BA7YJDP",
+        "transformPackageId": "micro-social-referral"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_5QMY5G0BAFBQA9EHX9DT4XFTQK",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_60F318Z0BGBQQS3EDC06HEHNCT"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_0EEYENJFM2A199M48396X5Z87B"
+  }
+}

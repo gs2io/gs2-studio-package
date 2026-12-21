@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:Referral.refereeCoins": "prop_4C7K4PT5MQA17SQYH2RS0W9D0T",
+    "property:Referral.referrerCoins": "prop_6PCCQJ3ZCQA5292XREQHKMEATZ",
+    "row:[\"micro-social-referral-demo\",\"type:ReferralLimit\",\"referrallimit\"]": "row_39YB8C7ND4BPR85TCGTDXKG98J",
+    "row:[\"micro-social-referral-demo\",\"type:Tutorial\",\"tutorial\"]": "row_3Y19TK9JQPATEA8M9C3XR0WBA3",
+    "transform:ClearReferrals": "at_4BVD0V992MBT6BH10KMMBE0XPX",
+    "type:Referral": "dt_7AN4X11XXHBTYTBXBX1C94NXE5",
+    "type:ReferralLimit": "dt_4JJYBVFT2DA0WV50MPFKCBWEV5",
+    "type:Tutorial": "dt_60F318Z0BGBQQS3EDC06HEHNCT"
+  },
+  "deterministicOverrides": {}
+}

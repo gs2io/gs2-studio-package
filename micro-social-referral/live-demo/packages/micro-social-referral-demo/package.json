@@ -1,0 +1,24 @@
+{
+  "id": "micro-social-referral-demo",
+  "name": "micro-social-referral-demo",
+  "version": "0.0.1",
+  "dependencies": {
+    "foundation-core-identity": "file:../../../../foundation-core-identity/packages/foundation-core-identity",
+    "foundation-economy-currency": "file:../../../../foundation-economy-currency/packages/foundation-economy-currency",
+    "foundation-economy-currency-demo": "file:../../../../foundation-economy-currency/live-demo/packages/foundation-economy-currency-demo",
+    "foundation-liveops-inbox": "file:../../../../foundation-liveops-inbox/packages/foundation-liveops-inbox",
+    "foundation-liveops-inbox-demo": "file:../../../../foundation-liveops-inbox/live-demo/packages/foundation-liveops-inbox-demo",
+    "micro-shop-currency": "file:../../../../micro-shop-currency/packages/micro-shop-currency",
+    "micro-social-referral": "file:../../../../micro-social-referral/packages/micro-social-referral"
+  },
+  "display": {
+    "en": {
+      "description": "Supplies the live demo's referral limit of 3 and coin rewards, the tutorial clear the referral settles on, and the press that clears the visitor's referral count. The inbox and the coins come from the inbox and currency demos.",
+      "label": "Friend Referral (demo data)"
+    },
+    "ja": {
+      "description": "ライブデモ用に、紹介の上限 3 人とコインの報酬、紹介の節目にするチュートリアルのクリア、紹介の人数を数え直す操作を提供します。受信箱・コインは受信箱と通貨のデモから借ります。",
+      "label": "友達紹介（デモデータ）"
+    }
+  }
+}
