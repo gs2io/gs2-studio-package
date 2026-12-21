@@ -81,12 +81,13 @@ times. Pick a milestone that takes real play, and size both rewards to it.
     exchange it (leave `enableDirectExchange` on). The client exchanges it right after `Enter` succeeds. However often
     it is exchanged, a player who was not referred or has settled gets nothing.
     - The verify must read a state no client can write, such as `Gs2Mission:VerifyCompleteByUserId` on the
-      milestone's mission, `Gs2Mission:VerifyCounterValueByUserId` on a mission counter that only the milestone's
-      transaction counts up, `Gs2Inventory:VerifySimpleItemByUserId` on an item the player gets only at the milestone,
-      or `Gs2Experience:VerifyRankByUserId` on a rank the milestone raises. Do not verify a GS2-Limit counter (any client
-      counts up its own counters with `CountUp`, and passes the maximum itself), nor other states a client writes for
-      itself, such as GS2-Friend follows or GS2-Formation forms. Without such a verify, any player could settle at once,
-      right after entering a code, without playing to the milestone.
+      milestone's mission, `micro-economy-mission`'s transform `VerifyMissionCounterReached` (0.0.7 and later) on a
+      mission counter that only the milestone's transaction counts up, `Gs2Inventory:VerifySimpleItemByUserId` on an
+      item the player gets only at the milestone, or `Gs2Experience:VerifyRankByUserId` on a rank the milestone
+      raises. Do not verify a GS2-Limit counter (any client counts up its own counters with `CountUp`, and passes the
+      maximum itself), nor other states a client writes for itself, such as GS2-Friend follows or GS2-Formation forms.
+      Without such a verify, any player could settle at once, right after entering a code, without playing to the
+      milestone.
     - Keep `SettleReferral` in the milestone too. For a player who enters the code before the milestone, the verify
       refuses the exchange right after `Enter`, which is the expected answer, and the milestone settles them later.
     - When GS2 could not read the referral state (`unread`), the exchange succeeds and gives nothing. Read `settled`

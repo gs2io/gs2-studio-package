@@ -277,7 +277,7 @@ const SettleReferralTransform = defineActionTransform("SettleReferral", {
 
 export const microSocialReferral = definePackage({
   id: "micro-social-referral",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
