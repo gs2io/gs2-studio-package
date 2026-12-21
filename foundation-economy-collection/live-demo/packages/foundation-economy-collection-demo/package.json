@@ -1,0 +1,18 @@
+{
+  "id": "foundation-economy-collection-demo",
+  "name": "foundation-economy-collection-demo",
+  "version": "0.0.1",
+  "dependencies": {
+    "foundation-economy-collection": "file:../../../../foundation-economy-collection/packages/foundation-economy-collection"
+  },
+  "display": {
+    "en": {
+      "description": "Supplies the live demo's five collectible kinds and the presses that get one or three of a kind, spend its pieces on a star, and start the kind over.",
+      "label": "Collection (demo data)"
+    },
+    "ja": {
+      "description": "ライブデモ用の 5 種類の収集物と、1 体・3 体の入手、欠片を使った星の強化、種類ごとのやり直しの操作を提供します。",
+      "label": "コレクション（デモデータ）"
+    }
+  }
+}

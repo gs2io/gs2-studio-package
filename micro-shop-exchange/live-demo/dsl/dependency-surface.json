@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "packageId": "micro-shop-exchange-demo",
+  "types": {
+    "ExchangeRate": {
+      "id": "dt_2N7CJ9HK3KA5STJY9QKKJC4CZM",
+      "singleEntry": false,
+      "shippedRowIds": [
+        "gift_elixir",
+        "gift_ether",
+        "gift_potion",
+        "trade_ether",
+        "use_ether"
+      ],
+      "canonicalPackageId": "micro-shop-exchange",
+      "canonicalTypeId": "dt_587P77EK16AA6TM17YRV07V5EE",
+      "delegatedActions": {
+        "Exchange": {
+          "targetResource": {
+            "sourcePackageId": "micro-shop-exchange",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "count": {
+              "type": "int32",
+              "required": true
+            },
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "ExchangeRateHandler",
+        "ExchangeRateListHandler",
+        "ExchangeRateListItemHandler",
+        "ExchangeRateListByCostItemHandler",
+        "ExchangeRateListByRewardItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [],
+        "userData": []
+      },
+      "uiComponents": {
+        "DrinkLabel": {
+          "kind": "templateLabel",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange-demo",
+          "template": "Use {costItem} x{costCount}, recover {staminaRecovery} stamina"
+        },
+        "ExchangeButton": {
+          "kind": "buttonAction",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange",
+          "method": "Exchange"
+        },
+        "GiftLabel": {
+          "kind": "templateLabel",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange-demo",
+          "template": "Starter gift: {rewardItem} x{rewardCount} (pick 1 of 3)"
+        },
+        "NotDrinkActiveToggle": {
+          "kind": "activeToggle",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange-demo"
+        },
+        "NotGiftActiveToggle": {
+          "kind": "activeToggle",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange-demo"
+        },
+        "NotTradeActiveToggle": {
+          "kind": "activeToggle",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange-demo"
+        },
+        "TradeLabel": {
+          "kind": "templateLabel",
+          "name": "ExchangeRate",
+          "packageId": "micro-shop-exchange-demo",
+          "template": "Give {costItem} x{costCount}, get {rewardItem} x{rewardCount}"
+        }
+      },
+      "properties": {
+        "acquireActions": "prop_4M1074PGQBAEK9G362GHRYHP28",
+        "consumeActions": "prop_75JSH3J7KRBTDTQHRABC0YY1W1",
+        "costCount": "prop_0C6PSQY8APBKVTT15F5ZGSN86D",
+        "costItem": "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "kind": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4",
+        "rewardCount": "prop_3G7BHA12XZAS1AK9643MNW9W1W",
+        "rewardItem": "prop_1NFZTTC923BB8SQQ3KYCYWQ60B",
+        "staminaRecovery": "prop_6NBX3MH8ZMBQ0VJKM8AW83XNF2",
+        "verifyActions": "prop_1SBXREW44JBD4VCPRP8Z0ZXKFD"
+      },
+      "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Rewards",
+              "description": "Acquire actions run when the player exchanges."
+            },
+            "ja": {
+              "label": "受け取るもの",
+              "description": "交換のときに実行する獲得アクションです。"
+            }
+          }
+        },
+        "consumeActions": {
+          "type": "list<consumeAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Cost",
+              "description": "Consume actions run when the player exchanges."
+            },
+            "ja": {
+              "label": "差し出すもの",
+              "description": "交換のときに実行する消費アクションです。"
+            }
+          }
+        },
+        "costCount": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Cost count",
+              "description": "How many of the cost item the exchange takes.",
+              "unit": "items"
+            },
+            "ja": {
+              "label": "差し出す数",
+              "description": "交換で差し出すアイテムの数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "costItem": {
+          "type": "ref<foundation-economy-inventory:Item>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Cost item",
+              "description": "Item the exchange takes."
+            },
+            "ja": {
+              "label": "差し出すアイテム",
+              "description": "交換で差し出すアイテムです。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the exchange."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "交換を一意に識別します。"
+            }
+          }
+        },
+        "kind": {
+          "type": "enum<trade|drink|gift>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Kind",
+              "description": "trade is an item trade, drink uses up an item to recover stamina, and gift is a starter gift."
+            },
+            "ja": {
+              "label": "交換の種類",
+              "description": "trade はアイテムどうしの交換、drink はアイテムを使ったスタミナの回復、gift ははじめの贈り物です。"
+            }
+          }
+        },
+        "rewardCount": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Reward count",
+              "description": "How many of the reward item the exchange grants.",
+              "unit": "items"
+            },
+            "ja": {
+              "label": "受け取る数",
+              "description": "交換で受け取るアイテムの数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "rewardItem": {
+          "type": "ref<foundation-economy-inventory:Item>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Reward item",
+              "description": "Item the exchange grants."
+            },
+            "ja": {
+              "label": "受け取るアイテム",
+              "description": "交換で受け取るアイテムです。"
+            }
+          }
+        },
+        "staminaRecovery": {
+          "type": "int32",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Stamina recovery",
+              "description": "Stamina the exchange recovers."
+            },
+            "ja": {
+              "label": "回復するスタミナ",
+              "description": "交換で回復するスタミナの量です。"
+            }
+          }
+        },
+        "verifyActions": {
+          "type": "list<verifyAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Exchange conditions",
+              "description": "Verify actions checked before the exchange. The exchange is refused when any of them fails."
+            },
+            "ja": {
+              "label": "交換の条件",
+              "description": "交換の前に確かめる検証アクションです。1 つでも通らなければ交換しません。"
+            }
+          }
+        }
+      }
+    },
+    "StarterGift": {
+      "id": "dt_743E1724MHA8MBYVG88B0EZJ18",
+      "singleEntry": true,
+      "singleEntryRowId": "startergift",
+      "shippedRowIds": [
+        "startergift"
+      ],
+      "canonicalPackageId": "micro-shop-exchange-demo",
+      "canonicalTypeId": "dt_743E1724MHA8MBYVG88B0EZJ18",
+      "delegatedActions": {
+        "StartOver": {
+          "targetResource": {
+            "sourcePackageId": "micro-shop-exchange-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_448MGJ7CWMA3DAKQXT8QA431S5"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "StarterGiftHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "limit.LimitModel",
+          "transaction.AcquireAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {
+        "RuleLabel": {
+          "kind": "templateLabel",
+          "name": "StarterGift",
+          "packageId": "micro-shop-exchange-demo",
+          "template": "Take one of the 3 starter gifts below. They count up one counter that stops at 1, so GS2 refuses the others. Start over clears the counter."
+        },
+        "StartOverButton": {
+          "kind": "buttonAction",
+          "name": "StarterGift",
+          "packageId": "micro-shop-exchange-demo",
+          "method": "StartOver"
+        }
+      },
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the starter gift."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "はじめの贈り物を一意に識別します。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "ClearStarterGift": "at_7VS0DEQP9NAZBVWZNJWKF3HJ9Z",
+    "ExchangeCost": "at_057483BT3SBF688GAH4ABCVF1X",
+    "ExchangeReward": "at_346JTCXNNNB4B8989HKZMVK858",
+    "TakeStarterGift": "at_50FTKHBD5XBWRTKC25XR1XP84A"
+  },
+  "actionTransformSignatures": {
+    "ClearStarterGift": {
+      "category": "acquire",
+      "parameters": {}
+    },
+    "ExchangeCost": {
+      "category": "consume",
+      "parameters": {
+        "kind": {
+          "type": "enum<trade|drink|gift>",
+          "required": true
+        },
+        "costItem": {
+          "type": "ref<foundation-economy-inventory:Item>",
+          "required": false
+        },
+        "costCount": {
+          "type": "int32",
+          "required": false
+        }
+      }
+    },
+    "ExchangeReward": {
+      "category": "acquire",
+      "parameters": {
+        "rewardItem": {
+          "type": "ref<foundation-economy-inventory:Item>",
+          "required": false
+        },
+        "rewardCount": {
+          "type": "int32",
+          "required": false
+        },
+        "staminaRecovery": {
+          "type": "int32",
+          "required": false
+        }
+      }
+    },
+    "TakeStarterGift": {
+      "category": "consume",
+      "parameters": {}
+    }
+  },
+  "masterDataResources": {
+    "exchange.Namespace": "mdr_3VKACSFB8MA42ANRCWAE59D6PH",
+    "exchange.RateModel": "mdr_448MGJ7CWMA3DAKQXT8QA431S5",
+    "limit.LimitModel": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
+    "limit.Namespace": "mdr_57M1AX9DW3BM0RMVPN49Y67EA3",
+    "transaction.AcquireAction": "mdr_52T0JRBCF2BYNRHFXR7P1D4HQG"
+  }
+}

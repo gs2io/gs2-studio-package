@@ -1,0 +1,143 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  ShowcaseCurrentShowcaseMaster_ShopCurrency:
+    Type: "GS2::Showcase::CurrentShowcaseMaster"
+    Properties:
+      NamespaceName: "ShopCurrency"
+      Settings:
+        version: "2019-04-04"
+        showcases:
+          - name: "JPY"
+            displayItems:
+              - displayItemId: "coin_large.JPY"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_large"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_large\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":250,\"currency\":\"JPY\",\"price\":300}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "coin_medium.JPY"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_medium"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_medium\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":50,\"currency\":\"JPY\",\"price\":200}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "coin_small.JPY"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_small"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_small\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":10,\"currency\":\"JPY\",\"price\":100}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+          - name: "USD"
+            displayItems:
+              - displayItemId: "coin_large.USD"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_large"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_large\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":250,\"currency\":\"USD\",\"price\":3}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "coin_medium.USD"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_medium"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_medium\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":50,\"currency\":\"USD\",\"price\":2}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "coin_small.USD"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_small"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_small\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":10,\"currency\":\"USD\",\"price\":1}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+          - name: "XXX"
+            displayItems:
+              - displayItemId: "coin_large.XXX"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_large"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_large\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":250,\"currency\":\"XXX\",\"price\":3}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "coin_medium.XXX"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_medium"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_medium\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":50,\"currency\":\"XXX\",\"price\":2}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+              - displayItemId: "coin_small.XXX"
+                type: "salesItem"
+                salesItem:
+                  metadata: ""
+                  name: "coin_small"
+                  verifyActions: []
+                  consumeActions:
+                    - action: "Gs2Money2:VerifyReceiptByUserId"
+                      request: "{\"contentName\":\"coin_small\",\"namespaceName\":\"Currency\",\"receipt\":\"#{receipt}\",\"userId\":\"#{userId}\"}"
+                  acquireActions:
+                    - action: "Gs2Money2:DepositByUserId"
+                      request: "{\"depositTransactions\":[{\"count\":10,\"currency\":\"XXX\",\"price\":1}],\"namespaceName\":\"Currency\",\"slot\":\"#{slot}\",\"userId\":\"#{userId}\"}"
+                  bonuses: []
+        randomShowcases: []
+      Mode: "direct"
+    DependsOn:
+      - "ShowcaseNamespace_ShopCurrency"
+  ShowcaseNamespace_ShopCurrency:
+    Type: "GS2::Showcase::Namespace"
+    Properties:
+      Name: "ShopCurrency"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false

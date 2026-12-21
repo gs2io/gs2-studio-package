@@ -60,7 +60,10 @@
       "values": [
         "coin_large",
         "coin_medium",
-        "coin_small"
+        "coin_small",
+        "happy_hour_pack",
+        "potion_pack",
+        "starter_pack"
       ]
     }
   ],

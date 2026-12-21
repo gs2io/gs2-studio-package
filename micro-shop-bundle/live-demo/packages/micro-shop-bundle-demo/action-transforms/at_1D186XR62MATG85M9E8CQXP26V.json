@@ -1,0 +1,173 @@
+{
+  "category": "acquire",
+  "id": "at_1D186XR62MATG85M9E8CQXP26V",
+  "name": "BundleContents",
+  "outputs": [
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "potions",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "itemName",
+            "source": {
+              "kind": "static",
+              "value": "potion"
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "potions"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_4AHYMDX4JN8BHV2Q0MHBGXCA0Z",
+          "transformPackageId": "foundation-economy-inventory"
+        }
+      },
+      "kind": "delegation"
+    },
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "ethers",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "itemName",
+            "source": {
+              "kind": "static",
+              "value": "ether"
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "ethers"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_4AHYMDX4JN8BHV2Q0MHBGXCA0Z",
+          "transformPackageId": "foundation-economy-inventory"
+        }
+      },
+      "kind": "delegation"
+    },
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "elixirs",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "itemName",
+            "source": {
+              "kind": "static",
+              "value": "elixir"
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "elixirs"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_4AHYMDX4JN8BHV2Q0MHBGXCA0Z",
+          "transformPackageId": "foundation-economy-inventory"
+        }
+      },
+      "kind": "delegation"
+    },
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "coins",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "slot",
+            "source": {
+              "kind": "static",
+              "value": 0
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "coins"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_128M69PST19WRR9BGD46M0YWAC",
+          "transformPackageId": "foundation-economy-currency"
+        }
+      },
+      "kind": "delegation"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "potions",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "name": "ethers",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "name": "elixirs",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "name": "coins",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

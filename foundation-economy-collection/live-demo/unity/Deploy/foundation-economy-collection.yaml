@@ -1,0 +1,130 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  InventoryCurrentItemModelMaster_Collection:
+    Type: "GS2::Inventory::CurrentItemModelMaster"
+    Properties:
+      NamespaceName: "Collection"
+      Settings:
+        version: "2019-02-05"
+        inventoryModels:
+          - initialCapacity: 1000
+            maxCapacity: 1000
+            name: "Collection"
+            itemModels:
+              - allowMultipleStacks: false
+                metadata: "5"
+                name: "dragon"
+                sortValue: 1
+                stackingLimit: 1
+              - allowMultipleStacks: false
+                metadata: "10"
+                name: "golem"
+                sortValue: 5
+                stackingLimit: 1
+              - allowMultipleStacks: false
+                metadata: "5"
+                name: "knight"
+                sortValue: 2
+                stackingLimit: 1
+              - allowMultipleStacks: false
+                metadata: "3"
+                name: "mage"
+                sortValue: 3
+                stackingLimit: 1
+              - allowMultipleStacks: false
+                metadata: "2"
+                name: "slime"
+                sortValue: 4
+                stackingLimit: 1
+        simpleInventoryModels:
+          - name: "CollectionPiece"
+            simpleItemModels:
+              - name: "dragon"
+              - name: "golem"
+              - name: "knight"
+              - name: "mage"
+              - name: "slime"
+        bigInventoryModels: []
+      Mode: "direct"
+    DependsOn:
+      - "InventoryNamespace_Collection"
+  InventoryNamespace_Collection:
+    Type: "GS2::Inventory::Namespace"
+    Properties:
+      AcquireScript:
+        DoneTriggerTargetType: "none"
+        TriggerScriptId: "grn:gs2:{region}:{ownerId}:script:CollectionScript:script:AcquireCollectionItem"
+      Name: "Collection"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  ScriptNamespace_CollectionScript:
+    Type: "GS2::Script::Namespace"
+    Properties:
+      Name: "CollectionScript"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  ScriptScript_CollectionScript_AcquireCollectionItem:
+    Type: "GS2::Script::Script"
+    Properties:
+      NamespaceName: "CollectionScript"
+      Description: "Keeps one of each kind and turns every duplicate into pieces."
+      DisableStringNumberToNumber: true
+      Name: "AcquireCollectionItem"
+      Script: |
+        -- Runs before GS2-Inventory adds an acquired collection item, so that a player keeps one of each kind.
+        -- The first of a kind the player does not own yet is kept; every other one becomes piecesPerDuplicate pieces of the kind,
+        -- read from the item model's metadata. The pieces are acquired in the same transaction as the item (the script and
+        -- inventory namespaces both commit atomically), so a refused purchase takes them back with it.
+
+        -- Must equal the name of the package's simple inventory model of pieces.
+        local PIECE_INVENTORY = 'CollectionPiece'
+
+        local namespace_name = args['namespace']['name']
+        local item_name = args['acquireItemName']
+
+        -- GS2 omits itemSets when the player holds none of the kind.
+        local owned = false
+        for _, item_set in ipairs(args['itemSets'] or {}) do
+            if item_set['itemName'] == item_name and item_set['count'] > 0 then
+                owned = true
+            end
+        end
+
+        local keep = owned and 0 or 1
+        local duplicates = args['acquireCount'] - keep
+        if duplicates <= 0 then
+            result = { permit = true }
+            return
+        end
+
+        local model = gs2('inventory').get_item_model({
+            namespaceName = namespace_name,
+            inventoryName = args['inventory']['inventoryName'],
+            itemName = item_name,
+        })
+        if model.isError then
+            fail(model.statusCode, model.errorMessage)
+        end
+        local metadata = model.result.item.metadata
+        local pieces_per_duplicate = tonumber(metadata)
+        -- A malformed value refuses the acquisition rather than giving a guessed number of pieces.
+        if pieces_per_duplicate == nil or pieces_per_duplicate < 1 or pieces_per_duplicate % 1 ~= 0 then
+            fail('BadRequest', 'piecesPerDuplicate of ' .. item_name .. ' is not a whole number of 1 or more: ' .. tostring(metadata))
+        end
+
+        transaction.execute({
+            consumeActions = {},
+            acquireActions = {
+                transaction.service('inventory').acquire.acquire_simple_items_by_user_id({
+                    namespaceName = namespace_name,
+                    inventoryName = PIECE_INVENTORY,
+                    userId = args['userId'],
+                    acquireCounts = { { itemName = item_name, count = pieces_per_duplicate * duplicates } },
+                }),
+            },
+        })
+        result = { permit = true, overrideAcquireCount = keep }
+    DependsOn:
+      - "ScriptNamespace_CollectionScript"

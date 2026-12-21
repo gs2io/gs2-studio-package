@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "row:[\"foundation-core-cloud-save\",\"dt_10ER8BYJNDBD69TRHNDC53V66R\",\"settings\"]": "row_3SAT1ZGXQ9BMVBF8F5FCRD43G8",
+    "type:CloudSaveData": "dt_5SXA30KV55ADPS9QAHF0HE09VP"
+  },
+  "deterministicOverrides": {}
+}

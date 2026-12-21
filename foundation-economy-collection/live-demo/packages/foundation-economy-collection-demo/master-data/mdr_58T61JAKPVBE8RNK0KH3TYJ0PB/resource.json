@@ -1,0 +1,47 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "itemName",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY"
+                },
+                "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+              }
+            }
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_5AFXAGJSM1AR9A879HN8XPQEJZ",
+        "transformPackageId": "foundation-economy-collection-demo"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_58T61JAKPVBE8RNK0KH3TYJ0PB",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 1,
+    "kind": "arrayElement",
+    "parentId": "mdr_1VZD8ZYNZGACM8B71W41P5A1MC"
+  }
+}

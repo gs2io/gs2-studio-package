@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "packageId": "foundation-core-cloud-save-demo",
+  "types": {
+    "CloudSaveData": {
+      "id": "dt_5SXA30KV55ADPS9QAHF0HE09VP",
+      "singleEntry": false,
+      "shippedRowIds": [
+        "settings"
+      ],
+      "canonicalPackageId": "foundation-core-cloud-save",
+      "canonicalTypeId": "dt_10ER8BYJNDBD69TRHNDC53V66R",
+      "generatedHandlers": [
+        "CloudSaveDataHandler",
+        "CloudSaveDataListHandler",
+        "CloudSaveDataListItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [],
+        "userData": []
+      },
+      "uiComponents": {
+        "GenerationLabel": {
+          "kind": "templateLabel",
+          "name": "CloudSaveData",
+          "packageId": "foundation-core-cloud-save-demo",
+          "template": "{generation}"
+        },
+        "NameLabel": {
+          "kind": "templateLabel",
+          "name": "CloudSaveData",
+          "packageId": "foundation-core-cloud-save-demo",
+          "template": "{id}"
+        },
+        "StatusLabel": {
+          "kind": "templateLabel",
+          "name": "CloudSaveData",
+          "packageId": "foundation-core-cloud-save-demo",
+          "template": "{status}"
+        },
+        "UpdatedAtLabel": {
+          "kind": "templateLabel",
+          "name": "CloudSaveData",
+          "packageId": "foundation-core-cloud-save-demo",
+          "template": "{updatedAt}"
+        }
+      },
+      "properties": {
+        "generation": "prop_0JRX4ZXGQVBXY8JYEQ95C0F46B",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "status": "prop_3P24B3TZT3AD9BKEKK1WT9WKZF",
+        "updatedAt": "prop_3TVP8B34G4BPKSA0V83AQ0VSE4"
+      },
+      "propertyDetails": {
+        "generation": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Generation",
+              "description": "Identifier of the data's version, changed by each save. Empty while a save has not finished, and until the session saves, loads or lists the data."
+            },
+            "ja": {
+              "label": "世代",
+              "description": "保存のたびに変わる、データの版の識別子です。保存が終わっていない間と、このセッションでまだ保存・読み込み・一覧の取得をしていない間は空です。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the cloud save data."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "クラウドセーブのデータを一意に識別します。"
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Status",
+              "description": "State of the data: ACTIVE is saved, UPLOADING is a save started and not finished (what was saved before can still be read), and DELETED is deleted. Empty until the session saves, loads or lists the data."
+            },
+            "ja": {
+              "label": "状態",
+              "description": "データの状態です。ACTIVE は保存済み、UPLOADING は保存を始めて終わっていない（前に保存した内容は読める）、DELETED は削除済みです。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。"
+            }
+          }
+        },
+        "updatedAt": {
+          "type": "timestamp",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Updated at",
+              "description": "When the data was last updated. Empty until the session saves, loads or lists the data."
+            },
+            "ja": {
+              "label": "更新日時",
+              "description": "データを最後に更新した日時です。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {},
+  "actionTransformSignatures": {},
+  "masterDataResources": {}
+}

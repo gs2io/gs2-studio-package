@@ -22,6 +22,21 @@ Resources:
             googlePlay:
               productId: "io.gs2.demo.coin.small"
             name: "coin_small"
+          - appleAppStore:
+              productId: "io.gs2.demo.pack.happy_hour"
+            googlePlay:
+              productId: "io.gs2.demo.pack.happy_hour"
+            name: "happy_hour_pack"
+          - appleAppStore:
+              productId: "io.gs2.demo.pack.potion"
+            googlePlay:
+              productId: "io.gs2.demo.pack.potion"
+            name: "potion_pack"
+          - appleAppStore:
+              productId: "io.gs2.demo.pack.starter"
+            googlePlay:
+              productId: "io.gs2.demo.pack.starter"
+            name: "starter_pack"
         storeSubscriptionContentModels: []
       Mode: "direct"
     DependsOn:

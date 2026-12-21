@@ -35,15 +35,15 @@ namespace GS2Studio.Generated.Item
         Full,
 
         /// <summary>Built by the InventoryInventory master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeItemGainNamespaceRateModel", "ExchangeItemSpendNamespaceRateModel", "TransactionConsumeAction", "UserdataInventoryInventorySimpleItemModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeItemGainNamespaceRateModel", "ExchangeItemSpendNamespaceRateModel", "TransactionConsumeAction")]
         InventoryInventoryMaster,
 
         /// <summary>Built by the ExchangeItemGain master-data list axis.</summary>
-        [Gs2SkipsLoaders("ExchangeItemSpendNamespaceRateModel", "TransactionConsumeAction", "InventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel", "UserdataInventoryInventorySimpleItemModel")]
+        [Gs2SkipsLoaders("ExchangeItemSpendNamespaceRateModel", "TransactionConsumeAction", "InventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel")]
         ExchangeItemGainMaster,
 
         /// <summary>Built by the ExchangeItemSpend master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeItemGainNamespaceRateModel", "InventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel", "UserdataInventoryInventorySimpleItemModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeItemGainNamespaceRateModel", "InventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel")]
         ExchangeItemSpendMaster,
 
         /// <summary>Built by the InventoryInventory user-data list axis.</summary>
@@ -92,9 +92,6 @@ namespace GS2Studio.Generated.Item
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryInventorySimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Count</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>InventoryInventoryMaster: does not supply SDK backing key itemName.</remarks>
-        /// <remarks>ExchangeItemGainMaster: does not supply SDK backing key itemName.</remarks>
-        /// <remarks>ExchangeItemSpendMaster: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryInventorySimpleItemModel { get; }
 
         /// <summary>
@@ -327,10 +324,10 @@ namespace GS2Studio.Generated.Item
         private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is ItemMountSurface.Full or ItemMountSurface.ExchangeItemSpendMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryInventorySimpleItemModelLoader</c> reads.</summary>
-        /// <remarks>InventoryInventoryMaster: does not supply SDK backing key itemName.</remarks>
-        /// <remarks>ExchangeItemGainMaster: does not supply SDK backing key itemName.</remarks>
-        /// <remarks>ExchangeItemSpendMaster: does not supply SDK backing key itemName.</remarks>
-        private bool Runs__userdataInventoryInventorySimpleItemModelLoader => _mountSurfaceValue is ItemMountSurface.Full;
+        private bool Runs__userdataInventoryInventorySimpleItemModelLoader => _mountSurfaceValue is ItemMountSurface.Full or ItemMountSurface.InventoryInventoryMaster or ItemMountSurface.ExchangeItemGainMaster or ItemMountSurface.ExchangeItemSpendMaster;
+
+        /// <summary>On these paths the row comes from a copy of the master list <c>__userdataInventoryInventorySimpleItemModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
+        private bool LoadsOrNull__userdataInventoryInventorySimpleItemModelLoader => _mountSurfaceValue is ItemMountSurface.InventoryInventoryMaster or ItemMountSurface.ExchangeItemGainMaster or ItemMountSurface.ExchangeItemSpendMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>ExchangeItemGainMaster: does not supply SDK backing key name.</remarks>
@@ -353,7 +350,7 @@ namespace GS2Studio.Generated.Item
         public override bool LoadedTransactionConsumeAction => Runs__transactionConsumeActionLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryInventorySimpleItemModel => _mountSurfaceValue is ItemMountSurface.Full or ItemMountSurface.InventoryInventoryUser;
+        public override bool LoadedUserdataInventoryInventorySimpleItemModel => _mountSurfaceValue is ItemMountSurface.Full or ItemMountSurface.InventoryInventoryMaster or ItemMountSurface.ExchangeItemGainMaster or ItemMountSurface.ExchangeItemSpendMaster or ItemMountSurface.InventoryInventoryUser;
 
         /// <inheritdoc />
         public override bool LoadedInventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel => Runs__inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModelLoader;
@@ -437,7 +434,7 @@ namespace GS2Studio.Generated.Item
             if (_inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel != null)
             {
             }
-            var _userdataInventoryInventorySimpleItemModel = Runs__userdataInventoryInventorySimpleItemModelLoader ? await __userdataInventoryInventorySimpleItemModelLoader.Load(_gs2, _session) : null;
+            var _userdataInventoryInventorySimpleItemModel = Runs__userdataInventoryInventorySimpleItemModelLoader ? (LoadsOrNull__userdataInventoryInventorySimpleItemModelLoader ? await __userdataInventoryInventorySimpleItemModelLoader.LoadOrNull(_gs2, _session) : await __userdataInventoryInventorySimpleItemModelLoader.Load(_gs2, _session)) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataInventoryInventorySimpleItemModelLoader)
             {

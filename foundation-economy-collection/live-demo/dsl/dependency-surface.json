@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "packageId": "foundation-economy-collection-demo",
+  "types": {
+    "CollectionItem": {
+      "id": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY",
+      "singleEntry": false,
+      "shippedRowIds": [
+        "dragon",
+        "golem",
+        "knight",
+        "mage",
+        "slime"
+      ],
+      "canonicalPackageId": "foundation-economy-collection",
+      "canonicalTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+      "delegatedActions": {
+        "GetOne": {
+          "targetResource": {
+            "sourcePackageId": "foundation-economy-collection-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_2EX7T3FF5SA2NTAQ5FH68DF24R"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        },
+        "GetThree": {
+          "targetResource": {
+            "sourcePackageId": "foundation-economy-collection-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_71W41GVPN9BPH95VEZ5AXMGVKQ"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        },
+        "StartOver": {
+          "targetResource": {
+            "sourcePackageId": "foundation-economy-collection-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_1VZD8ZYNZGACM8B71W41P5A1MC"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        },
+        "Upgrade": {
+          "targetResource": {
+            "sourcePackageId": "foundation-economy-collection-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_19WQ58AHP5A5QRF503P1TS3TE7"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "sort": {
+        "key": "sort",
+        "direction": "asc"
+      },
+      "generatedHandlers": [
+        "CollectionItemHandler",
+        "CollectionItemListHandler",
+        "CollectionItemListItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "inventory.SimpleItemModel",
+          "transaction.AcquireAction",
+          "transaction.ConsumeAction",
+          "transaction.VerifyAction"
+        ],
+        "userData": [
+          "inventory.SimpleItem"
+        ]
+      },
+      "uiComponents": {
+        "GetOneButton": {
+          "kind": "buttonAction",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "method": "GetOne"
+        },
+        "GetThreeButton": {
+          "kind": "buttonAction",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "method": "GetThree"
+        },
+        "NotOwnedActiveToggle": {
+          "kind": "activeToggle",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo"
+        },
+        "NotOwnedLabel": {
+          "kind": "templateLabel",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "template": "{id}: not owned, {pieces} pieces"
+        },
+        "OwnedActiveToggle": {
+          "kind": "activeToggle",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo"
+        },
+        "OwnedLabel": {
+          "kind": "templateLabel",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "template": "{id}: owned, {pieces} pieces, {stars} stars"
+        },
+        "RuleLabel": {
+          "kind": "templateLabel",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "template": "Each duplicate: +{piecesPerDuplicate} pieces. Upgrade: 5 pieces for a star."
+        },
+        "StartOverButton": {
+          "kind": "buttonAction",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "method": "StartOver"
+        },
+        "UpgradeButton": {
+          "kind": "buttonAction",
+          "name": "CollectionItem",
+          "packageId": "foundation-economy-collection-demo",
+          "method": "Upgrade"
+        }
+      },
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "owned": "prop_6BY0KAK4QKB4YBA1FV9440DG9D",
+        "pieces": "prop_1FGA9MKSR4B6AAMZ11W78W053V",
+        "piecesPerDuplicate": "prop_6HAE30GBBFAASABTMXNDV874M6",
+        "propertyId": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4",
+        "sort": "prop_62CD5FSJSRA9RB07W770JYPPR9",
+        "stars": "prop_41EWS4BPDVBYKB6C4RDBZYKTE6"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the collection item kind."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "コレクションの種類を一意に識別します。"
+            }
+          }
+        },
+        "owned": {
+          "type": "int64",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Owned",
+              "description": "1 while the player owns the kind, empty otherwise."
+            },
+            "ja": {
+              "label": "所持数",
+              "description": "この種類を持っていれば 1、持っていなければ空です。"
+            }
+          }
+        },
+        "pieces": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Pieces",
+              "description": "Number of pieces of this kind the player owns.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "欠片の数",
+              "description": "この種類の欠片を持っている数です。",
+              "unit": "個"
+            }
+          }
+        },
+        "piecesPerDuplicate": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Pieces per duplicate",
+              "description": "Pieces given in place of each duplicate of a kind the player already owns. Set a whole number of 1 or more: acquiring a duplicate of a kind with another value fails.",
+              "unit": "pieces"
+            },
+            "ja": {
+              "label": "被り 1 体ぶんの欠片",
+              "description": "すでに持っている種類を入手したときに、1 体ぶんの代わりに渡す欠片の数です。1 以上の整数を入れます。それ以外の値の種類は、被ったときに入手ごと失敗します。",
+              "unit": "個"
+            }
+          }
+        },
+        "propertyId": {
+          "type": "string",
+          "requirement": "never",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Owned item ID",
+              "description": "Identifier of the owned item of this kind (its GS2-Inventory item set GRN), to point at it from a formation and the like. Empty while the player does not own the kind."
+            },
+            "ja": {
+              "label": "所持品 ID",
+              "description": "持っているこの種類の識別子（GS2-Inventory のアイテムセットの GRN）です。編成などで持っている 1 体を指すときに使います。持っていなければ空です。"
+            }
+          }
+        },
+        "sort": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Sort order",
+              "description": "Value used to order the kinds in lists."
+            },
+            "ja": {
+              "label": "表示順",
+              "description": "一覧で使う並び順の値です。"
+            }
+          }
+        },
+        "stars": {
+          "type": "int64",
+          "requirement": "always",
+          "bindingHint": "userData",
+          "display": {
+            "en": {
+              "label": "Stars",
+              "description": "Stars the kind has from upgrades paid with its pieces.",
+              "unit": "stars"
+            },
+            "ja": {
+              "label": "星",
+              "description": "欠片を使った強化で得た星の数です。",
+              "unit": "個"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "AcquireCollectionStar": "at_5YZ1D1FKBMB9T8WDWTXF564WB0",
+    "ClearCollectionPieces": "at_4CY3QCXV8SA6FT92HMMAH50FBP",
+    "ClearCollectionStars": "at_5AFXAGJSM1AR9A879HN8XPQEJZ",
+    "ReleaseCollectionItem": "at_6HN6YDNMG6BFNSVV2ND3CSMSNN"
+  },
+  "actionTransformSignatures": {
+    "AcquireCollectionStar": {
+      "category": "acquire",
+      "parameters": {
+        "itemName": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "required": true
+        }
+      }
+    },
+    "ClearCollectionPieces": {
+      "category": "acquire",
+      "parameters": {
+        "itemName": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "required": true
+        }
+      }
+    },
+    "ClearCollectionStars": {
+      "category": "acquire",
+      "parameters": {
+        "itemName": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "required": true
+        }
+      }
+    },
+    "ReleaseCollectionItem": {
+      "category": "consume",
+      "parameters": {
+        "itemName": {
+          "type": "ref<foundation-economy-collection:CollectionItem>",
+          "required": true
+        }
+      }
+    }
+  },
+  "masterDataResources": {
+    "inventory.Namespace": "mdr_0AMPNMR0S9BT6A1PF8QA6ESS6B",
+    "inventory.SimpleInventoryModel": "mdr_3M5VY7SHXHB0G8R8SS83C8JFE4",
+    "inventory.SimpleItemModel": "mdr_0ZFQE30BZNAAKBNHG32NBRPMS0",
+    "transaction.VerifyAction": "mdr_0X06VTMW74A8NBF1BEFGM33CYP"
+  }
+}

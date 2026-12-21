@@ -36,7 +36,7 @@ namespace GS2Studio.Generated.MissionCounter
         Full,
 
         /// <summary>Built by the MissionMission master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeMissionAdvanceNamespaceRateModel", "UserdataMissionMissionCounterModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeMissionAdvanceNamespaceRateModel")]
         MissionMissionMaster,
 
         /// <summary>Built by the ExchangeMissionAdvance master-data list axis.</summary>
@@ -71,7 +71,6 @@ namespace GS2Studio.Generated.MissionCounter
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Mission.CounterLoader</c> load on <c>__userdataMissionMissionCounterModelLoader</c> or its composition from a list item. False means this path does not supply <c>TodayValue</c>, <c>WeeklyValue</c>, <c>MonthlyValue</c>, <c>TotalValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>MissionMissionMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
         bool LoadedUserdataMissionMissionCounterModel { get; }
 
@@ -315,9 +314,11 @@ namespace GS2Studio.Generated.MissionCounter
         private bool Runs__exchangeMissionAdvanceNamespaceRateModelLoader => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.ExchangeMissionAdvanceMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataMissionMissionCounterModelLoader</c> reads.</summary>
-        /// <remarks>MissionMissionMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is MissionCounterMountSurface.Full;
+        private bool Runs__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.MissionMissionMaster;
+
+        /// <summary>On these paths the row comes from a copy of the master list <c>__userdataMissionMissionCounterModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
+        private bool LoadsOrNull__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is MissionCounterMountSurface.MissionMissionMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__missionMissionNamespaceCounterModelLoader</c> reads.</summary>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
@@ -333,7 +334,7 @@ namespace GS2Studio.Generated.MissionCounter
         public override bool LoadedExchangeMissionAdvanceNamespaceRateModel => Runs__exchangeMissionAdvanceNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataMissionMissionCounterModel => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.MissionMissionUser;
+        public override bool LoadedUserdataMissionMissionCounterModel => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.MissionMissionMaster or MissionCounterMountSurface.MissionMissionUser;
 
         /// <inheritdoc />
         public override bool LoadedMissionMissionNamespaceCounterModel => Runs__missionMissionNamespaceCounterModelLoader;
@@ -401,7 +402,7 @@ namespace GS2Studio.Generated.MissionCounter
             if (_missionMissionNamespaceCounterModel != null)
             {
             }
-            var _userdataMissionMissionCounterModel = Runs__userdataMissionMissionCounterModelLoader ? await __userdataMissionMissionCounterModelLoader.Load(_gs2, _session) : null;
+            var _userdataMissionMissionCounterModel = Runs__userdataMissionMissionCounterModelLoader ? (LoadsOrNull__userdataMissionMissionCounterModelLoader ? await __userdataMissionMissionCounterModelLoader.LoadOrNull(_gs2, _session) : await __userdataMissionMissionCounterModelLoader.Load(_gs2, _session)) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataMissionMissionCounterModelLoader)
             {

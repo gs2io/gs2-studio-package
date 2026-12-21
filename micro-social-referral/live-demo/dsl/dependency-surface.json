@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "packageId": "micro-social-referral-demo",
+  "types": {
+    "Referral": {
+      "id": "dt_7AN4X11XXHBTYTBXBX1C94NXE5",
+      "singleEntry": true,
+      "singleEntryRowId": "referral",
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-social-referral",
+      "canonicalTypeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY",
+      "delegatedActions": {
+        "Enter": {
+          "targetResource": {
+            "sourcePackageId": "micro-social-referral",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_3MFK5CHCY7ADRSF38NREPJZ67Y"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "ReferralHandler"
+      ],
+      "mountedBy": {
+        "masterData": [],
+        "userData": []
+      },
+      "uiComponents": {
+        "RuleLabel": {
+          "kind": "templateLabel",
+          "name": "Referral",
+          "packageId": "micro-social-referral-demo",
+          "template": "A referred player who clears the tutorial settles the referral: they get {refereeCoins} coins and the referrer gets {referrerCoins}, each in a message to open in the inbox. A referrer is paid for a limited number of referrals, shown below; after that, their code is refused."
+        }
+      },
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "maxReferrals": "prop_0JKCWZZY91AV8B4C7SXAH43QWG",
+        "refereeCoins": "prop_4C7K4PT5MQA17SQYH2RS0W9D0T",
+        "refereeMessage": "prop_5G0104AEDMA5VT6B3064TH7CAB",
+        "refereeRewards": "prop_1VYAT59HWBBVFRQM5WFKZSTVDV",
+        "referrerCoins": "prop_6PCCQJ3ZCQA5292XREQHKMEATZ",
+        "referrerMessage": "prop_1FNHXR37CHAFVABGG5NM8DP77J",
+        "referrerRewards": "prop_53R54SC3Z2B3986V1YQ3SJFFMA",
+        "rewardExpireDays": "prop_3YRH7GBYJJA71AZE0GWC4XD6MQ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the friend referral."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "友達紹介を一意に識別します。"
+            }
+          }
+        },
+        "maxReferrals": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referral limit",
+              "description": "How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more.",
+              "unit": "players"
+            },
+            "ja": {
+              "label": "紹介の上限",
+              "description": "1 人のプレイヤーの紹介で成立できる人数です。上限に達した人のコードは、入力を断ります。1 以上にします。",
+              "unit": "人"
+            }
+          }
+        },
+        "refereeCoins": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referred player's coins",
+              "description": "Free coins the referred player receives on opening their message.",
+              "unit": "coins"
+            },
+            "ja": {
+              "label": "紹介された人のコイン",
+              "description": "紹介された人がメッセージを開いたときに受け取る無償のコインです。",
+              "unit": "枚"
+            }
+          }
+        },
+        "refereeMessage": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Message to the referred player",
+              "description": "Content of the message the referred player receives on settlement. It cannot be empty."
+            },
+            "ja": {
+              "label": "紹介された人へのメッセージ",
+              "description": "成立したときに、紹介された人の受信箱に届くメッセージの内容です。空にはできません。"
+            }
+          }
+        },
+        "refereeRewards": {
+          "type": "list<acquireAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referred player's rewards",
+              "description": "Acquire actions given when the referred player opens their message."
+            },
+            "ja": {
+              "label": "紹介された人の報酬",
+              "description": "紹介された人がメッセージを開いたときに渡す入手アクションです。"
+            }
+          }
+        },
+        "referrerCoins": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referrer's coins",
+              "description": "Free coins the referrer receives on opening their message.",
+              "unit": "coins"
+            },
+            "ja": {
+              "label": "紹介した人のコイン",
+              "description": "紹介した人がメッセージを開いたときに受け取る無償のコインです。",
+              "unit": "枚"
+            }
+          }
+        },
+        "referrerMessage": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Message to the referrer",
+              "description": "Content of the message the referrer receives on settlement. It cannot be empty."
+            },
+            "ja": {
+              "label": "紹介した人へのメッセージ",
+              "description": "成立したときに、紹介した人の受信箱に届くメッセージの内容です。空にはできません。"
+            }
+          }
+        },
+        "referrerRewards": {
+          "type": "list<acquireAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Referrer's rewards",
+              "description": "Acquire actions given when the referrer opens their message."
+            },
+            "ja": {
+              "label": "紹介した人の報酬",
+              "description": "紹介した人がメッセージを開いたときに渡す入手アクションです。"
+            }
+          }
+        },
+        "rewardExpireDays": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Reward expiry",
+              "description": "Days the reward messages of a settlement can be received in the inbox. Set 1 to 365.",
+              "unit": "days"
+            },
+            "ja": {
+              "label": "報酬の受け取り期限",
+              "description": "成立したときに届く報酬のメッセージを、受信箱で受け取れる日数です。1 から 365 までにします。",
+              "unit": "日"
+            }
+          }
+        }
+      }
+    },
+    "ReferralLimit": {
+      "id": "dt_4JJYBVFT2DA0WV50MPFKCBWEV5",
+      "singleEntry": true,
+      "singleEntryRowId": "referrallimit",
+      "shippedRowIds": [
+        "referrallimit"
+      ],
+      "canonicalPackageId": "micro-social-referral-demo",
+      "canonicalTypeId": "dt_4JJYBVFT2DA0WV50MPFKCBWEV5",
+      "delegatedActions": {
+        "StartOver": {
+          "targetResource": {
+            "sourcePackageId": "micro-social-referral-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_6VGVRMMYYGAHV9JH4H106X87R4"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "ReferralLimitHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "transaction.AcquireAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the referral limit."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "紹介の上限を一意に識別します。"
+            }
+          }
+        }
+      }
+    },
+    "Tutorial": {
+      "id": "dt_60F318Z0BGBQQS3EDC06HEHNCT",
+      "singleEntry": true,
+      "singleEntryRowId": "tutorial",
+      "shippedRowIds": [
+        "tutorial"
+      ],
+      "canonicalPackageId": "micro-social-referral-demo",
+      "canonicalTypeId": "dt_60F318Z0BGBQQS3EDC06HEHNCT",
+      "delegatedActions": {
+        "Clear": {
+          "targetResource": {
+            "sourcePackageId": "micro-social-referral-demo",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_0EEYENJFM2A199M48396X5Z87B"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "TutorialHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "transaction.AcquireAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the tutorial."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "チュートリアルを一意に識別します。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "ClearReferrals": "at_4BVD0V992MBT6BH10KMMBE0XPX"
+  },
+  "actionTransformSignatures": {
+    "ClearReferrals": {
+      "category": "acquire",
+      "parameters": {}
+    }
+  },
+  "masterDataResources": {
+    "exchange.Namespace": "mdr_4G6VM7NWZSA1NTFKGHASPJK6H4"
+  }
+}

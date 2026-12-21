@@ -1,0 +1,9 @@
+{
+  "id": "happy_hour_pack",
+  "rowKey": "row_3GJ0Y1RBRJBSP81GBVGFRSVSTK",
+  "values": {
+    "prop_2GHK1DAZ80TETBDER3P5PF6XKA": "io.gs2.demo.pack.happy_hour",
+    "prop_7GZCWER58FEK1Y8TQBHZPM0H6S": 0,
+    "prop_7TADZ4DEA40BBKZ46GN2R05E4J": "io.gs2.demo.pack.happy_hour"
+  }
+}

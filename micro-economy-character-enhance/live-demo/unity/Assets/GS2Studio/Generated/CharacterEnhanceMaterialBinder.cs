@@ -35,11 +35,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         Full,
 
         /// <summary>Built by the InventoryCharacterEnhanceMaterial master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterEnhanceMaterialGetNamespaceRateModel", "UserdataInventoryCharacterEnhanceMaterialSimpleItemModel")]
+        [Gs2SkipsLoaders("TransactionAcquireAction", "ExchangeCharacterEnhanceMaterialGetNamespaceRateModel")]
         InventoryCharacterEnhanceMaterialMaster,
 
         /// <summary>Built by the ExchangeCharacterEnhanceMaterialGet master-data list axis.</summary>
-        [Gs2SkipsLoaders("InventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel", "UserdataInventoryCharacterEnhanceMaterialSimpleItemModel")]
+        [Gs2SkipsLoaders("InventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel")]
         ExchangeCharacterEnhanceMaterialGetMaster,
 
         /// <summary>Built by the InventoryCharacterEnhanceMaterial user-data list axis.</summary>
@@ -70,8 +70,6 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Count</c>, <c>ItemId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
-        /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key itemName.</remarks>
-        /// <remarks>ExchangeCharacterEnhanceMaterialGetMaster: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel { get; }
 
         /// <summary>
@@ -300,9 +298,10 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         private bool Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> reads.</summary>
-        /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key itemName.</remarks>
-        /// <remarks>ExchangeCharacterEnhanceMaterialGetMaster: does not supply SDK backing key itemName.</remarks>
-        private bool Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full;
+        private bool Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
+
+        /// <summary>On these paths the row comes from a copy of the master list <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
+        private bool LoadsOrNull__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>ExchangeCharacterEnhanceMaterialGetMaster: does not supply SDK backing key name.</remarks>
@@ -318,7 +317,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public override bool LoadedExchangeCharacterEnhanceMaterialGetNamespaceRateModel => Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialUser;
+        public override bool LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialUser;
 
         /// <inheritdoc />
         public override bool LoadedInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel => Runs__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader;
@@ -387,7 +386,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             {
                 ApplyInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel(_model, _inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel);
             }
-            var _userdataInventoryCharacterEnhanceMaterialSimpleItemModel = Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader ? await __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader.Load(_gs2, _session) : null;
+            var _userdataInventoryCharacterEnhanceMaterialSimpleItemModel = Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader ? (LoadsOrNull__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader ? await __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader.LoadOrNull(_gs2, _session) : await __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader.Load(_gs2, _session)) : null;
             cancellationToken.ThrowIfCancellationRequested();
             if (Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader)
             {

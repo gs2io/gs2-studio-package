@@ -1,0 +1,9 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  DatastoreNamespace_CloudSave:
+    Type: "GS2::Datastore::Namespace"
+    Properties:
+      Name: "CloudSave"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false

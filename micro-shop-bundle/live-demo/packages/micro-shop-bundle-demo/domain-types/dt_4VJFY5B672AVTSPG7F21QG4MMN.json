@@ -1,0 +1,47 @@
+{
+  "declared": [],
+  "delegatedActions": [
+    {
+      "methodName": "StartOver",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_352AVTP3M2ABA85JKY7N4MKBVN",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_4VJFY5B672AVTSPG7F21QG4MMN",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the purchase limit.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "購入回数の上限を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "The limit that counts the purchases of a bundle, and the press that clears the counts.",
+      "label": "Purchase limit"
+    },
+    "ja": {
+      "description": "パックの購入回数を数える回数制限と、その数をやり直す操作です。",
+      "label": "購入回数の上限"
+    }
+  },
+  "name": "PurchaseLimit",
+  "singleEntry": true
+}

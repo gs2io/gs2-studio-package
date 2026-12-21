@@ -1,0 +1,259 @@
+{
+  "actionPropertyTransforms": [
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "bundle",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+            }
+          },
+          {
+            "parameterName": "maxPurchases",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_15KPV8BK5RAC4TKMAKWMWTHPRS"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_63JH90FPGYBB1VGYSNRQ0FEFQH",
+          "transformPackageId": "micro-shop-bundle-demo"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_5YMRE911WHBNGANH9CYN44Y8EQ"
+    },
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "potions",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_7NQCB73DYHBJ5S1XAMPDP8T78Z"
+            }
+          },
+          {
+            "parameterName": "ethers",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_7AE2R4QR2MBKS8HNFYM7P1SPTV"
+            }
+          },
+          {
+            "parameterName": "elixirs",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_3RXNF1A5X6ARYTJB5R1A28A013"
+            }
+          },
+          {
+            "parameterName": "coins",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_4QX5VBSSHXA1Z8S8R83YC3ZPRD"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_1D186XR62MATG85M9E8CQXP26V",
+          "transformPackageId": "micro-shop-bundle-demo"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_4DXP11MFR9A6ST3P9MJ4CE3WSP"
+    }
+  ],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_0XQEPCGZYVB8Q89H9VFQRRNMSY",
+      "localizedDisplay": {
+        "en": {
+          "description": "The bundle's contents as the page shows them, the same as the counts below.",
+          "label": "Contents"
+        },
+        "ja": {
+          "description": "画面に出すパックの中身です。下の数と同じものを書きます。",
+          "label": "中身の説明"
+        }
+      },
+      "name": "contents",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_2ZC63WFG6FBJBT8CZ0FN2PPVX1",
+      "localizedDisplay": {
+        "en": {
+          "description": "The sales period and the purchase limit as the page shows them.",
+          "label": "Terms"
+        },
+        "ja": {
+          "description": "画面に出す販売期間と購入回数の上限です。",
+          "label": "販売条件の説明"
+        }
+      },
+      "name": "terms",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_7NQCB73DYHBJ5S1XAMPDP8T78Z",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many potions the bundle grants.",
+          "label": "Potions",
+          "unit": "items"
+        },
+        "ja": {
+          "description": "パックに入るポーションの数です。",
+          "label": "ポーション",
+          "unit": "個"
+        }
+      },
+      "name": "potions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_7AE2R4QR2MBKS8HNFYM7P1SPTV",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many ethers the bundle grants.",
+          "label": "Ethers",
+          "unit": "items"
+        },
+        "ja": {
+          "description": "パックに入るエーテルの数です。",
+          "label": "エーテル",
+          "unit": "個"
+        }
+      },
+      "name": "ethers",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_3RXNF1A5X6ARYTJB5R1A28A013",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many elixirs the bundle grants.",
+          "label": "Elixirs",
+          "unit": "items"
+        },
+        "ja": {
+          "description": "パックに入るエリクサーの数です。",
+          "label": "エリクサー",
+          "unit": "個"
+        }
+      },
+      "name": "elixirs",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_4QX5VBSSHXA1Z8S8R83YC3ZPRD",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many free coins the bundle grants.",
+          "label": "Coins",
+          "unit": "coins"
+        },
+        "ja": {
+          "description": "パックに入る無償のコインの数です。",
+          "label": "コイン",
+          "unit": "枚"
+        }
+      },
+      "name": "coins",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_15KPV8BK5RAC4TKMAKWMWTHPRS",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many times a player can buy the bundle. While it is empty, the bundle can be bought any number of times.",
+          "label": "Purchase limit"
+        },
+        "ja": {
+          "description": "1 人が買える回数です。空なら何度でも買えます。",
+          "label": "購入回数の上限"
+        }
+      },
+      "name": "maxPurchases",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_2NDDA46HNFBVCAF6A0J2FD97TK",
+  "kind": "overlay",
+  "localizedDisplay": {
+    "en": {
+      "description": "A bundle of the live demo: a starter pack each player buys once, a pack on sale only during the player's happy hour, and a potion pack bought as often as the player likes.",
+      "label": "Bundle"
+    },
+    "ja": {
+      "description": "ライブデモのパックです。1 人 1 回のスタートダッシュパック、ハッピーアワーの間だけ買えるパック、何度でも買えるポーションのパックがあります。",
+      "label": "パック"
+    }
+  },
+  "name": "BundleProduct",
+  "renamedInheritedProperties": {},
+  "singleEntry": false,
+  "source": {
+    "domainTypeId": "dt_0Y587HZM3KBJ48NVBRAWGJEVPA",
+    "packageId": "micro-shop-bundle"
+  }
+}

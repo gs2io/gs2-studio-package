@@ -1,0 +1,64 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "acquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "bigItemAcquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "bigItemConsumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "consumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "CollectionStar"
+    },
+    {
+      "kind": "static",
+      "parameterName": "overflowScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemAcquireScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "simpleItemConsumeScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_0AMPNMR0S9BT6A1PF8QA6ESS6B",
+  "location": {
+    "modelName": "Namespace",
+    "service": "inventory"
+  }
+}

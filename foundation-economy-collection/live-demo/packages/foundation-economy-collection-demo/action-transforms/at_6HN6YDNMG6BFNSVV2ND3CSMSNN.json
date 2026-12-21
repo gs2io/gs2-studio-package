@@ -1,0 +1,66 @@
+{
+  "category": "consume",
+  "id": "at_6HN6YDNMG6BFNSVV2ND3CSMSNN",
+  "importedResourceRefs": [
+    {
+      "kind": "external",
+      "resourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+      "resourceKind": "masterData",
+      "sourcePackageId": "foundation-economy-collection"
+    }
+  ],
+  "name": "ReleaseCollectionItem",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:ConsumeItemSetByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "consumeCount",
+          "value": 1
+        },
+        {
+          "kind": "static",
+          "parameterName": "itemSetName",
+          "value": null
+        }
+      ],
+      "resourceRef": {
+        "kind": "external",
+        "resourceId": "mdr_62V99WEW8BAMC88QYH9JJSY88Y",
+        "resourceKind": "masterData",
+        "sourcePackageId": "foundation-economy-collection"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "declared": [],
+  "delegatedActions": [
+    {
+      "methodName": "StartOver",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_6VGVRMMYYGAHV9JH4H106X87R4",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_4JJYBVFT2DA0WV50MPFKCBWEV5",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the referral limit.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "紹介の上限を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "The demo-only press that clears the visitor's count of settled referrals.",
+      "label": "Referral limit"
+    },
+    "ja": {
+      "description": "見学者の紹介の人数を数え直す、デモだけの操作です。",
+      "label": "紹介の上限"
+    }
+  },
+  "name": "ReferralLimit",
+  "singleEntry": true
+}

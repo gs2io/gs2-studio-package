@@ -1,0 +1,153 @@
+{
+  "id": "uic_2H5E3FF26SBATTBNMP7T8RATP0",
+  "items": [
+    {
+      "componentClassName": "TradeLabel",
+      "id": "uii_3NJ0MPA2F9AF6AWC66P0V3BVE3",
+      "kind": "templateLabel",
+      "name": "ExchangeRate",
+      "sources": [
+        {
+          "key": "costItem",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6"
+          }
+        },
+        {
+          "key": "costCount",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_0C6PSQY8APBKVTT15F5ZGSN86D"
+          }
+        },
+        {
+          "key": "rewardItem",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_1NFZTTC923BB8SQQ3KYCYWQ60B"
+          }
+        },
+        {
+          "key": "rewardCount",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_3G7BHA12XZAS1AK9643MNW9W1W"
+          }
+        }
+      ],
+      "template": "Give {costItem} x{costCount}, get {rewardItem} x{rewardCount}"
+    },
+    {
+      "componentClassName": "DrinkLabel",
+      "id": "uii_7DSGVJJ80FBAHAPN125MJYX1DV",
+      "kind": "templateLabel",
+      "name": "ExchangeRate",
+      "sources": [
+        {
+          "key": "costItem",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6"
+          }
+        },
+        {
+          "key": "costCount",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_0C6PSQY8APBKVTT15F5ZGSN86D"
+          }
+        },
+        {
+          "key": "staminaRecovery",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_6NBX3MH8ZMBQ0VJKM8AW83XNF2"
+          }
+        }
+      ],
+      "template": "Use {costItem} x{costCount}, recover {staminaRecovery} stamina"
+    },
+    {
+      "componentClassName": "GiftLabel",
+      "id": "uii_0DWT6J90GMBRM8ZVDC02ZNH9NN",
+      "kind": "templateLabel",
+      "name": "ExchangeRate",
+      "sources": [
+        {
+          "key": "rewardItem",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_1NFZTTC923BB8SQQ3KYCYWQ60B"
+          }
+        },
+        {
+          "key": "rewardCount",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_3G7BHA12XZAS1AK9643MNW9W1W"
+          }
+        }
+      ],
+      "template": "Starter gift: {rewardItem} x{rewardCount} (pick 1 of 3)"
+    },
+    {
+      "componentClassName": "NotTradeActiveToggle",
+      "condition": {
+        "kind": "comparison",
+        "lhs": {
+          "kind": "property",
+          "propertyId": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4"
+        },
+        "operator": "neq",
+        "rhs": {
+          "kind": "literal",
+          "value": "trade"
+        }
+      },
+      "id": "uii_77XAQXRPVFBTH8BQ1FQGC5M26S",
+      "kind": "activeToggle",
+      "name": "ExchangeRate"
+    },
+    {
+      "componentClassName": "NotDrinkActiveToggle",
+      "condition": {
+        "kind": "comparison",
+        "lhs": {
+          "kind": "property",
+          "propertyId": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4"
+        },
+        "operator": "neq",
+        "rhs": {
+          "kind": "literal",
+          "value": "drink"
+        }
+      },
+      "id": "uii_3EKM5DKN3TBV1R3FKM4H8DQDB2",
+      "kind": "activeToggle",
+      "name": "ExchangeRate"
+    },
+    {
+      "componentClassName": "NotGiftActiveToggle",
+      "condition": {
+        "kind": "comparison",
+        "lhs": {
+          "kind": "property",
+          "propertyId": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4"
+        },
+        "operator": "neq",
+        "rhs": {
+          "kind": "literal",
+          "value": "gift"
+        }
+      },
+      "id": "uii_6NF0QM74ATB3M82KXE0FGKW547",
+      "kind": "activeToggle",
+      "name": "ExchangeRate"
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_2N7CJ9HK3KA5STJY9QKKJC4CZM",
+    "propertyPath": []
+  }
+}

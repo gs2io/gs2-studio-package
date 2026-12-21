@@ -1,0 +1,18 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Star"
+    }
+  ],
+  "id": "mdr_3M5VY7SHXHB0G8R8SS83C8JFE4",
+  "location": {
+    "modelName": "SimpleInventoryModel",
+    "service": "inventory"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_0AMPNMR0S9BT6A1PF8QA6ESS6B"
+  }
+}

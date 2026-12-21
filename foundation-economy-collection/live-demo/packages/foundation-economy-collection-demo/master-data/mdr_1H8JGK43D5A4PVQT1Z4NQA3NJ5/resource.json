@@ -1,0 +1,54 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "itemName",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY"
+                },
+                "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+              }
+            }
+          }
+        },
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 3
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_211S3J8QGRAW7V5QMD26627P03",
+        "transformPackageId": "foundation-economy-collection"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_1H8JGK43D5A4PVQT1Z4NQA3NJ5",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_71W41GVPN9BPH95VEZ5AXMGVKQ"
+  }
+}

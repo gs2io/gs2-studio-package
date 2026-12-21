@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "Referral#How a referral settles": {
+      "rows": ["ReferralRuleLabel"]
+    },
+    "Referral#Your referral code": {
+      "rows": ["ReferralCodePanel"]
+    },
+    "Referral#A friend who joins with your code": {
+      "rows": ["ReferralFriendPanel"]
+    },
+    "Message#Your inbox": {
+      "empty": "Nothing here yet.",
+      "rows": ["MessagePayloadLabel", "MessageOpenButton", "MessageOpenedLabel"],
+      "toggles": {
+        "MessageReadActiveToggle": ["MessageOpenButton"],
+        "MessageUnreadActiveToggle": ["MessageOpenedLabel"]
+      }
+    },
+    "Wallet#Your coins": {
+      "key": {
+        "slot": 0
+      },
+      "rows": ["WalletFreeBalanceLabel"]
+    },
+    "GlobalMessage": {
+      "rows": []
+    },
+    "Gift": {
+      "rows": []
+    },
+    "FreeDeposit": {
+      "rows": []
+    },
+    "PaidDeposit": {
+      "rows": []
+    },
+    "StoreProduct": {
+      "rows": []
+    },
+    "StoreProductPrices": {
+      "rows": []
+    }
+  }
+}

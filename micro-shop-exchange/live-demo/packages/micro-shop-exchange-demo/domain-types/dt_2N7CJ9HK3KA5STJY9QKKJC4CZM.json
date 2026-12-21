@@ -1,0 +1,237 @@
+{
+  "actionPropertyTransforms": [
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "kind",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4"
+            }
+          },
+          {
+            "parameterName": "costItem",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6"
+            }
+          },
+          {
+            "parameterName": "costCount",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_0C6PSQY8APBKVTT15F5ZGSN86D"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_057483BT3SBF688GAH4ABCVF1X",
+          "transformPackageId": "micro-shop-exchange-demo"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_75JSH3J7KRBTDTQHRABC0YY1W1"
+    },
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "rewardItem",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_1NFZTTC923BB8SQQ3KYCYWQ60B"
+            }
+          },
+          {
+            "parameterName": "rewardCount",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_3G7BHA12XZAS1AK9643MNW9W1W"
+            }
+          },
+          {
+            "parameterName": "staminaRecovery",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_6NBX3MH8ZMBQ0VJKM8AW83XNF2"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_346JTCXNNNB4B8989HKZMVK858",
+          "transformPackageId": "micro-shop-exchange-demo"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_4M1074PGQBAEK9G362GHRYHP28"
+    }
+  ],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4",
+      "localizedDisplay": {
+        "en": {
+          "description": "trade is an item trade, drink uses up an item to recover stamina, and gift is a starter gift.",
+          "label": "Kind"
+        },
+        "ja": {
+          "description": "trade はアイテムどうしの交換、drink はアイテムを使ったスタミナの回復、gift ははじめの贈り物です。",
+          "label": "交換の種類"
+        }
+      },
+      "name": "kind",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "enum",
+        "values": [
+          "trade",
+          "drink",
+          "gift"
+        ]
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6",
+      "localizedDisplay": {
+        "en": {
+          "description": "Item the exchange takes.",
+          "label": "Cost item"
+        },
+        "ja": {
+          "description": "交換で差し出すアイテムです。",
+          "label": "差し出すアイテム"
+        }
+      },
+      "name": "costItem",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_47E751540GQRMAWTXYFT9376WH"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_0C6PSQY8APBKVTT15F5ZGSN86D",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many of the cost item the exchange takes.",
+          "label": "Cost count",
+          "unit": "items"
+        },
+        "ja": {
+          "description": "交換で差し出すアイテムの数です。",
+          "label": "差し出す数",
+          "unit": "個"
+        }
+      },
+      "name": "costCount",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_1NFZTTC923BB8SQQ3KYCYWQ60B",
+      "localizedDisplay": {
+        "en": {
+          "description": "Item the exchange grants.",
+          "label": "Reward item"
+        },
+        "ja": {
+          "description": "交換で受け取るアイテムです。",
+          "label": "受け取るアイテム"
+        }
+      },
+      "name": "rewardItem",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_47E751540GQRMAWTXYFT9376WH"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_3G7BHA12XZAS1AK9643MNW9W1W",
+      "localizedDisplay": {
+        "en": {
+          "description": "How many of the reward item the exchange grants.",
+          "label": "Reward count",
+          "unit": "items"
+        },
+        "ja": {
+          "description": "交換で受け取るアイテムの数です。",
+          "label": "受け取る数",
+          "unit": "個"
+        }
+      },
+      "name": "rewardCount",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_6NBX3MH8ZMBQ0VJKM8AW83XNF2",
+      "localizedDisplay": {
+        "en": {
+          "description": "Stamina the exchange recovers.",
+          "label": "Stamina recovery"
+        },
+        "ja": {
+          "description": "交換で回復するスタミナの量です。",
+          "label": "回復するスタミナ"
+        }
+      },
+      "name": "staminaRecovery",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_2N7CJ9HK3KA5STJY9QKKJC4CZM",
+  "kind": "overlay",
+  "localizedDisplay": {
+    "en": {
+      "description": "An exchange of the live demo: an item trade, an item used up to recover stamina, or one of the three starter gifts.",
+      "label": "Exchange"
+    },
+    "ja": {
+      "description": "ライブデモの交換です。アイテムどうしの交換、アイテムを使ったスタミナの回復、3 つから 1 つだけ選ぶはじめの贈り物があります。",
+      "label": "交換"
+    }
+  },
+  "name": "ExchangeRate",
+  "renamedInheritedProperties": {},
+  "singleEntry": false,
+  "source": {
+    "domainTypeId": "dt_587P77EK16AA6TM17YRV07V5EE",
+    "packageId": "micro-shop-exchange"
+  }
+}

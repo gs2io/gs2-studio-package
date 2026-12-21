@@ -565,7 +565,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab35861b3319a40699bec1e84e580e51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GS2Studio.Showroom.Demo.StoreProductBuyButton
-  _handler: {fileID: 0}
   _button: {fileID: 1102386398001602234}
   _onCompleted:
     m_PersistentCalls:
@@ -585,3 +584,4 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  _handler: {fileID: 0}

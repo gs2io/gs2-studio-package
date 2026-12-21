@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:CollectionItem.stars": "prop_41EWS4BPDVBYKB6C4RDBZYKTE6",
+    "row:[\"foundation-economy-collection\",\"dt_0WE0CM580EBDHTSC1CMQGPTBGQ\",\"dragon\"]": "row_1NKE5MMEF0B3TVY91XBTGGC98P",
+    "row:[\"foundation-economy-collection\",\"dt_0WE0CM580EBDHTSC1CMQGPTBGQ\",\"golem\"]": "row_4EVNJDPSVAA1BSMWZB38GBG5KA",
+    "row:[\"foundation-economy-collection\",\"dt_0WE0CM580EBDHTSC1CMQGPTBGQ\",\"knight\"]": "row_41B7KDAEFKB0M8ESN5KXGE878C",
+    "row:[\"foundation-economy-collection\",\"dt_0WE0CM580EBDHTSC1CMQGPTBGQ\",\"mage\"]": "row_4467V61QBGB67SRVW3J6J10SJA",
+    "row:[\"foundation-economy-collection\",\"dt_0WE0CM580EBDHTSC1CMQGPTBGQ\",\"slime\"]": "row_5EWYWHW36KBBQVXN6XNDV8RBJ8",
+    "transform:AcquireCollectionStar": "at_5YZ1D1FKBMB9T8WDWTXF564WB0",
+    "transform:ClearCollectionPieces": "at_4CY3QCXV8SA6FT92HMMAH50FBP",
+    "transform:ClearCollectionStars": "at_5AFXAGJSM1AR9A879HN8XPQEJZ",
+    "transform:ReleaseCollectionItem": "at_6HN6YDNMG6BFNSVV2ND3CSMSNN",
+    "type:CollectionItem": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY"
+  },
+  "deterministicOverrides": {}
+}

@@ -1,0 +1,47 @@
+{
+  "declared": [],
+  "delegatedActions": [
+    {
+      "methodName": "Clear",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_0EEYENJFM2A199M48396X5Z87B",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_60F318Z0BGBQQS3EDC06HEHNCT",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the tutorial.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "チュートリアルを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "The tutorial clear the referral settles on. Clearing it settles the player's referral when one is due.",
+      "label": "Tutorial"
+    },
+    "ja": {
+      "description": "紹介の節目にするチュートリアルのクリアです。クリアすると、紹介が成立していなければ成立させます。",
+      "label": "チュートリアル"
+    }
+  },
+  "name": "Tutorial",
+  "singleEntry": true
+}

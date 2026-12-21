@@ -1,0 +1,32 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  ExchangeCurrentRateMaster_ReferralDemo:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "ReferralDemo"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "tutorial"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Script:InvokeScript"
+                request: "{\"args\":\"{\\\"userId\\\":\\\"#{userId}\\\"}\",\"scriptId\":\"grn:gs2:{region}:{ownerId}:script:ReferralScript:script:SettleReferral\",\"userId\":\"#{userId}\"}"
+          - name: "referrallimit"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Limit:DeleteCounterByUserId"
+                request: "{\"counterName\":\"referrals\",\"limitName\":\"referral\",\"namespaceName\":\"Referral\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_ReferralDemo"
+  ExchangeNamespace_ReferralDemo:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "ReferralDemo"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false

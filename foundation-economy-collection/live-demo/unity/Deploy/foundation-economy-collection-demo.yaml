@@ -1,0 +1,260 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  ExchangeCurrentRateMaster_CollectionGetOne:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "CollectionGetOne"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "dragon"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"dragon\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "golem"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"golem\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "knight"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"knight\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "mage"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"mage\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "slime"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"slime\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_CollectionGetOne"
+  ExchangeCurrentRateMaster_CollectionGetThree:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "CollectionGetThree"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "dragon"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":3,\"inventoryName\":\"Collection\",\"itemName\":\"dragon\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "golem"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":3,\"inventoryName\":\"Collection\",\"itemName\":\"golem\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "knight"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":3,\"inventoryName\":\"Collection\",\"itemName\":\"knight\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "mage"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":3,\"inventoryName\":\"Collection\",\"itemName\":\"mage\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+          - name: "slime"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Inventory:AcquireItemSetByUserId"
+                request: "{\"acquireCount\":3,\"inventoryName\":\"Collection\",\"itemName\":\"slime\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_CollectionGetThree"
+  ExchangeCurrentRateMaster_CollectionStartOver:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "CollectionStartOver"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "dragon"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeItemSetByUserId"
+                request: "{\"consumeCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"dragon\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"dragon\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"dragon\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "golem"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeItemSetByUserId"
+                request: "{\"consumeCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"golem\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"golem\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"golem\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "knight"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeItemSetByUserId"
+                request: "{\"consumeCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"knight\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"knight\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"knight\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "mage"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeItemSetByUserId"
+                request: "{\"consumeCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"mage\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"mage\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"mage\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "slime"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeItemSetByUserId"
+                request: "{\"consumeCount\":1,\"inventoryName\":\"Collection\",\"itemName\":\"slime\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"slime\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+              - action: "Gs2Inventory:SetSimpleItemsByUserId"
+                request: "{\"counts\":[{\"count\":0,\"itemName\":\"slime\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_CollectionStartOver"
+  ExchangeCurrentRateMaster_CollectionUpgrade:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "CollectionUpgrade"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "dragon"
+            verifyActions:
+              - action: "Gs2Inventory:VerifyItemSetByUserId"
+                request: "{\"count\":1,\"inventoryName\":\"Collection\",\"itemName\":\"dragon\",\"multiplyValueSpecifyingQuantity\":true,\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\",\"verifyType\":\"greaterEqual\"}"
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":5,\"itemName\":\"dragon\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"dragon\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "golem"
+            verifyActions:
+              - action: "Gs2Inventory:VerifyItemSetByUserId"
+                request: "{\"count\":1,\"inventoryName\":\"Collection\",\"itemName\":\"golem\",\"multiplyValueSpecifyingQuantity\":true,\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\",\"verifyType\":\"greaterEqual\"}"
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":5,\"itemName\":\"golem\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"golem\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "knight"
+            verifyActions:
+              - action: "Gs2Inventory:VerifyItemSetByUserId"
+                request: "{\"count\":1,\"inventoryName\":\"Collection\",\"itemName\":\"knight\",\"multiplyValueSpecifyingQuantity\":true,\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\",\"verifyType\":\"greaterEqual\"}"
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":5,\"itemName\":\"knight\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"knight\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "mage"
+            verifyActions:
+              - action: "Gs2Inventory:VerifyItemSetByUserId"
+                request: "{\"count\":1,\"inventoryName\":\"Collection\",\"itemName\":\"mage\",\"multiplyValueSpecifyingQuantity\":true,\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\",\"verifyType\":\"greaterEqual\"}"
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":5,\"itemName\":\"mage\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"mage\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+          - name: "slime"
+            verifyActions:
+              - action: "Gs2Inventory:VerifyItemSetByUserId"
+                request: "{\"count\":1,\"inventoryName\":\"Collection\",\"itemName\":\"slime\",\"multiplyValueSpecifyingQuantity\":true,\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\",\"verifyType\":\"greaterEqual\"}"
+            consumeActions:
+              - action: "Gs2Inventory:ConsumeSimpleItemsByUserId"
+                request: "{\"consumeCounts\":[{\"count\":5,\"itemName\":\"slime\"}],\"inventoryName\":\"CollectionPiece\",\"namespaceName\":\"Collection\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2Inventory:AcquireSimpleItemsByUserId"
+                request: "{\"acquireCounts\":[{\"count\":1,\"itemName\":\"slime\"}],\"inventoryName\":\"Star\",\"namespaceName\":\"CollectionStar\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_CollectionUpgrade"
+  ExchangeNamespace_CollectionGetOne:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "CollectionGetOne"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  ExchangeNamespace_CollectionGetThree:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "CollectionGetThree"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  ExchangeNamespace_CollectionStartOver:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "CollectionStartOver"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  ExchangeNamespace_CollectionUpgrade:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "CollectionUpgrade"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  InventoryCurrentItemModelMaster_CollectionStar:
+    Type: "GS2::Inventory::CurrentItemModelMaster"
+    Properties:
+      NamespaceName: "CollectionStar"
+      Settings:
+        version: "2019-02-05"
+        inventoryModels: []
+        simpleInventoryModels:
+          - name: "Star"
+            simpleItemModels:
+              - name: "dragon"
+              - name: "golem"
+              - name: "knight"
+              - name: "mage"
+              - name: "slime"
+        bigInventoryModels: []
+      Mode: "direct"
+    DependsOn:
+      - "InventoryNamespace_CollectionStar"
+  InventoryNamespace_CollectionStar:
+    Type: "GS2::Inventory::Namespace"
+    Properties:
+      Name: "CollectionStar"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false

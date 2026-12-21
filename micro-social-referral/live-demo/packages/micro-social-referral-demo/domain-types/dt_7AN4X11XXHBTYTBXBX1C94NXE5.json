@@ -1,0 +1,131 @@
+{
+  "actionPropertyTransforms": [
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "slot",
+            "source": {
+              "kind": "static",
+              "value": 0
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_4C7K4PT5MQA17SQYH2RS0W9D0T"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_128M69PST19WRR9BGD46M0YWAC",
+          "transformPackageId": "foundation-economy-currency"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_1VYAT59HWBBVFRQM5WFKZSTVDV"
+    },
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "slot",
+            "source": {
+              "kind": "static",
+              "value": 0
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_6PCCQJ3ZCQA5292XREQHKMEATZ"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_128M69PST19WRR9BGD46M0YWAC",
+          "transformPackageId": "foundation-economy-currency"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_53R54SC3Z2B3986V1YQ3SJFFMA"
+    }
+  ],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_4C7K4PT5MQA17SQYH2RS0W9D0T",
+      "localizedDisplay": {
+        "en": {
+          "description": "Free coins the referred player receives on opening their message.",
+          "label": "Referred player's coins",
+          "unit": "coins"
+        },
+        "ja": {
+          "description": "紹介された人がメッセージを開いたときに受け取る無償のコインです。",
+          "label": "紹介された人のコイン",
+          "unit": "枚"
+        }
+      },
+      "name": "refereeCoins",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_6PCCQJ3ZCQA5292XREQHKMEATZ",
+      "localizedDisplay": {
+        "en": {
+          "description": "Free coins the referrer receives on opening their message.",
+          "label": "Referrer's coins",
+          "unit": "coins"
+        },
+        "ja": {
+          "description": "紹介した人がメッセージを開いたときに受け取る無償のコインです。",
+          "label": "紹介した人のコイン",
+          "unit": "枚"
+        }
+      },
+      "name": "referrerCoins",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_7AN4X11XXHBTYTBXBX1C94NXE5",
+  "kind": "overlay",
+  "localizedDisplay": {
+    "en": {
+      "description": "The live demo's friend referral: a limit of 3 referrals, and free coins as both sides' rewards.",
+      "label": "Friend referral"
+    },
+    "ja": {
+      "description": "ライブデモの友達紹介です。紹介の上限を 3 人にし、2 人の報酬に無償のコインを付けます。",
+      "label": "友達紹介"
+    }
+  },
+  "name": "Referral",
+  "renamedInheritedProperties": {},
+  "singleEntry": true,
+  "source": {
+    "domainTypeId": "dt_1T5B9MCW0BAZZBWHD1K895HMDY",
+    "packageId": "micro-social-referral"
+  }
+}

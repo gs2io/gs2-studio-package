@@ -1,0 +1,32 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_743E1724MHA8MBYVG88B0EZJ18"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    }
+  ],
+  "id": "mdr_448MGJ7CWMA3DAKQXT8QA431S5",
+  "location": {
+    "modelName": "RateModel",
+    "service": "exchange"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_743E1724MHA8MBYVG88B0EZJ18"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_3VKACSFB8MA42ANRCWAE59D6PH"
+  }
+}

@@ -1,0 +1,46 @@
+GS2TemplateFormatVersion: "2019-05-01"
+Resources:
+  ExchangeCurrentRateMaster_ExchangeStartOver:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "ExchangeStartOver"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "startergift"
+            verifyActions: []
+            consumeActions: []
+            acquireActions:
+              - action: "Gs2Limit:DeleteCounterByUserId"
+                request: "{\"counterName\":\"startergift\",\"limitName\":\"startergift\",\"namespaceName\":\"ExchangeStarterGift\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_ExchangeStartOver"
+  ExchangeNamespace_ExchangeStartOver:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "ExchangeStartOver"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  LimitCurrentLimitMaster_ExchangeStarterGift:
+    Type: "GS2::Limit::CurrentLimitMaster"
+    Properties:
+      NamespaceName: "ExchangeStarterGift"
+      Settings:
+        version: "2019-04-05"
+        limitModels:
+          - metadata: ""
+            name: "startergift"
+            resetType: "notReset"
+      Mode: "direct"
+    DependsOn:
+      - "LimitNamespace_ExchangeStarterGift"
+  LimitNamespace_ExchangeStarterGift:
+    Type: "GS2::Limit::Namespace"
+    Properties:
+      Name: "ExchangeStarterGift"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false

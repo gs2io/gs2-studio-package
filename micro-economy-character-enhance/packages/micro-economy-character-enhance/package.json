@@ -1,7 +1,7 @@
 {
   "id": "micro-economy-character-enhance",
   "name": "micro-economy-character-enhance",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "engines": {
     "gs2studio": ">=2026.11.22"
   },

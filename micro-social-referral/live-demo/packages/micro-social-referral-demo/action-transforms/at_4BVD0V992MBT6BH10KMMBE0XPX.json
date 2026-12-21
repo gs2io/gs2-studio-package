@@ -1,0 +1,47 @@
+{
+  "category": "acquire",
+  "id": "at_4BVD0V992MBT6BH10KMMBE0XPX",
+  "importedResourceRefs": [
+    {
+      "kind": "external",
+      "resourceId": "mdr_4JDXF92640BTRBPSN1GC4DSB3A",
+      "resourceKind": "masterData",
+      "sourcePackageId": "micro-social-referral"
+    }
+  ],
+  "name": "ClearReferrals",
+  "outputs": [
+    {
+      "actionName": "Gs2Limit:DeleteCounterByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "limitName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "counterName",
+          "value": "referrals"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        }
+      ],
+      "resourceRef": {
+        "kind": "external",
+        "resourceId": "mdr_4JDXF92640BTRBPSN1GC4DSB3A",
+        "resourceKind": "masterData",
+        "sourcePackageId": "micro-social-referral"
+      }
+    }
+  ],
+  "parameters": []
+}

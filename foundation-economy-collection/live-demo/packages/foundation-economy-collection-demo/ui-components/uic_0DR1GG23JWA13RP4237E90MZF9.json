@@ -1,0 +1,169 @@
+{
+  "id": "uic_0DR1GG23JWA13RP4237E90MZF9",
+  "items": [
+    {
+      "componentClassName": "OwnedLabel",
+      "id": "uii_5D6Q2DW6FPB65TYH10Z3S8HXCW",
+      "kind": "templateLabel",
+      "name": "CollectionItem",
+      "sources": [
+        {
+          "key": "id",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+          }
+        },
+        {
+          "key": "pieces",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_1FGA9MKSR4B6AAMZ11W78W053V"
+          }
+        },
+        {
+          "key": "stars",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_41EWS4BPDVBYKB6C4RDBZYKTE6"
+          }
+        }
+      ],
+      "template": "{id}: owned, {pieces} pieces, {stars} stars"
+    },
+    {
+      "componentClassName": "NotOwnedLabel",
+      "id": "uii_5JTPVTGYEPAR9BX6NXMCQQSCZQ",
+      "kind": "templateLabel",
+      "name": "CollectionItem",
+      "sources": [
+        {
+          "key": "id",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+          }
+        },
+        {
+          "key": "pieces",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_1FGA9MKSR4B6AAMZ11W78W053V"
+          }
+        }
+      ],
+      "template": "{id}: not owned, {pieces} pieces"
+    },
+    {
+      "componentClassName": "RuleLabel",
+      "id": "uii_3R73QX7TXPAPSSFDY2DX7SX4FP",
+      "kind": "templateLabel",
+      "name": "CollectionItem",
+      "sources": [
+        {
+          "key": "piecesPerDuplicate",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_6HAE30GBBFAASABTMXNDV874M6"
+          }
+        }
+      ],
+      "template": "Each duplicate: +{piecesPerDuplicate} pieces. Upgrade: 5 pieces for a star."
+    },
+    {
+      "componentClassName": "OwnedActiveToggle",
+      "condition": {
+        "kind": "comparison",
+        "lhs": {
+          "kind": "property",
+          "propertyId": "prop_6BY0KAK4QKB4YBA1FV9440DG9D"
+        },
+        "operator": "gt",
+        "rhs": {
+          "kind": "literal",
+          "value": 0
+        }
+      },
+      "id": "uii_2Z5855B6EHAGH913J082TBHT57",
+      "kind": "activeToggle",
+      "name": "CollectionItem"
+    },
+    {
+      "componentClassName": "NotOwnedActiveToggle",
+      "condition": {
+        "child": {
+          "kind": "comparison",
+          "lhs": {
+            "kind": "property",
+            "propertyId": "prop_6BY0KAK4QKB4YBA1FV9440DG9D"
+          },
+          "operator": "gt",
+          "rhs": {
+            "kind": "literal",
+            "value": 0
+          }
+        },
+        "kind": "not"
+      },
+      "id": "uii_56B221C5JQBJ1S89HWMEW0KF1P",
+      "kind": "activeToggle",
+      "name": "CollectionItem"
+    },
+    {
+      "arguments": [],
+      "componentClassName": "GetOneButton",
+      "id": "uii_4YC97GJDRQABAV4YP7ZPRF2N07",
+      "kind": "buttonAction",
+      "name": "CollectionItem",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_2EX7T3FF5SA2NTAQ5FH68DF24R",
+        "resourceKind": "masterData"
+      }
+    },
+    {
+      "arguments": [],
+      "componentClassName": "GetThreeButton",
+      "id": "uii_0RAYC1WW93BAAVQ4D556XSPZ9R",
+      "kind": "buttonAction",
+      "name": "CollectionItem",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_71W41GVPN9BPH95VEZ5AXMGVKQ",
+        "resourceKind": "masterData"
+      }
+    },
+    {
+      "arguments": [],
+      "componentClassName": "UpgradeButton",
+      "id": "uii_6YSFVX8GM6AG4S04WV031WG2AT",
+      "kind": "buttonAction",
+      "name": "CollectionItem",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_19WQ58AHP5A5QRF503P1TS3TE7",
+        "resourceKind": "masterData"
+      }
+    },
+    {
+      "arguments": [],
+      "componentClassName": "StartOverButton",
+      "id": "uii_3RVWF0XRJQAHT85N7G0W12APHP",
+      "kind": "buttonAction",
+      "name": "CollectionItem",
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_1VZD8ZYNZGACM8B71W41P5A1MC",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY",
+    "propertyPath": []
+  }
+}

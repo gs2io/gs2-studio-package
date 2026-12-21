@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:BundleProduct.coins": "prop_4QX5VBSSHXA1Z8S8R83YC3ZPRD",
+    "property:BundleProduct.contents": "prop_0XQEPCGZYVB8Q89H9VFQRRNMSY",
+    "property:BundleProduct.elixirs": "prop_3RXNF1A5X6ARYTJB5R1A28A013",
+    "property:BundleProduct.ethers": "prop_7AE2R4QR2MBKS8HNFYM7P1SPTV",
+    "property:BundleProduct.maxPurchases": "prop_15KPV8BK5RAC4TKMAKWMWTHPRS",
+    "property:BundleProduct.potions": "prop_7NQCB73DYHBJ5S1XAMPDP8T78Z",
+    "property:BundleProduct.terms": "prop_2ZC63WFG6FBJBT8CZ0FN2PPVX1",
+    "row:[\"micro-shop-bundle\",\"dt_0Y587HZM3KBJ48NVBRAWGJEVPA\",\"happy_hour_pack\"]": "row_4WT5EPMSK9B139NR23VAEXP2ER",
+    "row:[\"micro-shop-bundle\",\"dt_0Y587HZM3KBJ48NVBRAWGJEVPA\",\"potion_pack\"]": "row_7AWQYV4CB7AGKB074GPWJBJKVZ",
+    "row:[\"micro-shop-bundle\",\"dt_0Y587HZM3KBJ48NVBRAWGJEVPA\",\"starter_pack\"]": "row_3W3NX9CG9CBT48S68G4C4VG628",
+    "row:[\"micro-shop-bundle-demo\",\"type:PurchaseLimit\",\"purchaselimit\"]": "row_2MFXG1A43CBF2VTBNBB8QVM2E8",
+    "transform:BundleContents": "at_1D186XR62MATG85M9E8CQXP26V",
+    "transform:ClearPurchases": "at_1FX0YT9WR4AKZS3MZ6M6ZHV9C4",
+    "transform:CountUpPurchase": "at_63JH90FPGYBB1VGYSNRQ0FEFQH",
+    "type:BundleProduct": "dt_2NDDA46HNFBVCAF6A0J2FD97TK",
+    "type:PurchaseLimit": "dt_4VJFY5B672AVTSPG7F21QG4MMN"
+  },
+  "deterministicOverrides": {}
+}

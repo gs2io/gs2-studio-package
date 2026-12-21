@@ -1,0 +1,125 @@
+{
+  "actionPropertyTransforms": [],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [
+    {
+      "bindingHint": "userData",
+      "id": "prop_41EWS4BPDVBYKB6C4RDBZYKTE6",
+      "localizedDisplay": {
+        "en": {
+          "description": "Stars the kind has from upgrades paid with its pieces.",
+          "label": "Stars",
+          "unit": "stars"
+        },
+        "ja": {
+          "description": "欠片を使った強化で得た星の数です。",
+          "label": "星",
+          "unit": "個"
+        }
+      },
+      "name": "stars",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "GetOne",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_2EX7T3FF5SA2NTAQ5FH68DF24R",
+        "resourceKind": "masterData"
+      }
+    },
+    {
+      "methodName": "GetThree",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_71W41GVPN9BPH95VEZ5AXMGVKQ",
+        "resourceKind": "masterData"
+      }
+    },
+    {
+      "methodName": "Upgrade",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_19WQ58AHP5A5QRF503P1TS3TE7",
+        "resourceKind": "masterData"
+      }
+    },
+    {
+      "methodName": "StartOver",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_1VZD8ZYNZGACM8B71W41P5A1MC",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_3H6J15VREKBF9B9Z8TDZ8YB2YY",
+  "kind": "overlay",
+  "localizedDisplay": {
+    "en": {
+      "description": "A collectible of the live demo. Spending its pieces on an upgrade gives the kind a star.",
+      "label": "Collection item"
+    },
+    "ja": {
+      "description": "ライブデモの収集物です。欠片を使った強化で、種類ごとに星が増えます。",
+      "label": "コレクション"
+    }
+  },
+  "name": "CollectionItem",
+  "renamedInheritedProperties": {},
+  "singleEntry": false,
+  "source": {
+    "domainTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ",
+    "packageId": "foundation-economy-collection"
+  }
+}

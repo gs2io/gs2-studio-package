@@ -1,0 +1,29 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_7VS0DEQP9NAZBVWZNJWKF3HJ9Z",
+        "transformPackageId": "micro-shop-exchange-demo"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_52T0JRBCF2BYNRHFXR7P1D4HQG",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_743E1724MHA8MBYVG88B0EZJ18"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_448MGJ7CWMA3DAKQXT8QA431S5"
+  }
+}

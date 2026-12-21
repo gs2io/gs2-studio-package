@@ -140,6 +140,17 @@ function demoProduct(
   };
 }
 
+// The bundle demo's store products: GS2-Money2 verifies each bundle's receipt against its own product, and the products
+// live in this shared stack, so they are authored here for every demo that deploys it. The currency shop asks every
+// product for `count`; with no prices it does not list them.
+function bundleProduct(productId: string) {
+  return {
+    [currency.propertyId("StoreProduct", "appleAppStoreProductId")]: productId,
+    [currency.propertyId("StoreProduct", "googlePlayProductId")]: productId,
+    [shop.propertyId("StoreProduct", "count")]: 0,
+  };
+}
+
 export const foundationEconomyCurrencyDemo = definePackage({
   id: "foundation-economy-currency-demo",
   version: "0.0.1",
@@ -163,6 +174,9 @@ export const foundationEconomyCurrencyDemo = definePackage({
     instance(StoreProduct, "coin_small", demoProduct("io.gs2.demo.coin.small", 10, { JPY: 100, USD: 1, XXX: 1 })),
     instance(StoreProduct, "coin_medium", demoProduct("io.gs2.demo.coin.medium", 50, { JPY: 200, USD: 2, XXX: 2 })),
     instance(StoreProduct, "coin_large", demoProduct("io.gs2.demo.coin.large", 250, { JPY: 300, USD: 3, XXX: 3 })),
+    instance(StoreProduct, "starter_pack", bundleProduct("io.gs2.demo.pack.starter")),
+    instance(StoreProduct, "happy_hour_pack", bundleProduct("io.gs2.demo.pack.happy_hour")),
+    instance(StoreProduct, "potion_pack", bundleProduct("io.gs2.demo.pack.potion")),
     instance(FreeDeposit, "freedeposit", { count: 100 }),
     instance(PaidDeposit, "paiddeposit", { count: 50 }),
   ],

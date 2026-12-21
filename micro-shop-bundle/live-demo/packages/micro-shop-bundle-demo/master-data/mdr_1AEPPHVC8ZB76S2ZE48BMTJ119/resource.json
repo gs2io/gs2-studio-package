@@ -1,0 +1,34 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "countUpScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "BundlePurchaseLimit"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_1AEPPHVC8ZB76S2ZE48BMTJ119",
+  "location": {
+    "modelName": "Namespace",
+    "service": "limit"
+  }
+}

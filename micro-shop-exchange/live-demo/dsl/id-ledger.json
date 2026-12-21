@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:ExchangeRate.costCount": "prop_0C6PSQY8APBKVTT15F5ZGSN86D",
+    "property:ExchangeRate.costItem": "prop_7ARF2ZZV7AAS5RC9Q93YYZHAN6",
+    "property:ExchangeRate.kind": "prop_3XAACCKXN8AKMV0M4R1VDEJ2E4",
+    "property:ExchangeRate.rewardCount": "prop_3G7BHA12XZAS1AK9643MNW9W1W",
+    "property:ExchangeRate.rewardItem": "prop_1NFZTTC923BB8SQQ3KYCYWQ60B",
+    "property:ExchangeRate.staminaRecovery": "prop_6NBX3MH8ZMBQ0VJKM8AW83XNF2",
+    "row:[\"micro-shop-exchange\",\"dt_587P77EK16AA6TM17YRV07V5EE\",\"gift_elixir\"]": "row_7DPD97FNW0B2BR6X84VCRVS1NG",
+    "row:[\"micro-shop-exchange\",\"dt_587P77EK16AA6TM17YRV07V5EE\",\"gift_ether\"]": "row_53AEQD7SSHAB79QGNFWNC7BA7M",
+    "row:[\"micro-shop-exchange\",\"dt_587P77EK16AA6TM17YRV07V5EE\",\"gift_potion\"]": "row_37XWDF4EBKA4DTZNWH6JP34ZQA",
+    "row:[\"micro-shop-exchange\",\"dt_587P77EK16AA6TM17YRV07V5EE\",\"trade_ether\"]": "row_6YZ6WDKA8SBATVRWSFFDDHGFYT",
+    "row:[\"micro-shop-exchange\",\"dt_587P77EK16AA6TM17YRV07V5EE\",\"use_ether\"]": "row_1PKJN3M8T3B27T4EGG2QZC5G8V",
+    "row:[\"micro-shop-exchange-demo\",\"type:StarterGift\",\"startergift\"]": "row_1Z1YGPT87PATV83FJBVYEFNVG1",
+    "transform:ClearStarterGift": "at_7VS0DEQP9NAZBVWZNJWKF3HJ9Z",
+    "transform:ExchangeCost": "at_057483BT3SBF688GAH4ABCVF1X",
+    "transform:ExchangeReward": "at_346JTCXNNNB4B8989HKZMVK858",
+    "transform:TakeStarterGift": "at_50FTKHBD5XBWRTKC25XR1XP84A",
+    "type:ExchangeRate": "dt_2N7CJ9HK3KA5STJY9QKKJC4CZM",
+    "type:StarterGift": "dt_743E1724MHA8MBYVG88B0EZJ18"
+  },
+  "deterministicOverrides": {}
+}

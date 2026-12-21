@@ -27,11 +27,11 @@
       "id": "prop_0JRX4ZXGQVBXY8JYEQ95C0F46B",
       "localizedDisplay": {
         "en": {
-          "description": "Identifier of the data's version, changed by each save. Empty until the session saves, loads or lists the data.",
+          "description": "Identifier of the data's version, changed by each save. Empty while a save has not finished, and until the session saves, loads or lists the data.",
           "label": "Generation"
         },
         "ja": {
-          "description": "保存のたびに変わる、データの版の識別子です。このセッションでまだ保存・読み込み・一覧の取得をしていなければ空です。",
+          "description": "保存のたびに変わる、データの版の識別子です。保存が終わっていない間と、このセッションでまだ保存・読み込み・一覧の取得をしていない間は空です。",
           "label": "世代"
         }
       },

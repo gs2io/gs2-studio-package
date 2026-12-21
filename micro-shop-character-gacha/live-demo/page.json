@@ -24,7 +24,7 @@
     },
     "StoreProduct#Buy coins": {
       "scope": {
-        "currencyType": "XXX"
+        "showcaseName": "XXX"
       },
       "axis": "ShowcaseShopCurrencyMaster",
       "rows": [

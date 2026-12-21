@@ -1,0 +1,88 @@
+{
+  "category": "consume",
+  "id": "at_057483BT3SBF688GAH4ABCVF1X",
+  "name": "ExchangeCost",
+  "outputs": [
+    {
+      "conditions": [
+        {
+          "operator": "gt",
+          "sourceParameter": "costCount",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "itemName",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "costItem"
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "costCount"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_5MZS971WV985R8Q1TP98MGN18Y",
+          "transformPackageId": "foundation-economy-inventory"
+        }
+      },
+      "kind": "delegation"
+    },
+    {
+      "conditions": [
+        {
+          "operator": "eq",
+          "sourceParameter": "kind",
+          "value": "gift"
+        }
+      ],
+      "invocation": {
+        "arguments": [],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_50FTKHBD5XBWRTKC25XR1XP84A",
+          "transformPackageId": "micro-shop-exchange-demo"
+        }
+      },
+      "kind": "delegation"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "kind",
+      "required": true,
+      "type": {
+        "kind": "enum",
+        "values": [
+          "trade",
+          "drink",
+          "gift"
+        ]
+      }
+    },
+    {
+      "name": "costItem",
+      "required": false,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_47E751540GQRMAWTXYFT9376WH"
+      }
+    },
+    {
+      "name": "costCount",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "category": "consume",
+  "id": "at_50FTKHBD5XBWRTKC25XR1XP84A",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "TakeStarterGift",
+  "outputs": [
+    {
+      "actionName": "Gs2Limit:CountUpByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "limitName",
+          "value": "startergift"
+        },
+        {
+          "kind": "static",
+          "parameterName": "counterName",
+          "value": "startergift"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "static",
+          "parameterName": "countUpValue",
+          "value": 1
+        },
+        {
+          "kind": "static",
+          "parameterName": "maxValue",
+          "value": 1
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": []
+}

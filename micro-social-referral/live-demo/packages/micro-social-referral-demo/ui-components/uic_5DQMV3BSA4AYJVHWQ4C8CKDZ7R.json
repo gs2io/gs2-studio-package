@@ -1,0 +1,32 @@
+{
+  "id": "uic_5DQMV3BSA4AYJVHWQ4C8CKDZ7R",
+  "items": [
+    {
+      "componentClassName": "RuleLabel",
+      "id": "uii_4QTHA3Y7HVA269S2BGXSP9QXCZ",
+      "kind": "templateLabel",
+      "name": "Referral",
+      "sources": [
+        {
+          "key": "refereeCoins",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_4C7K4PT5MQA17SQYH2RS0W9D0T"
+          }
+        },
+        {
+          "key": "referrerCoins",
+          "source": {
+            "kind": "property",
+            "propertyId": "prop_6PCCQJ3ZCQA5292XREQHKMEATZ"
+          }
+        }
+      ],
+      "template": "A referred player who clears the tutorial settles the referral: they get {refereeCoins} coins and the referrer gets {referrerCoins}, each in a message to open in the inbox. A referrer is paid for a limited number of referrals, shown below; after that, their code is refused."
+    }
+  ],
+  "target": {
+    "hostTypeId": "dt_7AN4X11XXHBTYTBXBX1C94NXE5",
+    "propertyPath": []
+  }
+}
