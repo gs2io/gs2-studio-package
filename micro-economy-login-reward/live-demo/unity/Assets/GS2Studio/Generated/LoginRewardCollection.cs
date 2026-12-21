@@ -29,7 +29,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         ScheduleId? Schedule { get; }
 
         /// <summary>
-        /// UTC hour when streaming moves on to the next day. Not used when a schedule is set.
+        /// UTC hour when streaming moves on to the next day. Not used in schedule mode.
         /// </summary>
         int? ResetHour { get; }
 
@@ -54,7 +54,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         DateTime? LastReceivedAt { get; }
 
         /// <summary>
-        /// Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step is claimed (unless streaming mode repeats, which starts over at the first step), and outside the schedule's period.
+        /// Whether the player could claim today's step when the row was read. False once today's step is claimed, and after the last step is claimed (unless streaming mode repeats, which starts over at the first step). Outside the schedule's period GS2 refuses to read the row (schedule.notInSchedule).
         /// </summary>
         bool? Receivable { get; }
 

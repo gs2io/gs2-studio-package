@@ -69,8 +69,8 @@ const LoginRewardCollection = defineDomainType("LoginRewardCollection", {
       resetHour: jaEnField(
         "日付更新時刻",
         "Daily reset hour",
-        "streaming で受け取り日を次の日へ進めるUTC時刻です。開催スケジュールを指定したときは使われません。",
-        "UTC hour when streaming moves on to the next day. Not used when a schedule is set.",
+        "streaming で受け取り日を次の日へ進めるUTC時刻です。schedule モードでは使われません。",
+        "UTC hour when streaming moves on to the next day. Not used in schedule mode.",
         { ja: "時", en: "hour" }
       ),
       repeat: jaEnField(
@@ -106,8 +106,8 @@ const LoginRewardCollection = defineDomainType("LoginRewardCollection", {
       receivable: jaEnField(
         "受け取り可能",
         "Receivable",
-        "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。今日の段階を受け取り済みのとき、最後の段階まで受け取ったとき（streaming で繰り返しが有効なら最初の段階に戻るので当たりません）、開催スケジュールの期間外のときは false です。",
-        "Whether the player could claim today's step when the row was read. False once today's step is claimed, after the last step is claimed (unless streaming mode repeats, which starts over at the first step), and outside the schedule's period."
+        "読み込んだ時点で、プレイヤーが今日の段階を受け取れるかどうかです。今日の段階を受け取り済みのとき、最後の段階まで受け取ったとき（streaming で繰り返しが有効なら最初の段階に戻るので当たりません）は false です。開催スケジュールの期間外は、GS2 が読み込みそのものを断ります（schedule.notInSchedule）。",
+        "Whether the player could claim today's step when the row was read. False once today's step is claimed, and after the last step is claimed (unless streaming mode repeats, which starts over at the first step). Outside the schedule's period GS2 refuses to read the row (schedule.notInSchedule)."
       ),
       nextReceivableAt: jaEnField(
         "次に受け取れる日時",
@@ -243,7 +243,7 @@ const ResetReceiveStatusTransform = defineActionTransform("ResetReceiveStatus", 
 
 export const microEconomyLoginReward = definePackage({
   id: "micro-economy-login-reward",
-  version: "0.0.6",
+  version: "0.0.7",
   usageNotes,
   display: {
     ja: {

@@ -44,7 +44,16 @@ its `LoginReward` rows are its steps, each with the rewards one claim grants.
   for an earlier version). To catch the change when it happens, put the countdown on a GameObject that stays active.
   Do not call `Invalidate()` or `Reload()` after a claim: the handler follows the result of the Receive action.
 - In `streaming` mode `nextReceivableAt` is the next daily reset (`resetHour`). In `schedule` mode it is the start of
-  the next step, counted in days from the start of the `Schedule` row's event, and outside the event's period
-  `receivable` is false and `nextReceivableAt` has no value.
+  the next step, counted in days from the start of the `Schedule` row's event.
+- A bonus with a `schedule`, in either mode, can be read and claimed only while that `Schedule` row's event is open.
+  Before the event opens and after it closes, GS2 refuses to read the player's row of the bonus with BadRequest
+  `schedule.notInSchedule`, and refuses a claim the same way. The `LoginRewardCollectionHandler` then loads nothing:
+  it raises `Failed` and logs the error, and `receivable`, `nextReceivableAt` and `receivedSteps` are not read.
+- Show such a bonus's UI only while its event is open. A `ScheduleListHandler` of `foundation-economy-schedule` lists
+  the events open now, and that package's USAGE shows how to read an event's period from the game's code.
+- A row of a `LoginRewardCollectionListHandler` whose `_axis` is `LoginRewardLoginRewardMaster` does not read the
+  player's row of its bonus, so one bonus out of its period does not make the list fail. To show a bonus's
+  `receivable`, `nextReceivableAt` or `receivedSteps`, use a `LoginRewardCollectionHandler` whose `_id` is that
+  bonus's row id.
 - GS2 refuses a second claim on the same day. The refusal reaches the button's `OnFailed`; nothing is granted twice.
 - `LoginRewardCollection` also has a generated `MissedReceive` method for `missedReceiveRelief`; it has no button.
