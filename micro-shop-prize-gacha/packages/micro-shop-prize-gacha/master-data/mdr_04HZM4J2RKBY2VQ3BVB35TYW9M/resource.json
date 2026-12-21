@@ -1,0 +1,34 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "lotteryTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "PrizeGacha"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    }
+  ],
+  "id": "mdr_04HZM4J2RKBY2VQ3BVB35TYW9M",
+  "location": {
+    "modelName": "Namespace",
+    "service": "lottery"
+  }
+}

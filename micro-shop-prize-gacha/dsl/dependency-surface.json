@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 1,
+  "packageId": "micro-shop-prize-gacha",
+  "types": {
+    "PrizeGacha": {
+      "id": "dt_656BN1W4VHB2E8VKQ14XRVZEG2",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-shop-prize-gacha",
+      "canonicalTypeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2",
+      "generatedHandlers": [
+        "PrizeGachaHandler",
+        "PrizeGachaListHandler",
+        "PrizeGachaListItemHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "lottery.LotteryModel",
+          "lottery.PrizeTable"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the gacha draw."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "ガチャの抽選を一意に識別します。"
+            }
+          }
+        }
+      }
+    },
+    "PrizeGachaOffer": {
+      "id": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-shop-prize-gacha",
+      "canonicalTypeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274",
+      "delegatedActions": {
+        "Buy": {
+          "targetResource": {
+            "sourcePackageId": "micro-shop-prize-gacha",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_3R3FNZWPD0A208XGSD8HFZAYKF"
+          },
+          "targetActionKey": "Gs2Showcase:DisplayItem.Buy",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "PrizeGachaOfferHandler",
+        "PrizeGachaOfferListHandler",
+        "PrizeGachaOfferListItemHandler",
+        "PrizeGachaOfferListByGachaHandler",
+        "PrizeGachaOfferListByGuaranteedGachaHandler",
+        "PrizeGachaOfferListByScheduleHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "showcase.DisplayItem",
+          "showcase.SalesItem",
+          "transaction.AcquireAction",
+          "transaction.ConsumeAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "acquireActions": "prop_492DA928E8BCNRFN24F94GR529",
+        "consumeActions": "prop_6T905M895EAZBRKNEEYMYCE5XC",
+        "drawCount": "prop_4C9M0TWW04B8XAYXA8TP06VZ6D",
+        "gacha": "prop_4M9XT7DY2HAX3T5CSEF0WCA54S",
+        "guaranteedCount": "prop_563J4W7AB5AX68ACVX8SAP1AAH",
+        "guaranteedGacha": "prop_4E4JRPW7JCBTJVD68DAQ24JXGX",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "schedule": "prop_3GSPWFN7F8B94TZRFA8ENSWPVS"
+      },
+      "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Acquire actions per purchase",
+              "description": "Acquire actions executed in the same transaction as the draws of one purchase, such as pity points or a mission counter."
+            },
+            "ja": {
+              "label": "購入ごとの追加付与",
+              "description": "1 回の購入で、抽選と同じトランザクションで実行する獲得アクションです。天井のポイントやミッションのカウンターに使います。"
+            }
+          }
+        },
+        "consumeActions": {
+          "type": "list<consumeAction>",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Purchase costs",
+              "description": "Consume actions executed for one purchase, such as spending currency or a ticket, or a purchase limit. While it is empty, the offer is free."
+            },
+            "ja": {
+              "label": "購入のコスト",
+              "description": "1 回の購入で実行する消費アクションです。通貨・チケットの消費や購入回数の上限に使います。空なら無料で引けます。"
+            }
+          }
+        },
+        "drawCount": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Draw count",
+              "description": "Number of draws one purchase gives. Set 1 or more."
+            },
+            "ja": {
+              "label": "抽選回数",
+              "description": "1 回の購入でガチャの抽選を引く回数です。1 以上にします。"
+            }
+          }
+        },
+        "gacha": {
+          "type": "ref<PrizeGacha>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Gacha draw",
+              "description": "Gacha draw to draw."
+            },
+            "ja": {
+              "label": "ガチャの抽選",
+              "description": "引くガチャの抽選です。"
+            }
+          }
+        },
+        "guaranteedCount": {
+          "type": "int32",
+          "requirement": "conditional",
+          "condition": {
+            "kind": "isSet",
+            "propertyName": "guaranteedGacha"
+          },
+          "requiredWhenMet": true,
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Guaranteed draw count",
+              "description": "Number of guaranteed draws one purchase gives. Set 1 or more when a guaranteed draw is chosen."
+            },
+            "ja": {
+              "label": "確定枠の回数",
+              "description": "1 回の購入で確定枠の抽選を引く回数です。確定枠の抽選を選んだら 1 以上にします。"
+            }
+          }
+        },
+        "guaranteedGacha": {
+          "type": "ref<PrizeGacha>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Guaranteed draw",
+              "description": "Gacha draw of the guaranteed draws, such as one of SR or above. While it is empty, the offer has no guaranteed draw."
+            },
+            "ja": {
+              "label": "確定枠の抽選",
+              "description": "確定枠で引くガチャの抽選です（SR 以上だけの抽選など）。空なら確定枠はありません。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the gacha offer."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "ガチャの売り方を一意に識別します。"
+            }
+          }
+        },
+        "schedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Sales period",
+              "description": "Schedule during which this offer is sold. While it is empty, the offer can be bought at any time."
+            },
+            "ja": {
+              "label": "販売期間",
+              "description": "この売り方で売る期間のスケジュールです。空ならいつでも買えます。"
+            }
+          }
+        }
+      }
+    },
+    "PrizeGachaPrize": {
+      "id": "dt_7TXZF24CB7AEYRTA3Q3Q8PHABQ",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-shop-prize-gacha",
+      "canonicalTypeId": "dt_7TXZF24CB7AEYRTA3Q3Q8PHABQ",
+      "generatedHandlers": [
+        "PrizeGachaPrizeHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "lottery.Prize",
+          "transaction.AcquireAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "acquireActions": "prop_5QKGTJESYBAC4B4V2A42468BET",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "rarity": "prop_17WY277K5TBJ09XZ83VE5GX5YV",
+        "weight": "prop_1HEQB6N5VSB62RXY9DWCGX6ABR"
+      },
+      "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Prize grants",
+              "description": "Acquire actions run when this prize is drawn. Append the actions that give a character, a card, an item and so on in an overlay."
+            },
+            "ja": {
+              "label": "景品の中身",
+              "description": "この景品が出たときに実行する入手アクションです。キャラクター・カード・アイテムなどを渡すアクションを上書きで足します。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the prize."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "景品を一意に識別します。"
+            }
+          }
+        },
+        "rarity": {
+          "type": "ref<PrizeGachaRarity>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Rarity",
+              "description": "Gacha rarity this prize belongs to."
+            },
+            "ja": {
+              "label": "レアリティ",
+              "description": "この景品が属するガチャレアリティです。"
+            }
+          }
+        },
+        "weight": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Draw weight",
+              "description": "Relative weight used to draw this prize within its rarity."
+            },
+            "ja": {
+              "label": "抽選重み",
+              "description": "同じレアリティ内でこの景品が選ばれる相対的な重みです。"
+            }
+          }
+        }
+      }
+    },
+    "PrizeGachaRarity": {
+      "id": "dt_44B8JD3547A9XR3TPDRRXK62FM",
+      "singleEntry": false,
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-shop-prize-gacha",
+      "canonicalTypeId": "dt_44B8JD3547A9XR3TPDRRXK62FM",
+      "generatedHandlers": [
+        "PrizeGachaRarityHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "lottery.PrizeTable"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the gacha rarity."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "ガチャレアリティを一意に識別します。"
+            }
+          }
+        }
+      }
+    },
+    "PrizeGachaRarityRate": {
+      "id": "dt_15TH6WPSKFARMVAQMT14C1DBFV",
+      "singleEntry": false,
+      "compositeKey": [
+        "gacha",
+        "rarity"
+      ],
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-shop-prize-gacha",
+      "canonicalTypeId": "dt_15TH6WPSKFARMVAQMT14C1DBFV",
+      "generatedHandlers": [
+        "PrizeGachaRarityRateHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "lottery.Prize"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "gacha": "prop_3ZHGNJZG29BXE9TW6064TRVNEH",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "rarity": "prop_4DRACJY71BBK39X45S023HMM4A",
+        "weight": "prop_3A4DY1CAQQAK1VM4TC48TX6W7V"
+      },
+      "propertyDetails": {
+        "gacha": {
+          "type": "ref<PrizeGacha>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Gacha draw",
+              "description": "Gacha draw to which this rarity rate applies."
+            },
+            "ja": {
+              "label": "ガチャの抽選",
+              "description": "この排出率を適用するガチャの抽選です。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the rarity draw rate."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "レアリティ排出率を一意に識別します。"
+            }
+          }
+        },
+        "rarity": {
+          "type": "ref<PrizeGachaRarity>",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Rarity",
+              "description": "Gacha rarity whose rate is configured."
+            },
+            "ja": {
+              "label": "レアリティ",
+              "description": "排出率を設定するガチャレアリティです。"
+            }
+          }
+        },
+        "weight": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Draw weight",
+              "description": "Relative weight used to draw this rarity."
+            },
+            "ja": {
+              "label": "抽選重み",
+              "description": "このレアリティが選ばれる相対的な重みです。"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {
+    "DrawGuaranteedPrizeGacha": "at_2JH6PT0FVDBC8V3Q3H5HMA7XYY",
+    "DrawPrizeGacha": "at_6PSA448XD4AKVT5RFFZZ4SRKDP"
+  },
+  "actionTransformSignatures": {
+    "DrawGuaranteedPrizeGacha": {
+      "category": "acquire",
+      "parameters": {
+        "gacha": {
+          "type": "ref<PrizeGacha>",
+          "required": false
+        },
+        "count": {
+          "type": "int32",
+          "required": false
+        }
+      }
+    },
+    "DrawPrizeGacha": {
+      "category": "acquire",
+      "parameters": {
+        "gacha": {
+          "type": "ref<PrizeGacha>",
+          "required": true
+        },
+        "count": {
+          "type": "int32",
+          "required": true
+        }
+      }
+    }
+  },
+  "masterDataResources": {
+    "lottery.LotteryModel": "mdr_541TZWXT4SBN1VS1FYC7NPN782",
+    "lottery.Namespace": "mdr_04HZM4J2RKBY2VQ3BVB35TYW9M",
+    "showcase.DisplayItem": "mdr_3R3FNZWPD0A208XGSD8HFZAYKF",
+    "showcase.Namespace": "mdr_6HA3CDJ4ZAAWJVW4N21D6SWBT3",
+    "showcase.SalesItem": "mdr_3QBGP22NX5A6ASF225ZJQJ5MJM",
+    "showcase.Showcase": "mdr_4JTRBBB1WGAEJB5D2PVCDZY6KP",
+    "transaction.ConsumeAction": "mdr_1ZBK84TW5GAK697T00MPK4P523"
+  },
+  "usageNotes": "# micro-shop-prize-gacha\n\nA gacha whose prizes give whatever the game decides: a character, a collection card, an item, or several of them. A\n`PrizeGacha` row is a draw table: its `PrizeGachaRarityRate` rows weight the rarities, and the `PrizeGachaPrize` rows of\na rarity weight its prizes. What a prize gives is its `acquireActions`. A draw table is never sold by itself: each\n`PrizeGachaOffer` row sells draws of one, such as one draw, ten draws with one guaranteed SR or above, a daily\ndiscount or a ticket. The draws run in the GS2-Lottery namespace `PrizeGacha`, and the offers are display items of\nthe showcase `Showcase` of the GS2-Showcase namespace `PrizeGacha`.\n\n`micro-shop-character-gacha` draws the characters of `foundation-economy-character` and sells each of its gachas by\nitself too. Use this package for any other prize.\n\n## In the DSL\n\n- The package ships no gacha. Author:\n  - the `PrizeGachaRarity` rows, such as `common` and `ssr`;\n  - one `PrizeGachaPrize` row per prize, with its `rarity` and `weight`;\n  - a `PrizeGacha` row per draw table, such as `standard`, and one `PrizeGachaRarityRate` row per rarity it draws,\n    `<gacha>.<rarity>` (such as `standard.ssr`), with `gacha`, `rarity` and `weight`;\n  - one `PrizeGachaOffer` row per way to sell it, with `gacha`, `drawCount` and its cost in `consumeActions`.\n- A draw picks a rarity by the table's rates, then a prize of that rarity by the prizes' `weight`s. A table with no\n  rarities to tell apart still has one rarity (such as `common`, `weight` 1) with every prize in it.\n- Give the prizes their contents in an overlay of `PrizeGachaPrize`: a property that names what the prize gives, and a\n  transform appended to `acquireActions` that gives it. For the cards of `foundation-economy-collection`:\n\n  ```ts\n  const PrizeGachaPrize = defineOverlayDomainType(\"PrizeGachaPrize\", gacha.overlay(\"PrizeGachaPrize\"), {\n    properties: { card: PT.ref(collection.type(\"CollectionItem\")).assetDelivery().required() },\n    actionPropertyTransforms: prop => [\n      {\n        targetProperty: \"acquireActions\",\n        mode: \"append\",\n        ...collection.transformCall(\"AcquireCollectionItem\", {\n          itemName: prop(\"card\"),\n          count: { kind: \"static\", value: 1 },\n        }),\n      },\n    ],\n  });\n  ```\n\n  and rows such as `instance(PrizeGachaPrize, \"ssr.card1\", { rarity: \"ssr\", weight: 1, card: \"card1\" })`.\n- The overlay attaches one transform to `acquireActions`, and every prize gets it. For prizes of different kinds (a\n  card or an item), give the overlay one property per kind and bundle the grants in one transform of the game's\n  package whose outputs each have a condition, so that each prize runs only the grant whose property it fills\n  (`gs2-studio-dsl` reference, \"Bundling several actions\"). `.assetDelivery()` on the property lets the game show the\n  prize and name what was drawn (see \"In the game\").\n- Ids: a `PrizeGacha` row and a `PrizeGachaRarity` row each name a prize table of the same lottery namespace, so no\n  draw table may share an id with a rarity: the deploy refuses two prize tables of one name.\n- The namespace runs a purchase's actions one at a time (`transactionSettingV2()`), so ten draws that give the same\n  collection card twice keep one card and turn the other into pieces, as `foundation-economy-collection` requires.\n- The names `PrizeGacha` (GS2-Lottery and GS2-Showcase) are the package's: give no namespace of your own those names.\n\n### Offers\n\n- One purchase of an offer draws its `gacha` `drawCount` times, then its `guaranteedGacha` `guaranteedCount` times,\n  then grants the offer's own `acquireActions`, for the offer's `consumeActions`, all in one GS2 transaction.\n  `schedule` limits when the offer is sold; an offer without one is sold at any time.\n- An offer whose `consumeActions` stay empty is free: every offer needs a cost (coins, a ticket) or a limit.\n- A guaranteed draw is a `PrizeGacha` row of its own, such as `ssr_or_above` with rates for `sr` and `ssr` only. No\n  offer sells it alone unless an offer names it as its `gacha`. An offer without a guaranteed draw leaves\n  `guaranteedGacha` empty; one whose `guaranteedCount` is 0 has none either.\n- Fill the offers' `consumeActions` and `acquireActions` in an overlay of `PrizeGachaOffer` with\n  `actionPropertyTransforms`. One overlay attaches one transform to each list, so the costs of the different offers\n  (coins, a ticket, a daily limit) go in one transform of the game's package whose outputs each have a condition, as\n  `micro-shop-character-gacha`'s usage notes show for its `GachaOffer`; the same overlay fits `PrizeGachaOffer`.\n- Give the offer's totals in its `acquireActions`, such as 10 pity points or a mission counter raised by 10 for ten\n  draws.\n- Pay for offers with in-game currency (`WithdrawCurrency` with `paidOnly: true` for paid currency only). Sell for real\n  money with `micro-shop-bundle`, whose packs can grant currency.\n- `DrawPrizeGacha` (`gacha`, `count`) is the draw an offer runs.\n\n### Pity\n\n- Give pity points with each purchase: `AcquireItem` of `foundation-economy-inventory` with an item such as\n  `pity_point` in the offer's `acquireActions`, as many as its draws.\n- Trade the points with `micro-shop-exchange`: one `ExchangeRate` row per prize the points buy, costing the points and\n  granting the prize.\n\n## In the game\n\n- Buy an offer with `Buy()` of its `PrizeGachaOfferBinder`, below a `PrizeGachaOfferHandler` whose `_id` is the\n  offer's row id, or with a button of your own that calls it. One call is one purchase; `drawCount` says how many\n  draws it gives. The offers of a draw table come from `GetPrizeGachaOffersByGacha()` of its `PrizeGachaBinder` (or a\n  `PrizeGachaOfferListByGachaHandler` below its `PrizeGachaHandler`).\n- `Buy` returns nothing. To show what was drawn, read the drawn prizes the GS2 SDK keeps for the lottery namespace:\n\n  ```csharp\n  var duplicationAvoider = System.Guid.NewGuid().ToString(); // one key for this purchase and every retry of it\n  gs2.Lottery.ClearDrawnResult(\"PrizeGacha\");                  // before the first attempt only\n  await offerHandler.Binder!.Buy(duplicationAvoider: duplicationAvoider);\n  await foreach (var prize in gs2.Lottery.Namespace(\"PrizeGacha\").DrawnPrizesAsync())\n  {\n      // prize.PrizeId is the PrizeGachaPrize row id of the drawn prize, such as \"ssr.card1\".\n  }\n  gs2.Lottery.ClearDrawnResult(\"PrizeGacha\");\n  ```\n\n  - `gs2` is `Gs2.Unity.Util.Gs2ClientHolder.Instance.Gs2`; `offerHandler` is a `PrizeGachaOfferHandler` whose `_id`\n    is the offer's row id. No session is needed to read.\n  - The list keeps every draw until it is cleared: clear it before the first attempt of each purchase. A purchase\n    adds all its draws, the guaranteed ones too.\n  - A purchase that failed with its result unknown (`RecommendRetry` true) is sent again with the same\n    `duplicationAvoider`. Do not clear the list before such a retry: for 3 minutes after the SDK first puts a\n    transaction's prizes in the list, it does not put them in again when a retry returns them. A retry sent more than\n    3 minutes after the prizes were first put in puts them in again: clear the list before such a retry.\n  - To name the drawn prize, read the overlay's property of the prize row, such as\n    `PrizeGachaPrizeOverlayLoader.Active?.Get(prize.PrizeId)?.Card.Value` for the overlay above (null when no asset\n    holds the row; the property must be `.assetDelivery()`).\n  - Without UniTask (`GS2_ENABLE_UNITASK`), read `DrawnPrizes()` instead of `DrawnPrizesAsync()`.\n"
+}

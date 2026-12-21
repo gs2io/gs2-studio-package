@@ -1,0 +1,57 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "method",
+      "value": "prize_table"
+    },
+    {
+      "kind": "static",
+      "parameterName": "mode",
+      "value": "normal"
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "prizeTableName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    }
+  ],
+  "id": "mdr_541TZWXT4SBN1VS1FYC7NPN782",
+  "location": {
+    "modelName": "LotteryModel",
+    "service": "lottery"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_04HZM4J2RKBY2VQ3BVB35TYW9M"
+  }
+}

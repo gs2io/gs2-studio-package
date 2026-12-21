@@ -1,0 +1,68 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperty",
+      "parameterName": "displayItemId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "salesPeriodEventId.grnKey.eventName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274"
+          },
+          "propertyId": "prop_3GSPWFN7F8B94TZRFA8ENSWPVS"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "type",
+      "value": "salesItem"
+    }
+  ],
+  "id": "mdr_3R3FNZWPD0A208XGSD8HFZAYKF",
+  "location": {
+    "modelName": "DisplayItem",
+    "service": "showcase"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274"
+  },
+  "parent": {
+    "arrayProperty": "displayItems",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_4JTRBBB1WGAEJB5D2PVCDZY6KP"
+  },
+  "resourceLinks": {
+    "grnMounts": [
+      {
+        "keyMappings": [
+          {
+            "grnKeyName": "namespaceName",
+            "sourceKeyName": "namespaceName"
+          }
+        ],
+        "mountedResourceId": "mdr_352QMYJZ1FB3X9Z9GDT9V9N7KX",
+        "parameterName": "salesPeriodEventId"
+      }
+    ]
+  }
+}

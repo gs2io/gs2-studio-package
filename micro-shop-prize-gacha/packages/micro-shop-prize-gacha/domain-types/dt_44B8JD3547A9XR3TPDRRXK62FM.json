@@ -1,0 +1,28 @@
+{
+  "declared": [],
+  "delegatedActions": [],
+  "id": "dt_44B8JD3547A9XR3TPDRRXK62FM",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the gacha rarity.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "ガチャレアリティを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A gacha rarity tier. A prize is drawn among those of the rarity drawn.",
+      "label": "Rarity"
+    },
+    "ja": {
+      "description": "ガチャのレアリティ区分です。景品は、選ばれたレアリティの中から抽選されます。",
+      "label": "レアリティ"
+    }
+  },
+  "name": "PrizeGachaRarity",
+  "singleEntry": false
+}

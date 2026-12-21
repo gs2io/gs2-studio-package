@@ -1,0 +1,97 @@
+{
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_17WY277K5TBJ09XZ83VE5GX5YV",
+      "localizedDisplay": {
+        "en": {
+          "description": "Gacha rarity this prize belongs to.",
+          "label": "Rarity"
+        },
+        "ja": {
+          "description": "この景品が属するガチャレアリティです。",
+          "label": "レアリティ"
+        }
+      },
+      "name": "rarity",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_44B8JD3547A9XR3TPDRRXK62FM"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_1HEQB6N5VSB62RXY9DWCGX6ABR",
+      "localizedDisplay": {
+        "en": {
+          "description": "Relative weight used to draw this prize within its rarity.",
+          "label": "Draw weight"
+        },
+        "ja": {
+          "description": "同じレアリティ内でこの景品が選ばれる相対的な重みです。",
+          "label": "抽選重み"
+        }
+      },
+      "name": "weight",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_5QKGTJESYBAC4B4V2A42468BET",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions run when this prize is drawn. Append the actions that give a character, a card, an item and so on in an overlay.",
+          "label": "Prize grants"
+        },
+        "ja": {
+          "description": "この景品が出たときに実行する入手アクションです。キャラクター・カード・アイテムなどを渡すアクションを上書きで足します。",
+          "label": "景品の中身"
+        }
+      },
+      "name": "acquireActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_7TXZF24CB7AEYRTA3Q3Q8PHABQ",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the prize.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "景品を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A prize of a rarity tier and its draw weight. What the prize gives is its acquire actions.",
+      "label": "Prize"
+    },
+    "ja": {
+      "description": "レアリティの中で排出される景品と、その比率を設定します。景品の中身は入手アクションで書きます。",
+      "label": "景品"
+    }
+  },
+  "name": "PrizeGachaPrize",
+  "singleEntry": false
+}

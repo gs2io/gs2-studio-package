@@ -1,0 +1,32 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperty",
+      "parameterName": "name",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_44B8JD3547A9XR3TPDRRXK62FM"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    }
+  ],
+  "id": "mdr_0VYTVMAWBXBA2TB4VEHQW1WTN6",
+  "location": {
+    "modelName": "PrizeTable",
+    "service": "lottery"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_44B8JD3547A9XR3TPDRRXK62FM"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_04HZM4J2RKBY2VQ3BVB35TYW9M"
+  }
+}

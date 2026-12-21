@@ -1,0 +1,74 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "gacha",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_3QBGP22NX5A6ASF225ZJQJ5MJM"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274"
+                },
+                "propertyId": "prop_4E4JRPW7JCBTJVD68DAQ24JXGX"
+              }
+            }
+          }
+        },
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "domainProperty",
+            "source": {
+              "scopes": [
+                {
+                  "kind": "parent",
+                  "parentResourceId": "mdr_3QBGP22NX5A6ASF225ZJQJ5MJM"
+                }
+              ],
+              "terminal": {
+                "kind": "direct",
+                "mountPath": {
+                  "kind": "local",
+                  "typeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274"
+                },
+                "propertyId": "prop_563J4W7AB5AX68ACVX8SAP1AAH"
+              }
+            }
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_2JH6PT0FVDBC8V3Q3H5HMA7XYY",
+        "transformPackageId": "micro-shop-prize-gacha"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_6JJ86QK1DSBHY9440HSJH37ZEJ",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 1,
+    "kind": "arrayElement",
+    "parentId": "mdr_3QBGP22NX5A6ASF225ZJQJ5MJM"
+  }
+}

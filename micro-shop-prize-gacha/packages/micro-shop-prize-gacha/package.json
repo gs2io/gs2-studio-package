@@ -1,0 +1,21 @@
+{
+  "id": "micro-shop-prize-gacha",
+  "name": "micro-shop-prize-gacha",
+  "version": "0.0.1",
+  "engines": {
+    "gs2studio": ">=2026.11.22"
+  },
+  "dependencies": {
+    "foundation-economy-schedule": "github:gs2io/gs2-studio-package"
+  },
+  "display": {
+    "en": {
+      "description": "A gacha that draws prizes for currency or tickets, each prize granting whatever acquire actions you give it: a character, a card, an item.",
+      "label": "Prize Gacha"
+    },
+    "ja": {
+      "description": "通貨やチケットを払って景品を抽選するガチャです。景品の中身（キャラクター・カード・アイテムなど）を入手アクションで自由に決められます。",
+      "label": "ガチャ（景品を選べる）"
+    }
+  }
+}

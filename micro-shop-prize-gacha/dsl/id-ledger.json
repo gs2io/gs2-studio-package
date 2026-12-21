@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "retired": {},
+  "random": {
+    "property:PrizeGachaOffer.acquireActions": "prop_492DA928E8BCNRFN24F94GR529",
+    "property:PrizeGachaOffer.consumeActions": "prop_6T905M895EAZBRKNEEYMYCE5XC",
+    "property:PrizeGachaOffer.drawCount": "prop_4C9M0TWW04B8XAYXA8TP06VZ6D",
+    "property:PrizeGachaOffer.gacha": "prop_4M9XT7DY2HAX3T5CSEF0WCA54S",
+    "property:PrizeGachaOffer.guaranteedCount": "prop_563J4W7AB5AX68ACVX8SAP1AAH",
+    "property:PrizeGachaOffer.guaranteedGacha": "prop_4E4JRPW7JCBTJVD68DAQ24JXGX",
+    "property:PrizeGachaOffer.schedule": "prop_3GSPWFN7F8B94TZRFA8ENSWPVS",
+    "property:PrizeGachaPrize.acquireActions": "prop_5QKGTJESYBAC4B4V2A42468BET",
+    "property:PrizeGachaPrize.rarity": "prop_17WY277K5TBJ09XZ83VE5GX5YV",
+    "property:PrizeGachaPrize.weight": "prop_1HEQB6N5VSB62RXY9DWCGX6ABR",
+    "property:PrizeGachaRarityRate.gacha": "prop_3ZHGNJZG29BXE9TW6064TRVNEH",
+    "property:PrizeGachaRarityRate.rarity": "prop_4DRACJY71BBK39X45S023HMM4A",
+    "property:PrizeGachaRarityRate.weight": "prop_3A4DY1CAQQAK1VM4TC48TX6W7V",
+    "transform:DrawGuaranteedPrizeGacha": "at_2JH6PT0FVDBC8V3Q3H5HMA7XYY",
+    "transform:DrawPrizeGacha": "at_6PSA448XD4AKVT5RFFZZ4SRKDP",
+    "type:PrizeGacha": "dt_656BN1W4VHB2E8VKQ14XRVZEG2",
+    "type:PrizeGachaOffer": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274",
+    "type:PrizeGachaPrize": "dt_7TXZF24CB7AEYRTA3Q3Q8PHABQ",
+    "type:PrizeGachaRarity": "dt_44B8JD3547A9XR3TPDRRXK62FM",
+    "type:PrizeGachaRarityRate": "dt_15TH6WPSKFARMVAQMT14C1DBFV"
+  },
+  "deterministicOverrides": {}
+}

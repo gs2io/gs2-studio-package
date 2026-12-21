@@ -1,0 +1,28 @@
+{
+  "declared": [],
+  "delegatedActions": [],
+  "id": "dt_656BN1W4VHB2E8VKQ14XRVZEG2",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the gacha draw.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "ガチャの抽選を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A table that draws a prize by its rarity rates. It is never sold by itself: offers say how many draws one purchase gives and what it costs. A guaranteed draw, such as SR or above only, is a draw row of its own.",
+      "label": "Gacha draw"
+    },
+    "ja": {
+      "description": "レアリティの排出率で景品を抽選する表です。単体では売らず、売り方の行が引く回数と代価を決めます。確定枠（SR 以上だけなど）も別の抽選の行にします。",
+      "label": "ガチャの抽選"
+    }
+  },
+  "name": "PrizeGacha",
+  "singleEntry": false
+}

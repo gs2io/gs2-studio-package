@@ -1,0 +1,23 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Showcase"
+    },
+    {
+      "kind": "static",
+      "parameterName": "salesPeriodEventId",
+      "value": null
+    }
+  ],
+  "id": "mdr_4JTRBBB1WGAEJB5D2PVCDZY6KP",
+  "location": {
+    "modelName": "Showcase",
+    "service": "showcase"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_6HA3CDJ4ZAAWJVW4N21D6SWBT3"
+  }
+}

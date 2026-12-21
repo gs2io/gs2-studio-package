@@ -1,0 +1,69 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "domainProperty",
+      "parameterName": "prizeId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_15TH6WPSKFARMVAQMT14C1DBFV"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "prizeTableName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_15TH6WPSKFARMVAQMT14C1DBFV"
+          },
+          "propertyId": "prop_4DRACJY71BBK39X45S023HMM4A"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "type",
+      "value": "prize_table"
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "weight",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_15TH6WPSKFARMVAQMT14C1DBFV"
+          },
+          "propertyId": "prop_3A4DY1CAQQAK1VM4TC48TX6W7V"
+        }
+      }
+    }
+  ],
+  "id": "mdr_0D4KHDXCS6BJV9T6XK0HJRSF8R",
+  "location": {
+    "modelName": "Prize",
+    "service": "lottery"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_15TH6WPSKFARMVAQMT14C1DBFV"
+  },
+  "parent": {
+    "arrayProperty": "prizes",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_44E2G9KGGVBM1S9Q79R1EC9EQ8"
+  }
+}

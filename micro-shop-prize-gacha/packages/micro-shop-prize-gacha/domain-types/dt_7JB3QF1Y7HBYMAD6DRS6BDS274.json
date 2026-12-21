@@ -1,0 +1,211 @@
+{
+  "declared": [
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_4M9XT7DY2HAX3T5CSEF0WCA54S",
+      "localizedDisplay": {
+        "en": {
+          "description": "Gacha draw to draw.",
+          "label": "Gacha draw"
+        },
+        "ja": {
+          "description": "引くガチャの抽選です。",
+          "label": "ガチャの抽選"
+        }
+      },
+      "name": "gacha",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_4C9M0TWW04B8XAYXA8TP06VZ6D",
+      "localizedDisplay": {
+        "en": {
+          "description": "Number of draws one purchase gives. Set 1 or more.",
+          "label": "Draw count"
+        },
+        "ja": {
+          "description": "1 回の購入でガチャの抽選を引く回数です。1 以上にします。",
+          "label": "抽選回数"
+        }
+      },
+      "name": "drawCount",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_4E4JRPW7JCBTJVD68DAQ24JXGX",
+      "localizedDisplay": {
+        "en": {
+          "description": "Gacha draw of the guaranteed draws, such as one of SR or above. While it is empty, the offer has no guaranteed draw.",
+          "label": "Guaranteed draw"
+        },
+        "ja": {
+          "description": "確定枠で引くガチャの抽選です（SR 以上だけの抽選など）。空なら確定枠はありません。",
+          "label": "確定枠の抽選"
+        }
+      },
+      "name": "guaranteedGacha",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_563J4W7AB5AX68ACVX8SAP1AAH",
+      "localizedDisplay": {
+        "en": {
+          "description": "Number of guaranteed draws one purchase gives. Set 1 or more when a guaranteed draw is chosen.",
+          "label": "Guaranteed draw count"
+        },
+        "ja": {
+          "description": "1 回の購入で確定枠の抽選を引く回数です。確定枠の抽選を選んだら 1 以上にします。",
+          "label": "確定枠の回数"
+        }
+      },
+      "name": "guaranteedCount",
+      "requirement": {
+        "condition": {
+          "kind": "isSet",
+          "propertyName": "guaranteedGacha"
+        },
+        "kind": "conditional",
+        "requiredWhenMet": true
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_3GSPWFN7F8B94TZRFA8ENSWPVS",
+      "localizedDisplay": {
+        "en": {
+          "description": "Schedule during which this offer is sold. While it is empty, the offer can be bought at any time.",
+          "label": "Sales period"
+        },
+        "ja": {
+          "description": "この売り方で売る期間のスケジュールです。空ならいつでも買えます。",
+          "label": "販売期間"
+        }
+      },
+      "name": "schedule",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_19DA4DB8PDFYRFX34P95AGJYKV"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_6T905M895EAZBRKNEEYMYCE5XC",
+      "localizedDisplay": {
+        "en": {
+          "description": "Consume actions executed for one purchase, such as spending currency or a ticket, or a purchase limit. While it is empty, the offer is free.",
+          "label": "Purchase costs"
+        },
+        "ja": {
+          "description": "1 回の購入で実行する消費アクションです。通貨・チケットの消費や購入回数の上限に使います。空なら無料で引けます。",
+          "label": "購入のコスト"
+        }
+      },
+      "name": "consumeActions",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "elementType": {
+          "kind": "consumeAction"
+        },
+        "kind": "list"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_492DA928E8BCNRFN24F94GR529",
+      "localizedDisplay": {
+        "en": {
+          "description": "Acquire actions executed in the same transaction as the draws of one purchase, such as pity points or a mission counter.",
+          "label": "Acquire actions per purchase"
+        },
+        "ja": {
+          "description": "1 回の購入で、抽選と同じトランザクションで実行する獲得アクションです。天井のポイントやミッションのカウンターに使います。",
+          "label": "購入ごとの追加付与"
+        }
+      },
+      "name": "acquireActions",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "elementType": {
+          "kind": "acquireAction"
+        },
+        "kind": "list"
+      }
+    }
+  ],
+  "delegatedActions": [
+    {
+      "methodName": "Buy",
+      "parameterOverrides": [
+        {
+          "parameterName": "quantity",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Showcase:DisplayItem.Buy",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_3R3FNZWPD0A208XGSD8HFZAYKF",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_7JB3QF1Y7HBYMAD6DRS6BDS274",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the gacha offer.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "ガチャの売り方を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "One way to sell a gacha, such as one draw, ten draws at once, a daily discount or a ticket: the draws one purchase gives, its guaranteed draws and its cost.",
+      "label": "Gacha offer"
+    },
+    "ja": {
+      "description": "ガチャの売り方（単発、10 連、1 日 1 回の割引、チケットなど）です。1 回の購入で引く回数・確定枠・代価を設定します。",
+      "label": "ガチャの売り方"
+    }
+  },
+  "name": "PrizeGachaOffer",
+  "singleEntry": false
+}

@@ -1,0 +1,63 @@
+{
+  "category": "acquire",
+  "id": "at_2JH6PT0FVDBC8V3Q3H5HMA7XYY",
+  "name": "DrawGuaranteedPrizeGacha",
+  "outputs": [
+    {
+      "conditions": [
+        {
+          "operator": "neq",
+          "sourceParameter": "gacha",
+          "value": ""
+        },
+        {
+          "operator": "gt",
+          "sourceParameter": "count",
+          "value": 0
+        }
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "gacha",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "gacha"
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "parameter",
+              "sourceParameter": "count"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_6PSA448XD4AKVT5RFFZZ4SRKDP",
+          "transformPackageId": "micro-shop-prize-gacha"
+        }
+      },
+      "kind": "delegation"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "gacha",
+      "required": false,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_656BN1W4VHB2E8VKQ14XRVZEG2"
+      }
+    },
+    {
+      "name": "count",
+      "required": false,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}
