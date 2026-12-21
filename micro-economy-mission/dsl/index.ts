@@ -442,9 +442,38 @@ const IncreaseMissionCounterTransform = defineActionTransform("IncreaseMissionCo
   ],
 });
 
+const VerifyMissionCounterReachedTransform = defineActionTransform("VerifyMissionCounterReached", {
+  category: "verify",
+  parameters: {
+    counter: { type: PT.ref(MissionCounter) },
+    value: {
+      type: PT.int64(),
+      description:
+        "Passes while the counter's all-time total (totalValue) is at least this. A counter that has never risen counts as 0.",
+    },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Mission:VerifyCounterValueByUserId",
+    resource: () => CounterModel,
+    parameterMappings: {
+      namespaceName: OutputMap.mountedResourceProperty(() => CounterModel),
+      userId: OutputMap.placeholder("#{userId}"),
+      counterName: OutputMap.parameter("counter"),
+      verifyType: OutputMap.static("greaterEqual"),
+      scopeType: OutputMap.static("resetTiming"),
+      resetType: OutputMap.static("notReset"),
+      value: OutputMap.parameter("value"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.5",
+  version: "0.0.7",
   usageNotes,
   display: {
     ja: {
@@ -551,7 +580,7 @@ export const microEconomyMission = definePackage({
   ],
 }),
   ],
-  actionTransforms: [IncreaseMissionCounterTransform],
+  actionTransforms: [IncreaseMissionCounterTransform, VerifyMissionCounterReachedTransform],
   uiComponents: [
     defineUiComponent(MissionCollection, {
   items: [

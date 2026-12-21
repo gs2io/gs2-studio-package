@@ -43,7 +43,7 @@ namespace GS2Studio.Generated.Energy
         int RecoveryValue { get; }
 
         /// <summary>
-        /// Player's current stamina (GS2 Stamina value), excluding any overflow held above the current maximum. The overflow amount is not exposed by this type.
+        /// Player's current stamina (GS2 Stamina value), including what recovery actions raised above the current maximum (up to overflowedMaximum).
         /// </summary>
         int CurrentValue { get; }
 

@@ -35,7 +35,8 @@ Stamina that recovers over time. Each `Energy` row is one stamina; its id is the
   Attach it to the action property in place of `ConsumeEnergy`, passing the row's cost to `cost`. See "Bundling
   several actions" in the REFERENCE.md of `gs2-studio-dsl`.
 - Time-based recovery stops at `currentMaximumValue`. `RecoveryEnergy` goes above it, up to `overflowedMaximum`, only
-  when `useOverflow` is `true`.
+  when `useOverflow` is `true`. `currentValue` is everything the player holds, including what is above
+  `currentMaximumValue`: GS2's `overflowValue` is the part of it above the maximum, not an amount on top of it.
 
 ## In the game
 

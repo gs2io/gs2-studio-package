@@ -42,6 +42,11 @@ runs in the GS2-Mission namespace `Mission`.
   through an acquire list of the same action instead. An overlay attaches one transform per action property, so to
   add a counter to a list that already has an action of yours, bundle both in one transform of your own ("Bundling
   several actions" in the REFERENCE.md of `gs2-studio-dsl`).
+- To require a counter's total elsewhere, such as "cleared the tutorial once" before an exchange, put the verify
+  transform `VerifyMissionCounterReached` (`counter` the row id, `value` the least total) in a verify action list. It
+  reads the all-time total (`totalValue`), whatever the scope of the groups that use the counter. A client cannot
+  raise a counter itself, so the check holds as long as the counter rises only in the transactions of the actions it
+  counts.
 
 ## Verified missions
 
@@ -82,6 +87,8 @@ runs in the GS2-Mission namespace `Mission`.
   and a row such as `instance(VerifiedMission, "potions10", { missionCollection: "career", potions: 10, rewardCoins:
   100 })`.
 - Verify transforms of the standard packages that fit a mission:
+  - this package's `VerifyMissionCounterReached` (`counter`, `value`): the counter's all-time total is at least
+    `value`, such as "cleared 100 quests" in a group whose own counter missions count something else;
   - `foundation-economy-inventory`'s `VerifyItemCountReached` (`itemName`, `count`): the player owns at least `count`
     of the item;
   - `micro-liveops-ranking`'s `VerifyRankingScoreReached` (`ranking`, `season`, `score`): the player's score in that

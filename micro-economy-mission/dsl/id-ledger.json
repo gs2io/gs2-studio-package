@@ -27,6 +27,7 @@
     "property:VerifiedMission.received": "prop_3EPSZ6Y3BCAAPB3KFXS4FF3E0C",
     "property:VerifiedMission.verifyActions": "prop_1A9NQPQ9K2ABW9RY3F8T1MAA27",
     "transform:IncreaseMissionCounter": "at_683TMFPM3A87S843CGWG5PFWCJ",
+    "transform:VerifyMissionCounterReached": "at_56H3387HCWAMZVWW08K2H9VR99",
     "type:Mission": "dt_5J7JJ28J99SM8230NS7JVHCWQE",
     "type:MissionCollection": "dt_7ZF5944YJ9SE8SRFKZKRVGBE7R",
     "type:MissionCounter": "dt_25NE2A9EGFGG1GXFQWN6WYCFXB",

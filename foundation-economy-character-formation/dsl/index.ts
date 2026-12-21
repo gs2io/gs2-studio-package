@@ -229,7 +229,7 @@ const IncreaseSaveAreaTransform = defineActionTransform("IncreaseSaveArea", {
 
 export const foundationEconomyCharacterFormation = definePackage({
   id: "foundation-economy-character-formation",
-  version: "0.0.6",
+  version: "0.0.7",
   usageNotes,
   display: {
     ja: {

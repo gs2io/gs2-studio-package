@@ -129,12 +129,12 @@
           "display": {
             "en": {
               "label": "Current value",
-              "description": "Player's current stamina (GS2 Stamina value), excluding any overflow held above the current maximum. The overflow amount is not exposed by this type.",
+              "description": "Player's current stamina (GS2 Stamina value), including what recovery actions raised above the current maximum (up to overflowedMaximum).",
               "unit": "points"
             },
             "ja": {
               "label": "現在値",
-              "description": "プレイヤーが現在持っているスタミナ（GS2 Stamina の value）です。上限超過で保持している分は含まず、超過分はこの型では参照できません。",
+              "description": "プレイヤーが現在持っているスタミナ（GS2 Stamina の value）です。回復アクションで現在の上限を超えて持っている分（overflowedMaximum まで）も含みます。",
               "unit": "ポイント"
             }
           }

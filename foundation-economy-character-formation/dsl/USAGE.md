@@ -14,6 +14,12 @@ formations a player can save; each `CharacterFormationSlot` row is one place in 
   `^grn:gs2:{region}:{ownerId}:inventory:Character:user:{userId}:inventory:Character:item:knight:itemSet:.*$`. GS2 replaces
   `{region}`, `{ownerId}` and `{userId}` with the player's values before matching. A refused character makes `Save`
   throw (`formation.slot.propertyId.error.notMatchRegex`).
+- A place accepts any item set the player owns, not only characters, as long as `propertyRegex` matches its GRN. For
+  the cards of `foundation-economy-collection`, write
+  `^grn:gs2:{region}:{ownerId}:inventory:Collection:user:{userId}:inventory:Collection:item:[^:]*:itemSet:.*$` (or the
+  kind's id in place of `[^:]*`), and save the `propertyId` of the kind's `CollectionItem` row. GS2 checks the
+  ownership the same way. The package still installs `foundation-economy-character`, its dependency, when no character
+  is placed.
 - Give a player more save areas with the transform `IncreaseSaveArea`.
 - GS2 refuses a save that would place one character in two places of a formation (the form model's
   `enableUniquePropertyId` is on, and a character is the same when its `propertyId` is). The check covers the

@@ -82,8 +82,8 @@ const Energy = defineDomainType("Energy", {
       currentValue: jaEnField(
         "現在値",
         "Current value",
-        "プレイヤーが現在持っているスタミナ（GS2 Stamina の value）です。上限超過で保持している分は含まず、超過分はこの型では参照できません。",
-        "Player's current stamina (GS2 Stamina value), excluding any overflow held above the current maximum. The overflow amount is not exposed by this type.",
+        "プレイヤーが現在持っているスタミナ（GS2 Stamina の value）です。回復アクションで現在の上限を超えて持っている分（overflowedMaximum まで）も含みます。",
+        "Player's current stamina (GS2 Stamina value), including what recovery actions raised above the current maximum (up to overflowedMaximum).",
         { ja: "ポイント", en: "points" }
       ),
       currentMaximumValue: jaEnField(
@@ -166,7 +166,7 @@ const RecoveryEnergyTransform = defineActionTransform("RecoveryEnergy", {
 
 export const foundationEconomyEnergy = definePackage({
   id: "foundation-economy-energy",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: { label: "スタミナ", description: "時間経過で回復するスタミナ（行動力）を管理します。" },
