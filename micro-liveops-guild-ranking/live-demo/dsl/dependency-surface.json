@@ -13,7 +13,8 @@
       "generatedHandlers": [
         "GuildRankingHandler",
         "GuildRankingListHandler",
-        "GuildRankingListItemHandler"
+        "GuildRankingListItemHandler",
+        "GuildRankingListByScheduleHandler"
       ],
       "mountedBy": {
         "masterData": [],
@@ -98,7 +99,7 @@
           }
         },
         "schedule": {
-          "type": "string",
+          "type": "ref<foundation-economy-schedule:Schedule>",
           "requirement": "always",
           "bindingHint": "assetDelivery",
           "display": {

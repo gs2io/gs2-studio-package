@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using GS2Studio.Generated.Schedule;
 using Gs2.Unity.Gs2Ranking2.Model;
 using Gs2Bind.Gs2Ranking2;
 using GS2Studio.Generated.Runtime;

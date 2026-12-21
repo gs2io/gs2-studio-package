@@ -25,7 +25,7 @@ const schedule = dependencyPackage(scheduleSurface);
 
 const Ranking = defineDomainType("Ranking", {
   properties: {
-    schedule: PT.string().assetDelivery(),
+    schedule: PT.ref(schedule.type("Schedule")).assetDelivery(),
     orderDirection: PT.enum("asc", "desc").masterData().required(),
     sum: PT.bool().masterData(),
     minimumValue: PT.int64().masterData(),
@@ -221,7 +221,7 @@ const VerifyRankingScoreReachedTransform = defineActionTransform("VerifyRankingS
 
 export const microLiveopsRanking = definePackage({
   id: "micro-liveops-ranking",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

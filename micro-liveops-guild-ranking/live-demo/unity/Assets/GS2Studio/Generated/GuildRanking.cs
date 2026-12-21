@@ -6,6 +6,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.GuildRanking
 {
@@ -20,7 +21,7 @@ namespace GS2Studio.Generated.GuildRanking
         /// <summary>
         /// Schedule during which guild-ranking scores may be submitted.
         /// </summary>
-        string Schedule { get; }
+        ScheduleId Schedule { get; }
 
         /// <summary>
         /// Whether higher or lower scores rank first.
@@ -52,7 +53,7 @@ namespace GS2Studio.Generated.GuildRanking
     public interface IMutableGuildRanking : GuildRanking
     {
         new GuildRankingId Id { get; set; }
-        new string Schedule { get; set; }
+        new ScheduleId Schedule { get; set; }
         new string OrderDirection { get; set; }
         new bool? Sum { get; set; }
         new long? MinimumValue { get; set; }
@@ -64,7 +65,7 @@ namespace GS2Studio.Generated.GuildRanking
     {
         public GuildRankingId Id { get; set; }
 
-        public string Schedule { get; set; } = string.Empty;
+        public ScheduleId Schedule { get; set; }
 
         public string OrderDirection { get; set; } = string.Empty;
 

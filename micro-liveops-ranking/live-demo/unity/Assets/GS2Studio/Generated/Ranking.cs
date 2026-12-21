@@ -6,6 +6,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.Ranking
 {
@@ -20,7 +21,7 @@ namespace GS2Studio.Generated.Ranking
         /// <summary>
         /// Schedule during which scores may be submitted.
         /// </summary>
-        string? Schedule { get; }
+        ScheduleId? Schedule { get; }
 
         /// <summary>
         /// Whether higher or lower scores rank first.
@@ -52,7 +53,7 @@ namespace GS2Studio.Generated.Ranking
     public interface IMutableRanking : Ranking
     {
         new RankingId Id { get; set; }
-        new string? Schedule { get; set; }
+        new ScheduleId? Schedule { get; set; }
         new string OrderDirection { get; set; }
         new bool? Sum { get; set; }
         new long? MinimumValue { get; set; }
@@ -64,7 +65,7 @@ namespace GS2Studio.Generated.Ranking
     {
         public RankingId Id { get; set; }
 
-        public string? Schedule { get; set; }
+        public ScheduleId? Schedule { get; set; }
 
         public string OrderDirection { get; set; } = string.Empty;
 

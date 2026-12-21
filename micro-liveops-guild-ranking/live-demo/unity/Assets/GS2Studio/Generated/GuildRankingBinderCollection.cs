@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
+using GS2Studio.Generated.Schedule;
 using Gs2.Unity.Gs2Ranking2.Model;
 using Gs2Bind.Gs2Ranking2;
 
@@ -22,6 +23,7 @@ namespace GS2Studio.Generated.GuildRanking
     /// <summary>Use non-owning ordered rows because multiple backing rows may share one domain ID.</summary>
     public interface IReadOnlyGuildRankingBinderCollection : IReadOnlyList<IActionableGuildRankingBinder>
     {
+        IReadOnlyGuildRankingBinderCollection WhereSchedule(ScheduleId schedule);
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
@@ -97,6 +99,24 @@ namespace GS2Studio.Generated.GuildRanking
             _cache?.Clear();
         }
 
+
+        #region Reference navigation
+        public IReadOnlyGuildRankingBinderCollection WhereSchedule(ScheduleId schedule)
+        {
+            ThrowIfDisposedForNavigation();
+            if (_dead) return Empty;
+            if (EqualityComparer<ScheduleId>.Default.Equals(schedule, default)) return Empty;
+            var root = GetRootSource();
+            if (root == null) return Empty;
+            var existing = _predicate;
+            Predicate<IReadOnlyGuildRankingBinder> composed = existing == null
+                ? (Predicate<IReadOnlyGuildRankingBinder>)(b => MatchSchedule(b, schedule))
+                : b => existing(b) && MatchSchedule(b, schedule);
+            return new ReadOnlyGuildRankingBinderCollection(root, composed);
+        }
+        private static bool MatchSchedule(IReadOnlyGuildRankingBinder b, ScheduleId schedule)
+            => EqualityComparer<ScheduleId>.Default.Equals(b.Schedule, schedule);
+        #endregion
 
     }
 

@@ -52,6 +52,7 @@ namespace GS2Studio.Generated.Schedule
     public interface IActionableScheduleBinder : IReadOnlyScheduleBinder
     {
         ScheduleBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task<GS2Studio.Generated.Ranking.IReadOnlyRankingBinderCollection> GetRankings(string rankingName, long season, CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -378,6 +379,10 @@ namespace GS2Studio.Generated.Schedule
         private readonly List<Action> _unsubscribers = new List<Action>();
         private bool _disposed;
         internal bool _mounted;
+        private GS2Studio.Generated.Ranking.RankingBinderCollection? _rankingsRoot;
+        private Task<GS2Studio.Generated.Ranking.RankingBinderCollection>? _rankingsRootTask;
+        private string _rankingsRootScopeRankingName = default!;
+        private long _rankingsRootScopeSeason = default!;
 
         private readonly Gs2Bind.Gs2Schedule.EventLoader __scheduleScheduleNamespaceEventLoader;
         private readonly Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
@@ -527,9 +532,59 @@ namespace GS2Studio.Generated.Schedule
             }
 
             _unsubscribers.Clear();
+            _rankingsRoot?.Dispose();
 
             GC.SuppressFinalize(this);
         }
+
+        #region Reference navigation
+        public async Task<GS2Studio.Generated.Ranking.IReadOnlyRankingBinderCollection> GetRankings(string rankingName, long season, CancellationToken cancellationToken = default)
+        {
+            ThrowIfDisposed();
+            var root = await EnsureRankingsRootAsync(rankingName, season, cancellationToken);
+            return root.WhereSchedule(_model.Id);
+        }
+        #endregion
+
+        #region Reference navigation roots
+        private async Task<GS2Studio.Generated.Ranking.RankingBinderCollection> EnsureRankingsRootAsync(string rankingName, long season, CancellationToken cancellationToken)
+        {
+            if (_rankingsRootTask == null)
+            {
+                _rankingsRootScopeRankingName = rankingName;
+                _rankingsRootScopeSeason = season;
+                _rankingsRootTask = BuildRankingsRootAsync(rankingName, season, cancellationToken);
+            }
+            else if (!EqualityComparer<string>.Default.Equals(_rankingsRootScopeRankingName, rankingName) || !EqualityComparer<long>.Default.Equals(_rankingsRootScopeSeason, season))
+            {
+                throw new InvalidOperationException(
+                    "GS2Studio.Generated.Ranking.RankingBinderCollection was already initialized with a different scope; cannot re-fetch the same child type under a new scope.");
+            }
+            var task = _rankingsRootTask;
+            GS2Studio.Generated.Ranking.RankingBinderCollection root;
+            try
+            {
+                root = await task;
+            }
+            catch
+            {
+                if (ReferenceEquals(_rankingsRootTask, task)) _rankingsRootTask = null;
+                throw;
+            }
+
+            if (_disposed) { root.Dispose(); ThrowIfDisposed(); }
+            _rankingsRoot = root;
+            return _rankingsRoot;
+        }
+
+        private async Task<GS2Studio.Generated.Ranking.RankingBinderCollection> BuildRankingsRootAsync(string rankingName, long season, CancellationToken cancellationToken)
+        {
+            var root = await GS2Studio.Generated.Ranking.RankingBinderCollection.CreateFromRanking2RankingMasterDataAsync(_gs2, _session, rankingName, season, cancellationToken);
+            try { root.SubscribeFromRanking2RankingMasterData(); }
+            catch { root.Dispose(); throw; }
+            return root;
+        }
+        #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>

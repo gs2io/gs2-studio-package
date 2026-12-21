@@ -14,6 +14,7 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
+using GS2Studio.Generated.Schedule;
 using Gs2.Unity.Gs2Ranking2.Model;
 using Gs2Bind.Gs2Ranking2;
 using GS2Studio.Generated.Runtime;
@@ -85,7 +86,7 @@ namespace GS2Studio.Generated.GuildRanking
         /// <inheritdoc cref="GuildRanking.Id" />
         public GuildRankingId Id => _model.Id;
         /// <inheritdoc cref="GuildRanking.Schedule" />
-        public string Schedule => _model.Schedule;
+        public ScheduleId Schedule => _model.Schedule;
         /// <inheritdoc cref="GuildRanking.OrderDirection" />
         public string OrderDirection => _model.OrderDirection;
         /// <inheritdoc cref="GuildRanking.Sum" />
@@ -183,8 +184,8 @@ namespace GS2Studio.Generated.GuildRanking
                     set { __setId = true; __valueId = value; }
                 }
                 internal bool __setSchedule;
-                internal string __valueSchedule = default!;
-                public string Schedule
+                internal ScheduleId __valueSchedule = default!;
+                public ScheduleId Schedule
                 {
                     get => __setSchedule ? __valueSchedule : __scopeOwner.Value.Schedule;
                     set { __setSchedule = true; __valueSchedule = value; }

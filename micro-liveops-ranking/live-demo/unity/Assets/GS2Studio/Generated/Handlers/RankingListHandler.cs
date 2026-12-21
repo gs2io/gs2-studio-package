@@ -15,6 +15,7 @@ using UnityEngine;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
+using GS2Studio.Generated.Schedule;
 using Gs2.Unity.Gs2Ranking2.Model;
 using Gs2Bind.Gs2Ranking2;
 using GS2Studio.Generated.Runtime;

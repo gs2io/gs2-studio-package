@@ -9,9 +9,8 @@ claiming a reward are not part of it (see "Not in this package").
 
 - The package ships no row. Author a `Ranking` row with `orderDirection` (`desc` ranks higher scores first), and
   `sum`, `minimumValue` and `maximumValue` as needed.
-- `schedule` is the period in which players can submit scores: the id of a `foundation-economy-schedule` `Schedule`
-  row, written as a string. It is not a reference, so `dsl build` does not check that such a row exists: a misspelled
-  id reaches GS2 as a schedule event that does not exist.
+- `schedule` is the period in which players can submit scores: a reference to a `foundation-economy-schedule`
+  `Schedule` row.
 - Author one `RankingReward` row per rank range, with `ranking`, `thresholdRank` and the rewards in `acquireActions`
   (append them in an overlay of `RankingReward` with `actionPropertyTransforms`). `thresholdRank` is a rank, not a
   score, and players with the same score share a rank.
@@ -38,7 +37,8 @@ claiming a reward are not part of it (see "Not in this package").
 - The current season's number is the schedule's repeat count, which GS2 reads outside the period too:
   `(await gs2.Schedule.Namespace("Schedule").Me(session).Event("<schedule row id>", isInSchedule: false).RepeatSchedule().ModelAsync()).RepeatCount`.
   Without `isInSchedule: false` the read fails between periods, which is when rewards are claimed. Pass the number to
-  `SetScopeKeys` rather than working it out from dates in the game's code, which drifts from GS2's count.
+  `SetScopeKeys` rather than working it out from dates in the game's code, which drifts from GS2's count. The
+  ranking's generated `Schedule` is a `ScheduleId?`: `Schedule?.Value` is the schedule row id.
 
 ## Not in this package
 

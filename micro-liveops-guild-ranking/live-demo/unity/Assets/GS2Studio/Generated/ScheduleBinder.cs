@@ -52,6 +52,7 @@ namespace GS2Studio.Generated.Schedule
     public interface IActionableScheduleBinder : IReadOnlyScheduleBinder
     {
         ScheduleBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task<GS2Studio.Generated.GuildRanking.IReadOnlyGuildRankingBinderCollection> GetGuildRankings(string rankingName, string clusterName, long season, CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -378,6 +379,11 @@ namespace GS2Studio.Generated.Schedule
         private readonly List<Action> _unsubscribers = new List<Action>();
         private bool _disposed;
         internal bool _mounted;
+        private GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection? _guildRankingsRoot;
+        private Task<GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection>? _guildRankingsRootTask;
+        private string _guildRankingsRootScopeRankingName = default!;
+        private string _guildRankingsRootScopeClusterName = default!;
+        private long _guildRankingsRootScopeSeason = default!;
 
         private readonly Gs2Bind.Gs2Schedule.EventLoader __scheduleScheduleNamespaceEventLoader;
         private readonly Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
@@ -527,9 +533,60 @@ namespace GS2Studio.Generated.Schedule
             }
 
             _unsubscribers.Clear();
+            _guildRankingsRoot?.Dispose();
 
             GC.SuppressFinalize(this);
         }
+
+        #region Reference navigation
+        public async Task<GS2Studio.Generated.GuildRanking.IReadOnlyGuildRankingBinderCollection> GetGuildRankings(string rankingName, string clusterName, long season, CancellationToken cancellationToken = default)
+        {
+            ThrowIfDisposed();
+            var root = await EnsureGuildRankingsRootAsync(rankingName, clusterName, season, cancellationToken);
+            return root.WhereSchedule(_model.Id);
+        }
+        #endregion
+
+        #region Reference navigation roots
+        private async Task<GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection> EnsureGuildRankingsRootAsync(string rankingName, string clusterName, long season, CancellationToken cancellationToken)
+        {
+            if (_guildRankingsRootTask == null)
+            {
+                _guildRankingsRootScopeRankingName = rankingName;
+                _guildRankingsRootScopeClusterName = clusterName;
+                _guildRankingsRootScopeSeason = season;
+                _guildRankingsRootTask = BuildGuildRankingsRootAsync(rankingName, clusterName, season, cancellationToken);
+            }
+            else if (!EqualityComparer<string>.Default.Equals(_guildRankingsRootScopeRankingName, rankingName) || !EqualityComparer<string>.Default.Equals(_guildRankingsRootScopeClusterName, clusterName) || !EqualityComparer<long>.Default.Equals(_guildRankingsRootScopeSeason, season))
+            {
+                throw new InvalidOperationException(
+                    "GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection was already initialized with a different scope; cannot re-fetch the same child type under a new scope.");
+            }
+            var task = _guildRankingsRootTask;
+            GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection root;
+            try
+            {
+                root = await task;
+            }
+            catch
+            {
+                if (ReferenceEquals(_guildRankingsRootTask, task)) _guildRankingsRootTask = null;
+                throw;
+            }
+
+            if (_disposed) { root.Dispose(); ThrowIfDisposed(); }
+            _guildRankingsRoot = root;
+            return _guildRankingsRoot;
+        }
+
+        private async Task<GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection> BuildGuildRankingsRootAsync(string rankingName, string clusterName, long season, CancellationToken cancellationToken)
+        {
+            var root = await GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection.CreateFromRanking2GuildRankingMasterDataAsync(_gs2, _session, rankingName, clusterName, season, cancellationToken);
+            try { root.SubscribeFromRanking2GuildRankingMasterData(); }
+            catch { root.Dispose(); throw; }
+            return root;
+        }
+        #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>

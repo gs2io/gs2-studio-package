@@ -6,6 +6,7 @@
 #nullable enable
 using System;
 using UnityEngine;
+using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.Ranking
 {
@@ -17,8 +18,8 @@ namespace GS2Studio.Generated.Ranking
 
         public string RawInstanceId => _rawInstanceId;
 
-        public string? Schedule =>
-            _hasSchedule ? _schedule : (string?)null;
+        public ScheduleId? Schedule =>
+            _hasSchedule ? new ScheduleId(_schedule) : (ScheduleId?)null;
 
         /// <summary>The public mutable contract lets external models receive overlays without depending on the binder's internal model.</summary>
         public void ApplyTo(IMutableRanking model)

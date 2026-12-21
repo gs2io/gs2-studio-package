@@ -25,7 +25,7 @@ const SCHEDULE_NAMESPACE_RESOURCE_ID = schedule.resourceId("schedule.Namespace")
 
 const GuildRanking = defineDomainType("GuildRanking", {
   properties: {
-    schedule: PT.string().assetDelivery().required(),
+    schedule: PT.ref(schedule.type("Schedule")).assetDelivery().required(),
     orderDirection: PT.enum("asc", "desc").masterData().required(),
     sum: PT.bool().masterData(),
     minimumValue: PT.int64().masterData(),
@@ -235,7 +235,7 @@ const VerifyGuildRankingScoreReachedTransform = defineActionTransform("VerifyGui
 
 export const microLiveopsGuildRanking = definePackage({
   id: "micro-liveops-guild-ranking",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "ギルドランキング",
