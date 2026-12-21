@@ -339,7 +339,7 @@ const VerifyReceiptTransform = defineActionTransform("VerifyReceipt", {
 
 export const foundationEconomyCurrency = definePackage({
   id: "foundation-economy-currency",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

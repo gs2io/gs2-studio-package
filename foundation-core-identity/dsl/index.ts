@@ -197,7 +197,7 @@ const TakeOverTypeModel = defineMasterDataResource({
 
 export const foundationCoreIdentity = definePackage({
   id: "foundation-core-identity",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {

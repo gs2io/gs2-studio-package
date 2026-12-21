@@ -34,7 +34,10 @@ overlayInstance(currency.type("CurrencyStore"), "currencystore", {
   the app's Monetization setup in Play Console. Set both: GS2 refuses Google Play receipts while either is empty. The
   key is public, not a secret.
 - Leave the settings of a store the game does not sell on empty. `enableFakeReceipt` stays `Reject` in production:
-  `Accept` lets anyone receive paid currency with a fake receipt.
+  `Accept` lets anyone receive paid currency with a fake receipt. To accept fake receipts while the game is developed,
+  override it per build (GS2 Studio 2026.12.28 or later): `enableFakeReceipt: byProfile({ development: "Accept",
+  release: "Reject" })`. `project check --release` and the `--release` of `deploy` and `sync` refuse a release build
+  that accepts fake receipts, or that sells store products without a store's settings.
 
 ## In the game
 
