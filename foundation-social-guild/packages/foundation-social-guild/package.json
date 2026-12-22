@@ -1,9 +1,9 @@
 {
   "id": "foundation-social-guild",
   "name": "foundation-social-guild",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.35"
   },
   "display": {
     "en": {

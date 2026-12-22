@@ -1,9 +1,9 @@
 {
   "id": "foundation-social-graph",
   "name": "foundation-social-graph",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "engines": {
-    "gs2studio": ">=2026.12.5"
+    "gs2studio": ">=2026.12.35"
   },
   "display": {
     "en": {

@@ -45,5 +45,14 @@
   "location": {
     "modelName": "Namespace",
     "service": "exchange"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "enableDirectExchange",
+      "reason": {
+        "en": "When enabled, a player who referred nobody can take the rewards directly",
+        "ja": "有効にすると、紹介していないプレイヤーも報酬を直接受け取れるため"
+      }
+    }
+  ]
 }

@@ -75,5 +75,14 @@
   "location": {
     "modelName": "Namespace",
     "service": "inventory"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "simpleItemConsumeScript",
+      "reason": {
+        "en": "It calls the script that keeps a player from lowering a grade to earn its rewards again",
+        "ja": "グレードを下げて報酬を受け取り直すことを防ぐスクリプトを呼ぶため"
+      }
+    }
+  ]
 }

@@ -305,7 +305,13 @@
     "money2": [
       {
         "id": "mdr_1EWQQMHD9XBEFTRKZV5TGG814D",
-        "name": "Subscription"
+        "name": "Subscription",
+        "locked": {
+          "platformSetting.fake.acceptFakeReceipt": {
+            "en": "GS2 assigns no subscription from a fake receipt",
+            "ja": "テスト用のレシートではサブスクリプションが割り当てられないため"
+          }
+        }
       }
     ]
   },

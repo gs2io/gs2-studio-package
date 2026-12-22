@@ -126,7 +126,7 @@ const PropertyFormModel = defineMasterDataResource({
 
 export const microEconomyEquipmentLoadout = definePackage({
   id: "micro-economy-equipment-loadout",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "装備の装着",
@@ -174,6 +174,12 @@ export const microEconomyEquipmentLoadout = definePackage({
         }),
         transactionSettingV2: transactionSettingV2(),
       },
+  locked: {
+    updatePropertyFormScript: {
+      ja: "1 つの装備を複数のキャラクターが同時に装備することを防ぐスクリプトを呼ぶため",
+      en: "It calls the script that keeps several characters from wearing one piece of equipment at once",
+    },
+  },
   children: [
     PropertyFormModel,
   ],

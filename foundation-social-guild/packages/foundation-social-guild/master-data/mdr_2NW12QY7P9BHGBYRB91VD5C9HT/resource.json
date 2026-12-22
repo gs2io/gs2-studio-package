@@ -155,5 +155,35 @@
   "location": {
     "modelName": "Namespace",
     "service": "guild"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "joinNotification.enable",
+      "reason": {
+        "en": "When it is off, the guild and join requests on screen miss what other players change",
+        "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "leaveNotification.enable",
+      "reason": {
+        "en": "When it is off, the guild and join requests on screen miss what other players change",
+        "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "receiveRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the guild and join requests on screen miss what other players change",
+        "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "removeRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the guild and join requests on screen miss what other players change",
+        "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+      }
+    }
+  ]
 }

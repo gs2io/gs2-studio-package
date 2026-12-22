@@ -208,7 +208,13 @@
     "inventory": [
       {
         "id": "mdr_5VEDCK4EPMBS3VEWKA0EZHYFWF",
-        "name": "Collection"
+        "name": "Collection",
+        "locked": {
+          "acquireScript": {
+            "en": "It calls the script that turns a duplicate of a collection into pieces",
+            "ja": "重複して入手したコレクションを欠片に変えるスクリプトを呼ぶため"
+          }
+        }
       }
     ],
     "script": [

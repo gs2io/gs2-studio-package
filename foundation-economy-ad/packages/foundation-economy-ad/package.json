@@ -1,7 +1,10 @@
 {
   "id": "foundation-economy-ad",
   "name": "foundation-economy-ad",
-  "version": "0.0.1",
+  "version": "0.0.2",
+  "engines": {
+    "gs2studio": ">=2026.12.35"
+  },
   "display": {
     "en": {
       "description": "Tracks ad views and manages the points you can use to reward players for watching them.",

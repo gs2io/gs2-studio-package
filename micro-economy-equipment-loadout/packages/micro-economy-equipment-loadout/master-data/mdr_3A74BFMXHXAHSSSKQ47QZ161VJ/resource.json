@@ -55,5 +55,14 @@
   "location": {
     "modelName": "Namespace",
     "service": "formation"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "updatePropertyFormScript",
+      "reason": {
+        "en": "It calls the script that keeps several characters from wearing one piece of equipment at once",
+        "ja": "1 つの装備を複数のキャラクターが同時に装備することを防ぐスクリプトを呼ぶため"
+      }
+    }
+  ]
 }

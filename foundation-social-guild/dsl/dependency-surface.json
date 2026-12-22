@@ -301,7 +301,25 @@
     "guild": [
       {
         "id": "mdr_2NW12QY7P9BHGBYRB91VD5C9HT",
-        "name": "Guild"
+        "name": "Guild",
+        "locked": {
+          "joinNotification.enable": {
+            "en": "When it is off, the guild and join requests on screen miss what other players change",
+            "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+          },
+          "leaveNotification.enable": {
+            "en": "When it is off, the guild and join requests on screen miss what other players change",
+            "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+          },
+          "receiveRequestNotification.enable": {
+            "en": "When it is off, the guild and join requests on screen miss what other players change",
+            "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+          },
+          "removeRequestNotification.enable": {
+            "en": "When it is off, the guild and join requests on screen miss what other players change",
+            "ja": "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため"
+          }
+        }
       }
     ]
   },

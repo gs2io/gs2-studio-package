@@ -1,9 +1,9 @@
 {
   "id": "micro-shop-subscription",
   "name": "micro-shop-subscription",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.35"
   },
   "dependencies": {
     "foundation-economy-schedule": "github:gs2io/gs2-studio-package"

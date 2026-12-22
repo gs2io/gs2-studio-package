@@ -672,7 +672,13 @@
     "mission": [
       {
         "id": "mdr_6V258ETJSN87BA3ZBJ1P2ZA3AM",
-        "name": "Mission"
+        "name": "Mission",
+        "locked": {
+          "completeNotification.enable": {
+            "en": "When it is off, a mission completed on the server side does not show as completed on screen",
+            "ja": "サーバー側で達成したミッションが画面に反映されなくなるため"
+          }
+        }
       }
     ]
   },

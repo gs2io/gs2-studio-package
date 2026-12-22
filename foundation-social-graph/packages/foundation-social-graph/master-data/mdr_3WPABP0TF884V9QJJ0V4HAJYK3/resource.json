@@ -170,5 +170,42 @@
   "location": {
     "modelName": "Namespace",
     "service": "friend"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "receiveRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+        "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "cancelRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+        "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "acceptRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+        "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "rejectRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+        "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+      }
+    },
+    {
+      "parameterName": "deleteFriendNotification.enable",
+      "reason": {
+        "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+        "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+      }
+    }
+  ]
 }

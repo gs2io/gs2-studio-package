@@ -61,6 +61,15 @@
     "modelName": "Namespace",
     "service": "mission"
   },
+  "lockedParameters": [
+    {
+      "parameterName": "completeNotification.enable",
+      "reason": {
+        "en": "When it is off, a mission completed on the server side does not show as completed on screen",
+        "ja": "サーバー側で達成したミッションが画面に反映されなくなるため"
+      }
+    }
+  ],
   "ownMountPath": {
     "kind": "local",
     "typeId": "dt_3F1QHV3BC3R5XCG0F08AZT8J7E"

@@ -243,7 +243,7 @@ const VerifyCollectionItemOwnedTransform = defineActionTransform("VerifyCollecti
 
 export const foundationEconomyCollection = definePackage({
   id: "foundation-economy-collection",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {
@@ -299,6 +299,12 @@ export const foundationEconomyCollection = definePackage({
         ),
         // Runs the acquire script's pieces in the acquisition's own transaction, so they are taken back with it.
         transactionSettingV2: transactionSettingV2(),
+      },
+      locked: {
+        acquireScript: {
+          ja: "重複して入手したコレクションを欠片に変えるスクリプトを呼ぶため",
+          en: "It calls the script that turns a duplicate of a collection into pieces",
+        },
       },
       children: [CollectionInventoryModel, PieceInventoryModel],
     }),

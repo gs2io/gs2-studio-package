@@ -143,7 +143,7 @@ const RateModel = defineMasterDataResource({
 
 export const microShopEnergy = definePackage({
   id: "micro-shop-energy",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: { label: "スタミナショップ", description: "スタミナを回復する商品を販売します。" },

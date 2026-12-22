@@ -55,5 +55,14 @@
   "location": {
     "modelName": "Namespace",
     "service": "exchange"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "exchangeScript",
+      "reason": {
+        "en": "It calls the script that refuses an invalid referral code, such as the player's own or one that does not exist",
+        "ja": "自分のコードや存在しないコードなど、無効な紹介コードを断るスクリプトを呼ぶため"
+      }
+    }
+  ]
 }

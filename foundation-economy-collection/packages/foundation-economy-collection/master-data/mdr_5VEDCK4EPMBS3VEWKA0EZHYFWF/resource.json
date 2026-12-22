@@ -75,5 +75,14 @@
   "location": {
     "modelName": "Namespace",
     "service": "inventory"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "acquireScript",
+      "reason": {
+        "en": "It calls the script that turns a duplicate of a collection into pieces",
+        "ja": "重複して入手したコレクションを欠片に変えるスクリプトを呼ぶため"
+      }
+    }
+  ]
 }

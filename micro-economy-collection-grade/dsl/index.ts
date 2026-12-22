@@ -272,7 +272,7 @@ const GradeUpRateModel = defineMasterDataResource({
 
 export const microEconomyCollectionGrade = definePackage({
   id: "micro-economy-collection-grade",
-  version: "0.0.1",
+  version: "0.0.2",
   usageNotes,
   display: {
     ja: {
@@ -340,6 +340,12 @@ export const microEconomyCollectionGrade = definePackage({
           "logSetting"
         ),
         transactionSettingV2: transactionSettingV2(),
+      },
+      locked: {
+        simpleItemConsumeScript: {
+          ja: "グレードを下げて報酬を受け取り直すことを防ぐスクリプトを呼ぶため",
+          en: "It calls the script that keeps a player from lowering a grade to earn its rewards again",
+        },
       },
       children: [GradeInventoryModel],
     }),

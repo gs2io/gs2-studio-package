@@ -86,6 +86,15 @@
     "modelName": "Namespace",
     "service": "adReward"
   },
+  "lockedParameters": [
+    {
+      "parameterName": "changePointNotification.enable",
+      "reason": {
+        "en": "When it is off, points earned by watching an ad do not appear on screen",
+        "ja": "広告の視聴で増えたポイントが画面に反映されなくなるため"
+      }
+    }
+  ],
   "ownMountPath": {
     "kind": "local",
     "typeId": "dt_2KV2X0FT1TBFTKT821EBZ1GZSE"

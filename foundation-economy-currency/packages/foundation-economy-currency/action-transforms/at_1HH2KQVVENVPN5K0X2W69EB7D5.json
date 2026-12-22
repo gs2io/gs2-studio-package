@@ -58,7 +58,7 @@
       }
     },
     {
-      "description": "When true, only paid currency is withdrawn; otherwise free currency is used first (the namespace sets PrioritizeFree).",
+      "description": "When true, only paid currency is withdrawn; otherwise the namespace's currencyUsagePriority decides which is used first: free currency, unless the game overrides it.",
       "name": "paidOnly",
       "required": false,
       "type": {

@@ -29,7 +29,8 @@ the `Energy` row it refills (`energy`) and by how much (`recoveryValue`).
   ```
 
   `.assetDelivery()` lets the game show the price and compare it with the wallet. `WithdrawCurrency` uses free
-  coins first; `WithdrawPaidCurrency` takes paid coins only.
+  coins first unless the game overrides the wallet namespace's `currencyUsagePriority`; `WithdrawPaidCurrency` takes
+  paid coins only.
 - Declare `foundation-economy-currency` as a dependency too. `slot` is the wallet slot whose coins pay; the game
   shows the same slot with a `WalletHandler`.
 - A refill above what the stamina can hold is cut off (`overflowedMaximum` when the stamina sets `useOverflow`, the

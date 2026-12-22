@@ -144,7 +144,13 @@
     "adReward": [
       {
         "id": "mdr_753Q723JBB9AWB63KRPYZA6ZXN",
-        "name": "Ad"
+        "name": "Ad",
+        "locked": {
+          "changePointNotification.enable": {
+            "en": "When it is off, points earned by watching an ad do not appear on screen",
+            "ja": "広告の視聴で増えたポイントが画面に反映されなくなるため"
+          }
+        }
       }
     ]
   }

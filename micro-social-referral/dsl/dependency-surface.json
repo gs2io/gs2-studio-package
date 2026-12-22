@@ -183,11 +183,23 @@
     "exchange": [
       {
         "id": "mdr_5TWSF10S9XARTAEC1NH188YS2N",
-        "name": "ReferralReward"
+        "name": "ReferralReward",
+        "locked": {
+          "enableDirectExchange": {
+            "en": "When enabled, a player who referred nobody can take the rewards directly",
+            "ja": "有効にすると、紹介していないプレイヤーも報酬を直接受け取れるため"
+          }
+        }
       },
       {
         "id": "mdr_72GSS1MNTQAT5R1X3XY2PKJP0Y",
-        "name": "Referral"
+        "name": "Referral",
+        "locked": {
+          "exchangeScript": {
+            "en": "It calls the script that refuses an invalid referral code, such as the player's own or one that does not exist",
+            "ja": "自分のコードや存在しないコードなど、無効な紹介コードを断るスクリプトを呼ぶため"
+          }
+        }
       }
     ],
     "experience": [

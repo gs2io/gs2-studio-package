@@ -128,6 +128,12 @@ const InboxNamespace = defineMasterDataResource({
       },
       transactionSettingV2: transactionSettingV2(),
     },
+  locked: {
+    "receiveNotification.enable": {
+      ja: "届いたメッセージが画面に出なくなるため",
+      en: "When it is off, a message that arrives does not appear on screen",
+    },
+  },
   children: [
     defineMasterDataResource({
   model: GS2.inbox.GlobalMessage,
@@ -211,7 +217,7 @@ const SendMessageWithRewardTransform = defineActionTransform("SendMessageWithRew
 
 export const foundationLiveopsInbox = definePackage({
   id: "foundation-liveops-inbox",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {

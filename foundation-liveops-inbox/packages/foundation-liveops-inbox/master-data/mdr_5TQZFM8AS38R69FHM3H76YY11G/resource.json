@@ -60,5 +60,14 @@
   "location": {
     "modelName": "Namespace",
     "service": "inbox"
-  }
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "receiveNotification.enable",
+      "reason": {
+        "en": "When it is off, a message that arrives does not appear on screen",
+        "ja": "届いたメッセージが画面に出なくなるため"
+      }
+    }
+  ]
 }

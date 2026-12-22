@@ -186,7 +186,7 @@ const StoreSubscriptionContentModel = defineMasterDataResource({
 
 export const microShopSubscription = definePackage({
   id: "micro-shop-subscription",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -248,6 +248,12 @@ export const microShopSubscription = definePackage({
         ),
         transactionSettingV2: transactionSettingV2(),
       },
+  locked: {
+    "platformSetting.fake.acceptFakeReceipt": {
+      ja: "テスト用のレシートではサブスクリプションが割り当てられないため",
+      en: "GS2 assigns no subscription from a fake receipt",
+    },
+  },
   children: [
     StoreSubscriptionContentModel,
   ],

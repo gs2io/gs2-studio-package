@@ -496,7 +496,29 @@
     "friend": [
       {
         "id": "mdr_3WPABP0TF884V9QJJ0V4HAJYK3",
-        "name": "Friend"
+        "name": "Friend",
+        "locked": {
+          "receiveRequestNotification.enable": {
+            "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+            "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+          },
+          "cancelRequestNotification.enable": {
+            "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+            "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+          },
+          "acceptRequestNotification.enable": {
+            "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+            "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+          },
+          "rejectRequestNotification.enable": {
+            "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+            "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+          },
+          "deleteFriendNotification.enable": {
+            "en": "When it is off, the lists of friends and requests on screen miss what other players change",
+            "ja": "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため"
+          }
+        }
       }
     ]
   },

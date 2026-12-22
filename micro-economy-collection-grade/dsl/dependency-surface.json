@@ -370,7 +370,13 @@
     "inventory": [
       {
         "id": "mdr_1R38NC4TXHBPH8CNCZXE3SBD8T",
-        "name": "CollectionGrade"
+        "name": "CollectionGrade",
+        "locked": {
+          "simpleItemConsumeScript": {
+            "en": "It calls the script that keeps a player from lowering a grade to earn its rewards again",
+            "ja": "グレードを下げて報酬を受け取り直すことを防ぐスクリプトを呼ぶため"
+          }
+        }
       }
     ],
     "script": [

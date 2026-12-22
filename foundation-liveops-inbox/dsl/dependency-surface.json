@@ -263,7 +263,13 @@
     "inbox": [
       {
         "id": "mdr_5TQZFM8AS38R69FHM3H76YY11G",
-        "name": "Inbox"
+        "name": "Inbox",
+        "locked": {
+          "receiveNotification.enable": {
+            "en": "When it is off, a message that arrives does not appear on screen",
+            "ja": "届いたメッセージが画面に出なくなるため"
+          }
+        }
       }
     ],
     "schedule": [

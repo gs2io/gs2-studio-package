@@ -473,7 +473,7 @@ const VerifyMissionCounterReachedTransform = defineActionTransform("VerifyMissio
 
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.7",
+  version: "0.0.8",
   usageNotes,
   display: {
     ja: {
@@ -515,6 +515,12 @@ export const microEconomyMission = definePackage({
         },
         transactionSettingV2: transactionSettingV2(),
       },
+  locked: {
+    "completeNotification.enable": {
+      ja: "サーバー側で達成したミッションが画面に反映されなくなるため",
+      en: "When it is off, a mission completed on the server side does not show as completed on screen",
+    },
+  },
   children: [
     CounterModel,
     MissionGroupModel,

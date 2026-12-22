@@ -1,9 +1,9 @@
 {
   "id": "micro-economy-collection-grade",
   "name": "micro-economy-collection-grade",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.35"
   },
   "dependencies": {
     "foundation-economy-collection": "github:gs2io/gs2-studio-package"

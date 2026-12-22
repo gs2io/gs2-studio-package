@@ -277,7 +277,7 @@ const SettleReferralTransform = defineActionTransform("SettleReferral", {
 
 export const microSocialReferral = definePackage({
   id: "micro-social-referral",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {
@@ -347,6 +347,12 @@ export const microSocialReferral = definePackage({
         ...Bind.nulls("acquireAwaitScript", "incrementalExchangeScript", "logSetting"),
         transactionSettingV2: transactionSettingV2(),
       },
+      locked: {
+        exchangeScript: {
+          ja: "自分のコードや存在しないコードなど、無効な紹介コードを断るスクリプトを呼ぶため",
+          en: "It calls the script that refuses an invalid referral code, such as the player's own or one that does not exist",
+        },
+      },
       children: [EnterRateModel],
     }),
     defineMasterDataResource({
@@ -357,6 +363,12 @@ export const microSocialReferral = definePackage({
         enableDirectExchange: Bind.static(false),
         ...Bind.nulls("exchangeScript", "acquireAwaitScript", "incrementalExchangeScript", "logSetting"),
         transactionSettingV2: transactionSettingV2(),
+      },
+      locked: {
+        enableDirectExchange: {
+          ja: "有効にすると、紹介していないプレイヤーも報酬を直接受け取れるため",
+          en: "When enabled, a player who referred nobody can take the rewards directly",
+        },
       },
       children: [
         rewardRateModel(REFEREE_RATE, "settled", 1, "refereeMessage", "refereeRewards"),

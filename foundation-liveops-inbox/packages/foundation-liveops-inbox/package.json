@@ -1,9 +1,9 @@
 {
   "id": "foundation-liveops-inbox",
   "name": "foundation-liveops-inbox",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.35"
   },
   "display": {
     "en": {

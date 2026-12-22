@@ -51,6 +51,9 @@
         "en": "Tracks ad views and manages the points you can use to reward players for watching them."
       },
       "dependsOn": [],
+      "engines": {
+        "gs2studio": ">=2026.12.35"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-ad/packages/foundation-economy-ad"
       }
@@ -125,7 +128,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-collection/packages/foundation-economy-collection"
@@ -271,7 +274,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-liveops-inbox/packages/foundation-liveops-inbox"
@@ -309,7 +312,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.12.5"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-social-graph/packages/foundation-social-graph"
@@ -328,7 +331,7 @@
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-social-guild/packages/foundation-social-guild"
@@ -455,7 +458,7 @@
       },
       "dependsOn": ["foundation-economy-collection"],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-collection-grade/packages/micro-economy-collection-grade"
@@ -510,6 +513,9 @@
         "en": "Gives each character its own equipment slots, with per-slot restrictions on what fits."
       },
       "dependsOn": ["foundation-economy-character"],
+      "engines": {
+        "gs2studio": ">=2026.12.35"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-equipment-loadout/packages/micro-economy-equipment-loadout"
       }
@@ -546,7 +552,7 @@
       },
       "dependsOn": ["foundation-economy-schedule"],
       "engines": {
-        "gs2studio": ">=2026.12.12"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-economy-mission/packages/micro-economy-mission"
@@ -627,7 +633,7 @@
       },
       "dependsOn": ["foundation-economy-schedule"],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-subscription/packages/micro-shop-subscription"
@@ -722,7 +728,7 @@
       },
       "dependsOn": ["foundation-core-identity", "foundation-liveops-inbox"],
       "engines": {
-        "gs2studio": ">=2026.12.25"
+        "gs2studio": ">=2026.12.35"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-social-referral/packages/micro-social-referral"

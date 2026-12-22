@@ -7,7 +7,8 @@ balance; a `Wallet` row's id is its slot as a decimal string (slot 0 is `"0"`).
 
 - Using the wallet as it is needs no row and no UI: declare the dependency and call its transforms.
   - `DepositFreeCurrency` gives free coins (a reward), `DepositCurrency` gives paid coins at a price.
-  - `WithdrawCurrency` spends free coins first and then paid ones (`paidOnly: true` spends paid only);
+  - `WithdrawCurrency` spends free coins first and then paid ones, unless the game overrides the namespace's
+    `currencyUsagePriority` (GS2 Studio 2026.12.35 or later); `paidOnly: true` spends paid only.
     `WithdrawPaidCurrency` spends paid coins only.
   - These four take the wallet `slot`. Use one slot for the game's coins and the same slot in the game.
 - Append them to another package's action lists in an overlay, such as a quest's `completeAcquireActions` or a shop

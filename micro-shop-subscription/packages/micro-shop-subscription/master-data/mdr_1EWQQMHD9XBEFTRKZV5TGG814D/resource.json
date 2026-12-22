@@ -166,6 +166,15 @@
     "modelName": "Namespace",
     "service": "money2"
   },
+  "lockedParameters": [
+    {
+      "parameterName": "platformSetting.fake.acceptFakeReceipt",
+      "reason": {
+        "en": "GS2 assigns no subscription from a fake receipt",
+        "ja": "テスト用のレシートではサブスクリプションが割り当てられないため"
+      }
+    }
+  ],
   "ownMountPath": {
     "kind": "local",
     "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"

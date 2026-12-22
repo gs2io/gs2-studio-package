@@ -314,7 +314,13 @@
     "formation": [
       {
         "id": "mdr_3A74BFMXHXAHSSSKQ47QZ161VJ",
-        "name": "CharacterEquipment"
+        "name": "CharacterEquipment",
+        "locked": {
+          "updatePropertyFormScript": {
+            "en": "It calls the script that keeps several characters from wearing one piece of equipment at once",
+            "ja": "1 つの装備を複数のキャラクターが同時に装備することを防ぐスクリプトを呼ぶため"
+          }
+        }
       }
     ],
     "script": [

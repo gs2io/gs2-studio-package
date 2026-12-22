@@ -269,7 +269,7 @@ const WithdrawCurrencyTransform = defineActionTransform("WithdrawCurrency", {
         type: PT.bool(),
         required: false,
         description:
-          "When true, only paid currency is withdrawn; otherwise free currency is used first (the namespace sets PrioritizeFree).",
+          "When true, only paid currency is withdrawn; otherwise the namespace's currencyUsagePriority decides which is used first: free currency, unless the game overrides it.",
       },
     count: { type: PT.int32(), description: "Amount of currency to withdraw." },
   },
@@ -339,7 +339,7 @@ const VerifyReceiptTransform = defineActionTransform("VerifyReceipt", {
 
 export const foundationEconomyCurrency = definePackage({
   id: "foundation-economy-currency",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {

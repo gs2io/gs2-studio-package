@@ -95,6 +95,12 @@ const Namespace = defineMasterDataResource({
       },
       transactionSettingV2: transactionSettingV2(),
     },
+  locked: {
+    "changePointNotification.enable": {
+      ja: "広告の視聴で増えたポイントが画面に反映されなくなるため",
+      en: "When it is off, points earned by watching an ad do not appear on screen",
+    },
+  },
 });
 
 const ConsumeAdViewPointTransform = defineActionTransform("ConsumeAdViewPoint", {
@@ -115,7 +121,7 @@ const ConsumeAdViewPointTransform = defineActionTransform("ConsumeAdViewPoint", 
 
 export const foundationEconomyAd = definePackage({
   id: "foundation-economy-ad",
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "広告",

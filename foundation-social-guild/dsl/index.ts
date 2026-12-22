@@ -172,6 +172,12 @@ const notificationConfig = {
   sound: Bind.static(""),
 };
 
+/** Why a game must not turn these notifications off: the SDK drops its copy of the guild and the lists when one arrives. */
+const refreshedByNotification = {
+  ja: "他のプレイヤーの操作で変わったギルドと申請の一覧が画面に反映されなくなるため",
+  en: "When it is off, the guild and join requests on screen miss what other players change",
+};
+
 const IncreaseGuildCapacityTransform = defineActionTransform("IncreaseGuildCapacity", {
   category: "acquire",
   parameters: {
@@ -218,7 +224,7 @@ const VerifyGuildMembershipTransform = defineActionTransform("VerifyGuildMembers
 
 export const foundationSocialGuild = definePackage({
   id: "foundation-social-guild",
-  version: "0.0.5",
+  version: "0.0.6",
   display: {
     ja: {
       label: "ギルド",
@@ -255,6 +261,12 @@ export const foundationSocialGuild = definePackage({
         ),
         transactionSettingV2: transactionSettingV2(),
       },
+  locked: {
+    "joinNotification.enable": refreshedByNotification,
+    "leaveNotification.enable": refreshedByNotification,
+    "receiveRequestNotification.enable": refreshedByNotification,
+    "removeRequestNotification.enable": refreshedByNotification,
+  },
   children: [
     GuildModel,
   ],

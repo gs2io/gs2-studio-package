@@ -180,6 +180,12 @@ const notificationConfig = {
   sound: Bind.static(""),
 };
 
+/** Why a game must not turn these notifications off: the SDK drops its copy of the lists when one arrives. */
+const refreshedByNotification = {
+  ja: "相手の操作で変わったフレンドと申請の一覧が画面に反映されなくなるため",
+  en: "When it is off, the lists of friends and requests on screen miss what other players change",
+};
+
 const ProfileResource = defineUserDataResource({
   model: GS2.friend.Profile,
   mount: Profile,
@@ -242,7 +248,7 @@ const ReceiveFriendRequestResource = defineUserDataResource({
 
 export const foundationSocialGraph = definePackage({
   id: "foundation-social-graph",
-  version: "0.0.3",
+  version: "0.0.4",
   usageNotes,
   display: {
     ja: {
@@ -291,6 +297,13 @@ export const foundationSocialGraph = definePackage({
       deleteFriendNotification: { ...notificationConfig },
       transactionSettingV2: transactionSettingV2(),
     },
+  locked: {
+    "receiveRequestNotification.enable": refreshedByNotification,
+    "cancelRequestNotification.enable": refreshedByNotification,
+    "acceptRequestNotification.enable": refreshedByNotification,
+    "rejectRequestNotification.enable": refreshedByNotification,
+    "deleteFriendNotification.enable": refreshedByNotification,
+  },
 }),
   ],
   userDataResources: [

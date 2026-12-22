@@ -1,9 +1,9 @@
 {
   "id": "foundation-economy-collection",
   "name": "foundation-economy-collection",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.35"
   },
   "display": {
     "en": {
