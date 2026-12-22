@@ -1,17 +1,17 @@
 {
   "category": "acquire",
-  "id": "at_0ANYB1CF038B2RMMTVPA8C9X3B",
+  "id": "at_6V7J7HHQF8B7RA2AYJ5SCTZBXS",
   "importedResourceRefs": [
     {
       "kind": "local",
-      "resourceId": "mdr_7SMW1JXZZPB748SJB0THQW9XK1",
+      "resourceId": "mdr_58FN3CZJ7XB3BRN5MCP90SMFSJ",
       "resourceKind": "masterData"
     }
   ],
-  "name": "ClearRedemption",
+  "name": "AcquireCampaignReward",
   "outputs": [
     {
-      "actionName": "Gs2Limit:DeleteCounterByUserId",
+      "actionName": "Gs2SerialKey:AcquireCampaignRewardByUserId",
       "conditions": [],
       "kind": "direct",
       "parameterMappings": [
@@ -20,27 +20,31 @@
           "parameterName": "namespaceName"
         },
         {
-          "kind": "static",
-          "parameterName": "limitName",
-          "value": "serialcoderedemption"
-        },
-        {
-          "kind": "static",
-          "parameterName": "counterName",
-          "value": "redeemed"
-        },
-        {
           "kind": "placeholder",
           "parameterName": "userId",
           "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "code",
+          "sourceParameter": "code"
         }
       ],
       "resourceRef": {
         "kind": "local",
-        "resourceId": "mdr_7SMW1JXZZPB748SJB0THQW9XK1",
+        "resourceId": "mdr_58FN3CZJ7XB3BRN5MCP90SMFSJ",
         "resourceKind": "masterData"
       }
     }
   ],
-  "parameters": []
+  "parameters": [
+    {
+      "name": "code",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ]
 }

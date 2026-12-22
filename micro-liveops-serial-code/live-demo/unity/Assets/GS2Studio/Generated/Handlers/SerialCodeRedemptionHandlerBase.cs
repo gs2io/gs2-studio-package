@@ -10,9 +10,7 @@ using System;
 using UnityEngine;
 using Gs2.Unity.Core.Model;
 using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
 using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.SerialCodeRedemption
@@ -26,9 +24,6 @@ namespace GS2Studio.Generated.SerialCodeRedemption
         public abstract SerialCodeRedemption? Model { get; }
 
         public abstract bool HasValue { get; }
-
-        /// <summary>Mount origin explains why some loader readings remain at their defaults.</summary>
-        public SerialCodeRedemptionMountSurface? MountSurface => Binder?.MountSurface;
 
         public event Action<SerialCodeRedemption>? Updated;
 

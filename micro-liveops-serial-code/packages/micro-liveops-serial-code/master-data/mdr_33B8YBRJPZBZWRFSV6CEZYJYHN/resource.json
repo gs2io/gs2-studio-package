@@ -1,0 +1,27 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "redeem"
+    },
+    {
+      "kind": "static",
+      "parameterName": "timingType",
+      "value": "immediate"
+    }
+  ],
+  "id": "mdr_33B8YBRJPZBZWRFSV6CEZYJYHN",
+  "location": {
+    "modelName": "RateModel",
+    "service": "exchange"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_2FPB28TJCVAV9V91DJ927WY4K1"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_50AZV8HVVXBRAAT2Q6Q38M7R5A"
+  }
+}

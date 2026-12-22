@@ -1,0 +1,65 @@
+{
+  "category": "consume",
+  "id": "at_6CD1GXR4ESB7VV3YQZ1HHJVKF2",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_16RN6JJNRQAW9BEFP10BWPQGEQ",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "CountSerialCodeRedemption",
+  "outputs": [
+    {
+      "actionName": "Gs2Limit:CountUpByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "static",
+          "parameterName": "limitName",
+          "value": "redeemed"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "counterName",
+          "sourceParameter": "code"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "static",
+          "parameterName": "countUpValue",
+          "value": 1
+        },
+        {
+          "kind": "static",
+          "parameterName": "maxValue",
+          "value": 1
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_16RN6JJNRQAW9BEFP10BWPQGEQ",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "code",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ]
+}

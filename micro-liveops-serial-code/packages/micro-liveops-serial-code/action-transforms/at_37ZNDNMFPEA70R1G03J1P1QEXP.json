@@ -1,17 +1,17 @@
 {
-  "category": "consume",
-  "id": "at_2HMSD4AP729NXVQMK5RM8CRXEQ",
+  "category": "acquire",
+  "id": "at_37ZNDNMFPEA70R1G03J1P1QEXP",
   "importedResourceRefs": [
     {
       "kind": "local",
-      "resourceId": "mdr_7SMW1JXZZPB748SJB0THQW9XK1",
+      "resourceId": "mdr_16RN6JJNRQAW9BEFP10BWPQGEQ",
       "resourceKind": "masterData"
     }
   ],
-  "name": "CountRedemption",
+  "name": "ClearSerialCodeRedemption",
   "outputs": [
     {
-      "actionName": "Gs2Limit:CountUpByUserId",
+      "actionName": "Gs2Limit:DeleteCounterByUserId",
       "conditions": [],
       "kind": "direct",
       "parameterMappings": [
@@ -22,35 +22,34 @@
         {
           "kind": "static",
           "parameterName": "limitName",
-          "value": "serialcoderedemption"
+          "value": "redeemed"
         },
         {
-          "kind": "static",
+          "kind": "parameter",
           "parameterName": "counterName",
-          "value": "redeemed"
+          "sourceParameter": "code"
         },
         {
           "kind": "placeholder",
           "parameterName": "userId",
           "value": "#{userId}"
-        },
-        {
-          "kind": "static",
-          "parameterName": "countUpValue",
-          "value": 1
-        },
-        {
-          "kind": "static",
-          "parameterName": "maxValue",
-          "value": 1
         }
       ],
       "resourceRef": {
         "kind": "local",
-        "resourceId": "mdr_7SMW1JXZZPB748SJB0THQW9XK1",
+        "resourceId": "mdr_16RN6JJNRQAW9BEFP10BWPQGEQ",
         "resourceKind": "masterData"
       }
     }
   ],
-  "parameters": []
+  "parameters": [
+    {
+      "name": "code",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    }
+  ]
 }

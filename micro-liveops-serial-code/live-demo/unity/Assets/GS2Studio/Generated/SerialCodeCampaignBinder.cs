@@ -14,8 +14,10 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
+using Gs2.Unity.Core.Model;
 using Gs2.Unity.Gs2SerialKey.Model;
 using Gs2Bind.Gs2SerialKey;
+using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.SerialCodeCampaign
 {
@@ -51,6 +53,8 @@ namespace GS2Studio.Generated.SerialCodeCampaign
         public SerialCodeCampaignId Id => _model.Id;
         /// <inheritdoc cref="SerialCodeCampaign.EnableCampaignCode" />
         public bool? EnableCampaignCode => _model.EnableCampaignCode;
+        /// <inheritdoc cref="SerialCodeCampaign.Coins" />
+        public int Coins => _model.Coins;
 
         private protected ReadOnlySerialCodeCampaignBinder(MutableSerialCodeCampaign model, Gs2Domain gs2, IGameSession session)
         {
@@ -134,6 +138,13 @@ namespace GS2Studio.Generated.SerialCodeCampaign
                     get => __setEnableCampaignCode ? __valueEnableCampaignCode : __scopeOwner.Value.EnableCampaignCode;
                     set { __setEnableCampaignCode = true; __valueEnableCampaignCode = value; }
                 }
+                internal bool __setCoins;
+                internal int __valueCoins = default!;
+                public int Coins
+                {
+                    get => __setCoins ? __valueCoins : __scopeOwner.Value.Coins;
+                    set { __setCoins = true; __valueCoins = value; }
+                }
             }
             public Changes CreateChanges()
             {
@@ -146,6 +157,7 @@ namespace GS2Studio.Generated.SerialCodeCampaign
                 if (changes.__setId && !EqualityComparer<SerialCodeCampaignId>.Default.Equals(changes.__valueId, _owner._model.Id)) return false;
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setEnableCampaignCode) { _owner._model.EnableCampaignCode = changes.__valueEnableCampaignCode; changes.__setEnableCampaignCode = false; }
+                if (changes.__setCoins) { _owner._model.Coins = changes.__valueCoins; changes.__setCoins = false; }
                 return true;
             }
         }
@@ -188,6 +200,7 @@ namespace GS2Studio.Generated.SerialCodeCampaign
         private bool _disposed;
         internal bool _mounted;
 
+        private readonly Gs2Bind.Gs2SerialKey.CampaignModelAcquireActionArrayLoader __transactionAcquireActionLoader;
         private readonly Gs2Bind.Gs2SerialKey.CampaignModelLoader __serialKeySerialCodeNamespaceCampaignModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
@@ -195,10 +208,12 @@ namespace GS2Studio.Generated.SerialCodeCampaign
             MutableSerialCodeCampaign model,
             Gs2Domain gs2,
             IGameSession session,
+            string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__serialKeySerialCodeNamespaceCampaignModel_1 = null
         ) : base(model, gs2, session)
         {
 
+            __transactionAcquireActionLoader = new Gs2Bind.Gs2SerialKey.CampaignModelAcquireActionArrayLoader("SerialCode", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!));
             __serialKeySerialCodeNamespaceCampaignModelLoader = new Gs2Bind.Gs2SerialKey.CampaignModelLoader("SerialCode", (string.IsNullOrEmpty(__sdk__serialKeySerialCodeNamespaceCampaignModel_1) ? _model.Id : __sdk__serialKeySerialCodeNamespaceCampaignModel_1!));
         }
 
@@ -216,10 +231,11 @@ namespace GS2Studio.Generated.SerialCodeCampaign
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
+            string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__serialKeySerialCodeNamespaceCampaignModel_1 = null)
         {
             var model = CreateModel(id);
-            var binder = new SerialCodeCampaignBinder(model, gs2, session, __sdk__serialKeySerialCodeNamespaceCampaignModel_1: __sdk__serialKeySerialCodeNamespaceCampaignModel_1);
+            var binder = new SerialCodeCampaignBinder(model, gs2, session, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__serialKeySerialCodeNamespaceCampaignModel_1: __sdk__serialKeySerialCodeNamespaceCampaignModel_1);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -227,15 +243,49 @@ namespace GS2Studio.Generated.SerialCodeCampaign
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
+            var _transactionAcquireAction = await __transactionAcquireActionLoader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_transactionAcquireAction != null)
+            {
+            }
             var _serialKeySerialCodeNamespaceCampaignModel = await __serialKeySerialCodeNamespaceCampaignModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplySerialKeySerialCodeNamespaceCampaignModel(_model, _serialKeySerialCodeNamespaceCampaignModel);
+            _model.Coins = default;
+            if (_transactionAcquireAction != null)
+            {
+                foreach (var __action in _transactionAcquireAction)
+                {
+                    if (__action != null && RestoreCoins(_model, __action.Action, __action.Request)) break;
+                }
+            }
             _mounted = true;
         }
 
         public void Subscribe(Action? onChange = null)
         {
             ThrowIfDisposed();
+            _unsubscribers.Add(__transactionAcquireActionLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
+                    {
+                    }
+                    _model.Coins = default;
+                    if (value != null)
+                    {
+                        foreach (var __action in value)
+                        {
+                            if (__action != null && RestoreCoins(_model, __action.Action, __action.Request)) break;
+                        }
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
             _unsubscribers.Add(__serialKeySerialCodeNamespaceCampaignModelLoader.Subscribe(
                 _gs2,
                 _session,
@@ -252,6 +302,7 @@ namespace GS2Studio.Generated.SerialCodeCampaign
         public void Invalidate()
         {
             ThrowIfDisposed();
+            __transactionAcquireActionLoader.Invalidate(_gs2, _session);
             __serialKeySerialCodeNamespaceCampaignModelLoader.Invalidate(_gs2, _session);
         }
 
@@ -309,6 +360,46 @@ namespace GS2Studio.Generated.SerialCodeCampaign
             }
         }
 
+        #endregion
+
+        #region MasterData reverse decode
+        public static bool RestoreCoins(IMutableSerialCodeCampaign model, string actionName, string requestJson)
+        {
+            if (requestJson == null) return false;
+            var request = JsonMapper.ToObject(requestJson);
+            if (actionName == "Gs2Money2:DepositByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency" && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "price" }) == (0L).ToString() && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "currency" }) == "")
+            {
+                var __value = ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "count" });
+                if (__value != null)
+                {
+                    model.Coins = (int)Convert.ChangeType(__value, typeof(int));
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private static string? ReadRequestValue(JsonData request, string[] segments)
+        {
+            JsonData current = request;
+            foreach (var segment in segments)
+            {
+                if (current == null) return null;
+                if (segment.Length >= 2 && segment[0] == '[' && segment[segment.Length - 1] == ']')
+                {
+                    if (!current.IsArray) return null;
+                    if (!int.TryParse(segment.Substring(1, segment.Length - 2), out var index)) return null;
+                    if (index < 0 || index >= current.Count) return null;
+                    current = current[index];
+                }
+                else
+                {
+                    if (!current.IsObject || !current.Keys.Contains(segment)) return null;
+                    current = current[segment];
+                }
+            }
+            return current == null ? null : current.ToString();
+        }
         #endregion
 
     }

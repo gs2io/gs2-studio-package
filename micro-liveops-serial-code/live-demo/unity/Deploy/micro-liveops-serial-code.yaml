@@ -1,5 +1,54 @@
 GS2TemplateFormatVersion: "2019-05-01"
 Resources:
+  ExchangeCurrentRateMaster_SerialCodeRedemption:
+    Type: "GS2::Exchange::CurrentRateMaster"
+    Properties:
+      NamespaceName: "SerialCodeRedemption"
+      Settings:
+        version: "2019-08-19"
+        rateModels:
+          - name: "redeem"
+            timingType: "immediate"
+            verifyActions: []
+            consumeActions:
+              - action: "Gs2Limit:CountUpByUserId"
+                request: "{\"countUpValue\":1,\"counterName\":\"#{code}\",\"limitName\":\"redeemed\",\"maxValue\":1,\"namespaceName\":\"SerialCodeRedemption\",\"userId\":\"#{userId}\"}"
+              - action: "Gs2SerialKey:UseByUserId"
+                request: "{\"code\":\"#{code}\",\"namespaceName\":\"SerialCode\",\"userId\":\"#{userId}\"}"
+            acquireActions:
+              - action: "Gs2SerialKey:AcquireCampaignRewardByUserId"
+                request: "{\"code\":\"#{code}\",\"namespaceName\":\"SerialCode\",\"userId\":\"#{userId}\"}"
+        incrementalRateModels: []
+      Mode: "direct"
+    DependsOn:
+      - "ExchangeNamespace_SerialCodeRedemption"
+  ExchangeNamespace_SerialCodeRedemption:
+    Type: "GS2::Exchange::Namespace"
+    Properties:
+      Name: "SerialCodeRedemption"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
+  LimitCurrentLimitMaster_SerialCodeRedemption:
+    Type: "GS2::Limit::CurrentLimitMaster"
+    Properties:
+      NamespaceName: "SerialCodeRedemption"
+      Settings:
+        version: "2019-04-05"
+        limitModels:
+          - metadata: ""
+            name: "redeemed"
+            resetType: "notReset"
+      Mode: "direct"
+    DependsOn:
+      - "LimitNamespace_SerialCodeRedemption"
+  LimitNamespace_SerialCodeRedemption:
+    Type: "GS2::Limit::Namespace"
+    Properties:
+      Name: "SerialCodeRedemption"
+      TransactionSettingV2:
+        DistributorNamespaceId: "grn:gs2:{region}:{ownerId}:distributor:default"
+        EnableParallelExecution: false
   SerialKeyCurrentCampaignMaster_SerialCode:
     Type: "GS2::SerialKey::CurrentCampaignMaster"
     Properties:
@@ -10,7 +59,9 @@ Resources:
           - enableCampaignCode: true
             metadata: ""
             name: "WELCOME2026"
-            acquireActions: []
+            acquireActions:
+              - action: "Gs2Money2:DepositByUserId"
+                request: "{\"depositTransactions\":[{\"count\":100,\"currency\":\"\",\"price\":0}],\"namespaceName\":\"Currency\",\"slot\":0,\"userId\":\"#{userId}\"}"
       Mode: "direct"
     DependsOn:
       - "SerialKeyNamespace_SerialCode"

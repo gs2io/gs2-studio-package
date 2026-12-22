@@ -3,24 +3,17 @@
     "invocation": {
       "arguments": [
         {
-          "parameterName": "slot",
+          "parameterName": "code",
           "source": {
             "kind": "static",
-            "value": 0
-          }
-        },
-        {
-          "parameterName": "count",
-          "source": {
-            "kind": "static",
-            "value": 100
+            "value": "WELCOME2026"
           }
         }
       ],
       "target": {
         "kind": "selected",
-        "transformId": "at_128M69PST19WRR9BGD46M0YWAC",
-        "transformPackageId": "foundation-economy-currency"
+        "transformId": "at_37ZNDNMFPEA70R1G03J1P1QEXP",
+        "transformPackageId": "micro-liveops-serial-code"
       }
     },
     "kind": "transform"

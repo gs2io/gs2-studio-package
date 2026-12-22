@@ -2,17 +2,7 @@
   "declaredBindings": [
     {
       "kind": "static",
-      "parameterName": "acquireAwaitScript",
-      "value": null
-    },
-    {
-      "kind": "static",
-      "parameterName": "exchangeScript",
-      "value": null
-    },
-    {
-      "kind": "static",
-      "parameterName": "incrementalExchangeScript",
+      "parameterName": "countUpScript",
       "value": null
     },
     {
@@ -23,7 +13,7 @@
     {
       "kind": "static",
       "parameterName": "name",
-      "value": "SerialCodeStartOver"
+      "value": "SerialCodeRedemption"
     },
     {
       "kind": "static",
@@ -36,9 +26,9 @@
       "value": false
     }
   ],
-  "id": "mdr_5TR7KVQGC7AQ0BQXRVCT55CTG0",
+  "id": "mdr_7M3CKYYY5SAQVTKP6ED2Y3YZ76",
   "location": {
     "modelName": "Namespace",
-    "service": "exchange"
+    "service": "limit"
   }
 }

@@ -13,9 +13,7 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using Gs2.Unity.Core.Model;
 using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
 using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
 
 namespace GS2Studio.Generated.SerialCodeRedemption
 {
@@ -27,13 +25,12 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
-            string? __sdk__transactionConsumeAction_1 = null,
-            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
-            string? __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1 = null,
-            string? __sdk__transactionConsumeAction2_1 = null,
+            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction2_1 = null,
-            string? __sdk__limitSerialCodeLimitNamespaceLimitModel_1 = null);
+            string? __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1 = null,
+            string? __sdk__transactionConsumeAction_1 = null,
+            string? __sdk__transactionConsumeAction2_1 = null);
     }
 
     public sealed class DefaultSerialCodeRedemptionBinderFactory : ISerialCodeRedemptionBinderFactory
@@ -45,15 +42,14 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
-            string? __sdk__transactionConsumeAction_1 = null,
-            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
-            string? __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1 = null,
-            string? __sdk__transactionConsumeAction2_1 = null,
+            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction2_1 = null,
-            string? __sdk__limitSerialCodeLimitNamespaceLimitModel_1 = null)
+            string? __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1 = null,
+            string? __sdk__transactionConsumeAction_1 = null,
+            string? __sdk__transactionConsumeAction2_1 = null)
         {
-            return await SerialCodeRedemptionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__transactionConsumeAction_1, __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1, __sdk__transactionAcquireAction_1, __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1, __sdk__transactionConsumeAction2_1, __sdk__transactionAcquireAction2_1, __sdk__limitSerialCodeLimitNamespaceLimitModel_1);
+            return await SerialCodeRedemptionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1, __sdk__transactionAcquireAction2_1, __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1, __sdk__transactionConsumeAction_1, __sdk__transactionConsumeAction2_1);
         }
     }
 }

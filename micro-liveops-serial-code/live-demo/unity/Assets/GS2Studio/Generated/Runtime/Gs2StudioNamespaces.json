@@ -13,23 +13,23 @@
     },
     {
       "packageId": "micro-liveops-serial-code",
+      "serviceName": "exchange",
+      "namespaceName": "SerialCodeRedemption"
+    },
+    {
+      "packageId": "micro-liveops-serial-code",
+      "serviceName": "limit",
+      "namespaceName": "SerialCodeRedemption"
+    },
+    {
+      "packageId": "micro-liveops-serial-code",
       "serviceName": "serialKey",
       "namespaceName": "SerialCode"
     },
     {
       "packageId": "micro-liveops-serial-code-demo",
       "serviceName": "exchange",
-      "namespaceName": "SerialCodeRedeem"
-    },
-    {
-      "packageId": "micro-liveops-serial-code-demo",
-      "serviceName": "exchange",
       "namespaceName": "SerialCodeStartOver"
-    },
-    {
-      "packageId": "micro-liveops-serial-code-demo",
-      "serviceName": "limit",
-      "namespaceName": "SerialCodeLimit"
     },
     {
       "packageId": "micro-shop-currency",

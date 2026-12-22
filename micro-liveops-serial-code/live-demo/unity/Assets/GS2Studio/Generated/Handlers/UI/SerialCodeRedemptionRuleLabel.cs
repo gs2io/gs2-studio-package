@@ -67,7 +67,7 @@ namespace GS2Studio.Generated.SerialCodeRedemption.UI
 
         private void OnUpdated(SerialCodeRedemption model)
         {
-            _onUpdate.Invoke($"Type the campaign code WELCOME2026 and redeem it for 100 coins. Each visitor can redeem it once; Start over clears your redemption so you can try again. Codes are case sensitive, and a wrong one is refused.");
+            _onUpdate.Invoke($"Type the campaign code WELCOME2026 and redeem it for 100 coins. Each visitor can redeem a code once; Start over clears your redemption so you can try again. Codes are case sensitive, and a wrong one is refused.");
         }
     }
 }

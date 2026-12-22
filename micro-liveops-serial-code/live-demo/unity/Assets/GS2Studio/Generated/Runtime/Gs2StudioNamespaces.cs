@@ -13,13 +13,13 @@ namespace GS2Studio.Generated.Runtime
         public static class Gs2Exchange
         {
             public const string CurrencyGrant = "CurrencyGrant";
-            public const string SerialCodeRedeem = "SerialCodeRedeem";
+            public const string SerialCodeRedemption = "SerialCodeRedemption";
             public const string SerialCodeStartOver = "SerialCodeStartOver";
         }
 
         public static class Gs2Limit
         {
-            public const string SerialCodeLimit = "SerialCodeLimit";
+            public const string SerialCodeRedemption = "SerialCodeRedemption";
         }
 
         public static class Gs2Money2
@@ -45,9 +45,9 @@ namespace GS2Studio.Generated.Runtime
         public static readonly (string Service, string NamespaceName)[] MasterDataTargets = new (string Service, string NamespaceName)[]
         {
             ("exchange", "CurrencyGrant"),
-            ("exchange", "SerialCodeRedeem"),
+            ("exchange", "SerialCodeRedemption"),
             ("exchange", "SerialCodeStartOver"),
-            ("limit", "SerialCodeLimit"),
+            ("limit", "SerialCodeRedemption"),
             ("money2", "Currency"),
         };
     }

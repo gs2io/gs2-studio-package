@@ -16,96 +16,20 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using Gs2.Unity.Core.Model;
 using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
 using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
-using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.SerialCodeRedemption
 {
-    /// <summary>
-    /// Which construction path built a row. A row built by a path that has no
-    /// value for a loader's key must not run that loader: the key would go out
-    /// empty and the server would reject the request.
-    /// </summary>
-    public enum SerialCodeRedemptionMountSurface
-    {
-        /// <summary>Built outside any list axis (CreateAsync, or an overlay collection), with the identities its caller supplied.</summary>
-        Full,
-
-        /// <summary>Built by the ExchangeSerialCodeStartOver master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionConsumeAction", "TransactionAcquireAction", "ExchangeSerialCodeRedeemNamespaceRateModel", "TransactionConsumeAction2", "LimitSerialCodeLimitNamespaceLimitModel")]
-        ExchangeSerialCodeStartOverMaster,
-
-        /// <summary>Built by the ExchangeSerialCodeRedeem master-data list axis.</summary>
-        [Gs2SkipsLoaders("ExchangeSerialCodeStartOverNamespaceRateModel", "TransactionAcquireAction2", "LimitSerialCodeLimitNamespaceLimitModel")]
-        ExchangeSerialCodeRedeemMaster,
-
-        /// <summary>Built by the LimitSerialCodeLimit master-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionConsumeAction", "ExchangeSerialCodeStartOverNamespaceRateModel", "TransactionAcquireAction", "ExchangeSerialCodeRedeemNamespaceRateModel", "TransactionConsumeAction2", "TransactionAcquireAction2")]
-        LimitSerialCodeLimitMaster,
-    }
-
     /// <summary>Read consumers can substitute this contract without implementing server actions or owning binder lifecycle.</summary>
     public interface IReadOnlySerialCodeRedemptionBinder : SerialCodeRedemption
     {
-        /// <summary>Explains why some loader values remain at their defaults on this construction path.</summary>
-        SerialCodeRedemptionMountSurface MountSurface { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedTransactionConsumeAction { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedTransactionAcquireAction { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeSerialCodeRedeemNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedExchangeSerialCodeRedeemNamespaceRateModel { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction2Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedTransactionConsumeAction2 { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Limit.LimitModelLoader</c> load on <c>__limitSerialCodeLimitNamespaceLimitModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>ExchangeSerialCodeRedeemMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedLimitSerialCodeLimitNamespaceLimitModel { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeSerialCodeStartOverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeRedeemMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedExchangeSerialCodeStartOverNamespaceRateModel { get; }
-
-        /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction2Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
-        /// </summary>
-        /// <remarks>ExchangeSerialCodeRedeemMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        bool LoadedTransactionAcquireAction2 { get; }
     }
 
     /// <summary>Collection consumers can dispatch actions without taking over subscription or disposal.</summary>
     public interface IActionableSerialCodeRedemptionBinder : IReadOnlySerialCodeRedemptionBinder
     {
         SerialCodeRedemptionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
+        Task Redeem(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
@@ -116,7 +40,7 @@ namespace GS2Studio.Generated.SerialCodeRedemption
     }
 
     /// <summary>Keep read and navigation access available through non-owning views without exposing lifecycle methods.</summary>
-    public abstract class ReadOnlySerialCodeRedemptionBinder : IReadOnlySerialCodeRedemptionBinder
+    public class ReadOnlySerialCodeRedemptionBinder : IReadOnlySerialCodeRedemptionBinder
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableSerialCodeRedemption _model;
@@ -127,31 +51,6 @@ namespace GS2Studio.Generated.SerialCodeRedemption
         internal MutableSerialCodeRedemption MutableModel => _model;
         /// <inheritdoc cref="SerialCodeRedemption.Id" />
         public SerialCodeRedemptionId Id => _model.Id;
-
-        /// <inheritdoc />
-        public abstract SerialCodeRedemptionMountSurface MountSurface { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedTransactionConsumeAction { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedTransactionAcquireAction { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedExchangeSerialCodeRedeemNamespaceRateModel { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedTransactionConsumeAction2 { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedLimitSerialCodeLimitNamespaceLimitModel { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedExchangeSerialCodeStartOverNamespaceRateModel { get; }
-
-        /// <inheritdoc />
-        public abstract bool LoadedTransactionAcquireAction2 { get; }
-
 
         private protected ReadOnlySerialCodeRedemptionBinder(MutableSerialCodeRedemption model, Gs2Domain gs2, IGameSession session)
         {
@@ -281,99 +180,33 @@ namespace GS2Studio.Generated.SerialCodeRedemption
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeSerialCodeStartOverNamespaceRateModelLoader;
         private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeSerialCodeRedeemNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeSerialCodeStartOverNamespaceRateModelLoader;
         private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
-        private readonly Gs2Bind.Gs2Limit.LimitModelLoader __limitSerialCodeLimitNamespaceLimitModelLoader;
-
-        private readonly SerialCodeRedemptionMountSurface _mountSurfaceValue;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.ExchangeSerialCodeRedeemMaster;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.ExchangeSerialCodeRedeemMaster;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__exchangeSerialCodeRedeemNamespaceRateModelLoader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeSerialCodeRedeemNamespaceRateModelLoader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.ExchangeSerialCodeRedeemMaster;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeAction2Loader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeAction2Loader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.ExchangeSerialCodeRedeemMaster;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__limitSerialCodeLimitNamespaceLimitModelLoader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeStartOverMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>ExchangeSerialCodeRedeemMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__limitSerialCodeLimitNamespaceLimitModelLoader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.LimitSerialCodeLimitMaster;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__exchangeSerialCodeStartOverNamespaceRateModelLoader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeRedeemMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeSerialCodeStartOverNamespaceRateModelLoader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.ExchangeSerialCodeStartOverMaster;
-
-        /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction2Loader</c> reads.</summary>
-        /// <remarks>ExchangeSerialCodeRedeemMaster: does not supply SDK backing key name.</remarks>
-        /// <remarks>LimitSerialCodeLimitMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction2Loader => _mountSurfaceValue is SerialCodeRedemptionMountSurface.Full or SerialCodeRedemptionMountSurface.ExchangeSerialCodeStartOverMaster;
-
-        /// <inheritdoc />
-        public override SerialCodeRedemptionMountSurface MountSurface => _mountSurfaceValue;
-
-        /// <inheritdoc />
-        public override bool LoadedTransactionConsumeAction => Runs__transactionConsumeActionLoader;
-
-        /// <inheritdoc />
-        public override bool LoadedTransactionAcquireAction => Runs__transactionAcquireActionLoader;
-
-        /// <inheritdoc />
-        public override bool LoadedExchangeSerialCodeRedeemNamespaceRateModel => Runs__exchangeSerialCodeRedeemNamespaceRateModelLoader;
-
-        /// <inheritdoc />
-        public override bool LoadedTransactionConsumeAction2 => Runs__transactionConsumeAction2Loader;
-
-        /// <inheritdoc />
-        public override bool LoadedLimitSerialCodeLimitNamespaceLimitModel => Runs__limitSerialCodeLimitNamespaceLimitModelLoader;
-
-        /// <inheritdoc />
-        public override bool LoadedExchangeSerialCodeStartOverNamespaceRateModel => Runs__exchangeSerialCodeStartOverNamespaceRateModelLoader;
-
-        /// <inheritdoc />
-        public override bool LoadedTransactionAcquireAction2 => Runs__transactionAcquireAction2Loader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeSerialCodeRedemptionNamespaceRateModelLoader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal SerialCodeRedemptionBinder(
             MutableSerialCodeRedemption model,
             Gs2Domain gs2,
             IGameSession session,
-            SerialCodeRedemptionMountSurface _mountSurface = SerialCodeRedemptionMountSurface.Full,
-            string? __sdk__transactionConsumeAction_1 = null,
-            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
-            string? __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1 = null,
-            string? __sdk__transactionConsumeAction2_1 = null,
+            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction2_1 = null,
-            string? __sdk__limitSerialCodeLimitNamespaceLimitModel_1 = null
+            string? __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1 = null,
+            string? __sdk__transactionConsumeAction_1 = null,
+            string? __sdk__transactionConsumeAction2_1 = null
         ) : base(model, gs2, session)
         {
 
-            _mountSurfaceValue = _mountSurface;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("SerialCodeRedeem", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __exchangeSerialCodeStartOverNamespaceRateModelLoader = Runs__exchangeSerialCodeStartOverNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeStartOver", (string.IsNullOrEmpty(__sdk__exchangeSerialCodeStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1!)) : null!;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("SerialCodeRedeem", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeSerialCodeRedeemNamespaceRateModelLoader = Runs__exchangeSerialCodeRedeemNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeRedeem", (string.IsNullOrEmpty(__sdk__exchangeSerialCodeRedeemNamespaceRateModel_1) ? _model.Id : __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1!)) : null!;
-            __transactionConsumeAction2Loader = Runs__transactionConsumeAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("SerialCodeRedeem", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? _model.Id : __sdk__transactionConsumeAction2_1!), 1) : null!;
-            __transactionAcquireAction2Loader = Runs__transactionAcquireAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("SerialCodeStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 0) : null!;
-            __limitSerialCodeLimitNamespaceLimitModelLoader = Runs__limitSerialCodeLimitNamespaceLimitModelLoader ? new Gs2Bind.Gs2Limit.LimitModelLoader("SerialCodeLimit", (string.IsNullOrEmpty(__sdk__limitSerialCodeLimitNamespaceLimitModel_1) ? _model.Id : __sdk__limitSerialCodeLimitNamespaceLimitModel_1!)) : null!;
+            __transactionAcquireActionLoader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("SerialCodeStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
+            __exchangeSerialCodeStartOverNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeStartOver", (string.IsNullOrEmpty(__sdk__exchangeSerialCodeStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1!));
+            __transactionAcquireAction2Loader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? "redeem" : __sdk__transactionAcquireAction2_1!), 0);
+            __exchangeSerialCodeRedemptionNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1) ? "redeem" : __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1!));
+            __transactionConsumeActionLoader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? "redeem" : __sdk__transactionConsumeAction_1!), 1);
+            __transactionConsumeAction2Loader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? "redeem" : __sdk__transactionConsumeAction2_1!), 0);
         }
 
 
@@ -390,16 +223,15 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             Gs2Domain gs2,
             IGameSession session,
             CancellationToken cancellationToken = default,
-            string? __sdk__transactionConsumeAction_1 = null,
-            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
-            string? __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1 = null,
-            string? __sdk__transactionConsumeAction2_1 = null,
+            string? __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction2_1 = null,
-            string? __sdk__limitSerialCodeLimitNamespaceLimitModel_1 = null)
+            string? __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1 = null,
+            string? __sdk__transactionConsumeAction_1 = null,
+            string? __sdk__transactionConsumeAction2_1 = null)
         {
             var model = CreateModel(id);
-            var binder = new SerialCodeRedemptionBinder(model, gs2, session, __sdk__transactionConsumeAction_1: __sdk__transactionConsumeAction_1, __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1: __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1: __sdk__exchangeSerialCodeRedeemNamespaceRateModel_1, __sdk__transactionConsumeAction2_1: __sdk__transactionConsumeAction2_1, __sdk__transactionAcquireAction2_1: __sdk__transactionAcquireAction2_1, __sdk__limitSerialCodeLimitNamespaceLimitModel_1: __sdk__limitSerialCodeLimitNamespaceLimitModel_1);
+            var binder = new SerialCodeRedemptionBinder(model, gs2, session, __sdk__transactionAcquireAction_1: __sdk__transactionAcquireAction_1, __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1: __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1, __sdk__transactionAcquireAction2_1: __sdk__transactionAcquireAction2_1, __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1: __sdk__exchangeSerialCodeRedemptionNamespaceRateModel_1, __sdk__transactionConsumeAction_1: __sdk__transactionConsumeAction_1, __sdk__transactionConsumeAction2_1: __sdk__transactionConsumeAction2_1);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
@@ -407,39 +239,34 @@ namespace GS2Studio.Generated.SerialCodeRedemption
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            var _transactionConsumeAction = Runs__transactionConsumeActionLoader ? await __transactionConsumeActionLoader.Load(_gs2, _session) : null;
-            cancellationToken.ThrowIfCancellationRequested();
-            if (_transactionConsumeAction != null)
-            {
-            }
-            var _exchangeSerialCodeStartOverNamespaceRateModel = Runs__exchangeSerialCodeStartOverNamespaceRateModelLoader ? await __exchangeSerialCodeStartOverNamespaceRateModelLoader.Load(_gs2, _session) : null;
-            cancellationToken.ThrowIfCancellationRequested();
-            if (_exchangeSerialCodeStartOverNamespaceRateModel != null)
-            {
-            }
-            var _transactionAcquireAction = Runs__transactionAcquireActionLoader ? await __transactionAcquireActionLoader.Load(_gs2, _session) : null;
+            var _transactionAcquireAction = await __transactionAcquireActionLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             if (_transactionAcquireAction != null)
             {
             }
-            var _exchangeSerialCodeRedeemNamespaceRateModel = Runs__exchangeSerialCodeRedeemNamespaceRateModelLoader ? await __exchangeSerialCodeRedeemNamespaceRateModelLoader.Load(_gs2, _session) : null;
+            var _exchangeSerialCodeStartOverNamespaceRateModel = await __exchangeSerialCodeStartOverNamespaceRateModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
-            if (_exchangeSerialCodeRedeemNamespaceRateModel != null)
+            if (_exchangeSerialCodeStartOverNamespaceRateModel != null)
             {
             }
-            var _transactionConsumeAction2 = Runs__transactionConsumeAction2Loader ? await __transactionConsumeAction2Loader.Load(_gs2, _session) : null;
-            cancellationToken.ThrowIfCancellationRequested();
-            if (_transactionConsumeAction2 != null)
-            {
-            }
-            var _transactionAcquireAction2 = Runs__transactionAcquireAction2Loader ? await __transactionAcquireAction2Loader.Load(_gs2, _session) : null;
+            var _transactionAcquireAction2 = await __transactionAcquireAction2Loader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             if (_transactionAcquireAction2 != null)
             {
             }
-            var _limitSerialCodeLimitNamespaceLimitModel = Runs__limitSerialCodeLimitNamespaceLimitModelLoader ? await __limitSerialCodeLimitNamespaceLimitModelLoader.Load(_gs2, _session) : null;
+            var _exchangeSerialCodeRedemptionNamespaceRateModel = await __exchangeSerialCodeRedemptionNamespaceRateModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
-            if (_limitSerialCodeLimitNamespaceLimitModel != null)
+            if (_exchangeSerialCodeRedemptionNamespaceRateModel != null)
+            {
+            }
+            var _transactionConsumeAction = await __transactionConsumeActionLoader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_transactionConsumeAction != null)
+            {
+            }
+            var _transactionConsumeAction2 = await __transactionConsumeAction2Loader.Load(_gs2, _session);
+            cancellationToken.ThrowIfCancellationRequested();
+            if (_transactionConsumeAction2 != null)
             {
             }
             _mounted = true;
@@ -448,151 +275,95 @@ namespace GS2Studio.Generated.SerialCodeRedemption
         public void Subscribe(Action? onChange = null)
         {
             ThrowIfDisposed();
-            if (Runs__transactionConsumeActionLoader)
-            {
-                _unsubscribers.Add(__transactionConsumeActionLoader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
+            _unsubscribers.Add(__transactionAcquireActionLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
                     {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
-            if (Runs__exchangeSerialCodeStartOverNamespaceRateModelLoader)
-            {
-                _unsubscribers.Add(__exchangeSerialCodeStartOverNamespaceRateModelLoader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            _unsubscribers.Add(__exchangeSerialCodeStartOverNamespaceRateModelLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
                     {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
-            if (Runs__transactionAcquireActionLoader)
-            {
-                _unsubscribers.Add(__transactionAcquireActionLoader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            _unsubscribers.Add(__transactionAcquireAction2Loader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
                     {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
-            if (Runs__exchangeSerialCodeRedeemNamespaceRateModelLoader)
-            {
-                _unsubscribers.Add(__exchangeSerialCodeRedeemNamespaceRateModelLoader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            _unsubscribers.Add(__exchangeSerialCodeRedemptionNamespaceRateModelLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
                     {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
-            if (Runs__transactionConsumeAction2Loader)
-            {
-                _unsubscribers.Add(__transactionConsumeAction2Loader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            _unsubscribers.Add(__transactionConsumeActionLoader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
                     {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
-            if (Runs__transactionAcquireAction2Loader)
-            {
-                _unsubscribers.Add(__transactionAcquireAction2Loader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
+            _unsubscribers.Add(__transactionConsumeAction2Loader.Subscribe(
+                _gs2,
+                _session,
+                (_, _, value) =>
+                {
+                    if (_disposed) return Task.CompletedTask;
+                    if (value != null)
                     {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
-            if (Runs__limitSerialCodeLimitNamespaceLimitModelLoader)
-            {
-                _unsubscribers.Add(__limitSerialCodeLimitNamespaceLimitModelLoader.Subscribe(
-                    _gs2,
-                    _session,
-                    (_, _, value) =>
-                    {
-                        if (_disposed) return Task.CompletedTask;
-                        if (value != null)
-                        {
-                        }
-                        return Task.CompletedTask;
-                    },
-                    () => onChange?.Invoke()
-                ));
-            }
+                    }
+                    return Task.CompletedTask;
+                },
+                () => onChange?.Invoke()
+            ));
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-            if (Runs__transactionConsumeActionLoader)
-            {
-                __transactionConsumeActionLoader.Invalidate(_gs2, _session);
-            }
-            if (Runs__exchangeSerialCodeStartOverNamespaceRateModelLoader)
-            {
-                __exchangeSerialCodeStartOverNamespaceRateModelLoader.Invalidate(_gs2, _session);
-            }
-            if (Runs__transactionAcquireActionLoader)
-            {
-                __transactionAcquireActionLoader.Invalidate(_gs2, _session);
-            }
-            if (Runs__exchangeSerialCodeRedeemNamespaceRateModelLoader)
-            {
-                __exchangeSerialCodeRedeemNamespaceRateModelLoader.Invalidate(_gs2, _session);
-            }
-            if (Runs__transactionConsumeAction2Loader)
-            {
-                __transactionConsumeAction2Loader.Invalidate(_gs2, _session);
-            }
-            if (Runs__transactionAcquireAction2Loader)
-            {
-                __transactionAcquireAction2Loader.Invalidate(_gs2, _session);
-            }
-            if (Runs__limitSerialCodeLimitNamespaceLimitModelLoader)
-            {
-                __limitSerialCodeLimitNamespaceLimitModelLoader.Invalidate(_gs2, _session);
-            }
+            __transactionAcquireActionLoader.Invalidate(_gs2, _session);
+            __exchangeSerialCodeStartOverNamespaceRateModelLoader.Invalidate(_gs2, _session);
+            __transactionAcquireAction2Loader.Invalidate(_gs2, _session);
+            __exchangeSerialCodeRedemptionNamespaceRateModelLoader.Invalidate(_gs2, _session);
+            __transactionConsumeActionLoader.Invalidate(_gs2, _session);
+            __transactionConsumeAction2Loader.Invalidate(_gs2, _session);
         }
 
         private void ThrowIfDisposed()
@@ -634,6 +405,14 @@ namespace GS2Studio.Generated.SerialCodeRedemption
 
             GC.SuppressFinalize(this);
         }
+
+        #region Delegated actions
+        public async Task Redeem(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        {
+            EnsureActionContext();
+            await new Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeRedemption", "redeem").Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+        }
+        #endregion
 
     }
 }

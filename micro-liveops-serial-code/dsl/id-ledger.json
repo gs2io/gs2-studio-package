@@ -10,11 +10,17 @@
     "transform:VerifySerialCodeActive:parameter:code": "param_01M0C5VXZYJ07JP1PW9W2E08CG"
   },
   "random": {
+    "property:SerialCodeCampaign.acquireActions": "prop_6H0H2HKGSFBVJ8KWQD8ZQG3CHR",
     "property:SerialCodeCampaign.enableCampaignCode": "prop_00D031EZFZM4YG8CZFHGS7HMHD",
+    "row:[\"micro-liveops-serial-code\",\"type:SerialCodeRedemption\",\"serialcoderedemption\"]": "row_713RYBY5Y4BPC9TAEVZZK7DGTZ",
+    "transform:AcquireCampaignReward": "at_6V7J7HHQF8B7RA2AYJ5SCTZBXS",
+    "transform:ClearSerialCodeRedemption": "at_37ZNDNMFPEA70R1G03J1P1QEXP",
+    "transform:CountSerialCodeRedemption": "at_6CD1GXR4ESB7VV3YQZ1HHJVKF2",
     "transform:RevertSerialCodeUse": "at_6F1PXD6D4E9918TRGXQHDJHTS9",
     "transform:UseSerialCode": "at_2AE8RTB8GFNY68C7AYTV813N9B",
     "transform:VerifySerialCodeActive": "at_7V1ZWZC8KXW0ACRVWSK39HMHNX",
-    "type:SerialCodeCampaign": "dt_00D031EZFZGQWMWS3BP6K2QWFB"
+    "type:SerialCodeCampaign": "dt_00D031EZFZGQWMWS3BP6K2QWFB",
+    "type:SerialCodeRedemption": "dt_2FPB28TJCVAV9V91DJ927WY4K1"
   },
   "deterministicOverrides": {}
 }

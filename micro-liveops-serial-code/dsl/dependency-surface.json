@@ -13,16 +13,33 @@
       ],
       "mountedBy": {
         "masterData": [
-          "serialKey.CampaignModel"
+          "serialKey.CampaignModel",
+          "transaction.AcquireAction"
         ],
         "userData": []
       },
       "uiComponents": {},
       "properties": {
+        "acquireActions": "prop_6H0H2HKGSFBVJ8KWQD8ZQG3CHR",
         "enableCampaignCode": "prop_00D031EZFZM4YG8CZFHGS7HMHD",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
       },
       "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Rewards",
+              "description": "Acquire actions given to a player who redeems a code of this campaign, an issued serial code or the shared campaign id alike."
+            },
+            "ja": {
+              "label": "報酬",
+              "description": "このキャンペーンのコードを引き換えたプレイヤーに渡す入手アクションです。発行したシリアルコードも、キャンペーン ID の共通コードも、同じ報酬を受け取ります。"
+            }
+          }
+        },
         "enableCampaignCode": {
           "type": "bool",
           "requirement": "never",
@@ -30,11 +47,11 @@
           "display": {
             "en": {
               "label": "Shared campaign code",
-              "description": "Marks the campaign id as a code shared by every player. GS2 currently accepts the id whatever this says, any number of times."
+              "description": "Lets every player redeem the campaign id as a code shared by all. The id of a campaign with this off pays no rewards; only the serial codes issued for it do."
             },
             "ja": {
               "label": "共通キャンペーンコード",
-              "description": "キャンペーン ID を全員共通のコードとして扱うことを示します。現在の GS2 はこの設定に関係なくキャンペーン ID を受け付け、何度でも使えます。"
+              "description": "キャンペーン ID を全員共通のコードとして引き換えられるようにします。オフのキャンペーンの ID では報酬を受け取れず、発行したシリアルコードだけが報酬に引き換えられます。"
             }
           }
         },
@@ -54,15 +71,103 @@
           }
         }
       }
+    },
+    "SerialCodeRedemption": {
+      "id": "dt_2FPB28TJCVAV9V91DJ927WY4K1",
+      "singleEntry": true,
+      "singleEntryRowId": "serialcoderedemption",
+      "shippedRowIds": [
+        "serialcoderedemption"
+      ],
+      "canonicalPackageId": "micro-liveops-serial-code",
+      "canonicalTypeId": "dt_2FPB28TJCVAV9V91DJ927WY4K1",
+      "delegatedActions": {
+        "Redeem": {
+          "targetResource": {
+            "sourcePackageId": "micro-liveops-serial-code",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_33B8YBRJPZBZWRFSV6CEZYJYHN"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
+      "generatedHandlers": [
+        "SerialCodeRedemptionHandler"
+      ],
+      "mountedBy": {
+        "masterData": [
+          "exchange.RateModel",
+          "transaction.AcquireAction",
+          "transaction.ConsumeAction"
+        ],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the code redemption."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "コードの引き換えを一意に識別します。"
+            }
+          }
+        }
+      }
     }
   },
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {
+    "AcquireCampaignReward": "at_6V7J7HHQF8B7RA2AYJ5SCTZBXS",
+    "ClearSerialCodeRedemption": "at_37ZNDNMFPEA70R1G03J1P1QEXP",
+    "CountSerialCodeRedemption": "at_6CD1GXR4ESB7VV3YQZ1HHJVKF2",
     "RevertSerialCodeUse": "at_6F1PXD6D4E9918TRGXQHDJHTS9",
     "UseSerialCode": "at_2AE8RTB8GFNY68C7AYTV813N9B",
     "VerifySerialCodeActive": "at_7V1ZWZC8KXW0ACRVWSK39HMHNX"
   },
   "actionTransformSignatures": {
+    "AcquireCampaignReward": {
+      "category": "acquire",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "ClearSerialCodeRedemption": {
+      "category": "acquire",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "CountSerialCodeRedemption": {
+      "category": "consume",
+      "parameters": {
+        "code": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
     "RevertSerialCodeUse": {
       "category": "acquire",
       "parameters": {
@@ -96,8 +201,12 @@
     }
   },
   "masterDataResources": {
+    "exchange.Namespace": "mdr_50AZV8HVVXBRAAT2Q6Q38M7R5A",
+    "exchange.RateModel": "mdr_33B8YBRJPZBZWRFSV6CEZYJYHN",
+    "limit.LimitModel": "mdr_16RN6JJNRQAW9BEFP10BWPQGEQ",
+    "limit.Namespace": "mdr_7M3CKYYY5SAQVTKP6ED2Y3YZ76",
     "serialKey.CampaignModel": "mdr_58FN3CZJ7XB3BRN5MCP90SMFSJ",
     "serialKey.Namespace": "mdr_33A0JPMYWGB96T0HQZPKB505V4"
   },
-  "usageNotes": "# micro-liveops-serial-code\n\nCodes players type to receive something, kept by GS2-SerialKey in the namespace `SerialCode`. A `SerialCodeCampaign`\nrow is one campaign (a GS2 campaign model; its id is the campaign name). The package deploys the namespace and the\ncampaigns, and gives transforms that use a code; the rewards and the exchange that redeems a code are the game's.\n\n## In the DSL\n\n- The package ships no campaign. Author one `SerialCodeCampaign` row per campaign, such as\n  `instance(serialCode.type(\"SerialCodeCampaign\"), \"WELCOME2026\", { enableCampaignCode: true })`.\n- The codes themselves are not in the DSL. GS2 issues serial codes for a campaign with an issue job (GS2's issue API);\n  each such code can be used once.\n- GS2 also accepts a campaign's id typed as a code, by every player and any number of times, whatever\n  `enableCampaignCode` says. Use it as a code shared by every player (the live demo's code is its campaign id), and\n  give a campaign whose codes you issue an id players cannot guess.\n- Redeem a code with an exchange of your own: a rate model whose consume actions include the transform `UseSerialCode`\n  with `code` from the exchange's `config`, and whose acquire actions are the rewards, in a namespace with\n  `transactionSettingV2()`, so that a refused code grants nothing. The live demo's rate model:\n  `ActionProgram.transform(serialCode.packageId, serialCode.transformId(\"UseSerialCode\"), [Arg.placeholder(\"code\", \"#{code}\")])`\n  as a consume action, and the player's `config` entry with the key `code` carries the code.\n- A shared campaign code consumes nothing, so a player can redeem it again and again. Limit it per player in the same\n  rate model: the live demo adds a consume action that counts a GS2-Limit counter up by 1 with `maxValue: 1`.\n- `UseSerialCode` accepts a code of any campaign of the namespace. To accept only one campaign's codes, add the\n  transform `VerifySerialCodeActive` (`campaign`, `code`), which passes while `code` is an unused code of `campaign`\n  or is `campaign`'s own id. `RevertSerialCodeUse` (`code`) makes a used code usable again.\n\n## In the game\n\n- A button's `config` takes values of the row, not text the player types, so no generated button redeems a code. Redeem\n  it from the game's code, as the live demo does\n  (`micro-liveops-serial-code/live-demo/unity/Assets/Showroom/SerialCodeRedemptionRedeemPanel.cs` in\n  `github:gs2io/gs2-studio-package`), where `gs2` and `session` are the `Gs2` of the scene's `Gs2ClientHolder` and\n  the `GameSession` of its `Gs2GameSessionHolder`, and `EzConfig` is `Gs2.Unity.Gs2Exchange.Model.EzConfig`:\n  `await gs2.Exchange.Namespace(\"<exchange namespace>\").Me(session).Exchange().ExchangeAsync(\"<rate model>\", 1,\n  new[] { new EzConfig { Key = \"code\", Value = code } }, speculativeExecute: false)`, then `WaitAsync(true)` on the\n  transaction it returns, when it returns one.\n- If the game registers the exchange as a delegated action (`Gs2Exchange:RateModel.Exchange` with `count` 1), the\n  generated method takes `EzConfig[]? config`, like `Deposit(config, duplicationAvoider)` of the live demo's\n  `FreeDepositBinder`: call it from a script with the same `config`.\n- The live demo trims the text and sends only letters, digits, `.`, `_` and `-` (up to 64), because the code is put\n  into the exchange's actions.\n- A code GS2 does not know fails with `Gs2.Gs2SerialKey.Exception.CodeNotFoundException`; the live demo's per-player\n  limit fails with `Gs2.Gs2Limit.Exception.OverflowException` once the player has redeemed.\n"
+  "usageNotes": "# micro-liveops-serial-code\n\nCodes players type to receive the rewards of a campaign, kept by GS2-SerialKey in the namespace `SerialCode`. A\n`SerialCodeCampaign` row is one campaign (a GS2 campaign model; its id is the campaign name) and holds its rewards. The\npackage deploys the namespace and the campaigns, and redeems a code for its campaign's rewards: the GS2-Exchange\nnamespace `SerialCodeRedemption`, whose one rate model `redeem` names no code and no campaign, and a GS2-Limit namespace\nof the same name that counts each code once per player.\n\n## In the DSL\n\n- The package ships no campaign. Author one `SerialCodeCampaign` row per campaign, with its rewards in\n  `acquireActions`, such as\n  `instance(serialCode.type(\"SerialCodeCampaign\"), \"WELCOME2026\", { enableCampaignCode: true, acquireActions: [...] })`,\n  or an overlay whose `actionPropertyTransforms` append them, as the live demo pays free coins.\n- The codes themselves are not in the DSL. GS2 issues serial codes for a campaign with an issue job (GS2's issue API).\n  Each issued code is redeemed once, by one player, for the rewards of its campaign.\n- With `enableCampaignCode` on, every player can redeem the campaign id as a code shared by all, once each. With it\n  off, the campaign id pays no rewards, and only the codes issued for it redeem. A code is at most 48 characters, so a\n  campaign id longer than that cannot be redeemed. A campaign without rewards cannot be redeemed: GS2 refuses it and\n  uses nothing.\n- The campaign ids are in the GS2-SerialKey master data only. A client cannot list campaigns, and the rate model\n  `redeem` names none. Of the Unity code GS2 Studio generates, only\n  `Generated/Handlers/SerialCodeCampaign.showroom.json` and `Assets/GS2Studio/AGENTS.md` name them, and a Unity build\n  leaves both out.\n- GS2 pays a campaign's rewards only in the transaction that uses the same code for the same player, exchanged with\n  count 1 from an `immediate` rate model; the package's rate model is one. To redeem in a rate model of your own (to\n  add a cost or a check), put the transforms `UseSerialCode`, `CountSerialCodeRedemption` and `AcquireCampaignReward`\n  with the same `code` in one `immediate` rate model, in a namespace with `transactionSettingV2()`, and exchange it with\n  count 1. `CountSerialCodeRedemption` is what keeps a campaign id redeemed as a shared code to once per player, as\n  GS2-SerialKey does not use it up; it counts in the package's counter, so a code redeemed in your rate model is also\n  redeemed for the package's. GS2 refuses an `await` rate model holding the reward when it is exchanged. The rewards\n  must not write what the rate model's consume actions write (the same counter or the same stamina, for one): GS2\n  refuses a transaction that writes one twice.\n- `UseSerialCode` (`code`) uses a code of any campaign of the namespace; on its own, it accepts a campaign id whatever\n  `enableCampaignCode` says and pays nothing, so give a campaign whose codes you issue an id players cannot guess.\n  `VerifySerialCodeActive` (`campaign`, `code`) passes while `code` is an unused code of `campaign` or is `campaign`'s\n  own id. `RevertSerialCodeUse` (`code`) makes a used issued code usable again. `ClearSerialCodeRedemption` (`code`)\n  clears the player's count of `code`, so a campaign id can be redeemed again; an issued code also needs\n  `RevertSerialCodeUse`.\n\n## In the game\n\n- Redeem with the `SerialCodeRedemption` row's generated `Redeem`, the typed code in the exchange config entry `code`.\n  A button's `config` takes values of the row, not text the player types, so no generated button redeems a code: call\n  it from the game's code, as the live demo does\n  (`micro-liveops-serial-code/live-demo/unity/Assets/Showroom/SerialCodeRedemptionRedeemPanel.cs` in\n  `github:gs2io/gs2-studio-package`):\n  `using var binder = await DefaultSerialCodeRedemptionBinderFactory.Instance.CreateAsync(new SerialCodeRedemptionId(\"serialcoderedemption\"), gs2, session);`\n  then `await binder.Redeem(new[] { new EzConfig { Key = \"code\", Value = code } });`. The binder types are in\n  `GS2Studio.Generated.SerialCodeRedemption`, `gs2` and `session` are the `Gs2` of the scene's `Gs2ClientHolder` and the\n  `GameSession` of its `Gs2GameSessionHolder`, and `EzConfig` is `Gs2.Unity.Gs2Exchange.Model.EzConfig`.\n- The rewards arrive with the redemption: what the generated code shows of them (a wallet's balance, for one) updates\n  without a reload.\n- Trim the text and send only letters, digits, `.`, `_` and `-`, up to 48: the code names a GS2-Limit counter, and GS2\n  keeps codes of up to 48 characters.\n- A code GS2 does not know fails with `Gs2.Gs2SerialKey.Exception.CodeNotFoundException`, an issued code someone has\n  used with `Gs2.Gs2SerialKey.Exception.AlreadyUsedException`, and a code the player has redeemed with\n  `Gs2.Gs2Limit.Exception.OverflowException`. Codes are case sensitive.\n- Whether the player has redeemed a code: the counter named by the code, in the limit `redeemed` of the GS2-Limit\n  namespace `SerialCodeRedemption`, is 1 (the live demo reads it with `Gs2LimitRestClient.GetCounterAsync`; a counter\n  not found means not redeemed).\n\n## From 0.0.2\n\n- A game that redeems codes through an exchange of its own keeps working. To pay a campaign's rewards, set them on the\n  campaign and redeem with `Redeem`. Once 0.0.3 is deployed, a client can call the package's exchange: a game that\n  keeps its own redeem rate model counts with `CountSerialCodeRedemption` there, or a shared code redeems once in each.\n  A rate model named after a code shows the code to every client that lists the rate models of its namespace: delete\n  such rate models once the campaigns hold their rewards.\n- A type of the game's own named `SerialCodeRedemption`, as the 0.0.2 live demo had, collides in the generated code\n  with the package's: rename it, or overlay the package's type as the live demo does.\n"
 }

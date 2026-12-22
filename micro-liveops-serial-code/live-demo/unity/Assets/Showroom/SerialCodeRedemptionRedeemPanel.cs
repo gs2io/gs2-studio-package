@@ -1,4 +1,5 @@
-// Use the configured exchange so code consumption, the redemption limit and the reward share its atomic transaction.
+// Redeem with the package's generated Redeem: its exchange uses the code, counts it once per visitor and pays its campaign's
+// rewards in one transaction.
 #nullable enable
 
 using System;
@@ -16,6 +17,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Gs2Exchange.Model;
 using Gs2.Unity.Util;
 
+using GS2Studio.Generated.SerialCodeRedemption;
+
 using CodeNotFoundException = Gs2.Gs2SerialKey.Exception.CodeNotFoundException;
 using CounterOverflowException = Gs2.Gs2Limit.Exception.OverflowException;
 
@@ -24,18 +27,19 @@ namespace GS2Studio.Showroom.Demo
     [AddComponentMenu("GS2 Studio/Showroom/Code Redeem")]
     public sealed class SerialCodeRedemptionRedeemPanel : MonoBehaviour
     {
-        private const string ExchangeNamespace = "SerialCodeRedeem";
-        private const string RedeemRate = "serialcoderedemption";
+        private const string RedemptionRow = "serialcoderedemption";
         private const string CodeConfigKey = "code";
+        private const string CampaignCode = "WELCOME2026";
 
         private const string StartOverNamespace = "SerialCodeStartOver";
+        private const string StartOverRate = "serialcoderedemption";
 
-        private const string LimitNamespace = "SerialCodeLimit";
-        private const string LimitName = "serialcoderedemption";
-        private const string CounterName = "redeemed";
+        // The package counts each code once per visitor in a counter named by the code.
+        private const string LimitNamespace = "SerialCodeRedemption";
+        private const string LimitName = "redeemed";
 
-        // The code is substituted into exchange actions; reject unsupported characters before sending it.
-        private static readonly Regex CodePattern = new Regex("^[A-Za-z0-9_.-]{1,64}$");
+        // The code names a GS2-Limit counter and GS2 keeps codes of up to 48 characters; reject anything else before sending it.
+        private static readonly Regex CodePattern = new Regex("^[A-Za-z0-9_.-]{1,48}$");
 
         private static readonly Color FieldColor = new Color(0.16f, 0.15f, 0.22f, 1f);
         private static readonly Color LightText = new Color(0.922f, 0.91f, 0.949f, 1f);
@@ -96,7 +100,7 @@ namespace GS2Studio.Showroom.Demo
             _field.textComponent = text;
             _field.placeholder = placeholder;
             _field.lineType = InputField.LineType.SingleLine;
-            _field.characterLimit = 64;
+            _field.characterLimit = 48;
 
             _redeem = Instantiate(_buttonTemplate!, _panel!);
             _redeem.name = "RedeemButton";
@@ -124,7 +128,7 @@ namespace GS2Studio.Showroom.Demo
             Run("starting over", async (gs2, session) =>
             {
                 var transaction = await gs2.Exchange.Namespace(StartOverNamespace).Me(session).Exchange()
-                    .ExchangeAsync(RedeemRate, 1, speculativeExecute: false);
+                    .ExchangeAsync(StartOverRate, 1, speculativeExecute: false);
                 if (transaction != null) await transaction.WaitAsync(true);
                 return "Your redemption is cleared; you can redeem again.";
             }, error => $"Starting over failed: {ShowroomErrors.Describe(error)}");
@@ -146,13 +150,9 @@ namespace GS2Studio.Showroom.Demo
             }
             Run("redeeming a code", async (gs2, session) =>
             {
-                var transaction = await gs2.Exchange.Namespace(ExchangeNamespace).Me(session).Exchange()
-                    .ExchangeAsync(
-                        RedeemRate,
-                        1,
-                        new[] { new EzConfig { Key = CodeConfigKey, Value = code } },
-                        speculativeExecute: false);
-                if (transaction != null) await transaction.WaitAsync(true);
+                using var binder = await DefaultSerialCodeRedemptionBinderFactory.Instance.CreateAsync(
+                    new SerialCodeRedemptionId(RedemptionRow), gs2, session);
+                await binder.Redeem(new[] { new EzConfig { Key = CodeConfigKey, Value = code } });
                 if (_field != null) _field.text = "";
                 return $"Redeemed {code}.";
             }, error => Explain(error, code));
@@ -187,7 +187,7 @@ namespace GS2Studio.Showroom.Demo
         {
             if (error is CounterOverflowException)
             {
-                return "You have already redeemed a code; each visitor can redeem once.";
+                return $"You have already redeemed {code}; each visitor can redeem a code once.";
             }
             if (error is CodeNotFoundException)
             {
@@ -207,7 +207,7 @@ namespace GS2Studio.Showroom.Demo
                     new GetCounterRequest()
                         .WithNamespaceName(LimitNamespace)
                         .WithLimitName(LimitName)
-                        .WithCounterName(CounterName)
+                        .WithCounterName(CampaignCode)
                         .WithAccessToken(session.AccessToken.Token));
                 redeemed = (result?.Item?.Count ?? 0) > 0;
             }
@@ -223,8 +223,8 @@ namespace GS2Studio.Showroom.Demo
             if (this == null || _status == null) return;
             _redeemed = redeemed;
             _status.text = redeemed
-                ? "You have redeemed your code."
-                : "You have not redeemed a code yet.";
+                ? $"You have redeemed {CampaignCode}."
+                : $"You have not redeemed {CampaignCode} yet.";
         }
 
         private Text FieldText(RectTransform field, string name, string text, Color color)

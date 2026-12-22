@@ -1,0 +1,47 @@
+{
+  "declared": [],
+  "delegatedActions": [
+    {
+      "methodName": "Redeem",
+      "parameterOverrides": [
+        {
+          "parameterName": "count",
+          "source": {
+            "kind": "static",
+            "value": 1
+          }
+        }
+      ],
+      "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+      "targetResource": {
+        "kind": "local",
+        "resourceId": "mdr_33B8YBRJPZBZWRFSV6CEZYJYHN",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "id": "dt_2FPB28TJCVAV9V91DJ927WY4K1",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the code redemption.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "コードの引き換えを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "Redeems a code a player types for the rewards of its campaign. The package ships this single row, which also holds the redeem operation.",
+      "label": "Code redemption"
+    },
+    "ja": {
+      "description": "プレイヤーが入力したコードを引き換えて、そのキャンペーンの報酬を渡します。パッケージが同梱する 1 行だけで、引き換えの操作もこの行にあります。",
+      "label": "コードの引き換え"
+    }
+  },
+  "name": "SerialCodeRedemption",
+  "singleEntry": true
+}

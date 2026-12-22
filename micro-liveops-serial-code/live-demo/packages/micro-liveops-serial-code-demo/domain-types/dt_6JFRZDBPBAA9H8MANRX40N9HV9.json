@@ -1,0 +1,80 @@
+{
+  "actionPropertyTransforms": [
+    {
+      "invocation": {
+        "arguments": [
+          {
+            "parameterName": "slot",
+            "source": {
+              "kind": "static",
+              "value": 0
+            }
+          },
+          {
+            "parameterName": "count",
+            "source": {
+              "kind": "domainProperty",
+              "propertyId": "prop_274XZ943BWA75SKX6G23KTT0MB"
+            }
+          }
+        ],
+        "target": {
+          "kind": "selected",
+          "transformId": "at_128M69PST19WRR9BGD46M0YWAC",
+          "transformPackageId": "foundation-economy-currency"
+        }
+      },
+      "mode": "append",
+      "targetPropertyId": "prop_6H0H2HKGSFBVJ8KWQD8ZQG3CHR"
+    }
+  ],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
+  "declared": [
+    {
+      "bindingHint": "masterData",
+      "id": "prop_274XZ943BWA75SKX6G23KTT0MB",
+      "localizedDisplay": {
+        "en": {
+          "description": "Free coins received on redeeming a code of this campaign.",
+          "label": "Reward coins",
+          "unit": "coins"
+        },
+        "ja": {
+          "description": "このキャンペーンのコードを引き換えたときに受け取る無償のコインです。",
+          "label": "報酬コイン",
+          "unit": "枚"
+        }
+      },
+      "name": "coins",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_6JFRZDBPBAA9H8MANRX40N9HV9",
+  "kind": "overlay",
+  "localizedDisplay": {
+    "en": {
+      "description": "The live demo's campaign, which pays free coins as its reward.",
+      "label": "Code campaign"
+    },
+    "ja": {
+      "description": "ライブデモのキャンペーンです。報酬に無償のコインを付けます。",
+      "label": "コードキャンペーン"
+    }
+  },
+  "name": "SerialCodeCampaign",
+  "renamedInheritedProperties": {},
+  "singleEntry": false,
+  "source": {
+    "domainTypeId": "dt_00D031EZFZGQWMWS3BP6K2QWFB",
+    "packageId": "micro-liveops-serial-code"
+  }
+}

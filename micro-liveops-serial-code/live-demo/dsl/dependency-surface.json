@@ -2,24 +2,123 @@
   "schemaVersion": 1,
   "packageId": "micro-liveops-serial-code-demo",
   "types": {
+    "SerialCodeCampaign": {
+      "id": "dt_6JFRZDBPBAA9H8MANRX40N9HV9",
+      "singleEntry": false,
+      "shippedRowIds": [
+        "WELCOME2026"
+      ],
+      "canonicalPackageId": "micro-liveops-serial-code",
+      "canonicalTypeId": "dt_00D031EZFZGQWMWS3BP6K2QWFB",
+      "generatedHandlers": [
+        "SerialCodeCampaignHandler"
+      ],
+      "mountedBy": {
+        "masterData": [],
+        "userData": []
+      },
+      "uiComponents": {},
+      "properties": {
+        "acquireActions": "prop_6H0H2HKGSFBVJ8KWQD8ZQG3CHR",
+        "coins": "prop_274XZ943BWA75SKX6G23KTT0MB",
+        "enableCampaignCode": "prop_00D031EZFZM4YG8CZFHGS7HMHD",
+        "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+      },
+      "propertyDetails": {
+        "acquireActions": {
+          "type": "list<acquireAction>",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Rewards",
+              "description": "Acquire actions given to a player who redeems a code of this campaign, an issued serial code or the shared campaign id alike."
+            },
+            "ja": {
+              "label": "報酬",
+              "description": "このキャンペーンのコードを引き換えたプレイヤーに渡す入手アクションです。発行したシリアルコードも、キャンペーン ID の共通コードも、同じ報酬を受け取ります。"
+            }
+          }
+        },
+        "coins": {
+          "type": "int32",
+          "requirement": "always",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Reward coins",
+              "description": "Free coins received on redeeming a code of this campaign.",
+              "unit": "coins"
+            },
+            "ja": {
+              "label": "報酬コイン",
+              "description": "このキャンペーンのコードを引き換えたときに受け取る無償のコインです。",
+              "unit": "枚"
+            }
+          }
+        },
+        "enableCampaignCode": {
+          "type": "bool",
+          "requirement": "never",
+          "bindingHint": "masterData",
+          "display": {
+            "en": {
+              "label": "Shared campaign code",
+              "description": "Lets every player redeem the campaign id as a code shared by all. The id of a campaign with this off pays no rewards; only the serial codes issued for it do."
+            },
+            "ja": {
+              "label": "共通キャンペーンコード",
+              "description": "キャンペーン ID を全員共通のコードとして引き換えられるようにします。オフのキャンペーンの ID では報酬を受け取れず、発行したシリアルコードだけが報酬に引き換えられます。"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "requirement": "always",
+          "bindingHint": "none",
+          "display": {
+            "en": {
+              "label": "ID",
+              "description": "Uniquely identifies the serial-code campaign."
+            },
+            "ja": {
+              "label": "ID",
+              "description": "コードキャンペーンを一意に識別します。"
+            }
+          }
+        }
+      }
+    },
     "SerialCodeRedemption": {
       "id": "dt_00D0WPXGH8DX6MATYR4SWNMNKW",
       "singleEntry": true,
       "singleEntryRowId": "serialcoderedemption",
-      "shippedRowIds": [
-        "serialcoderedemption"
-      ],
-      "canonicalPackageId": "micro-liveops-serial-code-demo",
-      "canonicalTypeId": "dt_00D0WPXGH8DX6MATYR4SWNMNKW",
+      "shippedRowIds": [],
+      "canonicalPackageId": "micro-liveops-serial-code",
+      "canonicalTypeId": "dt_2FPB28TJCVAV9V91DJ927WY4K1",
+      "delegatedActions": {
+        "Redeem": {
+          "targetResource": {
+            "sourcePackageId": "micro-liveops-serial-code",
+            "resourceKind": "masterData",
+            "resourceId": "mdr_33B8YBRJPZBZWRFSV6CEZYJYHN"
+          },
+          "targetActionKey": "Gs2Exchange:RateModel.Exchange",
+          "parameters": {
+            "config": {
+              "type": "[]transaction::Config",
+              "required": false
+            }
+          }
+        }
+      },
       "generatedHandlers": [
         "SerialCodeRedemptionHandler"
       ],
       "mountedBy": {
         "masterData": [
           "exchange.RateModel",
-          "limit.LimitModel",
-          "transaction.AcquireAction",
-          "transaction.ConsumeAction"
+          "transaction.AcquireAction"
         ],
         "userData": []
       },
@@ -28,7 +127,7 @@
           "kind": "templateLabel",
           "name": "SerialCodeRedemption",
           "packageId": "micro-liveops-serial-code-demo",
-          "template": "Type the campaign code WELCOME2026 and redeem it for 100 coins. Each visitor can redeem it once; Start over clears your redemption so you can try again. Codes are case sensitive, and a wrong one is refused."
+          "template": "Type the campaign code WELCOME2026 and redeem it for 100 coins. Each visitor can redeem a code once; Start over clears your redemption so you can try again. Codes are case sensitive, and a wrong one is refused."
         }
       },
       "properties": {
@@ -41,39 +140,24 @@
           "bindingHint": "none",
           "display": {
             "en": {
-              "label": "Code redemption",
-              "description": "Redeeming a serial code."
+              "label": "ID",
+              "description": "Uniquely identifies the code redemption."
             },
             "ja": {
-              "label": "コードの引き換え",
-              "description": "シリアルコードの引き換えです。"
+              "label": "ID",
+              "description": "コードの引き換えを一意に識別します。"
             }
           }
         }
       }
     }
   },
-  "shippedRowsOfDependencyTypes": {
-    "micro-liveops-serial-code:dt_00D031EZFZGQWMWS3BP6K2QWFB": [
-      "WELCOME2026"
-    ]
-  },
-  "actionTransforms": {
-    "ClearRedemption": "at_0ANYB1CF038B2RMMTVPA8C9X3B",
-    "CountRedemption": "at_2HMSD4AP729NXVQMK5RM8CRXEQ"
-  },
-  "actionTransformSignatures": {
-    "ClearRedemption": {
-      "category": "acquire",
-      "parameters": {}
-    },
-    "CountRedemption": {
-      "category": "consume",
-      "parameters": {}
-    }
-  },
+  "shippedRowsOfDependencyTypes": {},
+  "actionTransforms": {},
+  "actionTransformSignatures": {},
   "masterDataResources": {
-    "limit.LimitModel": "mdr_7SMW1JXZZPB748SJB0THQW9XK1",
-    "limit.Namespace": "mdr_4V682QX2SZB4GB809JSFWKK4SX"
+    "exchange.Namespace": "mdr_02YVH4AJY2BXA8W2JQ6RS0WD7F",
+    "exchange.RateModel": "mdr_4SZKQB6AQYA56908CGSCK2E08X",
+    "transaction.AcquireAction": "mdr_4J64Z1QBMDBWE8HRWS1DV29VQW"
   }
 }

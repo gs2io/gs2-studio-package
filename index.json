@@ -377,12 +377,12 @@
         "en": "Serial Codes"
       },
       "description": {
-        "ja": "配布したシリアルコードを引き換えます。コードはキャンペーン単位でまとめます。",
-        "en": "Redeems serial codes you hand out, organized into campaigns."
+        "ja": "配布したシリアルコードを引き換えて、そのキャンペーンの報酬を渡します。コードはキャンペーン単位でまとめます。",
+        "en": "Redeems serial codes you hand out for the rewards of their campaign, organized into campaigns."
       },
       "dependsOn": [],
       "engines": {
-        "gs2studio": ">=2026.11.22"
+        "gs2studio": ">=2026.12.32"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-liveops-serial-code/packages/micro-liveops-serial-code"

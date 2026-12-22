@@ -13,7 +13,7 @@ namespace GS2Studio.Generated.SerialCodeRedemption
     public interface SerialCodeRedemption
     {
         /// <summary>
-        /// Redeeming a serial code.
+        /// Uniquely identifies the code redemption.
         /// </summary>
         SerialCodeRedemptionId Id { get; }
     }

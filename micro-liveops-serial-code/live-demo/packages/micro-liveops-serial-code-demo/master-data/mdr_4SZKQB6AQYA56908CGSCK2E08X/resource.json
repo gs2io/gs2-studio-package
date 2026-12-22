@@ -14,6 +14,11 @@
           "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
         }
       }
+    },
+    {
+      "kind": "static",
+      "parameterName": "timingType",
+      "value": "immediate"
     }
   ],
   "id": "mdr_4SZKQB6AQYA56908CGSCK2E08X",

@@ -18,9 +18,14 @@ namespace GS2Studio.Generated.SerialCodeCampaign
         SerialCodeCampaignId Id { get; }
 
         /// <summary>
-        /// Marks the campaign id as a code shared by every player. GS2 currently accepts the id whatever this says, any number of times.
+        /// Lets every player redeem the campaign id as a code shared by all. The id of a campaign with this off pays no rewards; only the serial codes issued for it do.
         /// </summary>
         bool? EnableCampaignCode { get; }
+
+        /// <summary>
+        /// Free coins received on redeeming a code of this campaign.
+        /// </summary>
+        int Coins { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -28,6 +33,7 @@ namespace GS2Studio.Generated.SerialCodeCampaign
     {
         new SerialCodeCampaignId Id { get; set; }
         new bool? EnableCampaignCode { get; set; }
+        new int Coins { get; set; }
     }
 
     internal sealed class MutableSerialCodeCampaign : IMutableSerialCodeCampaign
@@ -35,5 +41,7 @@ namespace GS2Studio.Generated.SerialCodeCampaign
         public SerialCodeCampaignId Id { get; set; }
 
         public bool? EnableCampaignCode { get; set; }
+
+        public int Coins { get; set; }
     }
 }

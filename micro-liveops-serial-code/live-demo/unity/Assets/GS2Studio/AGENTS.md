@@ -483,8 +483,8 @@ script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2
 
 - `foundation-economy-currency`: `Gs2Money2` namespace `Currency`
 - `foundation-economy-currency-demo`: `Gs2Exchange` namespace `CurrencyGrant`
-- `micro-liveops-serial-code`: `Gs2SerialKey` namespace `SerialCode`
-- `micro-liveops-serial-code-demo`: `Gs2Exchange` namespace `SerialCodeRedeem`, `Gs2Exchange` namespace `SerialCodeStartOver`, `Gs2Limit` namespace `SerialCodeLimit`
+- `micro-liveops-serial-code`: `Gs2Exchange` namespace `SerialCodeRedemption`, `Gs2Limit` namespace `SerialCodeRedemption`, `Gs2SerialKey` namespace `SerialCode`
+- `micro-liveops-serial-code-demo`: `Gs2Exchange` namespace `SerialCodeStartOver`
 - `micro-shop-currency`: `Gs2Showcase` namespace `ShopCurrency`
 
 The same names are constants of `Gs2StudioNamespaces`, by service, such as `Gs2StudioNamespaces.Gs2Friend.Friend`:

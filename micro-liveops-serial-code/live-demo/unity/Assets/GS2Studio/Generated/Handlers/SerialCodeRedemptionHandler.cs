@@ -16,9 +16,7 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using Gs2.Unity.Core.Model;
 using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
 using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.SerialCodeRedemption

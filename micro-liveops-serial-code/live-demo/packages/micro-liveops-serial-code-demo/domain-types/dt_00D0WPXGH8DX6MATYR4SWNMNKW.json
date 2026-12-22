@@ -1,28 +1,27 @@
 {
+  "actionPropertyTransforms": [],
+  "compositeKeyMode": {
+    "kind": "inherit"
+  },
   "declared": [],
   "delegatedActions": [],
   "id": "dt_00D0WPXGH8DX6MATYR4SWNMNKW",
-  "idLocalizedDisplay": {
-    "en": {
-      "description": "Redeeming a serial code.",
-      "label": "Code redemption"
-    },
-    "ja": {
-      "description": "シリアルコードの引き換えです。",
-      "label": "コードの引き換え"
-    }
-  },
-  "kind": "local",
+  "kind": "overlay",
   "localizedDisplay": {
     "en": {
-      "description": "Redeeming a serial code, and the limit on how often.",
+      "description": "The live demo's code redemption, and starting it over.",
       "label": "Code redemption"
     },
     "ja": {
-      "description": "シリアルコードの引き換えと、その回数制限です。",
+      "description": "ライブデモのコードの引き換えと、引き換えのやり直しです。",
       "label": "コードの引き換え"
     }
   },
   "name": "SerialCodeRedemption",
-  "singleEntry": true
+  "renamedInheritedProperties": {},
+  "singleEntry": true,
+  "source": {
+    "domainTypeId": "dt_2FPB28TJCVAV9V91DJ927WY4K1",
+    "packageId": "micro-liveops-serial-code"
+  }
 }

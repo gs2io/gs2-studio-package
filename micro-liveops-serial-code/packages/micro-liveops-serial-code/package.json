@@ -1,17 +1,17 @@
 {
   "id": "micro-liveops-serial-code",
   "name": "micro-liveops-serial-code",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "engines": {
-    "gs2studio": ">=2026.11.22"
+    "gs2studio": ">=2026.12.32"
   },
   "display": {
     "en": {
-      "description": "Redeems serial codes you hand out, organized into campaigns.",
+      "description": "Redeems serial codes you hand out for the rewards of their campaign, organized into campaigns.",
       "label": "Serial Codes"
     },
     "ja": {
-      "description": "配布したシリアルコードを引き換えます。コードはキャンペーン単位でまとめます。",
+      "description": "配布したシリアルコードを引き換えて、そのキャンペーンの報酬を渡します。コードはキャンペーン単位でまとめます。",
       "label": "シリアルコード"
     }
   }

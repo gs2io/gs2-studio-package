@@ -1,23 +1,21 @@
 import {
-  ActionProgram,
-  Arg,
   Bind,
-  defineActionTransform,
-  defineDomainType,
   defineMasterDataResource,
+  defineOverlayDomainType,
   definePackage,
   defineUiComponent,
   dependencyPackage,
   instance,
-  OutputMap,
+  PT,
   Source,
   transactionSettingV2,
   UiItem,
 } from "gs2-studio-dsl";
 
-import { liveDemoDependencies } from "../../../dsl/liveDemoDependencies";
-
 import { GS2 } from "gs2-studio-dsl/gs2";
+
+import { jaEnField } from "../../../dsl/jaEnField";
+import { liveDemoDependencies } from "../../../dsl/liveDemoDependencies";
 
 import serialCodeSurface from "../../dsl/dependency-surface.json";
 
@@ -29,166 +27,104 @@ const currency = dependencyPackage(currencySurface);
 
 const DEMO_PACKAGE_ID = "micro-liveops-serial-code-demo";
 
-const SerialCodeCampaign = serialCode.type("SerialCodeCampaign");
-
 const CAMPAIGN_CODE = "WELCOME2026";
 
 const REWARD_COINS = 100;
 
 const WALLET_SLOT = 0;
 
-const CODE_CONFIG_KEY = "code";
-
-const REDEMPTION = "serialcoderedemption";
-
-const REDEMPTION_COUNTER = "redeemed";
-
-const REDEMPTIONS_PER_VISITOR = 1;
-
-const CountRedemptionTransform = "CountRedemption";
-
-const ClearRedemptionTransform = "ClearRedemption";
-
-const SerialCodeRedemption = defineDomainType("SerialCodeRedemption", {
-  singleEntry: true,
-  localizedDisplay: {
-    ja: {
-      label: "コードの引き換え",
-      description: "シリアルコードの引き換えと、その回数制限です。",
+// The campaign's rewards are the package's: the demo adds its coins to them, and the package's redemption pays them.
+const SerialCodeCampaign = defineOverlayDomainType(
+  "SerialCodeCampaign",
+  serialCode.overlay("SerialCodeCampaign"),
+  {
+    properties: {
+      coins: PT.int32().masterData().required(),
     },
-    en: {
-      label: "Code redemption",
-      description: "Redeeming a serial code, and the limit on how often.",
-    },
-  },
-  localizedProperties: {
-    id: {
-      ja: { label: "コードの引き換え", description: "シリアルコードの引き換えです。" },
-      en: { label: "Code redemption", description: "Redeeming a serial code." },
-    },
-  },
-});
-
-const RedemptionLimitModel = defineMasterDataResource({
-  model: GS2.limit.LimitModel,
-  mount: SerialCodeRedemption,
-  bindings: {
-      name: Bind.domainProperty(Source.direct(SerialCodeRedemption, "id")),
-      metadata: Bind.static(""),
-      resetType: Bind.static("notReset"),
-      ...Bind.nulls("resetDayOfWeek", "resetDayOfMonth", "resetHour", "days", "anchorTimestamp"),
-    },
-});
-
-const RedeemRateModel = defineMasterDataResource({
-  model: GS2.exchange.RateModel,
-  mount: SerialCodeRedemption,
-  bindings: { name: Bind.domainProperty(Source.direct(SerialCodeRedemption, "id")) },
-  arrayChildren: {
-    consumeActions: [
-      defineMasterDataResource({
-  model: GS2.transaction.ConsumeAction,
-  mount: SerialCodeRedemption,
-  actionProgram: ActionProgram.transform(() => CountRedemption, []),
-}),
-      defineMasterDataResource({
-  model: GS2.transaction.ConsumeAction,
-  mount: SerialCodeRedemption,
-  actionProgram: ActionProgram.transform(serialCode.packageId, serialCode.transformId("UseSerialCode"), [
-            Arg.placeholder("code", `#{${CODE_CONFIG_KEY}}`),
-          ]),
-}),
+    actionPropertyTransforms: prop => [
+      {
+        targetProperty: "acquireActions",
+        mode: "append",
+        ...currency.transformCall("DepositFreeCurrency", {
+          slot: { kind: "static", value: WALLET_SLOT },
+          count: prop("coins"),
+        }),
+      },
     ],
-    acquireActions: [
-      defineMasterDataResource({
-  model: GS2.transaction.AcquireAction,
-  mount: SerialCodeRedemption,
-  actionProgram: ActionProgram.transform(currency.packageId, currency.transformId("DepositFreeCurrency"), [
-            Arg.static("slot", WALLET_SLOT),
-            Arg.static("count", REWARD_COINS),
-          ]),
-}),
-    ],
-  },
-});
+    localizedDisplay: {
+      ja: {
+        label: "コードキャンペーン",
+        description: "ライブデモのキャンペーンです。報酬に無償のコインを付けます。",
+      },
+      en: {
+        label: "Code campaign",
+        description: "The live demo's campaign, which pays free coins as its reward.",
+      },
+    },
+    localizedProperties: {
+      coins: jaEnField(
+        "報酬コイン",
+        "Reward coins",
+        "このキャンペーンのコードを引き換えたときに受け取る無償のコインです。",
+        "Free coins received on redeeming a code of this campaign.",
+        { ja: "枚", en: "coins" }
+      ),
+    },
+  }
+);
 
+// The package's redemption row, which the demo's page shows with its rule and the code panel.
+const SerialCodeRedemption = defineOverlayDomainType(
+  "SerialCodeRedemption",
+  serialCode.overlay("SerialCodeRedemption"),
+  {
+    localizedDisplay: {
+      ja: {
+        label: "コードの引き換え",
+        description: "ライブデモのコードの引き換えと、引き換えのやり直しです。",
+      },
+      en: {
+        label: "Code redemption",
+        description: "The live demo's code redemption, and starting it over.",
+      },
+    },
+  }
+);
+
+// Clears the visitor's redemption of the campaign code through the package's transform, so they can redeem it again.
 const StartOverRateModel = defineMasterDataResource({
   model: GS2.exchange.RateModel,
   mount: SerialCodeRedemption,
-  bindings: { name: Bind.domainProperty(Source.direct(SerialCodeRedemption, "id")) },
+  bindings: {
+    name: Bind.domainProperty(Source.direct(SerialCodeRedemption, "id")),
+    timingType: Bind.static("immediate"),
+  },
   arrayChildren: {
     acquireActions: [
       defineMasterDataResource({
-  model: GS2.transaction.AcquireAction,
-  mount: SerialCodeRedemption,
-  actionProgram: ActionProgram.transform(() => ClearRedemption, []),
-}),
+        model: GS2.transaction.AcquireAction,
+        mount: SerialCodeRedemption,
+        actionProgram: serialCode.transformProgram("ClearSerialCodeRedemption", {
+          code: { kind: "static", value: CAMPAIGN_CODE },
+        }),
+      }),
     ],
   },
-});
-
-function redemptionExchange(name: string) {
-  return {
-    name: Bind.static(name),
-    ...Bind.nulls(
-      "acquireAwaitScript",
-      "exchangeScript",
-      "incrementalExchangeScript",
-      "logSetting"
-    ),
-    transactionSettingV2: transactionSettingV2(),
-  };
-}
-
-const CountRedemption = defineActionTransform(CountRedemptionTransform, {
-  category: "consume",
-  outputs: [
-    {
-    kind: "direct",
-    actionName: "Gs2Limit:CountUpByUserId",
-    resource: () => RedemptionLimitModel,
-    parameterMappings: {
-      namespaceName: OutputMap.resourceKey(),
-      limitName: OutputMap.static(REDEMPTION),
-      counterName: OutputMap.static(REDEMPTION_COUNTER),
-      userId: OutputMap.placeholder("#{userId}"),
-      countUpValue: OutputMap.static(1),
-      maxValue: OutputMap.static(REDEMPTIONS_PER_VISITOR),
-    },
-  },
-  ],
-});
-
-const ClearRedemption = defineActionTransform(ClearRedemptionTransform, {
-  category: "acquire",
-  outputs: [
-    {
-    kind: "direct",
-    actionName: "Gs2Limit:DeleteCounterByUserId",
-    resource: () => RedemptionLimitModel,
-    parameterMappings: {
-      namespaceName: OutputMap.resourceKey(),
-      limitName: OutputMap.static(REDEMPTION),
-      counterName: OutputMap.static(REDEMPTION_COUNTER),
-      userId: OutputMap.placeholder("#{userId}"),
-    },
-  },
-  ],
 });
 
 export const microLiveopsSerialCodeDemo = definePackage({
   id: DEMO_PACKAGE_ID,
-  version: "0.0.1",
+  version: "0.0.2",
   display: {
     ja: {
       label: "シリアルコード（デモデータ）",
       description:
-        "ライブデモ用に、キャンペーンコード 1 つと、それを 1 人 1 回だけ引き換えてコインを受け取る操作を提供します。報酬は通貨パッケージのウォレットへ入ります。",
+        "ライブデモ用に、キャンペーンコード 1 つと、その報酬のコインを提供します。引き換えはパッケージの交換で、1 人 1 回です。報酬は通貨パッケージのウォレットへ入ります。",
     },
     en: {
       label: "Serial Codes (demo data)",
       description:
-        "Supplies the live demo's one campaign code and the redemption that pays coins for it, once per visitor. The coins land in the currency package's wallet.",
+        "Supplies the live demo's one campaign code and the coins it pays. The package's exchange redeems it, once per visitor, and the coins land in the currency package's wallet.",
     },
   },
   dependencies: liveDemoDependencies(
@@ -197,46 +133,35 @@ export const microLiveopsSerialCodeDemo = definePackage({
     "foundation-economy-currency-demo",
     "micro-shop-currency"
   ),
-  domainTypes: [SerialCodeRedemption],
+  domainTypes: [SerialCodeCampaign, SerialCodeRedemption],
   instances: [
     instance(SerialCodeCampaign, CAMPAIGN_CODE, {
-    [serialCode.propertyId("SerialCodeCampaign", "enableCampaignCode")]: true,
-  }),
-    instance(SerialCodeRedemption, REDEMPTION, {}),
+      [serialCode.propertyId("SerialCodeCampaign", "enableCampaignCode")]: true,
+      [serialCode.propertyId("SerialCodeCampaign", "acquireActions")]: [],
+      coins: REWARD_COINS,
+    }),
   ],
   masterDataResources: [
     defineMasterDataResource({
-  model: GS2.limit.Namespace,
-  bindings: {
-        name: Bind.static("SerialCodeLimit"),
-        ...Bind.nulls("countUpScript", "logSetting"),
+      model: GS2.exchange.Namespace,
+      bindings: {
+        name: Bind.static("SerialCodeStartOver"),
+        ...Bind.nulls("acquireAwaitScript", "exchangeScript", "incrementalExchangeScript", "logSetting"),
         transactionSettingV2: transactionSettingV2(),
       },
-  children: [
-    RedemptionLimitModel,
+      children: [StartOverRateModel],
+    }),
   ],
-}),
-    defineMasterDataResource({
-  model: GS2.exchange.Namespace,
-  bindings: redemptionExchange("SerialCodeRedeem"),
-  children: [
-    RedeemRateModel,
-  ],
-}),
-    defineMasterDataResource({
-  model: GS2.exchange.Namespace,
-  bindings: redemptionExchange("SerialCodeStartOver"),
-  children: [
-    StartOverRateModel,
-  ],
-}),
-  ],
-  actionTransforms: [CountRedemption, ClearRedemption],
   uiComponents: [
     defineUiComponent(SerialCodeRedemption, {
-  items: [
-    UiItem.templateLabel("RuleLabel", `Type the campaign code ${CAMPAIGN_CODE} and redeem it for ${REWARD_COINS} coins. Each visitor can redeem it once; Start over clears your redemption so you can try again. Codes are case sensitive, and a wrong one is refused.`, {}, { name: "SerialCodeRedemption" }),
-  ],
-}),
+      items: [
+        UiItem.templateLabel(
+          "RuleLabel",
+          `Type the campaign code ${CAMPAIGN_CODE} and redeem it for ${REWARD_COINS} coins. Each visitor can redeem a code once; Start over clears your redemption so you can try again. Codes are case sensitive, and a wrong one is refused.`,
+          {},
+          { name: "SerialCodeRedemption" }
+        ),
+      ],
+    }),
   ],
 });

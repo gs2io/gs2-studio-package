@@ -1,0 +1,37 @@
+{
+  "actionProgram": {
+    "invocation": {
+      "arguments": [
+        {
+          "parameterName": "code",
+          "source": {
+            "kind": "placeholder",
+            "value": "#{code}"
+          }
+        }
+      ],
+      "target": {
+        "kind": "selected",
+        "transformId": "at_6V7J7HHQF8B7RA2AYJ5SCTZBXS",
+        "transformPackageId": "micro-liveops-serial-code"
+      }
+    },
+    "kind": "transform"
+  },
+  "declaredBindings": [],
+  "id": "mdr_0XYYBDH8QDBFN9YZGJRZMV4AZA",
+  "location": {
+    "modelName": "AcquireAction",
+    "service": "transaction"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_2FPB28TJCVAV9V91DJ927WY4K1"
+  },
+  "parent": {
+    "arrayProperty": "acquireActions",
+    "index": 0,
+    "kind": "arrayElement",
+    "parentId": "mdr_33B8YBRJPZBZWRFSV6CEZYJYHN"
+  }
+}
