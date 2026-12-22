@@ -10,6 +10,7 @@ Resources:
           - enableCampaignCode: true
             metadata: ""
             name: "WELCOME2026"
+            acquireActions: []
       Mode: "direct"
     DependsOn:
       - "SerialKeyNamespace_SerialCode"
