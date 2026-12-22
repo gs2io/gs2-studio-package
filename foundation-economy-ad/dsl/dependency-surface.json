@@ -139,5 +139,13 @@
   },
   "masterDataResources": {
     "adReward.Namespace": "mdr_753Q723JBB9AWB63KRPYZA6ZXN"
+  },
+  "namespaces": {
+    "adReward": [
+      {
+        "id": "mdr_753Q723JBB9AWB63KRPYZA6ZXN",
+        "name": "Ad"
+      }
+    ]
   }
 }

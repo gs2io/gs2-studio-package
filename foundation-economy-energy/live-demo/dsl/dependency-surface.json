@@ -261,5 +261,17 @@
   "masterDataResources": {
     "transaction.AcquireAction": "mdr_4HT941Q8YCANZVZXXT90WFX8TV",
     "transaction.ConsumeAction": "mdr_7299CGSY1TANG9G7XSPWCSY102"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_7N62GGAH3PADGA3HS2TQKQWCAW",
+        "name": "EnergyRecover"
+      },
+      {
+        "id": "mdr_7PGVX7XVS9AA0B30PKYF9P0YJM",
+        "name": "EnergyConsume"
+      }
+    ]
   }
 }

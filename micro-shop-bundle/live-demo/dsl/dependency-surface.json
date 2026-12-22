@@ -382,5 +382,19 @@
     "limit.LimitModel": "mdr_5BXQ1JM4YCBPJRFN4BR6SX6GXP",
     "limit.Namespace": "mdr_1AEPPHVC8ZB76S2ZE48BMTJ119",
     "transaction.AcquireAction": "mdr_1VZM6VWN4SB1EBN51M5KNTHX07"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_10N6DJVQ69BC1RX5VGG0M3B7GZ",
+        "name": "BundleStartOver"
+      }
+    ],
+    "limit": [
+      {
+        "id": "mdr_1AEPPHVC8ZB76S2ZE48BMTJ119",
+        "name": "BundlePurchaseLimit"
+      }
+    ]
   }
 }

@@ -505,5 +505,13 @@
     "enchant.RarityParameterCountModel": "mdr_3P16399HYBAYEBQV1WZ298BEJF",
     "enchant.RarityParameterModel": "mdr_4SCNKTFJF0ARMRKR99F6KDV6Y2",
     "enchant.RarityParameterValueModel": "mdr_7DT40A06FQBG4RFWTC4P142307"
+  },
+  "namespaces": {
+    "enchant": [
+      {
+        "id": "mdr_76184PJ0R0BH08AT4X9CWAG50W",
+        "name": "EquipmentEnchant"
+      }
+    ]
   }
 }

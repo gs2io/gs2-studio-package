@@ -312,5 +312,17 @@
   "masterDataResources": {
     "transaction.AcquireAction": "mdr_3H9P4VT5JMB66S833SAD8518VF",
     "transaction.ConsumeAction": "mdr_4TJ98WDB33BXFVPDTMACYMCW4H"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_490ZPQ8DD0B8HRBR00TY7784NN",
+        "name": "BuffCampaignEnd"
+      },
+      {
+        "id": "mdr_7RCBD707KQBW791KE2VZFK9ZMJ",
+        "name": "BuffCampaignStart"
+      }
+    ]
   }
 }

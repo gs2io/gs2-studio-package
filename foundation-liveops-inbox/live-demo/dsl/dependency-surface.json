@@ -363,5 +363,17 @@
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {},
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_138ZQRRXB6AMKT5RNY2BRJHA6K",
+        "name": "InboxGift"
+      },
+      {
+        "id": "mdr_55550TT3D7A67VFJKQ0XZVVK9V",
+        "name": "InboxDeliver"
+      }
+    ]
+  }
 }

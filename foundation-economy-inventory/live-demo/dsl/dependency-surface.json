@@ -131,5 +131,17 @@
   "masterDataResources": {
     "transaction.AcquireAction": "mdr_21Q1YPP3PZAHASAJ6VZZ3VRY34",
     "transaction.ConsumeAction": "mdr_6JJ4125ACZB15R6FRY606PP89G"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_24APR5JKAWANMA6K390RGPJ4QW",
+        "name": "ItemSpend"
+      },
+      {
+        "id": "mdr_7P880RVD4AB2DBQFCGHQCT0CZ0",
+        "name": "ItemGain"
+      }
+    ]
   }
 }

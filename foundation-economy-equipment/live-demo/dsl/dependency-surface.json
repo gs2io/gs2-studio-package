@@ -396,5 +396,21 @@
   "actionTransformSignatures": {},
   "masterDataResources": {
     "transaction.ConsumeAction": "mdr_7MKHR4NGCCAFNB6HEK9ND6PBGD"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_0EFKW3GQ23AHKAP94FX9D8KV7Z",
+        "name": "EquipmentDiscard"
+      },
+      {
+        "id": "mdr_1E69FYQZ2TAZXV14RBJ9AF9590",
+        "name": "EquipmentTake"
+      },
+      {
+        "id": "mdr_65292FGAB3ASQ9QAZCDPFTYQBA",
+        "name": "EquipmentExpand"
+      }
+    ]
   }
 }

@@ -446,5 +446,17 @@
   },
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {},
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_5M47PSTWWDBHTTJHE97TR389Y0",
+        "name": "CharacterTrain"
+      },
+      {
+        "id": "mdr_7KZPXDYATGBB1TJNDCMBV9A73Z",
+        "name": "CharacterRecruit"
+      }
+    ]
+  }
 }
