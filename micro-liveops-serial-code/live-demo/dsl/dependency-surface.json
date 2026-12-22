@@ -75,5 +75,23 @@
   "masterDataResources": {
     "limit.LimitModel": "mdr_7SMW1JXZZPB748SJB0THQW9XK1",
     "limit.Namespace": "mdr_4V682QX2SZB4GB809JSFWKK4SX"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_02YVH4AJY2BXA8W2JQ6RS0WD7F",
+        "name": "SerialCodeRedeem"
+      },
+      {
+        "id": "mdr_5TR7KVQGC7AQ0BQXRVCT55CTG0",
+        "name": "SerialCodeStartOver"
+      }
+    ],
+    "limit": [
+      {
+        "id": "mdr_4V682QX2SZB4GB809JSFWKK4SX",
+        "name": "SerialCodeLimit"
+      }
+    ]
   }
 }

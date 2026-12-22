@@ -256,5 +256,17 @@
   "actionTransformSignatures": {},
   "masterDataResources": {
     "transaction.VerifyAction": "mdr_702Z2VR368A3N99ZDQBZYSQHRQ"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_74EJAXF8NQB1PAHK9CJ3SZG10X",
+        "name": "CharacterGradeTrain"
+      },
+      {
+        "id": "mdr_7D41DEEX19B5PA02F61BH18C6Q",
+        "name": "CharacterLimitBreak"
+      }
+    ]
   }
 }

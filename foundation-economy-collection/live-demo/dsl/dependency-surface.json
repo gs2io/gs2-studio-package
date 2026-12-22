@@ -321,5 +321,31 @@
     "inventory.SimpleInventoryModel": "mdr_3M5VY7SHXHB0G8R8SS83C8JFE4",
     "inventory.SimpleItemModel": "mdr_0ZFQE30BZNAAKBNHG32NBRPMS0",
     "transaction.VerifyAction": "mdr_0X06VTMW74A8NBF1BEFGM33CYP"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_08APTT4DQ9AXAVJ5070CJWXMGX",
+        "name": "CollectionUpgrade"
+      },
+      {
+        "id": "mdr_6N4DX6NC9ZAGB909CPGZSQBEE1",
+        "name": "CollectionStartOver"
+      },
+      {
+        "id": "mdr_7JN1V2M09NAR09Q28B6YW4TMEK",
+        "name": "CollectionGetThree"
+      },
+      {
+        "id": "mdr_7X3EPB44WEBHGBJNBREQ6C91BJ",
+        "name": "CollectionGetOne"
+      }
+    ],
+    "inventory": [
+      {
+        "id": "mdr_0AMPNMR0S9BT6A1PF8QA6ESS6B",
+        "name": "CollectionStar"
+      }
+    ]
   }
 }

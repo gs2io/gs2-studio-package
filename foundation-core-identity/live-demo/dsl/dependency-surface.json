@@ -83,5 +83,6 @@
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {},
+  "namespaces": {}
 }

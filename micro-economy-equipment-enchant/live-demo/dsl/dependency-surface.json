@@ -218,5 +218,17 @@
   },
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {},
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_0Q6PPGQBWJAXJA94Z6QEFHSWG7",
+        "name": "EquipmentEnchantReroll"
+      },
+      {
+        "id": "mdr_106DFCWTVXB8M8BGQFG21GGNY4",
+        "name": "EquipmentEnchantAdd"
+      }
+    ]
+  }
 }

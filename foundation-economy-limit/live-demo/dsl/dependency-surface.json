@@ -416,5 +416,21 @@
   "shippedRowsOfDependencyTypes": {},
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {},
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_1Q4V6ABVR2BAZVC6EE534G0YQ8",
+        "name": "LimitAdUse"
+      },
+      {
+        "id": "mdr_39RGRXMR1WA35ST3RQRZSQNW99",
+        "name": "LimitFreeUse"
+      },
+      {
+        "id": "mdr_7AHDBYZ3M6BE5RPFJA44R8MQWZ",
+        "name": "LimitReset"
+      }
+    ]
+  }
 }

@@ -129,5 +129,17 @@
   "masterDataResources": {
     "transaction.AcquireAction": "mdr_3ESNRVY21ZAPJS612007NXVYD0",
     "transaction.ConsumeAction": "mdr_0ED15EEZCPBNM9CH1VBZCNK4J6"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_05YR486G7GB0HSP735T3SDG6MJ",
+        "name": "AdWatch"
+      },
+      {
+        "id": "mdr_531Y9011WNB40A16QNFWNADP52",
+        "name": "AdSpend"
+      }
+    ]
   }
 }

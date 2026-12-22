@@ -745,5 +745,21 @@
   "actionTransformSignatures": {},
   "masterDataResources": {
     "transaction.ConsumeAction": "mdr_37RZZRXHNKBX483G33BTZ7GMTM"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_175EBQQXNHA23BDYGSVKRS9KRZ",
+        "name": "TriggerPull"
+      },
+      {
+        "id": "mdr_25ZW98Y4AHA88RJQ3KGS1M6V9H",
+        "name": "TriggerClear"
+      },
+      {
+        "id": "mdr_5ZYTYN01KABMCT249V6WG82QZA",
+        "name": "TriggerExtend"
+      }
+    ]
   }
 }

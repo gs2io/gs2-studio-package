@@ -324,5 +324,13 @@
   },
   "masterDataResources": {
     "exchange.Namespace": "mdr_4G6VM7NWZSA1NTFKGHASPJK6H4"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_4G6VM7NWZSA1NTFKGHASPJK6H4",
+        "name": "ReferralDemo"
+      }
+    ]
   }
 }

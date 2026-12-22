@@ -216,5 +216,17 @@
   "masterDataResources": {
     "transaction.AcquireAction": "mdr_5JX9G1DX8VBRFS9TXTCGRP7Y7C",
     "transaction.ConsumeAction": "mdr_47ZSCBNGYQA8WV5CPB3EFQNE5N"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_4889SV4YKMBZ4R7DWG7019SJZJ",
+        "name": "RankingContestStart"
+      },
+      {
+        "id": "mdr_523GFEYYR0ASR86XR853X4KAG6",
+        "name": "RankingContestFinish"
+      }
+    ]
   }
 }

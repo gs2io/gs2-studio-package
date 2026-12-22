@@ -373,5 +373,21 @@
   },
   "actionTransforms": {},
   "actionTransformSignatures": {},
-  "masterDataResources": {}
+  "masterDataResources": {},
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_1ZRX9VT3KBAFXSYWTYBMDZFE63",
+        "name": "CharacterEnhanceMaterialGet"
+      },
+      {
+        "id": "mdr_2J5ED2FCGTBRAT1JRJNTP4WBFE",
+        "name": "CharacterEnhanceWithPotion"
+      },
+      {
+        "id": "mdr_6DHWNW247MABHSN1FSCVRQGETX",
+        "name": "CharacterEnhanceWithElixir"
+      }
+    ]
+  }
 }

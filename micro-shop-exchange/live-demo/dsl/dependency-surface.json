@@ -384,5 +384,19 @@
     "limit.LimitModel": "mdr_62SAQR2DHZA50VBCTFMG3F7CCY",
     "limit.Namespace": "mdr_57M1AX9DW3BM0RMVPN49Y67EA3",
     "transaction.AcquireAction": "mdr_52T0JRBCF2BYNRHFXR7P1D4HQG"
+  },
+  "namespaces": {
+    "exchange": [
+      {
+        "id": "mdr_3VKACSFB8MA42ANRCWAE59D6PH",
+        "name": "ExchangeStartOver"
+      }
+    ],
+    "limit": [
+      {
+        "id": "mdr_57M1AX9DW3BM0RMVPN49Y67EA3",
+        "name": "ExchangeStarterGift"
+      }
+    ]
   }
 }
