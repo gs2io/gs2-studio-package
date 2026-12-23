@@ -14,6 +14,32 @@ or Google.
   in `overlayInstances: [...]`:
   - `overlayInstance(identity.type("TakeOverSetting"), "apple", { overrides: { clientId: "<id>", ... } })`
   - `overlayInstance(identity.type("TakeOverSetting"), "google", { suppressed: true })`
+- `clientSecret` of `google` and `applePrivateKeyPem` of `apple` are secrets: give them by name, as `secret("<NAME>")`
+  from `gs2-studio-dsl` (GS2 Studio 2026.12.37 or later), and never write the value in the DSL or import it from a
+  file. Whoever deploys gives GS2 the values, as section 12 of the DSL's `docs/LLM.md` says. For example:
+
+  ```ts
+  overlayInstance(identity.type("TakeOverSetting"), "apple", {
+    overrides: {
+      clientId: "com.example.game.signin",
+      doneEndpointUrl: "https://example.com/signin/done",
+      appleTeamId: "A1B2C3D4E5",
+      appleKeyId: "2X9R4HXF34",
+      applePrivateKeyPem: secret("APPLE_PRIVATE_KEY"),
+    },
+  }),
+  overlayInstance(identity.type("TakeOverSetting"), "google", {
+    overrides: {
+      clientId: "1234567890-abc.apps.googleusercontent.com",
+      clientSecret: secret("GOOGLE_CLIENT_SECRET"),
+      doneEndpointUrl: "https://example.com/signin/done",
+    },
+  }),
+  ```
+
+  Leave the `clientSecret` of `apple` as it is: GS2 makes Apple's from the private key, and deploy does not send this
+  one. The value of `APPLE_PRIVATE_KEY` is the whole `.p8` file, line breaks included. In the Studio table, the key
+  button of the cell's editor turns the cell into a secret.
 - Settings that differ between development and the released game take `byProfile({ development: "<value>", release:
   "<value>" })` (GS2 Studio 2026.12.28 or later). `project check --release` and the `--release` of `deploy` and `sync`
   refuse a release build that still holds `dummy` in any of them.

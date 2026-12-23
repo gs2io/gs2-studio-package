@@ -12,14 +12,12 @@ settings are empty, so GS2 cannot assign a subscription bought on either store t
 settings of each store the game sells on in an overlay of the row:
 
 ```ts
-import appStoreKey from "./AuthKey_2X9R4HXF34.p8?raw";
-
 overlayInstance(subscription.type("SubscriptionStore"), "subscriptionstore", {
   overrides: {
     appleAppStoreBundleId: "com.example.game",
     appleAppStoreIssuerId: "57246542-96fe-1a63-e053-0824d011072a",
     appleAppStoreKeyId: "2X9R4HXF34",
-    appleAppStorePrivateKeyPem: appStoreKey,
+    appleAppStorePrivateKeyPem: secret("APP_STORE_PRIVATE_KEY"),
     googlePlayPackageName: "com.example.game",
   },
 })
@@ -27,14 +25,17 @@ overlayInstance(subscription.type("SubscriptionStore"), "subscriptionstore", {
 
 - App Store: GS2 asks the App Store Server API for a subscription's state when it assigns it, takes it over to another
   player, and handles the App Store's notifications. Set the bundle ID and an In-App Purchase key, made in Users and
-  Access > Integrations > In-App Purchase in App Store Connect: its issuer ID, its key ID, and the contents of the
-  `.p8` file downloaded when it was made.
-- Write the private key with its line breaks, as the whole `.p8` file: GS2 cannot read it without them, and deploy
-  does not catch it, so assigning a subscription fails. A cell of the Studio table takes no line break, so set it in
-  the DSL: import the file's text with `?raw`, as above, or write `\n` in a string.
-- The private key is a secret, and the overlay puts it in your DSL and project files and in the deploy templates made
-  from them. Do not publish the repository that holds them. It never reaches the game: the generated code has no value
-  of this row.
+  Access > Integrations > In-App Purchase in App Store Connect: its issuer ID, its key ID, and the `.p8` file
+  downloaded when it was made.
+- The private key is a secret: give it by name, as `secret("<NAME>")` from `gs2-studio-dsl` (GS2 Studio 2026.12.37 or
+  later), as above, and never write the value in the DSL or import it from the file. In the Studio table, the key
+  button of the cell's editor turns the cell into a secret. The project's files and the deploy templates then hold the
+  name only, and the generated code has no value of this row.
+- Whoever deploys gives GS2 the key's value, as section 12 of the DSL's `docs/LLM.md` says: the whole `.p8` file with
+  its line breaks. GS2 cannot read the key without them, and deploy does not catch it, so assigning a subscription
+  fails.
+- A key an earlier version of the project wrote in the DSL stays in the repository's history: revoke it in App Store
+  Connect and make a new one.
 - Google Play: GS2 asks Google Play for a subscription's state with its own service account, by the package name. Set
   `googlePlayPackageName`, and give the app access in Play Console to GS2's service account of the region the project
   deploys to, `api-access@gs2-{region}-live.iam.gserviceaccount.com` (such as

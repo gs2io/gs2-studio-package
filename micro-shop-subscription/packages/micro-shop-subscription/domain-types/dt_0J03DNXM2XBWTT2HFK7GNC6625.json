@@ -71,11 +71,11 @@
       "id": "prop_7Y249RH3E5BGMSHF1TC5WZGZBM",
       "localizedDisplay": {
         "en": {
-          "description": "The whole .p8 file of the key, line breaks included: without them GS2 cannot read the key, and assigning a subscription fails though deploy passes. A Studio table cell drops line breaks, so set it in a DSL overlay. It is a secret that goes into the DSL, the project files and the deploy templates: keep their repository private. The generated game code never holds it. While it is empty, App Store subscriptions cannot be assigned.",
+          "description": "The whole .p8 file of the key, line breaks included: without them GS2 cannot read the key, and assigning a subscription fails though deploy passes. It is a secret, so do not write it here: put a secret's name only, with the key button of the cell's editor or as secret('NAME') in the DSL (GS2 Studio 2026.12.37 or later), and give the whole key when you deploy. The generated game code never holds it. While it is empty, App Store subscriptions cannot be assigned.",
           "label": "App Store private key (PEM)"
         },
         "ja": {
-          "description": "その鍵を作ったときにダウンロードした .p8 ファイルの全文です（最初の行から最後の行まで、改行も含めて）。改行が消えると GS2 は鍵を読めず、配備は通っても加入の割り当てで失敗します。Studio の表のセルは改行を受け付けないので、DSL の上書きに改行（\\n）を含めて書いてください。秘密の値で、入れると DSL・プロジェクトのファイル・配備のテンプレートに入ります。それらを置くリポジトリを公開しないでください。ゲームのコードには入りません。空なら App Store で買ったサブスクリプションを割り当てられません。",
+          "description": "その鍵を作ったときにダウンロードした .p8 ファイルの全文です（最初の行から最後の行まで、改行も含めて）。改行が消えると GS2 は鍵を読めず、配備は通っても加入の割り当てで失敗します。秘密の値なので、ここには書かず、秘密の値の名前だけを置いてください（表ではセルの編集欄の鍵のボタン、DSL では secret('名前')。GS2 Studio 2026.12.37 以降）。鍵の全文は配備するときに渡します。ゲームのコードには入りません。空なら App Store で買ったサブスクリプションを割り当てられません。",
           "label": "App Store の秘密鍵（PEM）"
         }
       },
