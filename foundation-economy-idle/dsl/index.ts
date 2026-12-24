@@ -169,7 +169,7 @@ const CategoryModel = defineMasterDataResource({
 
 export const foundationEconomyIdle = definePackage({
   id: "foundation-economy-idle",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: { label: "放置報酬", description: "遊んでいない間にたまる放置報酬を計算・付与します。" },

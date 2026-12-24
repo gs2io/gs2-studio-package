@@ -32,11 +32,18 @@ have players receive before one of these happens:
   moves only its end and keeps the idle time.
 - The trigger of a `relative` schedule is removed: with `ClearTrigger`, or by GS2 30 days after it expires.
 
-Do not use the schedule of a `micro-shop-subscription` subscription's `renewalTrigger` as `idlePeriodSchedule` when
-unreceived rewards must be kept. GS2 fires that trigger again at every notice the store sends about the subscription (a
-renewal, but also turning automatic renewal off or a change of plan) and whenever the game assigns the receipt, such as
-when purchases are restored, and removes it when the subscription ends. Each of these loses the rewards not received by
-then, and the player cannot see most of them coming.
+When `idlePeriodSchedule` is the schedule of a `micro-shop-subscription` subscription's `renewalTrigger`, set
+`triggerStartMode: "keep"` on the `StoreSubscription` row (`micro-shop-subscription` 0.0.6 or later) if unreceived
+rewards must be kept:
+
+- With `keep`, a renewal or assigning the receipt again extends the period and keeps the idle time while the subscription
+  continues.
+- With `renew`, or while the row leaves it empty, GS2 fires that trigger again at every notice the store sends about the
+  subscription (a renewal, but also turning automatic renewal off or a change of plan) and whenever the game assigns the
+  receipt, such as when purchases are restored. Each of these loses the rewards not received by then, and the player
+  cannot see most of them coming.
+- In both modes GS2 removes the trigger once the player holds no active subscription, such as when it ends or its period
+  runs out over a failed payment, and the rewards not received by then are lost.
 
 ## In the game
 
