@@ -19,6 +19,7 @@ overlayInstance(subscription.type("SubscriptionStore"), "subscriptionstore", {
     appleAppStoreKeyId: "2X9R4HXF34",
     appleAppStorePrivateKeyPem: secret("APP_STORE_PRIVATE_KEY"),
     googlePlayPackageName: "com.example.game",
+    googlePlayPublicKey: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA...",
   },
 })
 ```
@@ -36,10 +37,16 @@ overlayInstance(subscription.type("SubscriptionStore"), "subscriptionstore", {
   fails.
 - A key an earlier version of the project wrote in the DSL stays in the repository's history: revoke it in App Store
   Connect and make a new one.
-- Google Play: GS2 asks Google Play for a subscription's state with its own service account, by the package name. Set
-  `googlePlayPackageName`, and give the app access in Play Console to GS2's service account of the region the project
-  deploys to, `api-access@gs2-{region}-live.iam.gserviceaccount.com` (such as
-  `api-access@gs2-ap-northeast-1-live.iam.gserviceaccount.com`). Subscriptions need no license key.
+- Google Play: set `googlePlayPackageName`, the app's package name, and `googlePlayPublicKey`, the license key (a Base64
+  string) in the app's Monetization setup in Play Console. Set both: GS2 verifies the receipt's signature with the key
+  when it assigns a subscription or takes it over to another player, and refuses it while the key is empty. The key is
+  public, not a secret.
+- GS2 asks Google Play for a subscription's state, and acknowledges a new purchase, with its own service account. In
+  Play Console, Users and permissions, invite GS2's service account of the region the project deploys to,
+  `api-access@gs2-{region}-live.iam.gserviceaccount.com` (such as
+  `api-access@gs2-ap-northeast-1-live.iam.gserviceaccount.com`), and give it "View financial data" and "Manage orders
+  and subscriptions" for this app only, the permissions Google asks for to use the Google Play Billing APIs. The second
+  one also allows refunds and cancellations, so ask the user before granting it.
 - Leave the settings of a store the game does not sell on empty.
 
 ## Store notifications
@@ -51,6 +58,9 @@ the region the project deploys to and `{ownerId}` the GS2 owner ID:
   `https://money2.{region}.gen2.gs2io.com/{ownerId}/Subscription/AppleAppStore/notification`.
 - Play Console, real-time developer notifications, topic name: `projects/gs2-{region}-live/topics/topic-google-play`.
   GS2 delivers a notification to the namespace whose `googlePlayPackageName` is the notification's package name.
+
+A test notification from either store shows only that the notification is sent: GS2 does not ask the store for a
+subscription's state then. Check the key and the permissions by buying a subscription as below.
 
 ## Testing
 

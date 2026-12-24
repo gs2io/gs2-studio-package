@@ -111,9 +111,19 @@
       }
     },
     {
-      "kind": "static",
+      "kind": "domainProperty",
       "parameterName": "platformSetting.googlePlay.publicKey",
-      "value": null
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
+          },
+          "propertyId": "prop_4GBBRPK73PBBKAF19EWCEXVXTX"
+        }
+      }
     },
     {
       "kind": "static",
