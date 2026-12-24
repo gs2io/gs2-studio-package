@@ -39,9 +39,9 @@ runs in the GS2-Mission namespace `Mission`.
   - an exchange: the rate model's `acquireActions`.
 
   An action whose type has only consume or verify lists, such as a stamina cost, cannot raise a counter: count it
-  through an acquire list of the same action instead. An overlay attaches one transform per action property, so to
-  add a counter to a list that already has an action of yours, bundle both in one transform of your own ("Bundling
-  several actions" in the REFERENCE.md of `gs2-studio-dsl`).
+  through an acquire list of the same action instead. To add
+  a counter to a list that already has an action of yours, write both as the `calls` of one entry ("Several calls on
+  one property" in the REFERENCE.md of `gs2-studio-dsl`; GS2 Studio 2026.12.38 or later).
 - To require a counter's total elsewhere, such as "cleared the tutorial once" before an exchange, put the verify
   transform `VerifyMissionCounterReached` (`counter` the row id, `value` the least total) in a verify action list. It
   reads the all-time total (`totalValue`), whatever the scope of the groups that use the counter. A client cannot
@@ -97,10 +97,10 @@ runs in the GS2-Mission namespace `Mission`.
     least `level`. A character is the player's own item set, so give `propertyId` as
     `{ kind: "placeholder", value: "#{propertyId}:level" }` and have the game send the character's `propertyId` in
     the `config` of `Receive` (key `propertyId`).
-- The overlay attaches one transform per action property, and every `VerifiedMission` row gets it. For missions whose
-  conditions are of different kinds (one an item count, another a level), bundle the checks in one verify transform of
-  your own whose delegation outputs call each check under a condition that leaves out the checks a row does not use
-  ("Bundling several actions" in the REFERENCE.md of `gs2-studio-dsl`). GS2 takes up to 10 verify actions per task.
+- Every `VerifiedMission` row gets what the overlay attaches. For missions whose conditions are of different kinds (one an
+  item count, another a level), write the checks as the `calls` of one entry, each with a `when` that leaves out the rows
+  that do not use it ("Several calls on one property" in the REFERENCE.md of `gs2-studio-dsl`; GS2 Studio 2026.12.38 or
+  later). GS2 takes up to 10 verify actions per task.
 - A group's `schedule` does not limit its `VerifiedMission` rows, and the package does not deploy it on their tasks:
   GS2 checks the period only when a counter rises, so a verified mission can be received whenever its conditions pass,
   inside the period or not. To limit one to a

@@ -161,6 +161,31 @@ const AcquireCollectionItemTransform = defineActionTransform("AcquireCollectionI
   ],
 });
 
+const AcquireCollectionPiecesTransform = defineActionTransform("AcquireCollectionPieces", {
+  category: "acquire",
+  parameters: {
+    itemName: { type: PT.ref(CollectionItem) },
+    count: {
+      type: PT.int32(),
+      description: "Pieces of the kind to give, whether or not the player owns the kind.",
+    },
+  },
+  outputs: [
+    {
+      kind: "direct",
+      actionName: "Gs2Inventory:AcquireSimpleItemsByUserId",
+      resource: () => PieceItemModel,
+      parameterMappings: {
+        namespaceName: OutputMap.resourceKey(),
+        inventoryName: OutputMap.resourceKey(),
+        userId: OutputMap.placeholder("#{userId}"),
+        "acquireCounts[0].itemName": OutputMap.parameter("itemName"),
+        "acquireCounts[0].count": OutputMap.parameter("count"),
+      },
+    },
+  ],
+});
+
 const ConsumeCollectionPiecesTransform = defineActionTransform("ConsumeCollectionPieces", {
   category: "consume",
   parameters: {
@@ -243,7 +268,7 @@ const VerifyCollectionItemOwnedTransform = defineActionTransform("VerifyCollecti
 
 export const foundationEconomyCollection = definePackage({
   id: "foundation-economy-collection",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {
@@ -335,6 +360,7 @@ export const foundationEconomyCollection = definePackage({
   ],
   actionTransforms: [
     AcquireCollectionItemTransform,
+    AcquireCollectionPiecesTransform,
     ConsumeCollectionPiecesTransform,
     VerifyCollectionPiecesTransform,
     VerifyCollectionItemOwnedTransform,

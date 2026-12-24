@@ -30,6 +30,11 @@ namespace GS2Studio.Generated.Runtime
             public const string Referral = "Referral";
         }
 
+        public static class Gs2Friend
+        {
+            public const string Referral = "Referral";
+        }
+
         public static class Gs2Inbox
         {
             public const string Inbox = "Inbox";

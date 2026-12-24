@@ -46,6 +46,13 @@ package creates; the rule against creating Identifier users for the game otherwi
   record the version the row currently publishes (`currentMajor`, `currentMinor`, `currentMicro`). GS2 refuses to
   reject a row whose `required` is `required`. The handler follows the result: do not call `Invalidate()` or
   `Reload()` after it.
+- Keep terms in several languages in **one** `AgreementVersion` row. GS2 asks a player for every `required` row, so with a
+  row per language a player is stopped by the terms of the languages they never read. Show the text in the player's
+  language and record the one row; when the terms change in any language, raise the row's version and set its error version to
+  the previous version: raising the version alone asks nobody who accepted the old terms again. To keep which
+  language a player accepted, put it in the lower numbers: record `<terms version>.<language number>.0` with the GS2
+  SDK's `AcceptAsync(version)` instead of the button, which records the row's current version, and set the row's error
+  version to `<previous terms version>.9999.9999`, so that the old terms are refused in every language.
 - The version check itself (GS2's `CheckVersion`, which signs a passing player in as the `VersionGate` row's user)
   has no button or generated method; call it through the GS2 SDK from the game's code.
 

@@ -473,7 +473,7 @@ const VerifyMissionCounterReachedTransform = defineActionTransform("VerifyMissio
 
 export const microEconomyMission = definePackage({
   id: "micro-economy-mission",
-  version: "0.0.8",
+  version: "0.0.9",
   usageNotes,
   display: {
     ja: {

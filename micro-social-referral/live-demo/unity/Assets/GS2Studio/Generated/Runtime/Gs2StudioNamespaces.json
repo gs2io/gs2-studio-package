@@ -58,6 +58,11 @@
     },
     {
       "packageId": "micro-social-referral",
+      "serviceName": "friend",
+      "namespaceName": "Referral"
+    },
+    {
+      "packageId": "micro-social-referral",
       "serviceName": "limit",
       "namespaceName": "Referral"
     },

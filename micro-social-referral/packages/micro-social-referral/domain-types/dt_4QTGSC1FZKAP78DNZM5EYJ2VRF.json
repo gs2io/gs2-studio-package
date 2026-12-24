@@ -1,0 +1,51 @@
+{
+  "declared": [
+    {
+      "bindingHint": "userData",
+      "id": "prop_46VVXB90M2AVKVS2NSPJ6SWP5E",
+      "localizedDisplay": {
+        "en": {
+          "description": "Whether a referral with this player has settled.",
+          "label": "Settled"
+        },
+        "ja": {
+          "description": "このプレイヤーとの紹介が成立しているかを示します。",
+          "label": "成立済み"
+        }
+      },
+      "name": "settled",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "bool"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_4QTGSC1FZKAP78DNZM5EYJ2VRF",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the other player.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "相手のプレイヤーを一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "A player the player has a settled referral with. The row's id is their user ID. Besides the players they referred, the one who referred them is a row too.",
+      "label": "Settled referral"
+    },
+    "ja": {
+      "description": "紹介が成立した相手です。1 行の id が相手のユーザー ID です。自分が紹介した人のほかに、自分を紹介してくれた人も入ります。",
+      "label": "紹介が成立した相手"
+    }
+  },
+  "name": "ReferralFriend",
+  "singleEntry": false
+}

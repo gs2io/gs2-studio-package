@@ -20,6 +20,7 @@
     "property:RankingReward.ranking": "prop_00D031DYK0DPGPB0KD153VWA20",
     "property:RankingReward.thresholdRank": "prop_00D031DYK0BEEZ9PX7AGRDHYGE",
     "transform:ReceiveRankingReward": "at_14BNWJKZBZ8B1AW16TPFSHX7KY",
+    "transform:VerifyRankingScoreAtMost": "at_5Y1R2MTF50ANZRT3CSQPFP7JRA",
     "transform:VerifyRankingScoreReached": "at_21RD4Y7BR38AQ9N31TQ5KZ9861",
     "type:Ranking": "dt_00D031DYK0AVE6F96GF6BCQBDY",
     "type:RankingReward": "dt_00D031DYK08MQ218VMWRT5X90Q"

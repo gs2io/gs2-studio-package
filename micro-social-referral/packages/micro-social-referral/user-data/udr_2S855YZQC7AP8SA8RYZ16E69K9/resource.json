@@ -1,0 +1,70 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "skip",
+      "parameterName": "experienceName"
+    },
+    {
+      "kind": "domainProperties",
+      "parameterName": "experienceValue",
+      "sources": [
+        {
+          "scopes": [],
+          "terminal": {
+            "kind": "direct",
+            "mountPath": {
+              "kind": "local",
+              "typeId": "dt_1KMPTNNSBMB75A7KT5G90SAY69"
+            },
+            "propertyId": "prop_1SQ94T1ZQ2B9EBVJQHA12YTEVH"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "skip",
+      "parameterName": "nextRankUpExperienceValue"
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "propertyId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_1KMPTNNSBMB75A7KT5G90SAY69"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "skip",
+      "parameterName": "rankCapValue"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "rankValue"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "statusId"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "userId"
+    }
+  ],
+  "id": "udr_2S855YZQC7AP8SA8RYZ16E69K9",
+  "linkedMasterResourceId": "mdr_1BA5TS5JVQABFRT9P431ZCPNRJ",
+  "location": {
+    "modelName": "Status",
+    "service": "experience"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_1KMPTNNSBMB75A7KT5G90SAY69"
+  }
+}

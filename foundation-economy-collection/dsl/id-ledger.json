@@ -8,6 +8,7 @@
     "property:CollectionItem.propertyId": "prop_7ZVJ5KEEJEAKWVAAWA9N7DKYP4",
     "property:CollectionItem.sort": "prop_62CD5FSJSRA9RB07W770JYPPR9",
     "transform:AcquireCollectionItem": "at_211S3J8QGRAW7V5QMD26627P03",
+    "transform:AcquireCollectionPieces": "at_4PJ6RKCTS7A8EVNK164ZZQHZT3",
     "transform:ConsumeCollectionPieces": "at_0GEWHKHNKVAY79EZQ948D2NNWN",
     "transform:VerifyCollectionItemOwned": "at_43AETH0SR5BD5AA51N2E057V61",
     "transform:VerifyCollectionPieces": "at_1JQSMWZVEFAD4AVKXCBTW6VR6K",

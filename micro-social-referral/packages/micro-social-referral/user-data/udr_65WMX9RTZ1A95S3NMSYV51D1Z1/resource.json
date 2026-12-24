@@ -1,0 +1,42 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "skip",
+      "parameterName": "friendProfile"
+    },
+    {
+      "kind": "skip",
+      "parameterName": "publicProfile"
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "userId",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_4QTGSC1FZKAP78DNZM5EYJ2VRF"
+          },
+          "propertyId": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ"
+        }
+      }
+    },
+    {
+      "kind": "static",
+      "parameterName": "withProfile",
+      "value": false
+    }
+  ],
+  "existencePropertyId": "prop_46VVXB90M2AVKVS2NSPJ6SWP5E",
+  "id": "udr_65WMX9RTZ1A95S3NMSYV51D1Z1",
+  "location": {
+    "modelName": "FriendUser",
+    "service": "friend"
+  },
+  "ownMountPath": {
+    "kind": "local",
+    "typeId": "dt_4QTGSC1FZKAP78DNZM5EYJ2VRF"
+  }
+}

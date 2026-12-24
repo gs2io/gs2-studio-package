@@ -360,7 +360,7 @@ const AcceptVersion = defineUserDataResource({
 
 export const foundationLiveopsVersion = definePackage({
   id: "foundation-liveops-version",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {

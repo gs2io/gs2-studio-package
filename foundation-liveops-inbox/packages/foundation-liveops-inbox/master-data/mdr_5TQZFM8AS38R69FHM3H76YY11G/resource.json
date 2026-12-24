@@ -42,6 +42,22 @@
     },
     {
       "kind": "static",
+      "parameterName": "receiveNotification.mobileNotificationMessages",
+      "value": [
+        {
+          "locale": "default",
+          "message": "You have a new message in your inbox.",
+          "title": "New message"
+        },
+        {
+          "locale": "ja",
+          "message": "受信箱に新しいメッセージが届きました。",
+          "title": "新着メッセージ"
+        }
+      ]
+    },
+    {
+      "kind": "static",
       "parameterName": "receiveNotification.sound",
       "value": ""
     },

@@ -10,97 +10,12 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
 - The package ships no rate, and its rates send no action of their own: a row's three action lists are all it does.
   Fill them in an overlay of `ExchangeRate` with `actionPropertyTransforms`, calling the transforms of the packages
   that own what is given and received.
-- Every row gets the overlay's transforms, and one overlay attaches one transform to each list. To mix kinds of
-  exchange, give each list one transform of the game's package whose delegation outputs call the transforms the kinds
-  need, each output with a condition, so that a row gets only the outputs whose properties it sets
-  (`gs2-studio-dsl` reference, "Bundling several actions"). The game below uses `foundation-economy-inventory`,
+- Every row gets the overlay's transforms. To mix kinds of exchange, give each list the `calls` the kinds need, each with
+  a `when`, so that a row gets only the calls whose properties it sets (`gs2-studio-dsl` reference, "Several calls on one
+  property"; GS2 Studio 2026.12.38 or later). The game below uses `foundation-economy-inventory`,
   `foundation-economy-limit`, `foundation-economy-character` and `foundation-economy-energy`:
 
   ```ts
-  const ref = (packageId: string, transformId: string) => ({ transformPackageId: packageId, transformId });
-  const param = (sourceParameter: string) => ({ kind: "parameter" as const, sourceParameter });
-
-  const ExchangeCondition = defineActionTransform("ExchangeCondition", {
-    category: "verify",
-    parameters: {
-      requiredItem: { type: PT.ref(inventory.type("Item")), required: false },
-      staminaAtMost: { type: PT.int32(), required: false },
-    },
-    outputs: [
-      {
-        kind: "delegation",
-        target: ref(inventory.packageId, inventory.transformId("VerifyItemCountReached")),
-        conditions: [{ sourceParameter: "requiredItem", operator: "neq", value: "" }],
-        arguments: { itemName: param("requiredItem"), count: { kind: "static", value: 1 } },
-      },
-      {
-        kind: "delegation",
-        target: ref(energy.packageId, energy.transformId("VerifyEnergyValueAtMost")),
-        // Holds for every int32: only a row that leaves staminaAtMost empty gets no check.
-        conditions: [{ sourceParameter: "staminaAtMost", operator: "gte", value: -2147483648 }],
-        arguments: { energy: { kind: "static", value: "stamina" }, value: param("staminaAtMost") },
-      },
-    ],
-  });
-
-  const ExchangeCost = defineActionTransform("ExchangeCost", {
-    category: "consume",
-    parameters: {
-      costItem: { type: PT.ref(inventory.type("Item")), required: false },
-      costCount: { type: PT.int32(), required: false },
-      choiceCounter: { type: PT.ref(limit.type("UsageLimitCounter")), required: false },
-    },
-    outputs: [
-      {
-        kind: "delegation",
-        target: ref(inventory.packageId, inventory.transformId("ConsumeItem")),
-        conditions: [{ sourceParameter: "costCount", operator: "gt", value: 0 }],
-        arguments: { itemName: param("costItem"), count: param("costCount") },
-      },
-      {
-        kind: "delegation",
-        target: ref(limit.packageId, limit.transformId("CountUpUsageLimit")),
-        conditions: [{ sourceParameter: "choiceCounter", operator: "neq", value: "" }],
-        arguments: {
-          limit: { kind: "static", value: "once" },
-          counter: param("choiceCounter"),
-          countUpValue: { kind: "static", value: 1 },
-          maxValue: { kind: "static", value: 1 },
-        },
-      },
-    ],
-  });
-
-  const ExchangeReward = defineActionTransform("ExchangeReward", {
-    category: "acquire",
-    parameters: {
-      rewardItem: { type: PT.ref(inventory.type("Item")), required: false },
-      rewardItemCount: { type: PT.int32(), required: false },
-      rewardCharacter: { type: PT.ref(character.type("Character")), required: false },
-      staminaRecovery: { type: PT.int32(), required: false },
-    },
-    outputs: [
-      {
-        kind: "delegation",
-        target: ref(inventory.packageId, inventory.transformId("AcquireItem")),
-        conditions: [{ sourceParameter: "rewardItemCount", operator: "gt", value: 0 }],
-        arguments: { itemName: param("rewardItem"), count: param("rewardItemCount") },
-      },
-      {
-        kind: "delegation",
-        target: ref(character.packageId, character.transformId("AcquireCharacter")),
-        conditions: [{ sourceParameter: "rewardCharacter", operator: "neq", value: "" }],
-        arguments: { character: param("rewardCharacter"), count: { kind: "static", value: 1 } },
-      },
-      {
-        kind: "delegation",
-        target: ref(energy.packageId, energy.transformId("RecoveryEnergy")),
-        conditions: [{ sourceParameter: "staminaRecovery", operator: "gt", value: 0 }],
-        arguments: { energy: { kind: "static", value: "stamina" }, value: param("staminaRecovery") },
-      },
-    ],
-  });
-
   const ExchangeRate = defineOverlayDomainType("ExchangeRate", exchange.overlay("ExchangeRate"), {
     properties: {
       requiredItem: PT.ref(inventory.type("Item")),
@@ -117,38 +32,75 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
       {
         targetProperty: "verifyActions",
         mode: "append",
-        transform: ExchangeCondition,
-        arguments: [
-          { parameterName: "requiredItem", source: prop("requiredItem") },
-          { parameterName: "staminaAtMost", source: prop("staminaAtMost") },
+        calls: [
+          {
+            when: [{ property: "requiredItem", operator: "neq", value: "" }],
+            ...inventory.transformCall("VerifyItemCountReached", {
+              itemName: prop("requiredItem"),
+              count: { kind: "static", value: 1 },
+            }),
+          },
+          {
+            // Holds for every int32: only a row that leaves staminaAtMost empty gets no check.
+            when: [{ property: "staminaAtMost", operator: "gte", value: -2147483648 }],
+            ...energy.transformCall("VerifyEnergyValueAtMost", {
+              energy: { kind: "static", value: "stamina" },
+              value: prop("staminaAtMost"),
+            }),
+          },
         ],
       },
       {
         targetProperty: "consumeActions",
         mode: "append",
-        transform: ExchangeCost,
-        arguments: [
-          { parameterName: "costItem", source: prop("costItem") },
-          { parameterName: "costCount", source: prop("costCount") },
-          { parameterName: "choiceCounter", source: prop("choiceCounter") },
+        calls: [
+          {
+            when: [{ property: "costCount", operator: "gt", value: 0 }],
+            ...inventory.transformCall("ConsumeItem", { itemName: prop("costItem"), count: prop("costCount") }),
+          },
+          {
+            when: [{ property: "choiceCounter", operator: "neq", value: "" }],
+            ...limit.transformCall("CountUpUsageLimit", {
+              limit: { kind: "static", value: "once" },
+              counter: prop("choiceCounter"),
+              countUpValue: { kind: "static", value: 1 },
+              maxValue: { kind: "static", value: 1 },
+            }),
+          },
         ],
       },
       {
         targetProperty: "acquireActions",
         mode: "append",
-        transform: ExchangeReward,
-        arguments: [
-          { parameterName: "rewardItem", source: prop("rewardItem") },
-          { parameterName: "rewardItemCount", source: prop("rewardItemCount") },
-          { parameterName: "rewardCharacter", source: prop("rewardCharacter") },
-          { parameterName: "staminaRecovery", source: prop("staminaRecovery") },
+        calls: [
+          {
+            when: [{ property: "rewardItemCount", operator: "gt", value: 0 }],
+            ...inventory.transformCall("AcquireItem", {
+              itemName: prop("rewardItem"),
+              count: prop("rewardItemCount"),
+            }),
+          },
+          {
+            when: [{ property: "rewardCharacter", operator: "neq", value: "" }],
+            ...character.transformCall("AcquireCharacter", {
+              character: prop("rewardCharacter"),
+              count: { kind: "static", value: 1 },
+            }),
+          },
+          {
+            when: [{ property: "staminaRecovery", operator: "gt", value: 0 }],
+            ...energy.transformCall("RecoveryEnergy", {
+              energy: { kind: "static", value: "stamina" },
+              value: prop("staminaRecovery"),
+            }),
+          },
         ],
       },
     ],
   });
   ```
 
-  Register the three transforms in `actionTransforms` and the overlay in `domainTypes`. Each kind of exchange is then
+  Register the overlay in `domainTypes`. Each kind of exchange is then
   a row that sets its properties:
 
   - Event exchange, 10 event medals for a potion while the player holds the event pass:

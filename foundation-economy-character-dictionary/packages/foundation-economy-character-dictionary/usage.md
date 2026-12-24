@@ -10,10 +10,10 @@ the player has registered the character) and `acquiredAt`, read from the GS2-Dic
   `AcquireCharacter` gives the character and does not register it. `micro-shop-character-gacha`'s draws do both, so a
   character drawn from the gacha is registered; a character given another way, such as a quest reward or an exchange,
   is not unless the same action list also runs `MarkCharacterDictionary` with the same `character`.
-- An overlay attaches one transform to an action property, so to give and register a character from one property
-  (a quest's `completeAcquireActions`, say), write one transform of your own whose two delegation outputs call
-  `AcquireCharacter` and `MarkCharacterDictionary`, and attach that one. See "Bundling several actions" in the
-  REFERENCE.md of `gs2-studio-dsl`.
+- To give and register a character from one property (a quest's `completeAcquireActions`, say), attach both transforms
+  to it as the `calls` of one entry:
+  `calls: [character.transformCall("AcquireCharacter", { ... }), dictionary.transformCall("MarkCharacterDictionary", { ... })]`
+  ("Several calls on one property" in the REFERENCE.md of `gs2-studio-dsl`; GS2 Studio 2026.12.38 or later).
 
 ## In the game
 

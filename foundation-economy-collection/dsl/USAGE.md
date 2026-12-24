@@ -26,12 +26,17 @@ package when a player owns at most one of each kind.
   issues it to run its actions one at a time, as `transactionSettingV2()` does unless `enableParallelExecution` is set.
   Run in parallel, every acquisition reads what the player owned before the transaction, so each keeps one of the kind
   and they write the same stack.
+- Give pieces alone, without the kind, with `AcquireCollectionPieces` (`itemName`, `count`), such as an exchange that
+  sells pieces or a mission reward. It gives them whether or not the player owns the kind; to sell pieces only of a
+  kind the player owns, add `VerifyCollectionItemOwned` to the exchange.
 - Spend pieces with `ConsumeCollectionPieces`; GS2 refuses to spend more than the player owns, and the whole transaction
   fails. To require them without spending them, put `VerifyCollectionPieces` (at least `count` pieces) in an action
   list of verify actions, and `VerifyCollectionItemOwned` to require that the player owns the kind.
 - `VerifyCollectionItemOwned` grows with the count of the exchange or purchase it is in, and a player owns at most one of
   a kind, so it also refuses a count other than 1. Put it where a count of 1 is wanted anyway, such as an upgrade; leave
   it out of an exchange the player makes several times at once.
+- A transform is called from master data only. A GS2-Script of the game that gives or spends pieces calls GS2-Inventory
+  itself, with the inventory names above.
 - The names `Collection` (GS2-Inventory) and `CollectionScript` (GS2-Script) are the package's: give no namespace of
   your own those names.
 

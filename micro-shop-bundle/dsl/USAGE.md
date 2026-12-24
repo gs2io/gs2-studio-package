@@ -68,9 +68,9 @@ any of them is refused, the player gets nothing.
   - The purchase limit counts with `foundation-economy-limit`: one `UsageLimit` row (`once`, `resetType: "notReset"`)
     and one `UsageLimitCounter` row per bundle, with the bundle's id and `limit: "once"`. A `daily` or `weekly`
     `UsageLimit` makes the limit start over.
-  - Contents of several kinds go in one transform of the game's package whose delegation outputs grant each kind, with a
-    condition such as `gt 0` on each output, so that a row that sets no count for a kind does not get its output
-    (`gs2-studio-dsl` reference, "Bundling several actions").
+  - Contents of several kinds are the `calls` of the one `acquireActions` entry, each with a `when` such as
+    `{ property: "potions", operator: "gt", value: 0 }`, so that a row that sets no count for a kind does not get it
+    (`gs2-studio-dsl` reference, "Several calls on one property"; GS2 Studio 2026.12.38 or later).
 - The showcase needs at least one bundle: a showcase with no display item cannot be deployed, and the build says so.
 - `schedule` is the sales period. Without one, the bundle is on sale at any time.
 
@@ -96,39 +96,22 @@ GS2 checks the sales period when the purchase reaches it, not when the player pa
 as one waiting for a parent's approval (Ask to Buy) or a deferred payment, can reach GS2 after the period has ended,
 and GS2 then refuses it (a `NotFoundException`, `showcase.displayItem.displayItem.error.notFound`) although the store
 has charged. To accept such purchases for a while after the end, keep two ends: the end the player sees, and a later
-end GS2 sells until.
+end GS2 sells until. It takes two `Schedule` rows of `foundation-economy-schedule` and no script:
 
-1. Author the end the player sees as a `Schedule` row of its own (such as `launch_campaign`), and point a property of
-   your overlay at it (such as `displaySchedule: PT.ref(schedule.type("Schedule")).assetDelivery()`). The game offers
-   the bundle only within that schedule, read with a `ScheduleHandler`.
-2. Author a second `Schedule` row that ends that much later (such as `launch_campaign_grace`) and set it as the row's
-   `schedule`, so GS2 still finds the bundle during the grace. With no `schedule`, GS2 sells it at any time and the
-   script alone decides.
-3. Write a GS2-Script script in the game's package (a `GS2.script.Namespace` and its `GS2.script.Script` resource) that
-   permits a purchase whose payment time is before the end the player sees, and set its GRN on the package's one
-   `BundleShop` row:
-   `overlayInstance(bundle.type("BundleShop"), "bundleshop", { overrides: { buyScriptId: scriptGrn("Game", "BundleBuy") } })`.
-   Write that end into the script from the same value the `launch_campaign` row uses (build the script's text in the
-   DSL from one constant), so the game and the script compare the same time. GS2 runs the script before every purchase
-   of the shop, so it also decides the purchases of the other bundles: permit those as they are. The shop's namespace
-   is made from the `bundleshop` row: do not suppress it, or the shop is not deployed.
+1. Author the period the player sees (such as `launch_campaign`), and point a property of your overlay at it, such as
+   `displaySchedule: PT.ref(schedule.type("Schedule")).assetDelivery()`. The game offers the bundle only within that
+   schedule, read with a `ScheduleHandler`.
+2. Author a second row that ends later by the grace (such as `launch_campaign_grace`), and set it as the bundle's
+   `schedule`, which GS2 sells by.
 
-What the script reads:
+- For a period that is the same for every player, both rows are `scheduleType: "absolute"`.
+- For a period of each player's own, such as three days from finishing the tutorial, both rows are
+  `scheduleType: "relative"`, each with its own `trigger`. Fire both triggers with `PullTrigger` in the same
+  transaction, the second with the longer `ttlSeconds`. GS2 checks the period of the player who buys. Fire them from
+  something a player can do only once: firing a trigger again starts its period over.
+- During the grace, GS2 also sells to a modified client that pays after the end the player sees. It pays the full
+  price, so keep the grace as short as late payments need, and count purchases with a limit as usual.
 
-- `args.displayItem.displayItemId` is the bundle's row id, `args.quantity` the number bought (always 1 from the
-  generated `Buy`), and `args.config` the list of `{ key, value }` entries the purchase sends. It sets
-  `result = { permit = <true or false> }`.
-- The entry whose `key` is `receipt` holds the Unity IAP receipt, a JSON text with `Store`, `TransactionID` and
-  `Payload`:
-  - App Store (`Store` is `AppleAppStore`): with Unity IAP 5 or later, when the purchase has a StoreKit 2 signed
-    transaction, `Payload` is that JWS, whose payload holds the payment time in `purchaseDate`. Otherwise `Payload` is
-    the older app receipt, which holds no time the script can read.
-  - Google Play (`Store` is `GooglePlay`): `Payload` is a JSON text whose `json` member is the purchase, with the
-    payment time in `purchaseTime`.
-  - `BuyWithFakeReceipt` sends `{"Payload":"ThisIsFakeReceiptData","Store":"fake",...}`, with no time.
-  - Both times are in milliseconds.
-- For a receipt with no readable time, decide by the current time instead: permit it only before the end the player
-  sees. Such a purchase gets no grace.
-
-The script need not check the receipt's signature: GS2-Money2 verifies the same receipt in the same purchase, so a
-receipt with a changed time fails the whole purchase. The package ships no such script.
+Do not decide by the payment time in the receipt. The shop's `buyScriptId` can run a script before each purchase, and
+the script gets the receipt in `args.config`, but it runs before GS2-Money2 verifies the receipt, so nothing the script
+reads there is verified.

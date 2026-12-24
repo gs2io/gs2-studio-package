@@ -8,8 +8,7 @@ or Google.
 ## In the DSL
 
 - The package ships two `TakeOverSetting` rows: `apple` (`type: 0`) and `google` (`type: 1`). Their `clientId`,
-  `clientSecret` and `doneEndpointUrl`, and the Apple keys of `apple`, are the placeholder `dummy`, and they deploy as
-  they are.
+  the `clientSecret` of `google` and the Apple keys of `apple` are the placeholder `dummy`, and they deploy as they are.
 - Before the game is released, give each of them the game uses its own settings, and remove each the game does not use,
   in `overlayInstances: [...]`:
   - `overlayInstance(identity.type("TakeOverSetting"), "apple", { overrides: { clientId: "<id>", ... } })`
@@ -22,7 +21,6 @@ or Google.
   overlayInstance(identity.type("TakeOverSetting"), "apple", {
     overrides: {
       clientId: "com.example.game.signin",
-      doneEndpointUrl: "https://example.com/signin/done",
       appleTeamId: "A1B2C3D4E5",
       appleKeyId: "2X9R4HXF34",
       applePrivateKeyPem: secret("APPLE_PRIVATE_KEY"),
@@ -32,14 +30,16 @@ or Google.
     overrides: {
       clientId: "1234567890-abc.apps.googleusercontent.com",
       clientSecret: secret("GOOGLE_CLIENT_SECRET"),
-      doneEndpointUrl: "https://example.com/signin/done",
     },
   }),
   ```
 
-  Leave the `clientSecret` of `apple` as it is: GS2 makes Apple's from the private key, and deploy does not send this
-  one. The value of `APPLE_PRIVATE_KEY` is the whole `.p8` file, line breaks included. In the Studio table, the key
-  button of the cell's editor turns the cell into a secret.
+  Leave the `clientSecret` of `apple` empty: GS2 makes Apple's from the private key. The value of
+  `APPLE_PRIVATE_KEY` is the whole `.p8` file, line breaks included. In the Studio table, the key button of the cell's
+  editor turns the cell into a secret.
+- `doneEndpointUrl` is the page a sign-in in the browser ends on, which GS2 opens with the `id_token` in the query. Leave
+  it empty unless the game has a page of its own: GS2 then opens its own page. A sign-in through the platform's own
+  dialog never opens it.
 - Settings that differ between development and the released game take `byProfile({ development: "<value>", release:
   "<value>" })` (GS2 Studio 2026.12.28 or later). `project check --release` and the `--release` of `deploy` and `sync`
   refuse a release build that still holds `dummy` in any of them.
@@ -88,6 +88,11 @@ overlayInstance(identity.type("AccountNamespaceSetting"), "accountnamespacesetti
 
 ## In the game
 
+- No type of the package holds the account itself. When the game needs the time the account was made (`CreatedAt`) or
+  will be deleted (`DeletionScheduledAt`), keep the answer of the sign-in, both in Unix milliseconds:
+  `var signedIn = await gs2.Account.Namespace("Account").Account(userId).AuthenticationAsync(password); var account =
+  await signedIn.ModelAsync();`. Signing in with a saved account does not put it in the SDK's cache, so the `ModelAsync()`
+  of `Me(session)` alone can return `null`.
 - Sign in to the namespace `Account` (`Gs2StudioAccount.NamespaceName`, the value for
   `Gs2AutoLoginAction.accountNamespace`).
 - Place a `TransferCodeHandler` with `_type` = `1024` to read the player's code: `registered` is true while the player

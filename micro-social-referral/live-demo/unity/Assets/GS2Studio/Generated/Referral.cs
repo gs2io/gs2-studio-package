@@ -18,7 +18,7 @@ namespace GS2Studio.Generated.Referral
         ReferralId Id { get; }
 
         /// <summary>
-        /// How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more.
+        /// How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more. A referral settled beyond 999 is paid but is not listed among the settled referrals.
         /// </summary>
         int MaxReferrals { get; }
 

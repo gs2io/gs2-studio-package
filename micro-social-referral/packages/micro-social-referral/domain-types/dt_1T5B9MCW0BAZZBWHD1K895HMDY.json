@@ -5,12 +5,12 @@
       "id": "prop_0JKCWZZY91AV8B4C7SXAH43QWG",
       "localizedDisplay": {
         "en": {
-          "description": "How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more.",
+          "description": "How many referrals of one player can settle. A code of a player at the limit is refused. Set 1 or more. A referral settled beyond 999 is paid but is not listed among the settled referrals.",
           "label": "Referral limit",
           "unit": "players"
         },
         "ja": {
-          "description": "1 人のプレイヤーの紹介で成立できる人数です。上限に達した人のコードは、入力を断ります。1 以上にします。",
+          "description": "1 人のプレイヤーの紹介で成立できる人数です。上限に達した人のコードは、入力を断ります。1 以上にします。999 を超えて成立した分は、報酬は届きますが、紹介が成立した相手の一覧に入りません。",
           "label": "紹介の上限",
           "unit": "人"
         }

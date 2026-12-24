@@ -40,10 +40,10 @@ itself too. Use this package for any other prize.
   ```
 
   and rows such as `instance(PrizeGachaPrize, "ssr.card1", { rarity: "ssr", weight: 1, card: "card1" })`.
-- The overlay attaches one transform to `acquireActions`, and every prize gets it. For prizes of different kinds (a
-  card or an item), give the overlay one property per kind and bundle the grants in one transform of the game's
-  package whose outputs each have a condition, so that each prize runs only the grant whose property it fills
-  (`gs2-studio-dsl` reference, "Bundling several actions"). `.assetDelivery()` on the property lets the game show the
+- Every prize gets what the overlay attaches to `acquireActions`. For prizes of different kinds (a card or an item),
+  give the overlay one property per kind and write the grants as the `calls` of the one entry, each with a `when`, so
+  that each prize runs only the grant whose property it fills (`gs2-studio-dsl` reference, "Several calls on one
+  property"; GS2 Studio 2026.12.38 or later). `.assetDelivery()` on the property lets the game show the
   prize and name what was drawn (see "In the game").
 - Ids: a `PrizeGacha` row and a `PrizeGachaRarity` row each name a prize table of the same lottery namespace, so no
   draw table may share an id with a rarity: the deploy refuses two prize tables of one name.

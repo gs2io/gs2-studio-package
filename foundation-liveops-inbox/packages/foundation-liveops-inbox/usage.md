@@ -38,6 +38,34 @@ for it (see "Not in this package").
   makes with the project, the generated sign-in listens on it, and the SDK clears its copy of the list when the
   notice arrives. Do not call `Invalidate()` or `Reload()` for it, and do not delete that gateway.
 
+## Notices on the phone
+
+While a player is not connected, GS2 can send the notice of a message to their phone, through the project's Firebase
+settings on GS2-Gateway. The package ships it off. Turn it on with `overrideNamespace` (GS2 Studio 2026.12.36 or
+later), and give the text your players read in each language:
+
+```ts
+masterDataOverrides: [
+  overrideNamespace(inbox.namespace("inbox"), {
+    receiveNotification: {
+      enableTransferMobileNotification: Bind.static(true),
+      sound: Bind.static("default"),
+      mobileNotificationMessages: Bind.static([
+        { locale: "default", title: "My Game", message: "A gift has arrived." },
+        { locale: "ja", title: "マイゲーム", message: "プレゼントが届きました。" },
+      ]),
+    },
+  }),
+],
+```
+
+- GS2 picks the entry whose `locale` is the one the player's device token was registered with, then `default`, then the
+  first.
+- The list replaces the package's own, a plain "You have a new message in your inbox." in English and Japanese. Never
+  override it with an empty list: the phone then shows the notice's raw JSON, with the player's and the message's ids.
+- The text is one for every message: it cannot hold the message's own `payload`.
+- The game registers the player's Firebase device token with GS2-Gateway itself; no package does.
+
 ## Not in this package
 
 - Receiving the global messages. GS2 copies a global message into a player's inbox only when the player calls

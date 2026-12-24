@@ -1,0 +1,174 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "acceptRequestNotification.enable",
+      "value": "Enabled"
+    },
+    {
+      "kind": "static",
+      "parameterName": "acceptRequestNotification.enableTransferMobileNotification",
+      "value": false
+    },
+    {
+      "kind": "static",
+      "parameterName": "acceptRequestNotification.gatewayNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:gateway:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "acceptRequestNotification.sound",
+      "value": ""
+    },
+    {
+      "kind": "static",
+      "parameterName": "acceptRequestScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "cancelRequestNotification",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "cancelRequestScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "deleteFriendNotification",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "deleteFriendScript.doneTriggerQueueNamespaceId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "deleteFriendScript.doneTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "deleteFriendScript.doneTriggerTargetType",
+      "value": "none"
+    },
+    {
+      "kind": "static",
+      "parameterName": "deleteFriendScript.triggerScriptId",
+      "value": "grn:gs2:{region}:{ownerId}:script:ReferralScript:script:RefuseReferralFriendChange"
+    },
+    {
+      "kind": "static",
+      "parameterName": "followNotification",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "followScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "logSetting",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "Referral"
+    },
+    {
+      "kind": "static",
+      "parameterName": "receiveRequestNotification",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "rejectRequestNotification",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "rejectRequestScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "sendRequestScript.doneTriggerQueueNamespaceId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "sendRequestScript.doneTriggerScriptId",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "sendRequestScript.doneTriggerTargetType",
+      "value": "none"
+    },
+    {
+      "kind": "static",
+      "parameterName": "sendRequestScript.triggerScriptId",
+      "value": "grn:gs2:{region}:{ownerId}:script:ReferralScript:script:RefuseReferralFriendChange"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.distributorNamespaceId",
+      "value": "grn:gs2:{region}:{ownerId}:distributor:default"
+    },
+    {
+      "kind": "static",
+      "parameterName": "transactionSettingV2.enableParallelExecution",
+      "value": false
+    },
+    {
+      "kind": "static",
+      "parameterName": "unfollowScript",
+      "value": null
+    },
+    {
+      "kind": "static",
+      "parameterName": "updateProfileScript",
+      "value": null
+    }
+  ],
+  "id": "mdr_63EA1B6DTPAWY874BK6DAJKY19",
+  "location": {
+    "modelName": "Namespace",
+    "service": "friend"
+  },
+  "lockedParameters": [
+    {
+      "parameterName": "sendRequestScript",
+      "reason": {
+        "en": "It calls the script that keeps a player from adding others to raise the number of their referrals",
+        "ja": "プレイヤーが自分で相手を増やし、紹介の人数を増やして見せることを防ぐスクリプトを呼ぶため"
+      }
+    },
+    {
+      "parameterName": "deleteFriendScript",
+      "reason": {
+        "en": "It calls the script that keeps a player from removing a settled referral",
+        "ja": "成立した紹介をプレイヤーが消すことを防ぐスクリプトを呼ぶため"
+      }
+    },
+    {
+      "parameterName": "acceptRequestScript",
+      "reason": {
+        "en": "It also runs when a settlement is recorded, and refusing there loses the record",
+        "ja": "紹介の成立を記録するときにも実行され、断ると記録できなくなるため"
+      }
+    },
+    {
+      "parameterName": "acceptRequestNotification.enable",
+      "reason": {
+        "en": "When it is off, the number on the referrer's screen does not follow a settlement",
+        "ja": "紹介が成立しても、紹介した人の画面の人数が変わらなくなるため"
+      }
+    }
+  ]
+}

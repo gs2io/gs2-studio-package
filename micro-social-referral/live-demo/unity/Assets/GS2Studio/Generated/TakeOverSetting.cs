@@ -33,14 +33,14 @@ namespace GS2Studio.Generated.TakeOverSetting
         string ClientId { get; }
 
         /// <summary>
-        /// Client secret used for OIDC authentication.
+        /// Client secret used for OIDC authentication. Leave it empty for Apple, whose secret GS2 makes from the private key.
         /// </summary>
-        string ClientSecret { get; }
+        string? ClientSecret { get; }
 
         /// <summary>
-        /// URL opened after login completes.
+        /// URL opened after a sign-in in the browser completes. While it is empty, GS2 opens its own completion page.
         /// </summary>
-        string DoneEndpointUrl { get; }
+        string? DoneEndpointUrl { get; }
 
         /// <summary>
         /// Apple Team ID used for Sign in with Apple.
@@ -70,8 +70,8 @@ namespace GS2Studio.Generated.TakeOverSetting
         new int Type { get; set; }
         new string ConfigurationPath { get; set; }
         new string ClientId { get; set; }
-        new string ClientSecret { get; set; }
-        new string DoneEndpointUrl { get; set; }
+        new string? ClientSecret { get; set; }
+        new string? DoneEndpointUrl { get; set; }
         new string? AppleTeamId { get; set; }
         new string? AppleKeyId { get; set; }
         new string? ApplePrivateKeyPem { get; set; }
@@ -88,9 +88,9 @@ namespace GS2Studio.Generated.TakeOverSetting
 
         public string ClientId { get; set; } = string.Empty;
 
-        public string ClientSecret { get; set; } = string.Empty;
+        public string? ClientSecret { get; set; }
 
-        public string DoneEndpointUrl { get; set; } = string.Empty;
+        public string? DoneEndpointUrl { get; set; }
 
         public string? AppleTeamId { get; set; }
 

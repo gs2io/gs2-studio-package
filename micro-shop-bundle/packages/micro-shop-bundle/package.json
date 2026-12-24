@@ -1,7 +1,7 @@
 {
   "id": "micro-shop-bundle",
   "name": "micro-shop-bundle",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "gs2studio": ">=2026.11.22"
   },

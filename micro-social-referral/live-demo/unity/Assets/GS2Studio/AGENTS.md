@@ -461,6 +461,8 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 - `CurrencyTypeHandler`: `_id` = `JPY` or `USD` or `XXX`
 - `GlobalMessageHandler`: `_id` = `welcome`
 - `MessageHandler`: `_id`
+- `ReferralFriendHandler`: `_id`
+- `ReferredByHandler`: `_id`
 - `StoreProductHandler`: `_id` = `coin_large` or `coin_medium` or `coin_small` or `happy_hour_pack` or `potion_pack` or ...
 - `StoreProductListHandler`: `_showcaseName`
 - `StoreProductPricesHandler`: `_storeProduct`, `_currencyType`
@@ -472,6 +474,8 @@ Handlers that also need GS2 keys no Inspector field supplies: a script of the ga
 handler loads nothing and logs a warning that names the missing keys.
 
 - `MessageHandler`: call `SetSdkKeys(...)` with the `messageName` of the GS2 inbox `Message`
+- `ReferralFriendHandler`: call `SetSdkKeys(...)` with the `targetUserId` of the GS2 friend `FriendUser`
+- `ReferredByHandler`: call `SetSdkKeys(...)` with the `propertyId` of the GS2 experience `Status`
 
 Button actions, condition components and the other components that read a row of another type (see "Screen states"):
 
@@ -505,7 +509,7 @@ script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2
 - `foundation-liveops-inbox`: `Gs2Inbox` namespace `Inbox`, `Gs2Schedule` namespace `InboxSchedule`
 - `foundation-liveops-inbox-demo`: `Gs2Exchange` namespace `InboxDeliver`, `Gs2Exchange` namespace `InboxGift`
 - `micro-shop-currency`: `Gs2Showcase` namespace `ShopCurrency`
-- `micro-social-referral`: `Gs2Exchange` namespace `Referral`, `Gs2Exchange` namespace `ReferralReward`, `Gs2Experience` namespace `Referral`, `Gs2Limit` namespace `Referral`, `Gs2Lock` namespace `Referral`, `Gs2Script` namespace `ReferralScript`
+- `micro-social-referral`: `Gs2Exchange` namespace `Referral`, `Gs2Exchange` namespace `ReferralReward`, `Gs2Experience` namespace `Referral`, `Gs2Friend` namespace `Referral`, `Gs2Limit` namespace `Referral`, `Gs2Lock` namespace `Referral`, `Gs2Script` namespace `ReferralScript`
 - `micro-social-referral-demo`: `Gs2Exchange` namespace `ReferralDemo`
 
 The same names are constants of `Gs2StudioNamespaces`, by service, such as `Gs2StudioNamespaces.Gs2Friend.Friend`:

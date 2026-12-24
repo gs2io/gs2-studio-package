@@ -1,0 +1,68 @@
+{
+  "category": "acquire",
+  "id": "at_4PJ6RKCTS7A8EVNK164ZZQHZT3",
+  "importedResourceRefs": [
+    {
+      "kind": "local",
+      "resourceId": "mdr_2910GF3JJBBKXBYGFBZGTPBBBF",
+      "resourceKind": "masterData"
+    }
+  ],
+  "name": "AcquireCollectionPieces",
+  "outputs": [
+    {
+      "actionName": "Gs2Inventory:AcquireSimpleItemsByUserId",
+      "conditions": [],
+      "kind": "direct",
+      "parameterMappings": [
+        {
+          "kind": "resourceKey",
+          "parameterName": "namespaceName"
+        },
+        {
+          "kind": "resourceKey",
+          "parameterName": "inventoryName"
+        },
+        {
+          "kind": "placeholder",
+          "parameterName": "userId",
+          "value": "#{userId}"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "acquireCounts[0].itemName",
+          "sourceParameter": "itemName"
+        },
+        {
+          "kind": "parameter",
+          "parameterName": "acquireCounts[0].count",
+          "sourceParameter": "count"
+        }
+      ],
+      "resourceRef": {
+        "kind": "local",
+        "resourceId": "mdr_2910GF3JJBBKXBYGFBZGTPBBBF",
+        "resourceKind": "masterData"
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "name": "itemName",
+      "required": true,
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_0WE0CM580EBDHTSC1CMQGPTBGQ"
+      }
+    },
+    {
+      "description": "Pieces of the kind to give, whether or not the player owns the kind.",
+      "name": "count",
+      "required": true,
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int32"
+      }
+    }
+  ]
+}

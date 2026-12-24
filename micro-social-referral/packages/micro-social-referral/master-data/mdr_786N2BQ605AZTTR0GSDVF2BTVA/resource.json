@@ -1,0 +1,28 @@
+{
+  "declaredBindings": [
+    {
+      "kind": "static",
+      "parameterName": "description",
+      "value": "Refuses a client's change to the settled referrals, which only a settlement makes."
+    },
+    {
+      "kind": "static",
+      "parameterName": "name",
+      "value": "RefuseReferralFriendChange"
+    },
+    {
+      "file": "script.lua",
+      "kind": "staticFile",
+      "parameterName": "script"
+    }
+  ],
+  "id": "mdr_786N2BQ605AZTTR0GSDVF2BTVA",
+  "location": {
+    "modelName": "Script",
+    "service": "script"
+  },
+  "parent": {
+    "kind": "direct",
+    "parentId": "mdr_66AY8KYZ85BVBS7RE41J68MMRW"
+  }
+}

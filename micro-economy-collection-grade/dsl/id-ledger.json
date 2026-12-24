@@ -11,6 +11,7 @@
     "property:CollectionItem.grade": "prop_6NF3AMKSTCB9ASD3RV0E2QX205",
     "transform:RaiseCollectionGrade": "at_2KHRCH7SM8BQ4VM6PMZ358B389",
     "transform:VerifyCollectionGradeEquals": "at_4BS7C0SJ70BASVCFR5CRXS1NGR",
+    "transform:VerifyCollectionGradeReached": "at_1RY1DWJC12B2M9PN3K0R16908E",
     "type:CollectionGradeUp": "dt_57V8DXBMP2B0STF1TJCNGPEGWJ",
     "type:CollectionItem": "dt_568EDV95SMAYH8C6JNPHHSSCP7"
   },

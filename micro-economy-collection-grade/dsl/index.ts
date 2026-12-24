@@ -190,6 +190,33 @@ const VerifyCollectionGradeEqualsTransform = defineActionTransform("VerifyCollec
   ],
 });
 
+const VerifyCollectionGradeReachedTransform = defineActionTransform("VerifyCollectionGradeReached", {
+  category: "verify",
+  parameters: {
+    itemName: { type: PT.ref(CollectionItem) },
+    grade: {
+      type: PT.int64(),
+      description: "Passes while the kind's grade is at least this. A kind never raised is at 0, owned or not.",
+    },
+  },
+  outputs: [
+    {
+      kind: "direct",
+      actionName: "Gs2Inventory:VerifySimpleItemByUserId",
+      resource: () => GradeItemModel,
+      parameterMappings: {
+        namespaceName: OutputMap.resourceKey(),
+        inventoryName: OutputMap.resourceKey(),
+        userId: OutputMap.placeholder("#{userId}"),
+        itemName: OutputMap.parameter("itemName"),
+        verifyType: OutputMap.static("greaterEqual"),
+        count: OutputMap.parameter("grade"),
+        multiplyValueSpecifyingQuantity: OutputMap.static(false),
+      },
+    },
+  ],
+});
+
 const rowItem = () => Source.parent(Source.direct(CollectionGradeUp, "item"));
 
 // One rate per row. The ownership check grows with the exchange's count and a player owns at most one of a kind, so it
@@ -272,7 +299,7 @@ const GradeUpRateModel = defineMasterDataResource({
 
 export const microEconomyCollectionGrade = definePackage({
   id: "micro-economy-collection-grade",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
@@ -370,7 +397,11 @@ export const microEconomyCollectionGrade = definePackage({
       },
     }),
   ],
-  actionTransforms: [RaiseCollectionGradeTransform, VerifyCollectionGradeEqualsTransform],
+  actionTransforms: [
+    RaiseCollectionGradeTransform,
+    VerifyCollectionGradeEqualsTransform,
+    VerifyCollectionGradeReachedTransform,
+  ],
   uiComponents: [
     defineUiComponent(CollectionGradeUp, {
       items: [UiItem.buttonAction("UpgradeButton", "Upgrade", undefined, { name: "CollectionGradeUp" })],

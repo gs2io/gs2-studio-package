@@ -19,9 +19,10 @@ the reward goes to two players.
    was referred and has not settled, it counts the player and sends the player their message, and does the same for
    the referrer while the referrer is below the limit; a referrer at the limit gets nothing, and the referred player is
    paid all the same. In every other case it gives nothing and succeeds, so it does not stop the milestone. The one
-   exception is two settlements counting the same counter at once (two milestones of the player at the same moment, or
-   two referred players of a referrer one below the limit): GS2 refuses the transaction of the later one, milestone and
-   all, and when it is sent again the settlement finds the player settled or the referrer at the limit.
+   exception is two settlements that write the same data at once (two milestones of the player at the same moment, or two
+   referred players of one referrer): GS2 refuses the transaction of the later one, milestone and all. When it is sent
+   again, the milestone goes through and the settlement with it, unless the player is settled by then; a referrer who
+   reached the limit meanwhile gets nothing.
 3. Each player opens their message in the inbox (`foundation-liveops-inbox`) to receive the rewards, within
    `rewardExpireDays` days.
 
@@ -36,7 +37,9 @@ times. Pick a milestone that takes real play, and size both rewards to it.
 
 - The package ships the `Referral` row `referral` (it is single entry). Change its values with
   `overlayInstance(referral.type("Referral"), "referral", { overrides: { ... } })`:
-  - `maxReferrals`: how many referrals of one player can settle, 1 or more;
+  - `maxReferrals`: how many referrals of one player can settle, 1 or more. Keep it to 999: GS2-Friend holds 1,000
+    players per player, the player's own referrer among them, and a referral settled beyond that is paid but gets no
+    `ReferralFriend` row and no notice;
   - `rewardExpireDays`: the days the messages can be received, 1 to 365;
   - `refereeMessage` and `referrerMessage`: the text of each side's message, which cannot be empty.
 - Give the rewards in an overlay of `Referral` with `actionPropertyTransforms`, appending to `refereeRewards` (the
@@ -113,7 +116,7 @@ times. Pick a milestone that takes real play, and size both rewards to it.
 - The code entry looks the referrer up in the GS2-Account namespace `Account` of `foundation-core-identity`. Keep its
   `differentUserIdForLoginAndDataRetention` off: with it on, the user ID a player has in the game is not the account's
   user ID, and every code is refused.
-- The names `Referral` (GS2-Exchange, GS2-Experience, GS2-Limit and GS2-Lock), `ReferralReward` (GS2-Exchange) and
+- The names `Referral` (GS2-Exchange, GS2-Experience, GS2-Friend, GS2-Limit and GS2-Lock), `ReferralReward` (GS2-Exchange) and
   `ReferralScript` (GS2-Script) are the package's: give no namespace of your own those names in those services.
 
 ## In the game
@@ -130,14 +133,23 @@ times. Pick a milestone that takes real play, and size both rewards to it.
   error that is worth sending again. An entry within 10 seconds of an entry that passed the checks is refused too, also
   when that exchange failed afterwards: after a failed entry, wait 10 seconds before sending the code again.
 - The messages arrive in the inbox of `foundation-liveops-inbox`; the player reads them as any other message.
-- To show whether the player was referred, or how many of their referrals settled, read GS2 from code: the GS2-Experience
-  statuses of `referredBy` in the namespace `Referral` (one per referrer, its `propertyId` the referrer's user ID), and
-  the GS2-Limit counters of `referral` in the namespace `Referral` (`settled` of the referred player, `referrals` of the
-  referrer). The package has no row for them.
+- Show whether the player was referred with a `ReferredByListHandler`: it has one row, whose id is the referrer's user
+  ID, once a code was entered, and none before. A row whose `recorded` is 0 is not a referral: leave it out.
+- Show how many of the player's referrals settled with a `ReferralFriendListHandler`: one row per player the player has a
+  settled referral with, whose id is that player's user ID. **The player's own referrer is a row too once the player
+  settled**, so leave out the row whose id is the `ReferredBy` row's: the rest are the players this player referred.
+  The list follows a settlement that happens while the game runs, although the referred player causes it: GS2 notifies
+  the referrer and the SDK reads the list again. Do not call `Invalidate()` or `Reload()` for it.
+- The rows are the settlements made with 0.0.5 or later that the referrer was paid for. When the game ran an earlier
+  version, read the count from the counter below instead, which holds them all.
+- The referred player gets no such notice of their own settlement: their list shows it from the next time it is read,
+  such as the next start. Their reward message arrives at once.
 - A referral message has no kind: its text is the `metadata` the inbox shows (see the usage notes of
   `foundation-liveops-inbox`), and the package tags it with nothing. A game that shows how many of the player's
-  referrals settled does not tell them from the message text. Read `referrals` again whenever a message arrives, and
-  when the player opens the inbox, whatever the messages say. A message arrives while the game runs when the inbox's
+  referrals settled does not tell them from the message text: it uses the rows above.
+- The number that decides the limit is the GS2-Limit counter `referrals` of `referral` in the namespace `Referral` (and
+  `settled` is the referred player's). No type of the package holds it. A game that shows it reads it again whenever a
+  message arrives, and when the player opens the inbox, whatever the messages say. A message arrives while the game runs when the inbox's
   namespace notifies the player (its `ReceiveNotification`, which `foundation-liveops-inbox` sets from 0.0.4). In
   Unity, `ItemAdded` of the generated `MessageListHandler` (or GS2-Inbox's `OnReceiveNotification`) fires for such a
   message. `ItemAdded` also fires once for each message already in the inbox when the list first loads: gather those
@@ -168,5 +180,8 @@ times. Pick a milestone that takes real play, and size both rewards to it.
 - A client can count up its own GS2-Limit counters, as GS2 lets any client do, but only to its own loss: a referred
   player who counts up `settled` gives up the reward, and a referrer who counts up `referrals` gives up their own
   rewards and the entries of their code. Players the referrer referred are paid all the same.
+- Change the settled referrals on screen: the GS2-Friend namespace `Referral` refuses every friend request and every
+  removal a client sends, so only a settlement adds a pair. It is apart from the namespace `Friend` of
+  `foundation-social-graph`: a referral makes no friend there.
 - A client can release its own GS2-Lock mutex and enter two codes at once. A player recorded with more than one
   referrer never settles. Two players who enter each other's code at the same moment both get in, and neither settles.

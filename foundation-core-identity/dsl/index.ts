@@ -1,5 +1,6 @@
 import {
   Bind,
+  Cond,
   defineDomainType,
   defineMasterDataResource,
   definePackage,
@@ -16,13 +17,17 @@ import { jaEnField, jaEnId } from "../../dsl/jaEnField";
 
 import usageNotes from "./USAGE.md?raw";
 
+const APPLE_CONFIGURATION_PATH = "https://appleid.apple.com/.well-known/openid-configuration";
+
 const TakeOverSetting = defineDomainType("TakeOverSetting", {
   properties: {
     type: PT.int32().masterData().required(),
     configurationPath: PT.string().masterData().required(),
     clientId: PT.string().masterData().required(),
-    clientSecret: PT.string().masterData().required(),
-    doneEndpointUrl: PT.string().masterData().required(),
+    clientSecret: PT.string()
+      .masterData()
+      .requiredWhen(Cond.neq("configurationPath", APPLE_CONFIGURATION_PATH)),
+    doneEndpointUrl: PT.string().masterData(),
     appleTeamId: PT.string().masterData(),
     appleKeyId: PT.string().masterData(),
     applePrivateKeyPem: PT.string().masterData(),
@@ -62,14 +67,14 @@ const TakeOverSetting = defineDomainType("TakeOverSetting", {
       clientSecret: jaEnField(
         "クライアントシークレット",
         "Client secret",
-        "OIDC認証に使用するクライアントシークレットです。",
-        "Client secret used for OIDC authentication."
+        "OIDC認証に使用するクライアントシークレットです。Appleでは使わないので空にします。GS2が秘密鍵から作ります。",
+        "Client secret used for OIDC authentication. Leave it empty for Apple, whose secret GS2 makes from the private key."
       ),
       doneEndpointUrl: jaEnField(
         "完了後URL",
         "Completion URL",
-        "ログイン完了後に遷移するURLです。",
-        "URL opened after login completes."
+        "ブラウザでのログイン完了後に遷移するURLです。空ならGS2の完了ページに遷移します。",
+        "URL opened after a sign-in in the browser completes. While it is empty, GS2 opens its own completion page."
       ),
       appleTeamId: jaEnField(
         "Apple Team ID",
@@ -197,7 +202,7 @@ const TakeOverTypeModel = defineMasterDataResource({
 
 export const foundationCoreIdentity = definePackage({
   id: "foundation-core-identity",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {
@@ -216,10 +221,8 @@ export const foundationCoreIdentity = definePackage({
     instance(AccountNamespaceSetting, "accountnamespacesetting", {}),
     instance(TakeOverSetting, "apple", {
     type: 0,
-    configurationPath: "https://appleid.apple.com/.well-known/openid-configuration",
+    configurationPath: APPLE_CONFIGURATION_PATH,
     clientId: "dummy",
-    clientSecret: "dummy",
-    doneEndpointUrl: "dummy",
     appleTeamId: "dummy",
     appleKeyId: "dummy",
     applePrivateKeyPem: "dummy",
@@ -229,7 +232,6 @@ export const foundationCoreIdentity = definePackage({
     configurationPath: "https://accounts.google.com/.well-known/openid-configuration",
     clientId: "dummy",
     clientSecret: "dummy",
-    doneEndpointUrl: "dummy",
   }),
   ],
   masterDataResources: [

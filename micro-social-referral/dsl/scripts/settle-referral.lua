@@ -9,7 +9,9 @@
 -- is read and checked before the first write, and the outcome only goes into the result. GS2 checks a count up's limit
 -- again when the transaction commits: when another transaction counted the same counter in between (two milestones of
 -- the player at once, or two referred players of a referrer one below the limit), it refuses the later commit,
--- milestone and all, and that milestone sent again finds the player settled or the referrer at the limit.
+-- milestone and all, and that milestone sent again finds the player settled or the referrer at the limit. It refuses the
+-- later commit too when two referred players of one referrer settle at once, as both change the referrer's friends; sent
+-- again, that milestone settles.
 
 local function count_up(side, user_id)
     local request = side.count_up
@@ -98,6 +100,9 @@ local function settle()
         end
         return 'notSent'
     end
+    -- Only for the game to show: the counters above decide the limit and the payment, so a pair GS2 refuses to record
+    -- changes neither. GS2 notifies the target, the referrer, when the transaction commits.
+    gs2('friend').add_friend_by_user_id({ namespaceName = NAMESPACE, userId = me, targetUserId = referrer })
     local referrer_sent = send(referrer_side, referrer)
     if referee_sent and referrer_sent then
         return 'paid'

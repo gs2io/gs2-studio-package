@@ -71,17 +71,23 @@
       "id": "prop_32N7ZY8V34H4TD6AGG9TP7SWSQ",
       "localizedDisplay": {
         "en": {
-          "description": "Client secret used for OIDC authentication.",
+          "description": "Client secret used for OIDC authentication. Leave it empty for Apple, whose secret GS2 makes from the private key.",
           "label": "Client secret"
         },
         "ja": {
-          "description": "OIDC認証に使用するクライアントシークレットです。",
+          "description": "OIDC認証に使用するクライアントシークレットです。Appleでは使わないので空にします。GS2が秘密鍵から作ります。",
           "label": "クライアントシークレット"
         }
       },
       "name": "clientSecret",
       "requirement": {
-        "kind": "always"
+        "condition": {
+          "kind": "neq",
+          "propertyName": "configurationPath",
+          "value": "https://appleid.apple.com/.well-known/openid-configuration"
+        },
+        "kind": "conditional",
+        "requiredWhenMet": true
       },
       "type": {
         "kind": "primitive",
@@ -93,17 +99,17 @@
       "id": "prop_7BE7STA2Y2Y72F0SD64FBQB2JQ",
       "localizedDisplay": {
         "en": {
-          "description": "URL opened after login completes.",
+          "description": "URL opened after a sign-in in the browser completes. While it is empty, GS2 opens its own completion page.",
           "label": "Completion URL"
         },
         "ja": {
-          "description": "ログイン完了後に遷移するURLです。",
+          "description": "ブラウザでのログイン完了後に遷移するURLです。空ならGS2の完了ページに遷移します。",
           "label": "完了後URL"
         }
       },
       "name": "doneEndpointUrl",
       "requirement": {
-        "kind": "always"
+        "kind": "never"
       },
       "type": {
         "kind": "primitive",

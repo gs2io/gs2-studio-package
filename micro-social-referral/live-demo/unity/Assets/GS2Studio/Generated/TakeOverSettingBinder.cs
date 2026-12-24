@@ -56,9 +56,9 @@ namespace GS2Studio.Generated.TakeOverSetting
         /// <inheritdoc cref="TakeOverSetting.ClientId" />
         public string ClientId => _model.ClientId;
         /// <inheritdoc cref="TakeOverSetting.ClientSecret" />
-        public string ClientSecret => _model.ClientSecret;
+        public string? ClientSecret => _model.ClientSecret;
         /// <inheritdoc cref="TakeOverSetting.DoneEndpointUrl" />
-        public string DoneEndpointUrl => _model.DoneEndpointUrl;
+        public string? DoneEndpointUrl => _model.DoneEndpointUrl;
         /// <inheritdoc cref="TakeOverSetting.AppleTeamId" />
         public string? AppleTeamId => _model.AppleTeamId;
         /// <inheritdoc cref="TakeOverSetting.AppleKeyId" />
@@ -165,15 +165,15 @@ namespace GS2Studio.Generated.TakeOverSetting
                     set { __setClientId = true; __valueClientId = value; }
                 }
                 internal bool __setClientSecret;
-                internal string __valueClientSecret = default!;
-                public string ClientSecret
+                internal string? __valueClientSecret = default!;
+                public string? ClientSecret
                 {
                     get => __setClientSecret ? __valueClientSecret : __scopeOwner.Value.ClientSecret;
                     set { __setClientSecret = true; __valueClientSecret = value; }
                 }
                 internal bool __setDoneEndpointUrl;
-                internal string __valueDoneEndpointUrl = default!;
-                public string DoneEndpointUrl
+                internal string? __valueDoneEndpointUrl = default!;
+                public string? DoneEndpointUrl
                 {
                     get => __setDoneEndpointUrl ? __valueDoneEndpointUrl : __scopeOwner.Value.DoneEndpointUrl;
                     set { __setDoneEndpointUrl = true; __valueDoneEndpointUrl = value; }

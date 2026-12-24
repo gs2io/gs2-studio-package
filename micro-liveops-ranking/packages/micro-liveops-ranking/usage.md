@@ -18,7 +18,10 @@ claiming a reward are not part of it (see "Not in this package").
   reward: it is a consume action that GS2 refuses a second time, and it grants nothing and checks no rank. Use it to
   stop a reward of your own from being received twice; it does not hand out the `RankingReward` rows.
 - The transform `VerifyRankingScoreReached` (`ranking`, `season`, `score`) passes while the player's score in that
-  season is at least `score`, for example as a condition of an exchange.
+  season is at least `score`, for example as a condition of an exchange. `VerifyRankingScoreAtMost` (the same
+  parameters) passes while it is at most `score`: use it for a ranking whose lower scores are better
+  (`orderDirection: "asc"`, such as a clear time). A player with no score in that season passes neither: GS2 answers
+  that the score is not found.
 
 ## In the game
 
@@ -54,6 +57,11 @@ current season (pass a season number as well for another one):
   package holds other players' entries. The SDK keeps the list it read: call `InvalidateGlobalRankings()` on the
   season before reading it again to get the scores sent since. GS2 works the ranking out again only every few minutes,
   so a score just sent can take that long to appear.
+- The player's own scores of many rankings at once: a `RankingHandler` reads one ranking each. A game with many
+  rankings (one per stage, say) reads them in pages with `DescribeGlobalRankingScores` of GS2-Ranking2
+  (`Gs2Ranking2RestClient`; the WebSocket client has no such call): give the namespace `Ranking`, the player's access token, a
+  `limit` and the `pageToken` of the answer before. It returns the player's scores of every ranking and season; pick
+  by `RankingName` and `Season`. The SDK keeps no copy of that answer: read it again after a score is sent.
 - Claiming the `RankingReward` rewards: `GlobalRankingReceivedReward().ReceiveGlobalRankingRewardAsync()` on the
   season, once the season has ended. GS2 works out the player's rank, runs the rewards of that rank, and refuses a
   second claim. The package has no type for it, so there is no generated method or button.

@@ -219,9 +219,34 @@ const VerifyRankingScoreReachedTransform = defineActionTransform("VerifyRankingS
   ],
 });
 
+const VerifyRankingScoreAtMostTransform = defineActionTransform("VerifyRankingScoreAtMost", {
+  category: "verify",
+  parameters: {
+    ranking: { type: PT.ref(Ranking) },
+    season: { type: PT.int64() },
+    score: { type: PT.int64() },
+  },
+  outputs: [
+    {
+    kind: "direct",
+    actionName: "Gs2Ranking2:VerifyGlobalRankingScoreByUserId",
+    resource: () => GlobalRankingModel,
+    parameterMappings: {
+      namespaceName: OutputMap.resourceKey(),
+      userId: OutputMap.placeholder("#{userId}"),
+      rankingName: OutputMap.parameter("ranking"),
+      verifyType: OutputMap.static("lessEqual"),
+      season: OutputMap.parameter("season"),
+      score: OutputMap.parameter("score"),
+      multiplyValueSpecifyingQuantity: OutputMap.static(false),
+    },
+  },
+  ],
+});
+
 export const microLiveopsRanking = definePackage({
   id: "micro-liveops-ranking",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {
@@ -268,5 +293,9 @@ export const microLiveopsRanking = definePackage({
       },
 }),
   ],
-  actionTransforms: [ReceiveRankingRewardTransform, VerifyRankingScoreReachedTransform],
+  actionTransforms: [
+    ReceiveRankingRewardTransform,
+    VerifyRankingScoreReachedTransform,
+    VerifyRankingScoreAtMostTransform,
+  ],
 });

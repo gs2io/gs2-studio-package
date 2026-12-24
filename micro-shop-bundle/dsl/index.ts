@@ -187,7 +187,7 @@ const Showcase = defineMasterDataResource({
 
 export const microShopBundle = definePackage({
   id: "micro-shop-bundle",
-  version: "0.0.1",
+  version: "0.0.2",
   usageNotes,
   display: {
     ja: {

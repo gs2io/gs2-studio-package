@@ -624,7 +624,7 @@ const Showcase = defineMasterDataResource({
 
 export const microShopCharacterGacha = definePackage({
   id: "micro-shop-character-gacha",
-  version: "0.0.10",
+  version: "0.0.11",
   usageNotes,
   display: {
     ja: {

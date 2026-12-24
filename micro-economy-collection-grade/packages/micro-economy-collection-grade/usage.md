@@ -23,11 +23,15 @@ of `CollectionItem` adds the kind's current `grade`. GS2 keeps the grades in the
 - A grade only goes up. The package refuses every consumption of its grade inventory, so a player cannot lower a grade
   with GS2-Inventory's own consume API to raise it, and earn its rewards, again. The same refusal stops GS2 from taking a
   grade back: give no grade (`RaiseCollectionGrade`) as the reward of a purchase or exchange that may be undone.
+- To require a grade elsewhere, such as a mission or an exchange for kinds at grade 3 or above, put
+  `VerifyCollectionGradeReached` (`itemName`, `grade`: at least this) in a verify action list.
+  `VerifyCollectionGradeEquals` asks for exactly that grade. A kind never raised is at grade 0 whether or not the
+  player owns it: add `foundation-economy-collection`'s `VerifyCollectionItemOwned` when owning it matters.
 - Extra conditions, costs and rewards go in the row's `verifyActions`, `consumeActions` and `acquireActions`: append
   them in an overlay of `CollectionGradeUp` with `actionPropertyTransforms`, such as `foundation-economy-currency`'s
-  `WithdrawCurrency` for a coin cost or `micro-economy-mission`'s `IncreaseMissionCounter` to count raises. An overlay
-  attaches one transform per action property and every row gets it: give the values it reads as properties of your
-  overlay.
+  `WithdrawCurrency` for a coin cost or `micro-economy-mission`'s `IncreaseMissionCounter` to count raises. Every
+  row gets them: give the values they read as properties of your overlay. For several actions on one property, write
+  the entry's `calls` (`gs2-studio-dsl` reference, "Several calls on one property"; GS2 Studio 2026.12.38 or later).
 
 ## In the game
 

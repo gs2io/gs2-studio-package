@@ -8,9 +8,13 @@
     "property:Referral.referrerMessage": "prop_1FNHXR37CHAFVABGG5NM8DP77J",
     "property:Referral.referrerRewards": "prop_53R54SC3Z2B3986V1YQ3SJFFMA",
     "property:Referral.rewardExpireDays": "prop_3YRH7GBYJJA71AZE0GWC4XD6MQ",
+    "property:ReferralFriend.settled": "prop_46VVXB90M2AVKVS2NSPJ6SWP5E",
+    "property:ReferredBy.recorded": "prop_1SQ94T1ZQ2B9EBVJQHA12YTEVH",
     "row:[\"micro-social-referral\",\"type:Referral\",\"referral\"]": "row_45SWG8BVQWB6ZTVM6KGYQB4Z6W",
     "transform:SettleReferral": "at_10QFQED69QA7MARYQP3BA7YJDP",
-    "type:Referral": "dt_1T5B9MCW0BAZZBWHD1K895HMDY"
+    "type:Referral": "dt_1T5B9MCW0BAZZBWHD1K895HMDY",
+    "type:ReferralFriend": "dt_4QTGSC1FZKAP78DNZM5EYJ2VRF",
+    "type:ReferredBy": "dt_1KMPTNNSBMB75A7KT5G90SAY69"
   },
   "deterministicOverrides": {}
 }

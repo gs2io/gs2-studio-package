@@ -125,6 +125,12 @@ const InboxNamespace = defineMasterDataResource({
         enableTransferMobileNotification: Bind.static(false),
         gatewayNamespaceId: Bind.static("grn:gs2:{region}:{ownerId}:gateway:default"),
         sound: Bind.static(""),
+        // Used once a game turns the transfer on. Without a text, a phone's notification shows the notice's raw JSON, with
+        // the player's and the message's ids.
+        mobileNotificationMessages: Bind.static([
+          { locale: "default", title: "New message", message: "You have a new message in your inbox." },
+          { locale: "ja", title: "新着メッセージ", message: "受信箱に新しいメッセージが届きました。" },
+        ]),
       },
       transactionSettingV2: transactionSettingV2(),
     },
@@ -217,7 +223,7 @@ const SendMessageWithRewardTransform = defineActionTransform("SendMessageWithRew
 
 export const foundationLiveopsInbox = definePackage({
   id: "foundation-liveops-inbox",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {

@@ -1,0 +1,51 @@
+{
+  "declared": [
+    {
+      "bindingHint": "userData",
+      "id": "prop_1SQ94T1ZQ2B9EBVJQHA12YTEVH",
+      "localizedDisplay": {
+        "en": {
+          "description": "1 on a recorded referral. A row with 0 is not one.",
+          "label": "Recorded"
+        },
+        "ja": {
+          "description": "紹介の記録があれば 1 です。0 の行は紹介の記録ではありません。",
+          "label": "記録済み"
+        }
+      },
+      "name": "recorded",
+      "requirement": {
+        "kind": "always"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "int64"
+      }
+    }
+  ],
+  "delegatedActions": [],
+  "id": "dt_1KMPTNNSBMB75A7KT5G90SAY69",
+  "idLocalizedDisplay": {
+    "en": {
+      "description": "Uniquely identifies the referrer.",
+      "label": "ID"
+    },
+    "ja": {
+      "description": "紹介してくれた人を一意に識別します。",
+      "label": "ID"
+    }
+  },
+  "kind": "local",
+  "localizedDisplay": {
+    "en": {
+      "description": "The owner of the referral code the player entered. The row's id is their user ID; there is no row before a code is entered.",
+      "label": "Referred by"
+    },
+    "ja": {
+      "description": "プレイヤーが入れた紹介コードの持ち主です。1 行の id がその人のユーザー ID で、コードを入れていなければ行はありません。",
+      "label": "紹介してくれた人"
+    }
+  },
+  "name": "ReferredBy",
+  "singleEntry": false
+}

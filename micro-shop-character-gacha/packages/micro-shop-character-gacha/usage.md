@@ -43,7 +43,8 @@ item sells by itself, for those guaranteed draws.
   types uses (such as `standard_10` for the ten draws of `standard`): the deploy refuses two rows with one id there.
 - Fill an offer's `consumeActions` and `acquireActions` in an overlay of `GachaOffer` with `actionPropertyTransforms`.
   One overlay attaches one transform to each list, so the costs of the different offers go in one transform of the
-  game's package whose outputs each have a condition (`gs2-studio-dsl` reference, "Bundling several actions"). This game
+  game's package whose outputs each have a condition (`gs2-studio-dsl` reference, "Bundling several actions"); with GS2
+  Studio 2026.12.38 or later, the entry's `calls` do the same without one ("Several calls on one property"). This game
   sells `standard` for 10 coins a draw by itself, and adds ten draws with one rare or above guaranteed, a daily discount
   and a ticket; every draw gives a pity point:
 

@@ -129,7 +129,7 @@ const RateModel = defineMasterDataResource({
 
 export const microShopExchange = definePackage({
   id: "micro-shop-exchange",
-  version: "0.0.2",
+  version: "0.0.3",
   usageNotes,
   display: {
     ja: {
