@@ -638,7 +638,7 @@
       },
       "dependsOn": ["foundation-economy-schedule"],
       "engines": {
-        "gs2studio": ">=2026.12.35"
+        "gs2studio": ">=2026.12.40"
       },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/micro-shop-subscription/packages/micro-shop-subscription"

@@ -109,6 +109,21 @@
           "propertyId": "prop_00D033GGSV8NSDWPFJV4KGVFKB"
         }
       }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "triggerStartMode",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_00D033GGSVFVRGCZ20B4GJXGF5"
+          },
+          "propertyId": "prop_6MQS3M07QCB82B76GEA96S0HXB"
+        }
+      }
     }
   ],
   "id": "mdr_125MHEE6BZBRB90GGBPD1JQ9DZ",

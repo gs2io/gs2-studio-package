@@ -5,6 +5,22 @@ Subscriptions sold on the App Store and Google Play, such as a monthly pass, in 
 trigger of `foundation-economy-schedule`, for the period the player holds it, and the row's `status` and `expiresAt`
 show the player's subscription.
 
+## The trigger's start time
+
+`triggerStartMode` of a `StoreSubscription` row says what happens to the start time of the trigger when GS2 pulls it
+again: at every notice the store sends about a continuing subscription (a renewal, but also turning automatic renewal
+off), and whenever the game assigns the receipt again, such as when purchases are restored.
+
+- `renew`, the default when the row leaves it empty, moves the start to the time of the update. Anything counted from
+  the start of the trigger's period starts over, such as the idle time of a GS2-Idle category whose idle period is a
+  schedule of this trigger: rewards not received by then are lost.
+- `keep` leaves the start as it is and only extends the expiration while the subscription continues. An update up to 24
+  hours after the trigger expired still counts as continuing, unless GS2 has removed the trigger by then.
+
+In both modes GS2 removes the trigger when it handles a notice or a receipt while the player holds no active subscription
+of the product: when the subscription ends, when its period ran out over a failed payment or a pause, or when another
+player takes it over. What was counted over the trigger's period is lost then, and a later renewal starts a new period.
+
 ## Store settings
 
 The package ships the one `SubscriptionStore` row, `subscriptionstore`, which the namespace is made from. Its store

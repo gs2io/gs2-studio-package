@@ -117,6 +117,31 @@
     },
     {
       "bindingHint": "masterData",
+      "id": "prop_6MQS3M07QCB82B76GEA96S0HXB",
+      "localizedDisplay": {
+        "en": {
+          "description": "Whether a renewal, or assigning the receipt again, changes the start time of the trigger already pulled. renew changes it to the time of the update. keep leaves it while the subscription continues and only extends the expiration. Empty means renew. Use keep so that idle rewards built up over the trigger's period are not lost at a renewal.",
+          "label": "Trigger start mode"
+        },
+        "ja": {
+          "description": "更新やレシートの再割り当てのとき、引かれているトリガーの開始日時を変えるかを設定します。renew は更新した時刻に変えます。keep は加入が続いている間は変えず、有効期限だけを延ばします。空なら renew です。トリガーの期間に貯まる放置報酬を更新で失わせないときは keep にします。",
+          "label": "トリガー開始日時の扱い"
+        }
+      },
+      "name": "triggerStartMode",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "enum",
+        "values": [
+          "renew",
+          "keep"
+        ]
+      }
+    },
+    {
+      "bindingHint": "masterData",
       "id": "prop_00D033GGSV8TB8N1514TR504V6",
       "localizedDisplay": {
         "en": {

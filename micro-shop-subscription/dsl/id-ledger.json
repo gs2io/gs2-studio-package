@@ -10,6 +10,7 @@
     "property:StoreSubscription.rollupHour": "prop_00D033GGSVBD5YJ273A72E5PQ1",
     "property:StoreSubscription.status": "prop_00D033GGSVBDYMEZGHGPV44S50",
     "property:StoreSubscription.triggerExtendMode": "prop_00D033GGSVFR969HA1TD6S77GD",
+    "property:StoreSubscription.triggerStartMode": "prop_6MQS3M07QCB82B76GEA96S0HXB",
     "property:SubscriptionStore.appleAppStoreBundleId": "prop_1RJ2X50SDTBS998QPHK8NBB5P1",
     "property:SubscriptionStore.appleAppStoreIssuerId": "prop_594CPNSPGQAJ9VKBS2B6AGTGHG",
     "property:SubscriptionStore.appleAppStoreKeyId": "prop_0W2XQ46JRNAV99BTBW0PHVJ0PC",

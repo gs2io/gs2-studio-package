@@ -30,6 +30,7 @@ const StoreSubscription = defineDomainType("StoreSubscription", {
     renewalTrigger: PT.string().assetDelivery().required(),
     triggerExtendMode: PT.enum("just", "rollupHour").masterData(),
     rollupHour: PT.int32().masterData(),
+    triggerStartMode: PT.enum("renew", "keep").masterData(),
     reallocateSpanDays: PT.int32().masterData(),
     status: PT.enum("active", "inactive").userData().required(),
     expiresAt: PT.timestamp().userData().required(),
@@ -77,6 +78,12 @@ const StoreSubscription = defineDomainType("StoreSubscription", {
         "更新トリガーを丸める場合の時刻です。",
         "Hour used when renewal triggers are rounded.",
         { ja: "時", en: "hour" }
+      ),
+      triggerStartMode: jaEnField(
+        "トリガー開始日時の扱い",
+        "Trigger start mode",
+        "更新やレシートの再割り当てのとき、引かれているトリガーの開始日時を変えるかを設定します。renew は更新した時刻に変えます。keep は加入が続いている間は変えず、有効期限だけを延ばします。空なら renew です。トリガーの期間に貯まる放置報酬を更新で失わせないときは keep にします。",
+        "Whether a renewal, or assigning the receipt again, changes the start time of the trigger already pulled. renew changes it to the time of the update. keep leaves it while the subscription continues and only extends the expiration. Empty means renew. Use keep so that idle rewards built up over the trigger's period are not lost at a renewal."
       ),
       reallocateSpanDays: jaEnField(
         "再請求猶予期間",
@@ -172,6 +179,7 @@ const StoreSubscriptionContentModel = defineMasterDataResource({
       triggerName: Bind.domainProperty(Source.direct(StoreSubscription, "renewalTrigger")),
       triggerExtendMode: Bind.domainProperty(Source.direct(StoreSubscription, "triggerExtendMode")),
       rollupHour: Bind.domainProperty(Source.direct(StoreSubscription, "rollupHour")),
+      triggerStartMode: Bind.domainProperty(Source.direct(StoreSubscription, "triggerStartMode")),
       reallocateSpanDays: Bind.domainProperty(
         Source.direct(StoreSubscription, "reallocateSpanDays")
       ),
@@ -193,7 +201,7 @@ const StoreSubscriptionContentModel = defineMasterDataResource({
 
 export const microShopSubscription = definePackage({
   id: "micro-shop-subscription",
-  version: "0.0.5",
+  version: "0.0.6",
   usageNotes,
   display: {
     ja: {
