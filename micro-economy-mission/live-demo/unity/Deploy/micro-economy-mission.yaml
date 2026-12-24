@@ -7,8 +7,7 @@ Resources:
       Settings:
         version: "2019-05-28"
         groups:
-          - completeNotificationNamespaceId: "grn:gs2:{region}:{ownerId}:gateway:Mission"
-            name: "career"
+          - name: "career"
             resetType: "notReset"
             tasks:
               - name: "career1"
@@ -35,8 +34,7 @@ Resources:
                 completeAcquireActions:
                   - action: "Gs2Money2:DepositByUserId"
                     request: "{\"depositTransactions\":[{\"count\":50,\"currency\":\"\",\"price\":0}],\"namespaceName\":\"Currency\",\"slot\":0,\"userId\":\"#{userId}\"}"
-          - completeNotificationNamespaceId: "grn:gs2:{region}:{ownerId}:gateway:Mission"
-            name: "daily"
+          - name: "daily"
             resetHour: 0
             resetType: "daily"
             tasks:
