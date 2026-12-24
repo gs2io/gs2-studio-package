@@ -108,6 +108,7 @@ const SubscriptionStore = defineDomainType("SubscriptionStore", {
     appleAppStoreKeyId: PT.string().masterData(),
     appleAppStorePrivateKeyPem: PT.string().masterData(),
     googlePlayPackageName: PT.string().masterData(),
+    googlePlayPublicKey: PT.string().masterData(),
   },
   localizedDisplay: {
     ja: {
@@ -150,8 +151,14 @@ const SubscriptionStore = defineDomainType("SubscriptionStore", {
       googlePlayPackageName: jaEnField(
         "Google Play のパッケージ名",
         "Google Play package name",
-        "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。",
-        "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned."
+        "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。ライセンス公開鍵と一緒に入れます。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。",
+        "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. Set it together with the license public key. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned."
+      ),
+      googlePlayPublicKey: jaEnField(
+        "Google Play のライセンス公開鍵",
+        "Google Play license public key",
+        "Play Console のアプリの「収益化のセットアップ」にあるライセンス鍵（Base64 の文字列）です。公開鍵なので秘密ではありません。GS2 は加入の割り当てと引き継ぎで、レシートの署名をこの鍵で検証します。空なら Google Play で買ったサブスクリプションを割り当てられません。",
+        "The license key (a Base64 string) in the app's Monetization setup in Play Console. It is a public key, not a secret. GS2 verifies the receipt's signature with it when assigning a subscription or taking it over. While it is empty, subscriptions bought on Google Play cannot be assigned."
       ),
     },
 });
@@ -186,7 +193,7 @@ const StoreSubscriptionContentModel = defineMasterDataResource({
 
 export const microShopSubscription = definePackage({
   id: "micro-shop-subscription",
-  version: "0.0.4",
+  version: "0.0.5",
   usageNotes,
   display: {
     ja: {
@@ -229,8 +236,8 @@ export const microShopSubscription = definePackage({
           },
           googlePlay: {
             packageName: Bind.domainProperty(Source.direct(SubscriptionStore, "googlePlayPackageName")),
-            // Assigning a subscription never reads the license key.
-            publicKey: Bind.null(),
+            // GS2 verifies the signature of the receipt with this key when it assigns a subscription or takes it over.
+            publicKey: Bind.domainProperty(Source.direct(SubscriptionStore, "googlePlayPublicKey")),
           },
           // GS2 assigns no subscription from a fake receipt, so the namespace refuses them.
           fake: { acceptFakeReceipt: Bind.static("Reject") },

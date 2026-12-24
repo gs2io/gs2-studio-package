@@ -93,15 +93,37 @@
       "id": "prop_7Z22RZ9TABB41ADGR752HBPMAE",
       "localizedDisplay": {
         "en": {
-          "description": "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned.",
+          "description": "Package name of the app sold on Google Play, such as com.example.game, shown in the app list of Play Console. Set it together with the license public key. GS2 asks Google Play for a subscription's state with its own service account, and delivers Google Play's notifications to the namespace by this name. While it is empty, subscriptions bought on Google Play cannot be assigned.",
           "label": "Google Play package name"
         },
         "ja": {
-          "description": "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。",
+          "description": "Google Play で売るアプリのパッケージ名（例 com.example.game）です。Play Console のアプリの一覧にあります。ライセンス公開鍵と一緒に入れます。GS2 は自分のサービスアカウントで Google Play に契約の状態を問い合わせ、Google Play からの通知もこの名前で名前空間に届けます。空なら Google Play で買ったサブスクリプションを割り当てられません。",
           "label": "Google Play のパッケージ名"
         }
       },
       "name": "googlePlayPackageName",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "primitive",
+        "primitiveType": "string"
+      }
+    },
+    {
+      "bindingHint": "masterData",
+      "id": "prop_4GBBRPK73PBBKAF19EWCEXVXTX",
+      "localizedDisplay": {
+        "en": {
+          "description": "The license key (a Base64 string) in the app's Monetization setup in Play Console. It is a public key, not a secret. GS2 verifies the receipt's signature with it when assigning a subscription or taking it over. While it is empty, subscriptions bought on Google Play cannot be assigned.",
+          "label": "Google Play license public key"
+        },
+        "ja": {
+          "description": "Play Console のアプリの「収益化のセットアップ」にあるライセンス鍵（Base64 の文字列）です。公開鍵なので秘密ではありません。GS2 は加入の割り当てと引き継ぎで、レシートの署名をこの鍵で検証します。空なら Google Play で買ったサブスクリプションを割り当てられません。",
+          "label": "Google Play のライセンス公開鍵"
+        }
+      },
+      "name": "googlePlayPublicKey",
       "requirement": {
         "kind": "never"
       },

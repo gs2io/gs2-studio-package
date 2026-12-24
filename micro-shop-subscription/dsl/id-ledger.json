@@ -15,6 +15,7 @@
     "property:SubscriptionStore.appleAppStoreKeyId": "prop_0W2XQ46JRNAV99BTBW0PHVJ0PC",
     "property:SubscriptionStore.appleAppStorePrivateKeyPem": "prop_7Y249RH3E5BGMSHF1TC5WZGZBM",
     "property:SubscriptionStore.googlePlayPackageName": "prop_7Z22RZ9TABB41ADGR752HBPMAE",
+    "property:SubscriptionStore.googlePlayPublicKey": "prop_4GBBRPK73PBBKAF19EWCEXVXTX",
     "row:[\"micro-shop-subscription\",\"type:SubscriptionStore\",\"subscriptionstore\"]": "row_1THPXNPKW1B6H8NR0YKK086J6D",
     "type:StoreSubscription": "dt_00D033GGSVFVRGCZ20B4GJXGF5",
     "type:SubscriptionStore": "dt_0J03DNXM2XBWTT2HFK7GNC6625"
