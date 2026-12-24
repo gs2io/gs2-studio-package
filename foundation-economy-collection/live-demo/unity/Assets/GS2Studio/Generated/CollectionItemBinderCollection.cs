@@ -1866,7 +1866,6 @@ namespace GS2Studio.Generated.CollectionItem
         private static void ApplyInventoryCollectionStarUserItemTo(MutableCollectionItem model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
         {
             CollectionItemBinder.ApplyUserdataInventoryCollectionStarSimpleItemModel(model, item);
-            CollectionItemBinder.ApplyUserdataInventoryCollectionSimpleItemModel(model, item);
         }
 
         private CollectionItemId ExtractInventoryCollectionStarUserIdentity(Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
@@ -2067,7 +2066,6 @@ namespace GS2Studio.Generated.CollectionItem
 
         private static void ApplyInventoryCollection_SimpleItemUserItemTo(MutableCollectionItem model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
         {
-            CollectionItemBinder.ApplyUserdataInventoryCollectionStarSimpleItemModel(model, item);
             CollectionItemBinder.ApplyUserdataInventoryCollectionSimpleItemModel(model, item);
         }
 

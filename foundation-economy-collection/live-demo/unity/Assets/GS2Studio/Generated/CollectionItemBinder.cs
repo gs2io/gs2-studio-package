@@ -63,11 +63,11 @@ namespace GS2Studio.Generated.CollectionItem
         InventoryCollection_ItemModelMaster,
 
         /// <summary>Built by the InventoryCollectionStar user-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionVerifyAction", "ExchangeCollectionUpgradeNamespaceRateModel", "TransactionAcquireAction", "TransactionAcquireAction2", "ExchangeCollectionStartOverNamespaceRateModel", "ExchangeCollectionGetOneNamespaceRateModel", "TransactionConsumeAction", "TransactionConsumeAction2", "TransactionAcquireAction3", "TransactionAcquireAction4", "TransactionAcquireAction5", "ExchangeCollectionGetThreeNamespaceRateModel", "InventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel", "InventoryCollectionNamespaceInventoryModelItemModel", "UserdataInventoryCollectionItemModel")]
+        [Gs2SkipsLoaders("TransactionVerifyAction", "ExchangeCollectionUpgradeNamespaceRateModel", "TransactionAcquireAction", "TransactionAcquireAction2", "ExchangeCollectionStartOverNamespaceRateModel", "ExchangeCollectionGetOneNamespaceRateModel", "TransactionConsumeAction", "TransactionConsumeAction2", "TransactionAcquireAction3", "TransactionAcquireAction4", "TransactionAcquireAction5", "ExchangeCollectionGetThreeNamespaceRateModel", "InventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel", "InventoryCollectionNamespaceInventoryModelItemModel", "UserdataInventoryCollectionSimpleItemModel", "UserdataInventoryCollectionItemModel")]
         InventoryCollectionStarUser,
 
         /// <summary>Built by the InventoryCollection_SimpleItem user-data list axis.</summary>
-        [Gs2SkipsLoaders("TransactionVerifyAction", "InventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel", "ExchangeCollectionUpgradeNamespaceRateModel", "TransactionAcquireAction", "TransactionAcquireAction2", "ExchangeCollectionStartOverNamespaceRateModel", "ExchangeCollectionGetOneNamespaceRateModel", "TransactionConsumeAction", "TransactionConsumeAction2", "TransactionAcquireAction3", "TransactionAcquireAction4", "TransactionAcquireAction5", "ExchangeCollectionGetThreeNamespaceRateModel", "InventoryCollectionNamespaceInventoryModelItemModel", "UserdataInventoryCollectionItemModel")]
+        [Gs2SkipsLoaders("TransactionVerifyAction", "InventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel", "ExchangeCollectionUpgradeNamespaceRateModel", "TransactionAcquireAction", "TransactionAcquireAction2", "ExchangeCollectionStartOverNamespaceRateModel", "ExchangeCollectionGetOneNamespaceRateModel", "TransactionConsumeAction", "TransactionConsumeAction2", "TransactionAcquireAction3", "TransactionAcquireAction4", "TransactionAcquireAction5", "ExchangeCollectionGetThreeNamespaceRateModel", "InventoryCollectionNamespaceInventoryModelItemModel", "UserdataInventoryCollectionStarSimpleItemModel", "UserdataInventoryCollectionItemModel")]
         InventoryCollection_SimpleItemUser,
 
         /// <summary>Built by the InventoryCollection_ItemSet user-data list axis.</summary>
@@ -278,12 +278,14 @@ namespace GS2Studio.Generated.CollectionItem
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCollectionStarSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Stars</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
+        /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryCollectionStarSimpleItemModel { get; }
 
         /// <summary>
         /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCollectionSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Pieces</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
+        /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryCollectionSimpleItemModel { get; }
 
@@ -772,6 +774,7 @@ namespace GS2Studio.Generated.CollectionItem
         private bool Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemSetUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCollectionStarSimpleItemModelLoader</c> reads.</summary>
+        /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
         private bool Runs__userdataInventoryCollectionStarSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
@@ -779,6 +782,7 @@ namespace GS2Studio.Generated.CollectionItem
         private bool LoadsOrNull__userdataInventoryCollectionStarSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCollectionSimpleItemModelLoader</c> reads.</summary>
+        /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
         private bool Runs__userdataInventoryCollectionSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
@@ -850,10 +854,10 @@ namespace GS2Studio.Generated.CollectionItem
         public override bool LoadedInventoryCollectionNamespaceInventoryModelItemModel => Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCollectionStarSimpleItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollectionStarUser or CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
+        public override bool LoadedUserdataInventoryCollectionStarSimpleItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollectionStarUser;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCollectionSimpleItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollectionStarUser or CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
+        public override bool LoadedUserdataInventoryCollectionSimpleItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
 
         /// <inheritdoc />
         public override bool LoadedUserdataInventoryCollectionItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemSetUser;
