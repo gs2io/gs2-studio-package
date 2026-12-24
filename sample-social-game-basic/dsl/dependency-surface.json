@@ -238,6 +238,7 @@
       "id": "dt_3VQCE62MXAX9SNKQ8K0PZW76BE",
       "singleEntry": false,
       "shippedRowIds": [
+        "character",
         "currency"
       ],
       "canonicalPackageId": "sample-social-game-basic",

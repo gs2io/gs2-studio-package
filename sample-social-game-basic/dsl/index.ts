@@ -155,7 +155,7 @@ const RewardTransform = defineActionTransform("Reward", {
 
 export const sampleSocialGameBasic = definePackage({
   id: "sample-social-game-basic",
-  version: "0.0.1",
+  version: "0.0.2",
   dependencies: {
     "foundation-core-identity": "file:../../../foundation-core-identity/packages/foundation-core-identity",
     "foundation-economy-character": "file:../../../foundation-economy-character/packages/foundation-economy-character",
@@ -398,6 +398,10 @@ export const sampleSocialGameBasic = definePackage({
     instance(Reward, "currency", {
     iconAddress: "icon/currency.asset",
     labelKey: "reward.currency",
+  }),
+    instance(Reward, "character", {
+    iconAddress: "icon/character.asset",
+    labelKey: "reward.character",
   }),
   ],
   overlayInstances: [
