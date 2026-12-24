@@ -90,9 +90,12 @@
         "currentIdleMinutes": "prop_1M9DWWCBBYBQ9HF2CEHRBVTQG5",
         "defaultMaximumIdleMinutes": "prop_7J143G8X27HCRCYX69FABGPKKT",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "idlePeriodSchedule": "prop_4ZMFC2GG2DBADTZ6VHQYZD03EQ",
         "maximumIdleMinutes": "prop_4RV2VH9G7RME7HVFFF1KSCK60P",
         "nextRewardsAt": "prop_5651SXBQZ535SAK2H3JZBTZ5XS",
-        "rewardIntervalMinutes": "prop_343KJVJCADHD7053A0N9JQ0M7W"
+        "receivePeriodSchedule": "prop_4ABJXFDWMVA7WSRK10XWXKP5BM",
+        "rewardIntervalMinutes": "prop_343KJVJCADHD7053A0N9JQ0M7W",
+        "rewardResetMode": "prop_56DZDRBP7EAD6VY2F1FBVSDJZM"
       },
       "propertyDetails": {
         "currentIdleMinutes": {
@@ -144,6 +147,21 @@
             }
           }
         },
+        "idlePeriodSchedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Idle period",
+              "description": "Schedule during which idle time builds up. It stops growing when the period ends. Empty means it always builds up."
+            },
+            "ja": {
+              "label": "蓄積期間",
+              "description": "放置時間がたまる期間のスケジュールです。期間が終わると増えなくなります。空のときはいつでもたまります。"
+            }
+          }
+        },
         "maximumIdleMinutes": {
           "type": "int32",
           "requirement": "always",
@@ -176,6 +194,21 @@
             }
           }
         },
+        "receivePeriodSchedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Receive period",
+              "description": "Schedule during which the player can receive the rewards. Empty means they can be received at any time."
+            },
+            "ja": {
+              "label": "受取期間",
+              "description": "放置報酬を受け取れる期間のスケジュールです。空のときはいつでも受け取れます。"
+            }
+          }
+        },
         "rewardIntervalMinutes": {
           "type": "int32",
           "requirement": "always",
@@ -190,6 +223,21 @@
               "label": "報酬間隔",
               "description": "放置報酬を積み上げる間隔です。",
               "unit": "分"
+            }
+          }
+        },
+        "rewardResetMode": {
+          "type": "enum<Reset|CarryOver>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Leftover time",
+              "description": "What happens to the minutes short of a full reward interval when the player receives. Reset drops them; CarryOver counts them toward the next reward. Empty means Reset."
+            },
+            "ja": {
+              "label": "端数時間の扱い",
+              "description": "報酬を受け取ったときに、報酬間隔に満たない時間をどうするかです。Reset は捨て、CarryOver は次の報酬へ持ち越します。空のときは Reset です。"
             }
           }
         }
@@ -212,5 +260,6 @@
         "name": "Idle"
       }
     ]
-  }
+  },
+  "usageNotes": "# foundation-economy-idle\n\nRewards that build up while the player is away, kept by GS2-Idle in the namespace `Idle` (category `Idle`). The one\n`IdleStatus` row holds the settings and the player's idle time; each `IdleReward` row is the reward of one interval.\n\n## In the DSL\n\n- The package ships no row. Author the one `IdleStatus` row with `rewardIntervalMinutes` and\n  `defaultMaximumIdleMinutes`, and one or more `IdleReward` rows. A receive gives the first full interval the first\n  `IdleReward` row's `acquireActions`, the second interval the second row's, and so on, starting over after the last\n  row. Every receive begins at the first row again: a player who receives after each interval only ever gets that one.\n- `rewardResetMode` says what a receive does with the minutes short of a full interval: `Reset`, the default, drops\n  them, and `CarryOver` counts them toward the next reward.\n- `idlePeriodSchedule` and `receivePeriodSchedule` each refer to a `Schedule` row of `foundation-economy-schedule`.\n  Leave one empty for no limit.\n  - `idlePeriodSchedule` is when idle time builds up. It stops at the end of the period, and what has built up can still\n    be received afterwards unless `receivePeriodSchedule` says otherwise.\n  - `receivePeriodSchedule` is when the player can receive. Outside it GS2 refuses `Receive`\n    (`schedule.notInSchedule`); idle time builds up all the same.\n- Setting or changing `idlePeriodSchedule` in a game already played starts every player's idle time over: what they had\n  not received is lost.\n\n## When idle time starts over\n\nWith an `idlePeriodSchedule`, GS2 counts only from the start of the current period. Idle time from before it is lost, so\nhave players receive before one of these happens:\n\n- The start of the period moves later, such as when the `startAt` of the same `Schedule` row is changed for the next\n  event. Naming another row starts over too (see above).\n- A repeating schedule (`daily`, `weekly`, `monthly`, `custom`) opens again.\n- The trigger of a `relative` schedule is fired again with `PullTrigger`. `TriggerSchedule`, while the period is open,\n  moves only its end and keeps the idle time.\n- The trigger of a `relative` schedule is removed: with `ClearTrigger`, or by GS2 30 days after it expires.\n\nDo not use the schedule of a `micro-shop-subscription` subscription's `renewalTrigger` as `idlePeriodSchedule` when\nunreceived rewards must be kept. GS2 fires that trigger again at every notice the store sends about the subscription (a\nrenewal, but also turning automatic renewal off or a change of plan) and whenever the game assigns the receipt, such as\nwhen purchases are restored, and removes it when the subscription ends. Each of these loses the rewards not received by\nthen, and the player cannot see most of them coming.\n\n## In the game\n\n- Receive with the generated method `Receive` of the `IdleStatus` binder, or a button of your own that calls it.\n- `currentIdleMinutes` is the idle time so far, up to `maximumIdleMinutes`. `nextRewardsAt` is when the next reward is\n  added. GS2 answers the UNIX epoch when waiting adds none: outside the idle period, or when the next interval would end\n  after the limit or the end of the period.\n"
 }

@@ -17,6 +17,26 @@
       "namespaceName": "Idle"
     },
     {
+      "packageId": "foundation-economy-schedule",
+      "serviceName": "schedule",
+      "namespaceName": "Schedule"
+    },
+    {
+      "packageId": "foundation-economy-schedule-demo",
+      "serviceName": "exchange",
+      "namespaceName": "TriggerClear"
+    },
+    {
+      "packageId": "foundation-economy-schedule-demo",
+      "serviceName": "exchange",
+      "namespaceName": "TriggerExtend"
+    },
+    {
+      "packageId": "foundation-economy-schedule-demo",
+      "serviceName": "exchange",
+      "namespaceName": "TriggerPull"
+    },
+    {
       "packageId": "micro-shop-currency",
       "serviceName": "showcase",
       "namespaceName": "ShopCurrency"

@@ -460,21 +460,39 @@ listed for the handler of the type it names, or a value the DSL's action transfo
 
 - `CurrencyTypeHandler`: `_id` = `JPY` or `USD` or `XXX`
 - `IdleRewardHandler`: `_id`, `_acquireActionListIndex`
+- `ScheduleHandler`: `_id` = `closed-season` or `guild-season` or `happy-hour` or `open-season` or `ranking-contest`, `_trigger` = `happy-hour` or `ranking-contest`
 - `StoreProductHandler`: `_id` = `coin_large` or `coin_medium` or `coin_small` or `happy_hour_pack` or `potion_pack` or ...
 - `StoreProductListHandler`: `_showcaseName`
 - `StoreProductPricesHandler`: `_storeProduct`, `_currencyType`
+- `TriggerHandler`: `_id` = `happy-hour`
+- `TriggerPullHandler`: `_id` = `happy-hour`
 - `WalletHandler`: `_slot` = `0`
+
+Handlers that also need GS2 keys no Inspector field supplies: a script of the game passes them, and until it does the
+handler loads nothing and logs a warning that names the missing keys.
+
+- `ScheduleHandler`: call `SetSdkKeys(...)` with the `triggerName` of the GS2 schedule `Trigger`
+- `TriggerHandler`: call `SetSdkKeys(...)` with the `triggerName` of the GS2 schedule `Trigger`
 
 Button actions, condition components and the other components that read a row of another type (see "Screen states"):
 
 - `FreeDeposit`: button actions `FreeDepositDepositButton`
 - `IdleStatus`: button actions `IdleStatusReceiveButton`
 - `PaidDeposit`: button actions `PaidDepositDepositButton`
+- `Schedule`: active toggles `ScheduleAbsoluteActiveToggle`, `ScheduleRelativeActiveToggle`
+- `Trigger`: button actions `TriggerClearButton`, `TriggerExtendButton`; interactables `TriggerTriggeredInteractable`; active toggles `TriggerTriggeredActiveToggle`
+- `TriggerPull`: button actions `TriggerPullPullButton`
 
 Properties only the rows of some lists get: a row a `<Type>Handler` loads by its id never gets them and keeps their
 default values. Show them only in the items of the lists named, and do not read them from that handler's `Model`.
 
 - `StoreProduct`: `Count` (`StoreProductListHandler` with `_axis` = `ShowcaseShopCurrencyMaster`)
+
+Properties no generated code writes: GS2 does not return them to the game, or nothing reads them back, so a script that
+reads them from a handler's `Model` or a list item always gets their default values. Do not show them or make the game
+depend on them; read such a value through the GS2 SDK where the SDK returns it.
+
+- `Schedule`: `AnchorTimestamp`, `ActiveDays`, `InactiveDays`
 
 Generated namespaces: `GS2Studio.Generated.<Type>` for a type's model, handlers and `<Type>OverlayLoader`, `GS2Studio.Generated.<Type>.UI` for its UI components, and `GS2Studio.Generated.Runtime` for `Gs2HolderRuntimeContextProvider`, `Gs2StudioAccount`, `Gs2StudioActionFailures` and `Gs2StudioNamespaces`.
 
@@ -485,6 +503,8 @@ script reaches a namespace through the service's SDK name without `Gs2`, so `Gs2
 - `foundation-economy-currency`: `Gs2Money2` namespace `Currency`
 - `foundation-economy-currency-demo`: `Gs2Exchange` namespace `CurrencyGrant`
 - `foundation-economy-idle`: `Gs2Idle` namespace `Idle`
+- `foundation-economy-schedule`: `Gs2Schedule` namespace `Schedule`
+- `foundation-economy-schedule-demo`: `Gs2Exchange` namespace `TriggerClear`, `Gs2Exchange` namespace `TriggerExtend`, `Gs2Exchange` namespace `TriggerPull`
 - `micro-shop-currency`: `Gs2Showcase` namespace `ShopCurrency`
 
 The same names are constants of `Gs2StudioNamespaces`, by service, such as `Gs2StudioNamespaces.Gs2Friend.Friend`:

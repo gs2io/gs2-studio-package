@@ -49,6 +49,75 @@
       }
     },
     {
+      "bindingHint": "assetDelivery",
+      "id": "prop_56DZDRBP7EAD6VY2F1FBVSDJZM",
+      "localizedDisplay": {
+        "en": {
+          "description": "What happens to the minutes short of a full reward interval when the player receives. Reset drops them; CarryOver counts them toward the next reward. Empty means Reset.",
+          "label": "Leftover time"
+        },
+        "ja": {
+          "description": "報酬を受け取ったときに、報酬間隔に満たない時間をどうするかです。Reset は捨て、CarryOver は次の報酬へ持ち越します。空のときは Reset です。",
+          "label": "端数時間の扱い"
+        }
+      },
+      "name": "rewardResetMode",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "enum",
+        "values": [
+          "Reset",
+          "CarryOver"
+        ]
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_4ZMFC2GG2DBADTZ6VHQYZD03EQ",
+      "localizedDisplay": {
+        "en": {
+          "description": "Schedule during which idle time builds up. It stops growing when the period ends. Empty means it always builds up.",
+          "label": "Idle period"
+        },
+        "ja": {
+          "description": "放置時間がたまる期間のスケジュールです。期間が終わると増えなくなります。空のときはいつでもたまります。",
+          "label": "蓄積期間"
+        }
+      },
+      "name": "idlePeriodSchedule",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_19DA4DB8PDFYRFX34P95AGJYKV"
+      }
+    },
+    {
+      "bindingHint": "assetDelivery",
+      "id": "prop_4ABJXFDWMVA7WSRK10XWXKP5BM",
+      "localizedDisplay": {
+        "en": {
+          "description": "Schedule during which the player can receive the rewards. Empty means they can be received at any time.",
+          "label": "Receive period"
+        },
+        "ja": {
+          "description": "放置報酬を受け取れる期間のスケジュールです。空のときはいつでも受け取れます。",
+          "label": "受取期間"
+        }
+      },
+      "name": "receivePeriodSchedule",
+      "requirement": {
+        "kind": "never"
+      },
+      "type": {
+        "kind": "ref",
+        "targetTypeId": "dt_19DA4DB8PDFYRFX34P95AGJYKV"
+      }
+    },
+    {
       "bindingHint": "userData",
       "id": "prop_1M9DWWCBBYBQ9HF2CEHRBVTQG5",
       "localizedDisplay": {

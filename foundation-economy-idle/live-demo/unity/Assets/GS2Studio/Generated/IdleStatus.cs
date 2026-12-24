@@ -6,6 +6,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.IdleStatus
 {
@@ -26,6 +27,21 @@ namespace GS2Studio.Generated.IdleStatus
         /// Initial maximum idle duration for a new player.
         /// </summary>
         int DefaultMaximumIdleMinutes { get; }
+
+        /// <summary>
+        /// What happens to the minutes short of a full reward interval when the player receives. Reset drops them; CarryOver counts them toward the next reward. Empty means Reset.
+        /// </summary>
+        string? RewardResetMode { get; }
+
+        /// <summary>
+        /// Schedule during which idle time builds up. It stops growing when the period ends. Empty means it always builds up.
+        /// </summary>
+        ScheduleId? IdlePeriodSchedule { get; }
+
+        /// <summary>
+        /// Schedule during which the player can receive the rewards. Empty means they can be received at any time.
+        /// </summary>
+        ScheduleId? ReceivePeriodSchedule { get; }
 
         /// <summary>
         /// Idle duration accumulated so far.
@@ -49,6 +65,9 @@ namespace GS2Studio.Generated.IdleStatus
         new IdleStatusId Id { get; set; }
         new int RewardIntervalMinutes { get; set; }
         new int DefaultMaximumIdleMinutes { get; set; }
+        new string? RewardResetMode { get; set; }
+        new ScheduleId? IdlePeriodSchedule { get; set; }
+        new ScheduleId? ReceivePeriodSchedule { get; set; }
         new int CurrentIdleMinutes { get; set; }
         new DateTime NextRewardsAt { get; set; }
         new int MaximumIdleMinutes { get; set; }
@@ -61,6 +80,12 @@ namespace GS2Studio.Generated.IdleStatus
         public int RewardIntervalMinutes { get; set; }
 
         public int DefaultMaximumIdleMinutes { get; set; }
+
+        public string? RewardResetMode { get; set; }
+
+        public ScheduleId? IdlePeriodSchedule { get; set; }
+
+        public ScheduleId? ReceivePeriodSchedule { get; set; }
 
         public int CurrentIdleMinutes { get; set; }
 

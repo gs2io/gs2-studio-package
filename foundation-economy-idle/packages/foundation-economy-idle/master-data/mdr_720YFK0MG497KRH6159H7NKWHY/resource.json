@@ -16,9 +16,19 @@
       }
     },
     {
-      "kind": "static",
-      "parameterName": "idlePeriodScheduleId",
-      "value": null
+      "kind": "domainProperty",
+      "parameterName": "idlePeriodScheduleId.grnKey.eventName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_7SPFB5VJQAYT6GKDB9NFHTPBQQ"
+          },
+          "propertyId": "prop_4ZMFC2GG2DBADTZ6VHQYZD03EQ"
+        }
+      }
     },
     {
       "kind": "static",
@@ -26,9 +36,19 @@
       "value": "Idle"
     },
     {
-      "kind": "static",
-      "parameterName": "receivePeriodScheduleId",
-      "value": null
+      "kind": "domainProperty",
+      "parameterName": "receivePeriodScheduleId.grnKey.eventName",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_7SPFB5VJQAYT6GKDB9NFHTPBQQ"
+          },
+          "propertyId": "prop_4ABJXFDWMVA7WSRK10XWXKP5BM"
+        }
+      }
     },
     {
       "kind": "domainProperty",
@@ -42,6 +62,21 @@
             "typeId": "dt_7SPFB5VJQAYT6GKDB9NFHTPBQQ"
           },
           "propertyId": "prop_343KJVJCADHD7053A0N9JQ0M7W"
+        }
+      }
+    },
+    {
+      "kind": "domainProperty",
+      "parameterName": "rewardResetMode",
+      "source": {
+        "scopes": [],
+        "terminal": {
+          "kind": "direct",
+          "mountPath": {
+            "kind": "local",
+            "typeId": "dt_7SPFB5VJQAYT6GKDB9NFHTPBQQ"
+          },
+          "propertyId": "prop_56DZDRBP7EAD6VY2F1FBVSDJZM"
         }
       }
     }
@@ -58,5 +93,29 @@
   "parent": {
     "kind": "direct",
     "parentId": "mdr_06EWGY2ESB93N8EK9NH0X3RVD3"
+  },
+  "resourceLinks": {
+    "grnMounts": [
+      {
+        "keyMappings": [
+          {
+            "grnKeyName": "namespaceName",
+            "sourceKeyName": "namespaceName"
+          }
+        ],
+        "mountedResourceId": "mdr_352QMYJZ1FB3X9Z9GDT9V9N7KX",
+        "parameterName": "idlePeriodScheduleId"
+      },
+      {
+        "keyMappings": [
+          {
+            "grnKeyName": "namespaceName",
+            "sourceKeyName": "namespaceName"
+          }
+        ],
+        "mountedResourceId": "mdr_352QMYJZ1FB3X9Z9GDT9V9N7KX",
+        "parameterName": "receivePeriodScheduleId"
+      }
+    ]
   }
 }

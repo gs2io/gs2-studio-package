@@ -5,9 +5,12 @@
     "property:IdleReward.acquireActions": "prop_00D05P2SE3WMNG5C27EG74BM38",
     "property:IdleStatus.currentIdleMinutes": "prop_1M9DWWCBBYBQ9HF2CEHRBVTQG5",
     "property:IdleStatus.defaultMaximumIdleMinutes": "prop_7J143G8X27HCRCYX69FABGPKKT",
+    "property:IdleStatus.idlePeriodSchedule": "prop_4ZMFC2GG2DBADTZ6VHQYZD03EQ",
     "property:IdleStatus.maximumIdleMinutes": "prop_4RV2VH9G7RME7HVFFF1KSCK60P",
     "property:IdleStatus.nextRewardsAt": "prop_5651SXBQZ535SAK2H3JZBTZ5XS",
+    "property:IdleStatus.receivePeriodSchedule": "prop_4ABJXFDWMVA7WSRK10XWXKP5BM",
     "property:IdleStatus.rewardIntervalMinutes": "prop_343KJVJCADHD7053A0N9JQ0M7W",
+    "property:IdleStatus.rewardResetMode": "prop_56DZDRBP7EAD6VY2F1FBVSDJZM",
     "type:IdleReward": "dt_10G0BN3DZ2CDAAN4ZEG75WD4WQ",
     "type:IdleStatus": "dt_7SPFB5VJQAYT6GKDB9NFHTPBQQ"
   },

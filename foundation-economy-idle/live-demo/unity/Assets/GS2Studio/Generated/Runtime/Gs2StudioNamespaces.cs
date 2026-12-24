@@ -13,6 +13,9 @@ namespace GS2Studio.Generated.Runtime
         public static class Gs2Exchange
         {
             public const string CurrencyGrant = "CurrencyGrant";
+            public const string TriggerClear = "TriggerClear";
+            public const string TriggerExtend = "TriggerExtend";
+            public const string TriggerPull = "TriggerPull";
         }
 
         public static class Gs2Idle
@@ -23,6 +26,11 @@ namespace GS2Studio.Generated.Runtime
         public static class Gs2Money2
         {
             public const string Currency = "Currency";
+        }
+
+        public static class Gs2Schedule
+        {
+            public const string Schedule = "Schedule";
         }
 
         public static class Gs2Showcase
@@ -38,6 +46,9 @@ namespace GS2Studio.Generated.Runtime
         public static readonly (string Service, string NamespaceName)[] MasterDataTargets = new (string Service, string NamespaceName)[]
         {
             ("exchange", "CurrencyGrant"),
+            ("exchange", "TriggerClear"),
+            ("exchange", "TriggerExtend"),
+            ("exchange", "TriggerPull"),
             ("idle", "Idle"),
             ("money2", "Currency"),
         };

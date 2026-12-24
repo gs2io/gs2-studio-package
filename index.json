@@ -199,7 +199,12 @@
         "ja": "遊んでいない間にたまる放置報酬を計算・付与します。",
         "en": "Accrues and grants rewards that build up while the player is away."
       },
-      "dependsOn": [],
+      "dependsOn": [
+        "foundation-economy-schedule"
+      ],
+      "engines": {
+        "gs2studio": ">=2026.11.22"
+      },
       "install": {
         "url": "https://github.com/gs2io/gs2-studio-package/tree/main/foundation-economy-idle/packages/foundation-economy-idle"
       }

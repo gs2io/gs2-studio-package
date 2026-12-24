@@ -91,6 +91,8 @@ export const foundationEconomyIdleDemo = definePackage({
     idle.packageId,
     currency.packageId,
     "foundation-economy-currency-demo",
+    "foundation-economy-schedule",
+    "foundation-economy-schedule-demo",
     "micro-shop-currency"
   ),
   domainTypes: [IdleStatus, IdleReward],

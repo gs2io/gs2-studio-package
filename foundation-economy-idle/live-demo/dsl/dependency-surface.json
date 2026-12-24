@@ -129,9 +129,12 @@
         "currentIdleMinutes": "prop_1M9DWWCBBYBQ9HF2CEHRBVTQG5",
         "defaultMaximumIdleMinutes": "prop_7J143G8X27HCRCYX69FABGPKKT",
         "id": "prop_7ZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "idlePeriodSchedule": "prop_4ZMFC2GG2DBADTZ6VHQYZD03EQ",
         "maximumIdleMinutes": "prop_4RV2VH9G7RME7HVFFF1KSCK60P",
         "nextRewardsAt": "prop_5651SXBQZ535SAK2H3JZBTZ5XS",
-        "rewardIntervalMinutes": "prop_343KJVJCADHD7053A0N9JQ0M7W"
+        "receivePeriodSchedule": "prop_4ABJXFDWMVA7WSRK10XWXKP5BM",
+        "rewardIntervalMinutes": "prop_343KJVJCADHD7053A0N9JQ0M7W",
+        "rewardResetMode": "prop_56DZDRBP7EAD6VY2F1FBVSDJZM"
       },
       "propertyDetails": {
         "currentIdleMinutes": {
@@ -183,6 +186,21 @@
             }
           }
         },
+        "idlePeriodSchedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Idle period",
+              "description": "Schedule during which idle time builds up. It stops growing when the period ends. Empty means it always builds up."
+            },
+            "ja": {
+              "label": "蓄積期間",
+              "description": "放置時間がたまる期間のスケジュールです。期間が終わると増えなくなります。空のときはいつでもたまります。"
+            }
+          }
+        },
         "maximumIdleMinutes": {
           "type": "int32",
           "requirement": "always",
@@ -215,6 +233,21 @@
             }
           }
         },
+        "receivePeriodSchedule": {
+          "type": "ref<foundation-economy-schedule:Schedule>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Receive period",
+              "description": "Schedule during which the player can receive the rewards. Empty means they can be received at any time."
+            },
+            "ja": {
+              "label": "受取期間",
+              "description": "放置報酬を受け取れる期間のスケジュールです。空のときはいつでも受け取れます。"
+            }
+          }
+        },
         "rewardIntervalMinutes": {
           "type": "int32",
           "requirement": "always",
@@ -229,6 +262,21 @@
               "label": "報酬間隔",
               "description": "放置報酬を積み上げる間隔です。",
               "unit": "分"
+            }
+          }
+        },
+        "rewardResetMode": {
+          "type": "enum<Reset|CarryOver>",
+          "requirement": "never",
+          "bindingHint": "assetDelivery",
+          "display": {
+            "en": {
+              "label": "Leftover time",
+              "description": "What happens to the minutes short of a full reward interval when the player receives. Reset drops them; CarryOver counts them toward the next reward. Empty means Reset."
+            },
+            "ja": {
+              "label": "端数時間の扱い",
+              "description": "報酬を受け取ったときに、報酬間隔に満たない時間をどうするかです。Reset は捨て、CarryOver は次の報酬へ持ち越します。空のときは Reset です。"
             }
           }
         }

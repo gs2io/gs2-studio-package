@@ -5,6 +5,7 @@ import {
   defineMasterDataResource,
   definePackage,
   defineUserDataResource,
+  dependencyPackage,
   PT,
   Source,
   transactionSettingV2,
@@ -13,6 +14,12 @@ import {
 import { GS2 } from "gs2-studio-dsl/gs2";
 
 import { jaEnField, jaEnId } from "../../dsl/jaEnField";
+
+import scheduleSurface from "../../foundation-economy-schedule/dsl/dependency-surface.json";
+
+import usageNotes from "./USAGE.md?raw";
+
+const schedule = dependencyPackage(scheduleSurface);
 
 const IdleReward = defineDomainType("IdleReward", {
   properties: {
@@ -41,6 +48,10 @@ const IdleStatus = defineDomainType("IdleStatus", {
   properties: {
     rewardIntervalMinutes: PT.int32().masterData().required(),
     defaultMaximumIdleMinutes: PT.int32().masterData().required(),
+    // The SDK's category model has no reset mode, so the generated code can only read it from the asset.
+    rewardResetMode: PT.enum("Reset", "CarryOver").assetDelivery(),
+    idlePeriodSchedule: PT.ref(schedule.type("Schedule")).assetDelivery(),
+    receivePeriodSchedule: PT.ref(schedule.type("Schedule")).assetDelivery(),
     currentIdleMinutes: PT.int32().userData().required(),
     nextRewardsAt: PT.timestamp().userData().required(),
     maximumIdleMinutes: PT.int32().userData().required(),
@@ -67,6 +78,24 @@ const IdleStatus = defineDomainType("IdleStatus", {
         "新規プレイヤーに適用する放置時間の上限です。",
         "Initial maximum idle duration for a new player.",
         { ja: "分", en: "minutes" }
+      ),
+      rewardResetMode: jaEnField(
+        "端数時間の扱い",
+        "Leftover time",
+        "報酬を受け取ったときに、報酬間隔に満たない時間をどうするかです。Reset は捨て、CarryOver は次の報酬へ持ち越します。空のときは Reset です。",
+        "What happens to the minutes short of a full reward interval when the player receives. Reset drops them; CarryOver counts them toward the next reward. Empty means Reset."
+      ),
+      idlePeriodSchedule: jaEnField(
+        "蓄積期間",
+        "Idle period",
+        "放置時間がたまる期間のスケジュールです。期間が終わると増えなくなります。空のときはいつでもたまります。",
+        "Schedule during which idle time builds up. It stops growing when the period ends. Empty means it always builds up."
+      ),
+      receivePeriodSchedule: jaEnField(
+        "受取期間",
+        "Receive period",
+        "放置報酬を受け取れる期間のスケジュールです。空のときはいつでも受け取れます。",
+        "Schedule during which the player can receive the rewards. Empty means they can be received at any time."
       ),
       currentIdleMinutes: jaEnField(
         "現在の放置時間",
@@ -98,13 +127,24 @@ const CategoryModel = defineMasterDataResource({
       defaultMaximumIdleMinutes: Bind.domainProperty(
         Source.direct(IdleStatus, "defaultMaximumIdleMinutes")
       ),
-      idlePeriodScheduleId: Bind.null(),
       name: Bind.static("Idle"),
-      receivePeriodScheduleId: Bind.null(),
       rewardIntervalMinutes: Bind.domainProperty(
         Source.direct(IdleStatus, "rewardIntervalMinutes")
       ),
+      rewardResetMode: Bind.domainProperty(Source.direct(IdleStatus, "rewardResetMode")),
     },
+  grnFieldMounts: [
+    { parameterName: "idlePeriodScheduleId", mountedResource: schedule.resourceId("schedule.Namespace"), keyMappings: [
+      { grnKeyName: "namespaceName", sourceKeyName: "namespaceName" },
+    ] },
+    { parameterName: "receivePeriodScheduleId", mountedResource: schedule.resourceId("schedule.Namespace"), keyMappings: [
+      { grnKeyName: "namespaceName", sourceKeyName: "namespaceName" },
+    ] },
+  ],
+  grnKeyBindings: [
+    { parameterName: "idlePeriodScheduleId", keyName: "eventName", directive: Bind.domainProperty(Source.direct(IdleStatus, "idlePeriodSchedule")) },
+    { parameterName: "receivePeriodScheduleId", keyName: "eventName", directive: Bind.domainProperty(Source.direct(IdleStatus, "receivePeriodSchedule")) },
+  ],
   arrayChildren: {
     acquireActions: [
       defineMasterDataResource({
@@ -129,13 +169,17 @@ const CategoryModel = defineMasterDataResource({
 
 export const foundationEconomyIdle = definePackage({
   id: "foundation-economy-idle",
-  version: "0.0.1",
+  version: "0.0.2",
+  usageNotes,
   display: {
     ja: { label: "放置報酬", description: "遊んでいない間にたまる放置報酬を計算・付与します。" },
     en: {
       label: "Idle Rewards",
       description: "Accrues and grants rewards that build up while the player is away.",
     },
+  },
+  dependencies: {
+    "foundation-economy-schedule": "github:gs2io/gs2-studio-package",
   },
   domainTypes: [IdleReward, IdleStatus],
   delegatedActions: [

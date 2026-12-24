@@ -6,6 +6,8 @@
     "foundation-economy-currency": "file:../../../../foundation-economy-currency/packages/foundation-economy-currency",
     "foundation-economy-currency-demo": "file:../../../../foundation-economy-currency/live-demo/packages/foundation-economy-currency-demo",
     "foundation-economy-idle": "file:../../../../foundation-economy-idle/packages/foundation-economy-idle",
+    "foundation-economy-schedule": "file:../../../../foundation-economy-schedule/packages/foundation-economy-schedule",
+    "foundation-economy-schedule-demo": "file:../../../../foundation-economy-schedule/live-demo/packages/foundation-economy-schedule-demo",
     "micro-shop-currency": "file:../../../../micro-shop-currency/packages/micro-shop-currency"
   },
   "display": {

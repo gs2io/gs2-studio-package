@@ -14,6 +14,7 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
+using GS2Studio.Generated.Schedule;
 using Gs2.Unity.Gs2Idle.Model;
 using Gs2Bind.Gs2Idle;
 
@@ -54,6 +55,12 @@ namespace GS2Studio.Generated.IdleStatus
         public int RewardIntervalMinutes => _model.RewardIntervalMinutes;
         /// <inheritdoc cref="IdleStatus.DefaultMaximumIdleMinutes" />
         public int DefaultMaximumIdleMinutes => _model.DefaultMaximumIdleMinutes;
+        /// <inheritdoc cref="IdleStatus.RewardResetMode" />
+        public string? RewardResetMode => _model.RewardResetMode;
+        /// <inheritdoc cref="IdleStatus.IdlePeriodSchedule" />
+        public ScheduleId? IdlePeriodSchedule => _model.IdlePeriodSchedule;
+        /// <inheritdoc cref="IdleStatus.ReceivePeriodSchedule" />
+        public ScheduleId? ReceivePeriodSchedule => _model.ReceivePeriodSchedule;
         /// <inheritdoc cref="IdleStatus.CurrentIdleMinutes" />
         public int CurrentIdleMinutes => _model.CurrentIdleMinutes;
         /// <inheritdoc cref="IdleStatus.NextRewardsAt" />
@@ -150,6 +157,27 @@ namespace GS2Studio.Generated.IdleStatus
                     get => __setDefaultMaximumIdleMinutes ? __valueDefaultMaximumIdleMinutes : __scopeOwner.Value.DefaultMaximumIdleMinutes;
                     set { __setDefaultMaximumIdleMinutes = true; __valueDefaultMaximumIdleMinutes = value; }
                 }
+                internal bool __setRewardResetMode;
+                internal string? __valueRewardResetMode = default!;
+                public string? RewardResetMode
+                {
+                    get => __setRewardResetMode ? __valueRewardResetMode : __scopeOwner.Value.RewardResetMode;
+                    set { __setRewardResetMode = true; __valueRewardResetMode = value; }
+                }
+                internal bool __setIdlePeriodSchedule;
+                internal ScheduleId? __valueIdlePeriodSchedule = default!;
+                public ScheduleId? IdlePeriodSchedule
+                {
+                    get => __setIdlePeriodSchedule ? __valueIdlePeriodSchedule : __scopeOwner.Value.IdlePeriodSchedule;
+                    set { __setIdlePeriodSchedule = true; __valueIdlePeriodSchedule = value; }
+                }
+                internal bool __setReceivePeriodSchedule;
+                internal ScheduleId? __valueReceivePeriodSchedule = default!;
+                public ScheduleId? ReceivePeriodSchedule
+                {
+                    get => __setReceivePeriodSchedule ? __valueReceivePeriodSchedule : __scopeOwner.Value.ReceivePeriodSchedule;
+                    set { __setReceivePeriodSchedule = true; __valueReceivePeriodSchedule = value; }
+                }
                 internal bool __setCurrentIdleMinutes;
                 internal int __valueCurrentIdleMinutes = default!;
                 public int CurrentIdleMinutes
@@ -184,6 +212,9 @@ namespace GS2Studio.Generated.IdleStatus
                 if (changes.__setId) { _owner._model.Id = changes.__valueId; changes.__setId = false; }
                 if (changes.__setRewardIntervalMinutes) { _owner._model.RewardIntervalMinutes = changes.__valueRewardIntervalMinutes; changes.__setRewardIntervalMinutes = false; }
                 if (changes.__setDefaultMaximumIdleMinutes) { _owner._model.DefaultMaximumIdleMinutes = changes.__valueDefaultMaximumIdleMinutes; changes.__setDefaultMaximumIdleMinutes = false; }
+                if (changes.__setRewardResetMode) { _owner._model.RewardResetMode = changes.__valueRewardResetMode; changes.__setRewardResetMode = false; }
+                if (changes.__setIdlePeriodSchedule) { _owner._model.IdlePeriodSchedule = changes.__valueIdlePeriodSchedule; changes.__setIdlePeriodSchedule = false; }
+                if (changes.__setReceivePeriodSchedule) { _owner._model.ReceivePeriodSchedule = changes.__valueReceivePeriodSchedule; changes.__setReceivePeriodSchedule = false; }
                 if (changes.__setCurrentIdleMinutes) { _owner._model.CurrentIdleMinutes = changes.__valueCurrentIdleMinutes; changes.__setCurrentIdleMinutes = false; }
                 if (changes.__setNextRewardsAt) { _owner._model.NextRewardsAt = changes.__valueNextRewardsAt; changes.__setNextRewardsAt = false; }
                 if (changes.__setMaximumIdleMinutes) { _owner._model.MaximumIdleMinutes = changes.__valueMaximumIdleMinutes; changes.__setMaximumIdleMinutes = false; }
@@ -278,6 +309,7 @@ namespace GS2Studio.Generated.IdleStatus
             var _userdataIdleIdleCategoryModel = await __userdataIdleIdleCategoryModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyUserdataIdleIdleCategoryModel(_model, _userdataIdleIdleCategoryModel);
+            IdleStatusOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
@@ -291,6 +323,7 @@ namespace GS2Studio.Generated.IdleStatus
                 {
                     if (_disposed) return Task.CompletedTask;
                     ApplyIdleIdleNamespaceCategoryModel(_model, value);
+                    IdleStatusOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                     return Task.CompletedTask;
                 },
                 () => onChange?.Invoke()

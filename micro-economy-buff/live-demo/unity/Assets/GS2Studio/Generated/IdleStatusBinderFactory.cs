@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
+using GS2Studio.Generated.Schedule;
 using Gs2.Unity.Gs2Idle.Model;
 using Gs2Bind.Gs2Idle;
 
