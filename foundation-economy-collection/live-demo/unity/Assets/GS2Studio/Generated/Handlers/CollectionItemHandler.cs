@@ -35,7 +35,7 @@ namespace GS2Studio.Generated.CollectionItem
 
         private ICollectionItemBinder? _binder;
         private bool _ownsBinder;
-        private bool _hasOwnSubscription;
+        private object? _subscription;
         private bool _isDestroyed;
         private int _bindingIntentGeneration;
 
@@ -67,6 +67,8 @@ namespace GS2Studio.Generated.CollectionItem
             _id = id;
             if (IsReadyForReload())
                 _ = TryReloadAsync(this.GetCancellationTokenOnDestroy());
+            else
+                DisposeOwnedBinder();
         }
 
 
@@ -151,7 +153,7 @@ namespace GS2Studio.Generated.CollectionItem
             var generation = InvalidateBindingIntent();
             if (_binder == binder)
             {
-                if (subscribe && !_hasOwnSubscription) SubscribeToBinder(binder);
+                if (subscribe && _subscription == null) SubscribeToBinder(binder);
                 return;
             }
             DisposeOwnedBinder();
@@ -204,7 +206,7 @@ namespace GS2Studio.Generated.CollectionItem
         {
             if (generation != _bindingIntentGeneration) return;
             _binder = binder;
-            _hasOwnSubscription = false;
+            _subscription = null;
             RaiseBound(binder);
             if (!IsCurrentBinding(generation, binder)) return;
             RaiseUpdated(binder);
@@ -219,11 +221,12 @@ namespace GS2Studio.Generated.CollectionItem
 
         private void SubscribeToBinder(ICollectionItemBinder binder)
         {
-            _hasOwnSubscription = true;
-            // External binders can outlive this attachment, so their callbacks must ignore later bindings.
+            // An external binder keeps its callbacks after this handler leaves it, so each one answers only to the attachment that made it.
+            var subscription = new object();
+            _subscription = subscription;
             binder.Subscribe(() =>
             {
-                if (_binder != binder) return;
+                if (!ReferenceEquals(_subscription, subscription)) return;
                 RaiseUpdated(binder);
             });
         }
@@ -235,7 +238,7 @@ namespace GS2Studio.Generated.CollectionItem
             var ownsBinder = _ownsBinder;
             _binder = null;
             _ownsBinder = false;
-            _hasOwnSubscription = false;
+            _subscription = null;
             if (ownsBinder) binder?.Dispose();
         }
 
