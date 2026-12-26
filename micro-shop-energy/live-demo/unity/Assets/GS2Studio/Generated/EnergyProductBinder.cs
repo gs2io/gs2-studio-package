@@ -224,8 +224,8 @@ namespace GS2Studio.Generated.EnergyProduct
 
         private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
         private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEnergyProductNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader __transactionVerifyActionLoader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader __transactionVerifyActionLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EnergyProductBinder(
@@ -241,8 +241,8 @@ namespace GS2Studio.Generated.EnergyProduct
 
             __transactionAcquireActionLoader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __exchangeEnergyProductNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__exchangeEnergyProductNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyProductNamespaceRateModel_1!));
-            __transactionConsumeActionLoader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
-            __transactionVerifyActionLoader = new Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!), 0);
+            __transactionConsumeActionLoader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0);
+            __transactionVerifyActionLoader = new Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!));
         }
 
 
@@ -299,13 +299,7 @@ namespace GS2Studio.Generated.EnergyProduct
             _model.RecoveryValue = default;
             if (_transactionAcquireAction != null) RestoreRecoveryValue(_model, _transactionAcquireAction.Action, _transactionAcquireAction.Request);
             _model.Cost = default;
-            if (_transactionConsumeAction != null)
-            {
-                foreach (var __action in _transactionConsumeAction)
-                {
-                    if (__action != null && RestoreCost(_model, __action.Action, __action.Request)) break;
-                }
-            }
+            if (_transactionConsumeAction != null) RestoreCost(_model, _transactionConsumeAction.Action, _transactionConsumeAction.Request);
             _mounted = true;
         }
 
@@ -354,13 +348,7 @@ namespace GS2Studio.Generated.EnergyProduct
                     {
                     }
                     _model.Cost = default;
-                    if (value != null)
-                    {
-                        foreach (var __action in value)
-                        {
-                            if (__action != null && RestoreCost(_model, __action.Action, __action.Request)) break;
-                        }
-                    }
+                    if (value != null) RestoreCost(_model, value.Action, value.Request);
                     EnergyProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
                     return Task.CompletedTask;
                 },
