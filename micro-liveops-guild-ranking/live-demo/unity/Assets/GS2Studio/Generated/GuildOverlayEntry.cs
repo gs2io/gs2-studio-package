@@ -10,11 +10,11 @@ using GS2Studio.Generated.GuildRole;
 
 namespace GS2Studio.Generated.Guild
 {
-    public class GuildOverlayEntry : ScriptableObject
+    public class GuildOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _guildMasterRole = default!;
-        [SerializeField] private string _guildMemberDefaultRole = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _guildMasterRole = default!;
+        [global::UnityEngine.SerializeField] private string _guildMemberDefaultRole = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

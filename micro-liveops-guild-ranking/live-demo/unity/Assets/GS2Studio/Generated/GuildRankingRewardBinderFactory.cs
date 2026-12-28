@@ -13,8 +13,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.GuildRanking;
 using GS2Studio.Generated.GuildRankingReward;
-using Gs2.Unity.Core.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2Bind.Gs2Ranking2;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.GuildRankingReward
@@ -24,11 +24,11 @@ namespace GS2Studio.Generated.GuildRankingReward
     {
         Task<IGuildRankingRewardBinder> CreateAsync(
             GuildRankingId ranking, GuildRankingRewardThresholdRank thresholdRank,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null);
-        IGuildRankingRewardBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IGuildRankingRewardBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultGuildRankingRewardBinderFactory : IGuildRankingRewardBinderFactory
@@ -37,14 +37,14 @@ namespace GS2Studio.Generated.GuildRankingReward
 
         public async Task<IGuildRankingRewardBinder> CreateAsync(
             GuildRankingId ranking, GuildRankingRewardThresholdRank thresholdRank,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null)
         {
             return await GuildRankingRewardBinder.CreateAsync(ranking, thresholdRank, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1);
         }
-        public IGuildRankingRewardBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IGuildRankingRewardBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new GuildRankingRewardBinderCollection(gs2, session);
         }

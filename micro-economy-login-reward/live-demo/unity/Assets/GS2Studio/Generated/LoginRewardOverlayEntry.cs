@@ -10,13 +10,13 @@ using GS2Studio.Generated.LoginRewardCollection;
 
 namespace GS2Studio.Generated.LoginReward
 {
-    public class LoginRewardOverlayEntry : ScriptableObject
+    public class LoginRewardOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private bool _hasElementIndex;
-        [SerializeField] private int _elementIndex;
-        [SerializeField] private string _loginRewardCollection = default!;
-        [SerializeField] private string _displayName = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private bool _hasElementIndex;
+        [global::UnityEngine.SerializeField] private int _elementIndex;
+        [global::UnityEngine.SerializeField] private string _loginRewardCollection = default!;
+        [global::UnityEngine.SerializeField] private string _displayName = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

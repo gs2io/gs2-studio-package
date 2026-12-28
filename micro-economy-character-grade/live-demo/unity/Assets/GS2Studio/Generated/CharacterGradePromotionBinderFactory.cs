@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Grade.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Grade;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Grade.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Grade;
 
 namespace GS2Studio.Generated.CharacterGradePromotion
 {
@@ -24,9 +24,9 @@ namespace GS2Studio.Generated.CharacterGradePromotion
     {
         Task<ICharacterGradePromotionBinder> CreateAsync(
             CharacterGradePromotionId id, string owner,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeCharacterGradePromotionNamespaceRateModel_1 = null,
@@ -35,7 +35,7 @@ namespace GS2Studio.Generated.CharacterGradePromotion
             string? __sdk__transactionVerifyAction3_1 = null,
             string? __sdk__userdataGradeCharacterGradeGradeModel_1 = null,
             string? __sdk__userdataGradeCharacterGradeGradeModel_2 = null);
-        ICharacterGradePromotionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string owner);
+        ICharacterGradePromotionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string owner);
     }
 
     public sealed class DefaultCharacterGradePromotionBinderFactory : ICharacterGradePromotionBinderFactory
@@ -44,9 +44,9 @@ namespace GS2Studio.Generated.CharacterGradePromotion
 
         public async Task<ICharacterGradePromotionBinder> CreateAsync(
             CharacterGradePromotionId id, string owner,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeCharacterGradePromotionNamespaceRateModel_1 = null,
@@ -58,7 +58,7 @@ namespace GS2Studio.Generated.CharacterGradePromotion
         {
             return await CharacterGradePromotionBinder.CreateAsync(id, owner, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__transactionConsumeAction_1, __sdk__exchangeCharacterGradePromotionNamespaceRateModel_1, __sdk__transactionVerifyAction_1, __sdk__transactionVerifyAction2_1, __sdk__transactionVerifyAction3_1, __sdk__userdataGradeCharacterGradeGradeModel_1, __sdk__userdataGradeCharacterGradeGradeModel_2);
         }
-        public ICharacterGradePromotionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string owner)
+        public ICharacterGradePromotionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string owner)
         {
             return new CharacterGradePromotionBinderCollection(gs2, session, owner);
         }

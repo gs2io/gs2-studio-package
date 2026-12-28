@@ -15,9 +15,9 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Item;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 
 namespace GS2Studio.Generated.ExchangeRate
 {
@@ -30,13 +30,13 @@ namespace GS2Studio.Generated.ExchangeRate
     public interface IActionableExchangeRateBinder : IReadOnlyExchangeRateBinder
     {
         ExchangeRateBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Exchange(int count, Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Exchange(int count, global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IExchangeRateBinder : IActionableExchangeRateBinder, IDisposable
+    public interface IExchangeRateBinder : IActionableExchangeRateBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -45,8 +45,8 @@ namespace GS2Studio.Generated.ExchangeRate
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableExchangeRate _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableExchangeRate MutableModel => _model;
@@ -65,11 +65,11 @@ namespace GS2Studio.Generated.ExchangeRate
         /// <inheritdoc cref="ExchangeRate.StaminaRecovery" />
         public int? StaminaRecovery => _model.StaminaRecovery;
 
-        private protected ReadOnlyExchangeRateBinder(MutableExchangeRate model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyExchangeRateBinder(MutableExchangeRate model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -102,7 +102,7 @@ namespace GS2Studio.Generated.ExchangeRate
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -115,18 +115,18 @@ namespace GS2Studio.Generated.ExchangeRate
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public ExchangeRate Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public ExchangeRate Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableExchangeRate? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableExchangeRate
@@ -185,7 +185,7 @@ namespace GS2Studio.Generated.ExchangeRate
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -237,20 +237,20 @@ namespace GS2Studio.Generated.ExchangeRate
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeExchangeNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader __transactionVerifyActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeExchangeNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader __transactionVerifyActionLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal ExchangeRateBinder(
             MutableExchangeRate model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeExchangeNamespaceRateModel_1 = null,
@@ -258,10 +258,10 @@ namespace GS2Studio.Generated.ExchangeRate
         ) : base(model, gs2, session)
         {
 
-            __transactionConsumeActionLoader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
-            __transactionAcquireActionLoader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!));
-            __exchangeExchangeNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("Exchange", (string.IsNullOrEmpty(__sdk__exchangeExchangeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeExchangeNamespaceRateModel_1!));
-            __transactionVerifyActionLoader = new Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!));
+            __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
+            __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!));
+            __exchangeExchangeNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("Exchange", (string.IsNullOrEmpty(__sdk__exchangeExchangeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeExchangeNamespaceRateModel_1!));
+            __transactionVerifyActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!));
         }
 
 
@@ -275,9 +275,9 @@ namespace GS2Studio.Generated.ExchangeRate
 
         public static async Task<ExchangeRateBinder> CreateAsync(
             ExchangeRateId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeExchangeNamespaceRateModel_1 = null,
@@ -288,7 +288,7 @@ namespace GS2Studio.Generated.ExchangeRate
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -312,11 +312,11 @@ namespace GS2Studio.Generated.ExchangeRate
             if (_transactionVerifyAction != null)
             {
             }
-            ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.ExchangeRate.ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__transactionConsumeActionLoader.Subscribe(
@@ -324,12 +324,12 @@ namespace GS2Studio.Generated.ExchangeRate
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.ExchangeRate.ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -338,12 +338,12 @@ namespace GS2Studio.Generated.ExchangeRate
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.ExchangeRate.ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -352,12 +352,12 @@ namespace GS2Studio.Generated.ExchangeRate
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.ExchangeRate.ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -366,12 +366,12 @@ namespace GS2Studio.Generated.ExchangeRate
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.ExchangeRate.ExchangeRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -390,7 +390,7 @@ namespace GS2Studio.Generated.ExchangeRate
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(ExchangeRateBinder));
             }
         }
 
@@ -402,7 +402,7 @@ namespace GS2Studio.Generated.ExchangeRate
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(ExchangeRateBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -423,14 +423,14 @@ namespace GS2Studio.Generated.ExchangeRate
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Exchange(int count, Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Exchange(int count, global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("Exchange", _model.Id).Exchange(_gs2, _session, count: count, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("Exchange", _model.Id).Exchange(_gs2, _session, count: count, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

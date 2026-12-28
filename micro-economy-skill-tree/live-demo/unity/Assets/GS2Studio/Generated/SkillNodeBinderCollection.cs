@@ -14,9 +14,9 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2SkillTree.Model;
-using Gs2Bind.Gs2SkillTree;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2SkillTree.Model;
+using global::Gs2Bind.Gs2SkillTree;
 
 namespace GS2Studio.Generated.SkillNode
 {
@@ -26,14 +26,14 @@ namespace GS2Studio.Generated.SkillNode
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface ISkillNodeBinderCollection : IReadOnlySkillNodeBinderCollection, IDisposable
+    public interface ISkillNodeBinderCollection : IReadOnlySkillNodeBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlySkillNodeBinder> Comparer { get; set; }
         event Action<ISkillNodeBinder> ItemAdded;
         event Action<ISkillNodeBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromSkillTreeSkillTreeMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromSkillTreeSkillTreeMasterData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromSkillTreeSkillTreeMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromSkillTreeSkillTreeMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.SkillNode
         public virtual IEnumerator<IActionableSkillNodeBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual SkillNodeBinderCollection? GetRootSource() => _rootSource;
 
@@ -101,13 +101,13 @@ namespace GS2Studio.Generated.SkillNode
 
     public sealed class SkillNodeBinderCollection : ReadOnlySkillNodeBinderCollection, ISkillNodeBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
         private readonly string _owner;
         private readonly List<SkillNodeBinder> _binders = new List<SkillNodeBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, SkillNodeBinder> _bindersByRowKey = new Dictionary<string, SkillNodeBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlySkillNodeBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlySkillNodeBinderCollection>>();
         private bool _disposed;
@@ -125,7 +125,7 @@ namespace GS2Studio.Generated.SkillNode
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlySkillNodeBinder> _configuredComparer = SkillNodeBinderComparer.Default;
         private IComparer<IReadOnlySkillNodeBinder> _effectiveComparer =
@@ -137,7 +137,7 @@ namespace GS2Studio.Generated.SkillNode
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new SkillNodeBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -162,8 +162,8 @@ namespace GS2Studio.Generated.SkillNode
         public event Action<ISkillNodeBinder>? ItemRemoved;
 
         public SkillNodeBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string owner)
         {
             _gs2 = gs2;
@@ -174,7 +174,7 @@ namespace GS2Studio.Generated.SkillNode
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2SkillTree.NodeModelArrayLoader("SkillTree").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2SkillTree.NodeModelArrayLoader("SkillTree").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -221,43 +221,43 @@ namespace GS2Studio.Generated.SkillNode
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<SkillNodeBinderCollection> CreateFromSkillTreeSkillTreeMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string owner,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new SkillNodeBinderCollection(gs2, session, owner);
             await coll.MountFromSkillTreeSkillTreeMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromSkillTreeSkillTreeMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromSkillTreeSkillTreeMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromSkillTreeSkillTreeMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromSkillTreeSkillTreeMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromSkillTreeSkillTreeMasterItems");
             _pendingCollectionAxis = "ReconcileFromSkillTreeSkillTreeMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2SkillTree.NodeModelArrayLoader("SkillTree");
+                var arrayLoader = new global::Gs2Bind.Gs2SkillTree.NodeModelArrayLoader("SkillTree");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromSkillTreeSkillTreeMasterItems", updateVersion)) return;
@@ -269,25 +269,25 @@ namespace GS2Studio.Generated.SkillNode
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromSkillTreeSkillTreeMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromSkillTreeSkillTreeMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromSkillTreeSkillTreeMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromSkillTreeSkillTreeMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2SkillTree.NodeModelArrayLoader("SkillTree");
+            var arrayLoader = new global::Gs2Bind.Gs2SkillTree.NodeModelArrayLoader("SkillTree");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -297,11 +297,11 @@ namespace GS2Studio.Generated.SkillNode
                     var updateVersion = BeginAxisUpdate("ReconcileFromSkillTreeSkillTreeMasterItems");
                     try
                     {
-                        await ReconcileFromSkillTreeSkillTreeMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromSkillTreeSkillTreeMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -315,14 +315,14 @@ namespace GS2Studio.Generated.SkillNode
             }
         }
 
-        private async Task ReconcileFromSkillTreeSkillTreeMasterItems(IList<Gs2.Unity.Gs2SkillTree.Model.EzNodeModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromSkillTreeSkillTreeMasterItems(IList<global::Gs2.Unity.Gs2SkillTree.Model.EzNodeModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromSkillTreeSkillTreeMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractSkillTreeSkillTreeMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -334,7 +334,7 @@ namespace GS2Studio.Generated.SkillNode
                 if (existing != null && EqualityComparer<SkillNodeId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplySkillTreeSkillTreeMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-skill-tree\",\"masterData\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\",\"nodeModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-skill-tree\",\"masterData\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\",\"nodeModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromSkillTreeSkillTreeMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -345,7 +345,7 @@ namespace GS2Studio.Generated.SkillNode
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<SkillNodeId>.Default.Equals(raced.Id, nextId)) { ApplySkillTreeSkillTreeMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-skill-tree\",\"masterData\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\",\"nodeModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<SkillNodeId>.Default.Equals(raced.Id, nextId)) { ApplySkillTreeSkillTreeMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-skill-tree\",\"masterData\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\",\"nodeModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -353,18 +353,18 @@ namespace GS2Studio.Generated.SkillNode
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-skill-tree\",\"masterData\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\",\"nodeModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-skill-tree\",\"masterData\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\",\"nodeModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-skill-tree", "masterData", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "micro-economy-skill-tree", "mdr_3CVJH2052ABYFVDDRM7WE3A8HD", "skillTree", "NodeModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromSkillTreeSkillTreeMasterItems", updateVersion)) return;
@@ -376,7 +376,7 @@ namespace GS2Studio.Generated.SkillNode
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -396,18 +396,18 @@ namespace GS2Studio.Generated.SkillNode
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<SkillNodeBinder?> BuildBinderFromSkillTreeSkillTreeMasterItem(Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<SkillNodeBinder?> BuildBinderFromSkillTreeSkillTreeMasterItem(global::Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = SkillNodeBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(SkillNodeId) : new SkillNodeId(item.Name)), _owner);
             ApplySkillTreeSkillTreeMasterItemTo(model, item);
@@ -416,25 +416,25 @@ namespace GS2Studio.Generated.SkillNode
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplySkillTreeSkillTreeMasterItemTo(MutableSkillNode model, Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item)
+        private static void ApplySkillTreeSkillTreeMasterItemTo(MutableSkillNode model, global::Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private SkillNodeId ExtractSkillTreeSkillTreeMasterIdentity(Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item)
+        private SkillNodeId ExtractSkillTreeSkillTreeMasterIdentity(global::Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(SkillNodeId) : new SkillNodeId(item.Name));
         }
 
-        private string? ExtractSkillTreeSkillTreeMasterRowKey(Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item)
+        private string? ExtractSkillTreeSkillTreeMasterRowKey(global::Gs2.Unity.Gs2SkillTree.Model.EzNodeModel item)
         {
             var id = ExtractSkillTreeSkillTreeMasterIdentity(item);
             if (EqualityComparer<SkillNodeId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"SkillTreeSkillTree\",\"micro-economy-skill-tree\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",null,null,\"micro-economy-skill-tree\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"SkillTreeSkillTree\",\"micro-economy-skill-tree\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",null,null,\"micro-economy-skill-tree\",\"mdr_3CVJH2052ABYFVDDRM7WE3A8HD\",\"skillTree\",\"NodeModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class SkillNodeBinderComparer : IComparer<IReadOnlySkillNodeBinder>

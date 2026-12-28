@@ -10,11 +10,11 @@ using GS2Studio.Generated.QuestCollection;
 
 namespace GS2Studio.Generated.Quest
 {
-    public class QuestOverlayEntry : ScriptableObject
+    public class QuestOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _collection = default!;
-        [SerializeField] private string _displayName = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _collection = default!;
+        [global::UnityEngine.SerializeField] private string _displayName = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

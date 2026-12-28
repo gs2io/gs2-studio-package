@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Experience.Model;
-using Gs2Bind.Gs2Experience;
+using global::Gs2.Unity.Gs2Experience.Model;
+using global::Gs2Bind.Gs2Experience;
 
 namespace GS2Studio.Generated.ReferredBy
 {
@@ -21,12 +21,12 @@ namespace GS2Studio.Generated.ReferredBy
     {
         Task<IReferredByBinder> CreateAsync(
             ReferredById id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataExperienceReferralExperienceModel_1 = null,
             string? __sdk__userdataExperienceReferralExperienceModel_2 = null);
-        IReferredByBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IReferredByBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultReferredByBinderFactory : IReferredByBinderFactory
@@ -35,15 +35,15 @@ namespace GS2Studio.Generated.ReferredBy
 
         public async Task<IReferredByBinder> CreateAsync(
             ReferredById id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataExperienceReferralExperienceModel_1 = null,
             string? __sdk__userdataExperienceReferralExperienceModel_2 = null)
         {
             return await ReferredByBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__userdataExperienceReferralExperienceModel_1, __sdk__userdataExperienceReferralExperienceModel_2);
         }
-        public IReferredByBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IReferredByBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new ReferredByBinderCollection(gs2, session);
         }

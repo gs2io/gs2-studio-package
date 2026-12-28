@@ -10,10 +10,10 @@ using GS2Studio.Generated.UsageLimit;
 
 namespace GS2Studio.Generated.UsageLimitCounter
 {
-    public class UsageLimitCounterOverlayEntry : ScriptableObject
+    public class UsageLimitCounterOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _limit = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _limit = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

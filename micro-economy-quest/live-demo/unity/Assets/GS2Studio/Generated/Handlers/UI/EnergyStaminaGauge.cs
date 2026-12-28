@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Energy.UI
     /// <summary>
     /// A non-positive range renders empty rather than dividing by zero.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Energy/Gauge/StaminaGauge")]
-    public sealed class EnergyStaminaGauge : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Energy/Gauge/StaminaGauge")]
+    public sealed class EnergyStaminaGauge : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EnergyHandlerBase? _handler;
-        [SerializeField] private Image? _target;
+        [global::UnityEngine.SerializeField] private EnergyHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Image? _target;
         private bool _warnedUnfilledTarget;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Energy.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EnergyStaminaGauge)} on '{name}': no EnergyHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -73,15 +73,15 @@ namespace GS2Studio.Generated.Energy.UI
             WarnUnloadedLoadersOnce();
             if (_target == null) return;
             // fillAmount draws nothing different on an Image that is not Filled or has no sprite, so say so once.
-            if (!_warnedUnfilledTarget && (_target.type != Image.Type.Filled || _target.sprite == null))
+            if (!_warnedUnfilledTarget && (_target.type != global::UnityEngine.UI.Image.Type.Filled || _target.sprite == null))
             {
                 _warnedUnfilledTarget = true;
-                Debug.LogWarning(
+                global::UnityEngine.Debug.LogWarning(
                     $"{nameof(EnergyStaminaGauge)} on '{name}': the target Image '{_target.name}' does not show its fill; " +
                     "set its Image Type to Filled and give it a Source Image that is white to its edges with no border.", this);
             }
-            var current = System.Convert.ToDouble(model.CurrentValue, System.Globalization.CultureInfo.InvariantCulture);
-            var max = System.Convert.ToDouble(model.CurrentMaximumValue, System.Globalization.CultureInfo.InvariantCulture);
+            var current = global::System.Convert.ToDouble(model.CurrentValue, global::System.Globalization.CultureInfo.InvariantCulture);
+            var max = global::System.Convert.ToDouble(model.CurrentMaximumValue, global::System.Globalization.CultureInfo.InvariantCulture);
             var fraction = max > 0d ? current / max : 0d;
             if (fraction < 0d) fraction = 0d;
             else if (fraction > 1d) fraction = 1d;
@@ -96,7 +96,7 @@ namespace GS2Studio.Generated.Energy.UI
             if (binder == null) return;
             if (binder.LoadedUserdataStaminaEnergyStaminaModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(EnergyStaminaGauge)} on '{name}': this row's mount surface did not run UserdataStaminaEnergyStaminaModel, which fills what this component reads (CurrentValue, CurrentMaximumValue); those readings render as their default, not as an absent value.", this);
         }
     }

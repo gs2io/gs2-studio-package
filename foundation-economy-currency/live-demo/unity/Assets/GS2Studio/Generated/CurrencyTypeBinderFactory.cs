@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.StoreProductPrices;
 using GS2Studio.Generated.StoreProduct;
 
@@ -23,9 +23,9 @@ namespace GS2Studio.Generated.CurrencyType
     {
         Task<ICurrencyTypeBinder> CreateAsync(
             CurrencyTypeId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseShopCurrencyNamespaceShowcase_1 = null);
     }
 
@@ -35,9 +35,9 @@ namespace GS2Studio.Generated.CurrencyType
 
         public async Task<ICurrencyTypeBinder> CreateAsync(
             CurrencyTypeId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseShopCurrencyNamespaceShowcase_1 = null)
         {
             return await CurrencyTypeBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__showcaseShopCurrencyNamespaceShowcase_1);

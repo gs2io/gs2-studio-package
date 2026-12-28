@@ -16,15 +16,15 @@ namespace GS2Studio.Generated
 {
     public static class OverlayLoaders
     {
-        private static readonly List<Action> _editorAppliers = new List<Action>();
-        private static readonly List<Action> _addressablesAppliers = new List<Action>();
-        private static readonly List<Action> _resourcesAppliers = new List<Action>();
+        private static readonly List<global::System.Action> _editorAppliers = new List<global::System.Action>();
+        private static readonly List<global::System.Action> _addressablesAppliers = new List<global::System.Action>();
+        private static readonly List<global::System.Action> _resourcesAppliers = new List<global::System.Action>();
         private static readonly List<Action<OverlayPreload>> _preloadClaimers = new List<Action<OverlayPreload>>();
 
         public static void RegisterPackage(
-            Action applyEditor,
-            Action applyAddressables,
-            Action applyResources,
+            global::System.Action applyEditor,
+            global::System.Action applyAddressables,
+            global::System.Action applyResources,
             Action<OverlayPreload> claimPreloaded)
         {
             if (applyEditor != null) _editorAppliers.Add(applyEditor);
@@ -57,16 +57,16 @@ namespace GS2Studio.Generated
         /// type's Loader), then call Apply to serve them. Any collection is accepted, such as the IList an Addressables label
         /// load returns, and it is read once.
         /// </summary>
-        public static OverlayPreload Preload(IEnumerable<ScriptableObject?> assets)
+        public static OverlayPreload Preload(IEnumerable<global::UnityEngine.ScriptableObject?> assets)
         {
-            var preload = new OverlayPreload(new List<ScriptableObject?>(assets));
+            var preload = new OverlayPreload(new List<global::UnityEngine.ScriptableObject?>(assets));
             foreach (var claim in _preloadClaimers) claim(preload);
             preload.CollectUnclaimed();
             return preload;
         }
 
         /// <summary>Preload and Apply at once, for a game that serves its delivered entries without checking them first.</summary>
-        public static OverlayPreload UsePreloaded(IEnumerable<ScriptableObject?> assets)
+        public static OverlayPreload UsePreloaded(IEnumerable<global::UnityEngine.ScriptableObject?> assets)
         {
             var preload = Preload(assets);
             preload.Apply();
@@ -83,41 +83,41 @@ namespace GS2Studio.Generated
     /// </summary>
     public sealed class OverlayPreload
     {
-        private readonly IReadOnlyList<ScriptableObject?> _assets;
+        private readonly IReadOnlyList<global::UnityEngine.ScriptableObject?> _assets;
         private readonly bool[] _claimed;
-        private readonly Dictionary<Type, object> _loaders = new Dictionary<Type, object>();
-        private readonly List<Action> _installs = new List<Action>();
+        private readonly Dictionary<global::System.Type, object> _loaders = new Dictionary<global::System.Type, object>();
+        private readonly List<global::System.Action> _installs = new List<global::System.Action>();
         private readonly List<string> _emptyTypes = new List<string>();
-        private readonly List<ScriptableObject> _skipped = new List<ScriptableObject>();
-        private readonly List<ScriptableObject?> _unclaimed = new List<ScriptableObject?>();
+        private readonly List<global::UnityEngine.ScriptableObject> _skipped = new List<global::UnityEngine.ScriptableObject>();
+        private readonly List<global::UnityEngine.ScriptableObject?> _unclaimed = new List<global::UnityEngine.ScriptableObject?>();
 
-        internal OverlayPreload(IReadOnlyList<ScriptableObject?> assets)
+        internal OverlayPreload(IReadOnlyList<global::UnityEngine.ScriptableObject?> assets)
         {
             _assets = assets;
             _claimed = new bool[assets.Count];
         }
 
         /// <summary>Assets that are no registered generated type's entry, nulls included, in the given order.</summary>
-        public IReadOnlyList<ScriptableObject?> Unclaimed => _unclaimed;
+        public IReadOnlyList<global::UnityEngine.ScriptableObject?> Unclaimed => _unclaimed;
 
         /// <summary>Types (the model names the asset folders use) that received no asset; their loader serves no entry.</summary>
         public IReadOnlyList<string> EmptyTypes => _emptyTypes;
 
         /// <summary>Entries a type took but does not serve: an empty RawInstanceId, or the RawInstanceId of an earlier entry of the same type, which is served instead.</summary>
-        public IReadOnlyList<ScriptableObject> Skipped => _skipped;
+        public IReadOnlyList<global::UnityEngine.ScriptableObject> Skipped => _skipped;
 
         /// <summary>
         /// The loader Apply installs for TEntry (a generated &lt;Type&gt;OverlayEntry), to check entries and references between
         /// types before serving them. Throws InvalidOperationException for a class that is not a generated entry class.
         /// </summary>
         public PreloadedOverlayLoader<TEntry> Loader<TEntry>()
-            where TEntry : ScriptableObject
+            where TEntry : global::UnityEngine.ScriptableObject
         {
             if (_loaders.TryGetValue(typeof(TEntry), out var loader))
             {
                 return (PreloadedOverlayLoader<TEntry>)loader;
             }
-            throw new InvalidOperationException(
+            throw new global::System.InvalidOperationException(
                 typeof(TEntry).Name + " is not an overlay entry class GS2 Studio generated for this project: pass a generated <Type>OverlayEntry class.");
         }
 
@@ -133,7 +133,7 @@ namespace GS2Studio.Generated
 
         /// <summary>Takes the assets that are entries of TEntry; install puts its loader in the type's Active when Apply runs.</summary>
         internal void Claim<TEntry>(string typeName, Func<TEntry, string> instanceIdOf, Action<IOverlayLoader<TEntry>> install)
-            where TEntry : ScriptableObject
+            where TEntry : global::UnityEngine.ScriptableObject
         {
             var entries = new List<TEntry>();
             for (var i = 0; i < _assets.Count; i++)

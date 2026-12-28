@@ -15,11 +15,11 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentCategory;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -55,28 +55,28 @@ namespace GS2Studio.Generated.Equipment
         EquipmentMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeEquipmentDiscardNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeEquipmentDiscardNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryEquipmentMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryEquipmentUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeEquipmentDiscardNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryEquipmentMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryEquipmentUser: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionConsumeAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryEquipmentItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryEquipmentItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryEquipmentMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeEquipmentDiscardMaster: no per-row value for _model.PropertyId.</remarks>
         bool LoadedUserdataInventoryEquipmentItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemModelLoader</c> load on <c>__inventoryEquipmentNamespaceInventoryModelItemModelLoader</c>. False means this path does not supply <c>SortValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.ItemModelLoader</c> load on <c>__inventoryEquipmentNamespaceInventoryModelItemModelLoader</c>. False means this path does not supply <c>SortValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeEquipmentDiscardMaster: does not supply SDK backing key name.</remarks>
         bool LoadedInventoryEquipmentNamespaceInventoryModelItemModel { get; }
@@ -86,14 +86,14 @@ namespace GS2Studio.Generated.Equipment
     public interface IActionableEquipmentBinder : IReadOnlyEquipmentBinder
     {
         EquipmentBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task<GS2Studio.Generated.EquipmentCatalog.IReadOnlyEquipmentCatalogBinderCollection> GetEquipmentCatalogs(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task Discard(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task<global::GS2Studio.Generated.EquipmentCatalog.IReadOnlyEquipmentCatalogBinderCollection> GetEquipmentCatalogs(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IEquipmentBinder : IActionableEquipmentBinder, IDisposable
+    public interface IEquipmentBinder : IActionableEquipmentBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -102,8 +102,8 @@ namespace GS2Studio.Generated.Equipment
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableEquipment _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableEquipment MutableModel => _model;
@@ -132,11 +132,11 @@ namespace GS2Studio.Generated.Equipment
         public abstract bool LoadedInventoryEquipmentNamespaceInventoryModelItemModel { get; }
 
 
-        private protected ReadOnlyEquipmentBinder(MutableEquipment model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyEquipmentBinder(MutableEquipment model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -169,7 +169,7 @@ namespace GS2Studio.Generated.Equipment
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -182,18 +182,18 @@ namespace GS2Studio.Generated.Equipment
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Equipment Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Equipment Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableEquipment? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableEquipment
@@ -231,7 +231,7 @@ namespace GS2Studio.Generated.Equipment
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -280,37 +280,37 @@ namespace GS2Studio.Generated.Equipment
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection? _equipmentCatalogsRoot;
-        private Task<GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection>? _equipmentCatalogsRootTask;
+        private global::GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection? _equipmentCatalogsRoot;
+        private Task<global::GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection>? _equipmentCatalogsRootTask;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEquipmentDiscardNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryEquipmentNamespaceInventoryModelItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryEquipmentItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEquipmentDiscardNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryEquipmentNamespaceInventoryModelItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryEquipmentItemModelLoader;
 
         private readonly EquipmentMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeEquipmentDiscardNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryEquipmentMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryEquipmentUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeEquipmentDiscardNamespaceRateModelLoader => _mountSurfaceValue is EquipmentMountSurface.Full or EquipmentMountSurface.ExchangeEquipmentDiscardMaster;
+        private bool Runs__exchangeEquipmentDiscardNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Equipment.EquipmentMountSurface.Full or global::GS2Studio.Generated.Equipment.EquipmentMountSurface.ExchangeEquipmentDiscardMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
         /// <remarks>InventoryEquipmentMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryEquipmentUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is EquipmentMountSurface.Full or EquipmentMountSurface.ExchangeEquipmentDiscardMaster;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.Equipment.EquipmentMountSurface.Full or global::GS2Studio.Generated.Equipment.EquipmentMountSurface.ExchangeEquipmentDiscardMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryEquipmentItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryEquipmentMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeEquipmentDiscardMaster: no per-row value for _model.PropertyId.</remarks>
-        private bool Runs__userdataInventoryEquipmentItemModelLoader => _mountSurfaceValue is EquipmentMountSurface.Full;
+        private bool Runs__userdataInventoryEquipmentItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Equipment.EquipmentMountSurface.Full;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryEquipmentNamespaceInventoryModelItemModelLoader</c> reads.</summary>
         /// <remarks>ExchangeEquipmentDiscardMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__inventoryEquipmentNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is EquipmentMountSurface.Full or EquipmentMountSurface.InventoryEquipmentMaster or EquipmentMountSurface.InventoryEquipmentUser;
+        private bool Runs__inventoryEquipmentNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Equipment.EquipmentMountSurface.Full or global::GS2Studio.Generated.Equipment.EquipmentMountSurface.InventoryEquipmentMaster or global::GS2Studio.Generated.Equipment.EquipmentMountSurface.InventoryEquipmentUser;
 
         /// <inheritdoc />
         public override EquipmentMountSurface MountSurface => _mountSurfaceValue;
@@ -322,7 +322,7 @@ namespace GS2Studio.Generated.Equipment
         public override bool LoadedTransactionConsumeAction => Runs__transactionConsumeActionLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryEquipmentItemModel => _mountSurfaceValue is EquipmentMountSurface.Full or EquipmentMountSurface.InventoryEquipmentUser;
+        public override bool LoadedUserdataInventoryEquipmentItemModel => _mountSurfaceValue is global::GS2Studio.Generated.Equipment.EquipmentMountSurface.Full or global::GS2Studio.Generated.Equipment.EquipmentMountSurface.InventoryEquipmentUser;
 
         /// <inheritdoc />
         public override bool LoadedInventoryEquipmentNamespaceInventoryModelItemModel => Runs__inventoryEquipmentNamespaceInventoryModelItemModelLoader;
@@ -330,9 +330,9 @@ namespace GS2Studio.Generated.Equipment
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EquipmentBinder(
             MutableEquipment model,
-            Gs2Domain gs2,
-            IGameSession session,
-            EquipmentMountSurface _mountSurface = EquipmentMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            EquipmentMountSurface _mountSurface = global::GS2Studio.Generated.Equipment.EquipmentMountSurface.Full,
             string? __sdk__exchangeEquipmentDiscardNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2 = null,
@@ -342,10 +342,10 @@ namespace GS2Studio.Generated.Equipment
         {
 
             _mountSurfaceValue = _mountSurface;
-            __exchangeEquipmentDiscardNamespaceRateModelLoader = Runs__exchangeEquipmentDiscardNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", (string.IsNullOrEmpty(__sdk__exchangeEquipmentDiscardNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentDiscardNamespaceRateModel_1!)) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EquipmentDiscard", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __inventoryEquipmentNamespaceInventoryModelItemModelLoader = Runs__inventoryEquipmentNamespaceInventoryModelItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemModelLoader("Equipment", "Equipment", (string.IsNullOrEmpty(__sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2!)) : null!;
-            __userdataInventoryEquipmentItemModelLoader = Runs__userdataInventoryEquipmentItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemSetLoader("Equipment", "Equipment", (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentItemModel_2) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryEquipmentItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentItemModel_3) ? (_model.PropertyId ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataInventoryEquipmentItemModel_3!)) : null!;
+            __exchangeEquipmentDiscardNamespaceRateModelLoader = Runs__exchangeEquipmentDiscardNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", (string.IsNullOrEmpty(__sdk__exchangeEquipmentDiscardNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentDiscardNamespaceRateModel_1!)) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EquipmentDiscard", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
+            __inventoryEquipmentNamespaceInventoryModelItemModelLoader = Runs__inventoryEquipmentNamespaceInventoryModelItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemModelLoader("Equipment", "Equipment", (string.IsNullOrEmpty(__sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2!)) : null!;
+            __userdataInventoryEquipmentItemModelLoader = Runs__userdataInventoryEquipmentItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemSetLoader("Equipment", "Equipment", (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentItemModel_2) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryEquipmentItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentItemModel_3) ? (_model.PropertyId ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataInventoryEquipmentItemModel_3!)) : null!;
         }
 
 
@@ -360,9 +360,9 @@ namespace GS2Studio.Generated.Equipment
 
         public static async Task<EquipmentBinder> CreateAsync(
             EquipmentId id, string propertyId,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEquipmentDiscardNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2 = null,
@@ -374,7 +374,7 @@ namespace GS2Studio.Generated.Equipment
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -400,7 +400,7 @@ namespace GS2Studio.Generated.Equipment
             {
                 ApplyUserdataInventoryEquipmentItemModel(_model, _userdataInventoryEquipmentItemModel);
             }
-            EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.Equipment.EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             if (Runs__transactionConsumeActionLoader)
             {
                 if (_transactionConsumeAction != null) RestoreId(_model, _transactionConsumeAction.Action, _transactionConsumeAction.Request);
@@ -408,7 +408,7 @@ namespace GS2Studio.Generated.Equipment
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__exchangeEquipmentDiscardNamespaceRateModelLoader)
@@ -418,12 +418,12 @@ namespace GS2Studio.Generated.Equipment
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.Equipment.EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -435,13 +435,13 @@ namespace GS2Studio.Generated.Equipment
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value != null) RestoreId(_model, value.Action, value.Request);
-                        EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.Equipment.EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -453,10 +453,10 @@ namespace GS2Studio.Generated.Equipment
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyInventoryEquipmentNamespaceInventoryModelItemModel(_model, value);
-                        EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.Equipment.EquipmentOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -468,9 +468,9 @@ namespace GS2Studio.Generated.Equipment
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInventoryEquipmentItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -502,7 +502,7 @@ namespace GS2Studio.Generated.Equipment
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(EquipmentBinder));
             }
         }
 
@@ -514,7 +514,7 @@ namespace GS2Studio.Generated.Equipment
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(EquipmentBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -536,19 +536,19 @@ namespace GS2Studio.Generated.Equipment
             _unsubscribers.Clear();
             _equipmentCatalogsRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Discard(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Discard(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.EquipmentCatalog.IReadOnlyEquipmentCatalogBinderCollection> GetEquipmentCatalogs(CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.EquipmentCatalog.IReadOnlyEquipmentCatalogBinderCollection> GetEquipmentCatalogs(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureEquipmentCatalogsRootAsync(cancellationToken);
@@ -557,14 +557,14 @@ namespace GS2Studio.Generated.Equipment
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection> EnsureEquipmentCatalogsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection> EnsureEquipmentCatalogsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
             if (_equipmentCatalogsRootTask == null)
             {
                 _equipmentCatalogsRootTask = BuildEquipmentCatalogsRootAsync(cancellationToken);
             }
             var task = _equipmentCatalogsRootTask;
-            GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection root;
+            global::GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection root;
             try
             {
                 root = await task;
@@ -580,9 +580,9 @@ namespace GS2Studio.Generated.Equipment
             return _equipmentCatalogsRoot;
         }
 
-        private async Task<GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection> BuildEquipmentCatalogsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection> BuildEquipmentCatalogsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection.CreateFromExchangeEquipmentTakeMasterDataAsync(_gs2, _session, cancellationToken);
+            var root = await global::GS2Studio.Generated.EquipmentCatalog.EquipmentCatalogBinderCollection.CreateFromExchangeEquipmentTakeMasterDataAsync(_gs2, _session, cancellationToken);
             try { root.SubscribeFromExchangeEquipmentTakeMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -591,7 +591,7 @@ namespace GS2Studio.Generated.Equipment
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyInventoryEquipmentNamespaceInventoryModelItemModel(IMutableEquipment model, Gs2.Unity.Gs2Inventory.Model.EzItemModel? source)
+        public static void ApplyInventoryEquipmentNamespaceInventoryModelItemModel(IMutableEquipment model, global::Gs2.Unity.Gs2Inventory.Model.EzItemModel? source)
         {
             if (source != null)
             {
@@ -604,7 +604,7 @@ namespace GS2Studio.Generated.Equipment
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInventoryEquipmentItemModel(IMutableEquipment model, Gs2.Unity.Gs2Inventory.Model.EzItemSet? source)
+        public static void ApplyUserdataInventoryEquipmentItemModel(IMutableEquipment model, global::Gs2.Unity.Gs2Inventory.Model.EzItemSet? source)
         {
             if (source != null)
             {
@@ -618,7 +618,7 @@ namespace GS2Studio.Generated.Equipment
         public static bool RestoreId(IMutableEquipment model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inventory:ConsumeItemSetByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Equipment" && ReadRequestValue(request, new string[] { "inventoryName" }) == "Equipment" && ReadRequestValue(request, new string[] { "consumeCount" }) == (1L).ToString())
             {
                 var __value = ReadRequestValue(request, new string[] { "itemName" });
@@ -631,9 +631,9 @@ namespace GS2Studio.Generated.Equipment
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

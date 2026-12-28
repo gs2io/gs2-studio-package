@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Wallet.UI
     /// <summary>
     /// UnityEvent output keeps the text-rendering target under the consuming project's control.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Wallet/Label/PaidBalanceLabel")]
-    public sealed class WalletPaidBalanceLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Wallet/Label/PaidBalanceLabel")]
+    public sealed class WalletPaidBalanceLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private WalletHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private WalletHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Wallet.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(WalletPaidBalanceLabel)} on '{name}': no WalletHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.Wallet.UI
         private void OnUpdated(Wallet model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke(System.Convert.ToString(model.Paid) ?? "");
+            _onUpdate.Invoke(global::System.Convert.ToString(model.Paid) ?? "");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.Wallet.UI
             if (binder == null) return;
             if (binder.LoadedUserdataMoney2Wallet) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(WalletPaidBalanceLabel)} on '{name}': this row's mount surface did not run UserdataMoney2Wallet, which fills what this component reads (Paid); those readings render as their default, not as an absent value.", this);
         }
     }

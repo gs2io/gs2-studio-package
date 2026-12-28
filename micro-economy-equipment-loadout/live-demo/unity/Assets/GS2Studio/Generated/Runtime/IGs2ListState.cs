@@ -17,6 +17,6 @@ namespace GS2Studio.Generated.Runtime
         int Count { get; }
 
         /// <summary>Also fires while loading, before membership is mounted.</summary>
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

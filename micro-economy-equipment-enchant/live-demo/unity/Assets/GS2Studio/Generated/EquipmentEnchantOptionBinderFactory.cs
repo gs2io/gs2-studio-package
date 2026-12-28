@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentEnchant;
-using Gs2.Unity.Gs2Enchant.Model;
-using Gs2Bind.Gs2Enchant;
+using global::Gs2.Unity.Gs2Enchant.Model;
+using global::Gs2Bind.Gs2Enchant;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
 {
@@ -22,11 +22,11 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
     {
         Task<IEquipmentEnchantOptionBinder> CreateAsync(
             EquipmentEnchantOptionId id, EquipmentEnchantId enchant,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__enchantRarityParameterValueModel_1 = null);
-        IEquipmentEnchantOptionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IEquipmentEnchantOptionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultEquipmentEnchantOptionBinderFactory : IEquipmentEnchantOptionBinderFactory
@@ -35,14 +35,14 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
 
         public async Task<IEquipmentEnchantOptionBinder> CreateAsync(
             EquipmentEnchantOptionId id, EquipmentEnchantId enchant,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__enchantRarityParameterValueModel_1 = null)
         {
             return await EquipmentEnchantOptionBinder.CreateAsync(id, enchant, gs2, session, cancellationToken, __sdk__enchantRarityParameterValueModel_1);
         }
-        public IEquipmentEnchantOptionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IEquipmentEnchantOptionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new EquipmentEnchantOptionBinderCollection(gs2, session);
         }

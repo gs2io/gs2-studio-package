@@ -23,14 +23,14 @@ namespace GS2Studio.Generated.MissionCollection.UI
     /// changes the row then without an action; when GS2 still answers with the time just passed (its clock behind the device's), it asks again
     /// 5 and then 30 seconds later. Under a list row it does not, since that would tell the list the row is gone.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/MissionCollection/Countdown/NextResetCountdown")]
-    public sealed class MissionCollectionNextResetCountdown : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/MissionCollection/Countdown/NextResetCountdown")]
+    public sealed class MissionCollectionNextResetCountdown : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private MissionCollectionHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
-        [SerializeField] private UnityEvent<global::System.TimeSpan> _onRemaining = new UnityEvent<global::System.TimeSpan>();
-        [SerializeField] private UnityEvent<bool> _onCounting = new UnityEvent<bool>();
+        [global::UnityEngine.SerializeField] private MissionCollectionHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.TimeSpan> _onRemaining = new UnityEvent<global::System.TimeSpan>();
+        [global::UnityEngine.SerializeField] private UnityEvent<bool> _onCounting = new UnityEvent<bool>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
         public UnityEvent<global::System.TimeSpan> OnRemaining => _onRemaining;
@@ -65,7 +65,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(MissionCollectionNextResetCountdown)} on '{name}': no MissionCollectionHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -109,7 +109,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
             if (binder == null) return;
             if (binder.LoadedUserdataMissionMissionMissionGroupModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(MissionCollectionNextResetCountdown)} on '{name}': this row's mount surface did not run UserdataMissionMissionMissionGroupModel, which fills what this component reads (NextResetAt); those readings render as their default, not as an absent value.", this);
         }
 
@@ -123,7 +123,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
         private void Update()
         {
             _countdown?.Poll();
-            if (_readAgainAt.HasValue && UnityEngine.Time.realtimeSinceStartup >= _readAgainAt.Value)
+            if (_readAgainAt.HasValue && global::UnityEngine.Time.realtimeSinceStartup >= _readAgainAt.Value)
             {
                 _readAgainAt = null;
                 _readsAgain++;
@@ -166,7 +166,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
             {
                 if (_warnedListRow) return;
                 _warnedListRow = true;
-                Debug.LogWarning(
+                global::UnityEngine.Debug.LogWarning(
                     $"{nameof(MissionCollectionNextResetCountdown)} on '{name}': the countdown reached zero under a list row, which it does not invalidate, " +
                     "since that would tell the list the row is gone; place it under a MissionCollectionHandler.", this);
                 return;
@@ -178,7 +178,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
             {
                 if (!_readAgainAt.HasValue && _readsAgain < ReadAgainDelays.Length)
                 {
-                    _readAgainAt = UnityEngine.Time.realtimeSinceStartup + ReadAgainDelays[_readsAgain];
+                    _readAgainAt = global::UnityEngine.Time.realtimeSinceStartup + ReadAgainDelays[_readsAgain];
                 }
                 return;
             }
@@ -199,7 +199,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
             }
             catch (global::System.Exception exception)
             {
-                Debug.LogException(exception, this);
+                global::UnityEngine.Debug.LogException(exception, this);
             }
         }
 
@@ -216,7 +216,7 @@ namespace GS2Studio.Generated.MissionCollection.UI
             if (!_warnedMissingSession)
             {
                 _warnedMissingSession = true;
-                Debug.LogWarning(
+                global::UnityEngine.Debug.LogWarning(
                     $"{nameof(MissionCollectionNextResetCountdown)} on '{name}': no GS2 session from a runtime provider; counting on UTC without the session's time offset.", this);
             }
             return null;

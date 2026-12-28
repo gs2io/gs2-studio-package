@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Formation.Model;
-using Gs2Bind.Gs2Formation;
+using global::Gs2.Unity.Gs2Formation.Model;
+using global::Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.CharacterFormationForm
 {
@@ -28,13 +28,13 @@ namespace GS2Studio.Generated.CharacterFormationForm
     public interface IActionableCharacterFormationFormBinder : IReadOnlyCharacterFormationFormBinder
     {
         CharacterFormationFormBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Save(Gs2.Unity.Gs2Formation.Model.EzSlot[] slots, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Save(global::Gs2.Unity.Gs2Formation.Model.EzSlot[] slots, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ICharacterFormationFormBinder : IActionableCharacterFormationFormBinder, IDisposable
+    public interface ICharacterFormationFormBinder : IActionableCharacterFormationFormBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -43,21 +43,21 @@ namespace GS2Studio.Generated.CharacterFormationForm
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableCharacterFormationForm _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableCharacterFormationForm MutableModel => _model;
         /// <inheritdoc cref="CharacterFormationForm.Id" />
         public CharacterFormationFormId Id => _model.Id;
         /// <inheritdoc cref="CharacterFormationForm.Slots" />
-        public IReadOnlyList<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots => _model.Slots;
+        public IReadOnlyList<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots => _model.Slots;
 
-        private protected ReadOnlyCharacterFormationFormBinder(MutableCharacterFormationForm model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyCharacterFormationFormBinder(MutableCharacterFormationForm model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -90,7 +90,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -103,18 +103,18 @@ namespace GS2Studio.Generated.CharacterFormationForm
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public CharacterFormationForm Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public CharacterFormationForm Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableCharacterFormationForm? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableCharacterFormationForm
@@ -129,8 +129,8 @@ namespace GS2Studio.Generated.CharacterFormationForm
                     set { __setId = true; __valueId = value; }
                 }
                 internal bool __setSlots;
-                internal IReadOnlyList<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? __valueSlots = default!;
-                public IReadOnlyList<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots
+                internal IReadOnlyList<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? __valueSlots = default!;
+                public IReadOnlyList<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots
                 {
                     get => __setSlots ? __valueSlots : __scopeOwner.Value.Slots;
                     set { __setSlots = true; __valueSlots = value; }
@@ -138,7 +138,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -185,23 +185,23 @@ namespace GS2Studio.Generated.CharacterFormationForm
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Formation.FormLoader __userdataFormationFormLoader;
+        private readonly global::Gs2Bind.Gs2Formation.FormLoader __userdataFormationFormLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal CharacterFormationFormBinder(
             MutableCharacterFormationForm model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             int index,
             int? __sdk__userdataFormationForm_2 = null
         ) : base(model, gs2, session)
         {
 
-            __userdataFormationFormLoader = new Gs2Bind.Gs2Formation.FormLoader("CharacterFormation", "CharacterFormation", (__sdk__userdataFormationForm_2 ?? index));
+            __userdataFormationFormLoader = new global::Gs2Bind.Gs2Formation.FormLoader("CharacterFormation", "CharacterFormation", (__sdk__userdataFormationForm_2 ?? index));
         }
 
 
@@ -215,9 +215,9 @@ namespace GS2Studio.Generated.CharacterFormationForm
 
         public static async Task<CharacterFormationFormBinder> CreateAsync(
             CharacterFormationFormId id, int index,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataFormationForm_2 = null)
         {
             var model = CreateModel(id);
@@ -225,7 +225,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -235,15 +235,15 @@ namespace GS2Studio.Generated.CharacterFormationForm
             {
                 // CreateModel owns identity; applying SDK fields must not replace it.
             }
-            var __slotsItems = new List<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>();
+            var __slotsItems = new List<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>();
             if (_userdataFormationForm?.Slots != null)
             {
                 foreach (var __element in _userdataFormationForm.Slots)
                 {
                     if (__element == null) continue;
                     if (__element.PropertyId == null) continue;
-                    var row = new GS2Studio.Generated.CharacterFormationFormSlot.MutableCharacterFormationFormSlot();
-                    row.Id = string.IsNullOrEmpty(__element.Name) ? default(GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId) : new GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId(__element.Name);
+                    var row = new global::GS2Studio.Generated.CharacterFormationFormSlot.MutableCharacterFormationFormSlot();
+                    row.Id = string.IsNullOrEmpty(__element.Name) ? default(global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId) : new global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId(__element.Name);
                     row.PropertyId = __element.PropertyId;
                     __slotsItems.Add(row);
                 }
@@ -252,7 +252,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__userdataFormationFormLoader.Subscribe(
@@ -260,26 +260,26 @@ namespace GS2Studio.Generated.CharacterFormationForm
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                         // CreateModel owns identity; applying SDK fields must not replace it.
                     }
-                    var __slotsItems = new List<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>();
+                    var __slotsItems = new List<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>();
                     if (value?.Slots != null)
                     {
                         foreach (var __element in value.Slots)
                         {
                             if (__element == null) continue;
                             if (__element.PropertyId == null) continue;
-                            var row = new GS2Studio.Generated.CharacterFormationFormSlot.MutableCharacterFormationFormSlot();
-                            row.Id = string.IsNullOrEmpty(__element.Name) ? default(GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId) : new GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId(__element.Name);
+                            var row = new global::GS2Studio.Generated.CharacterFormationFormSlot.MutableCharacterFormationFormSlot();
+                            row.Id = string.IsNullOrEmpty(__element.Name) ? default(global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId) : new global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlotId(__element.Name);
                             row.PropertyId = __element.PropertyId;
                             __slotsItems.Add(row);
                         }
                     }
                     _model.Slots = __slotsItems;
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -295,7 +295,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(CharacterFormationFormBinder));
             }
         }
 
@@ -307,7 +307,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(CharacterFormationFormBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -328,11 +328,11 @@ namespace GS2Studio.Generated.CharacterFormationForm
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Save(Gs2.Unity.Gs2Formation.Model.EzSlot[] slots, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Save(global::Gs2.Unity.Gs2Formation.Model.EzSlot[] slots, string? duplicationAvoider = null)
         {
             EnsureActionContext();
             await __userdataFormationFormLoader.SetFormWithVerify(_gs2, _session, slots: slots, duplicationAvoider: duplicationAvoider);

@@ -21,24 +21,24 @@ using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.SkillNode.UI
 {
-    [AddComponentMenu("GS2 Studio/DomainType/SkillNode/ButtonAction/ReleaseButton")]
-    public sealed class SkillNodeReleaseButton : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/SkillNode/ButtonAction/ReleaseButton")]
+    public sealed class SkillNodeReleaseButton : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private SkillNodeHandlerBase? _handler;
-        [SerializeField] private Button? _button;
+        [global::UnityEngine.SerializeField] private SkillNodeHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Button? _button;
 
         /// <summary>Completion hooks serve screen effects; bound values refresh through binder subscriptions.</summary>
-        [SerializeField] private UnityEvent _onCompleted = new UnityEvent();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.Events.UnityEvent _onCompleted = new global::UnityEngine.Events.UnityEvent();
 
         /// <summary>The SDK error-event shape lets existing GS2 error handlers receive failures directly.</summary>
-        [SerializeField] private ErrorEvent _onFailed = new ErrorEvent();
+        [global::UnityEngine.SerializeField] private global::Gs2.Unity.Util.ErrorEvent _onFailed = new global::Gs2.Unity.Util.ErrorEvent();
 
         /// <summary>Lets the game show that the next click resends an action whose result is unknown, such as by relabeling the button.</summary>
-        [SerializeField] private UnityEvent<bool> _onPendingChanged = new UnityEvent<bool>();
+        [global::UnityEngine.SerializeField] private UnityEvent<bool> _onPendingChanged = new UnityEvent<bool>();
 
-        public UnityEvent OnCompleted => _onCompleted;
-        public ErrorEvent OnFailed => _onFailed;
+        public global::UnityEngine.Events.UnityEvent OnCompleted => _onCompleted;
+        public global::Gs2.Unity.Util.ErrorEvent OnFailed => _onFailed;
         public UnityEvent<bool> OnPendingChanged => _onPendingChanged;
 
         /// <summary>An action GS2 did not confirm is held; the next click, or the retry OnFailed passed, resends it with the same duplication key and arguments.</summary>
@@ -52,7 +52,7 @@ namespace GS2Studio.Generated.SkillNode.UI
 
         // GS2 runs a duplication key once only for the same request, so a resend repeats the first request exactly. It takes the
         // binder to send through, because reloading the same row replaces the binder and disposes the one the action was sent through.
-        private Func<IActionableSkillNodeBinder, Task>? _pending;
+        private Func<IActionableSkillNodeBinder, global::System.Threading.Tasks.Task>? _pending;
         // The row the held action was sent for, by the values that name it, which a reload of that row keeps. Rows of one type can
         // share an Id (one per kind), so every identity key the model holds is compared, not only the Id.
         private object? _pendingRow;
@@ -90,7 +90,7 @@ namespace GS2Studio.Generated.SkillNode.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(SkillNodeReleaseButton)} on '{name}': no SkillNodeHandlerBase found in the parent chain; click ignored.", this);
                 }
                 return;
@@ -107,22 +107,22 @@ namespace GS2Studio.Generated.SkillNode.UI
             }
             if (call == null)
             {
-                var duplicationAvoider = Guid.NewGuid().ToString();
+                var duplicationAvoider = global::System.Guid.NewGuid().ToString();
                 call = binder => binder.Release(duplicationAvoider: duplicationAvoider);
             }
             await Send(call, model);
         }
 
-        private async Task Send(Func<IActionableSkillNodeBinder, Task> call, IActionableSkillNodeBinder binder)
+        private async global::System.Threading.Tasks.Task Send(Func<IActionableSkillNodeBinder, global::System.Threading.Tasks.Task> call, IActionableSkillNodeBinder binder)
         {
             object row = RowOf(binder);
             _inFlight = true;
-            Exception? failure = null;
+            global::System.Exception? failure = null;
             try
             {
                 await call(binder);
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
                 failure = ex;
             }
@@ -134,11 +134,11 @@ namespace GS2Studio.Generated.SkillNode.UI
                 _onCompleted.Invoke();
                 return;
             }
-            if (failure is Gs2Exception gs2Error)
+            if (failure is global::Gs2.Core.Exception.Gs2Exception gs2Error)
             {
                 // GS2's answer reaches OnFailed and Gs2StudioActionFailures, so it is a warning; a refusal the screen cannot
                 // prevent beforehand (a period that ended, a lost response) is part of play, not a fault.
-                UnityEngine.Debug.LogWarning($"SkillNodeReleaseButton: Release failed: {gs2Error}");
+                global::UnityEngine.Debug.LogWarning($"SkillNodeReleaseButton: Release failed: {gs2Error}");
                 if (!gs2Error.RecommendRetry)
                 {
                     // GS2 refused the action, so it is not resent.
@@ -148,19 +148,19 @@ namespace GS2Studio.Generated.SkillNode.UI
                     return;
                 }
                 // The result is unknown, so the action is held for the retry and the next click.
-                Func<IEnumerator>? retry = Hold(call, row) ? () => Retry(call) : null;
+                Func<global::System.Collections.IEnumerator>? retry = Hold(call, row) ? () => Retry(call) : null;
                 _onFailed.Invoke(gs2Error, retry);
                 Gs2StudioActionFailures.Report(this, gs2Error, retry);
                 return;
             }
             // Like any other button, only log other exceptions, which are faults; the action may still have reached GS2, so it is held.
-            UnityEngine.Debug.LogError($"SkillNodeReleaseButton: Release failed: {failure}");
+            global::UnityEngine.Debug.LogError($"SkillNodeReleaseButton: Release failed: {failure}");
             Hold(call, row);
         }
 
         // The retry passed to OnFailed resends only the action it was passed for and, like a click, never while a call runs or
         // while the handler shows no row; a row other than the held one has already dropped it.
-        private IEnumerator Retry(Func<IActionableSkillNodeBinder, Task> call)
+        private global::System.Collections.IEnumerator Retry(Func<IActionableSkillNodeBinder, global::System.Threading.Tasks.Task> call)
         {
             if (_inFlight || !ReferenceEquals(_pending, call) || _handler == null) yield break;
             var binder = _handler.Binder;
@@ -171,7 +171,7 @@ namespace GS2Studio.Generated.SkillNode.UI
 
         // A held action belongs to the row it was sent for; it is dropped once the handler shows another row, and kept while the
         // handler shows none.
-        private bool Hold(Func<IActionableSkillNodeBinder, Task> call, object row)
+        private bool Hold(Func<IActionableSkillNodeBinder, global::System.Threading.Tasks.Task> call, object row)
         {
             var handler = _handler;
             if (_destroyed || handler == null || (handler.Binder != null && !object.Equals(RowOf(handler.Binder), row)))

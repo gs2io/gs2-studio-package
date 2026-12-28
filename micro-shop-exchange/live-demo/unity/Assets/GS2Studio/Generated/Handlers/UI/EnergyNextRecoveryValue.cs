@@ -18,16 +18,16 @@ namespace GS2Studio.Generated.Energy.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Energy/Value/NextRecoveryValue")]
-    public sealed class EnergyNextRecoveryValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Energy/Value/NextRecoveryValue")]
+    public sealed class EnergyNextRecoveryValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EnergyHandlerBase? _handler;
-        [SerializeField] private UnityEvent<DateTime> _onUpdate = new UnityEvent<DateTime>();
-        [SerializeField] private UnityEvent<DateTime> _onSelect = new UnityEvent<DateTime>();
+        [global::UnityEngine.SerializeField] private EnergyHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onUpdate = new UnityEvent<global::System.DateTime>();
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onSelect = new UnityEvent<global::System.DateTime>();
 
-        public UnityEvent<DateTime> OnUpdate => _onUpdate;
-        public UnityEvent<DateTime> OnSelect => _onSelect;
+        public UnityEvent<global::System.DateTime> OnUpdate => _onUpdate;
+        public UnityEvent<global::System.DateTime> OnSelect => _onSelect;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataStaminaEnergyStaminaModel" };
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.Energy.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EnergyNextRecoveryValue)} on '{name}': no EnergyHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -85,12 +85,12 @@ namespace GS2Studio.Generated.Energy.UI
             if (binder == null) return;
             if (binder.LoadedUserdataStaminaEnergyStaminaModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(EnergyNextRecoveryValue)} on '{name}': this row's mount surface did not run UserdataStaminaEnergyStaminaModel, which fills what this component reads (NextRecoveredAt); those readings render as their default, not as an absent value.", this);
         }
 
         /// <summary>Selection consumers own persistence; publishing a choice does not mutate the displayed model.</summary>
-        public void Select(DateTime value)
+        public void Select(global::System.DateTime value)
         {
             _onSelect.Invoke(value);
         }

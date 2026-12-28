@@ -14,8 +14,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Experience.Model;
-using Gs2Bind.Gs2Experience;
+using global::Gs2.Unity.Gs2Experience.Model;
+using global::Gs2Bind.Gs2Experience;
 
 namespace GS2Studio.Generated.ReferredBy
 {
@@ -25,14 +25,14 @@ namespace GS2Studio.Generated.ReferredBy
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IReferredByBinderCollection : IReadOnlyReferredByBinderCollection, IDisposable
+    public interface IReferredByBinderCollection : IReadOnlyReferredByBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyReferredByBinder> Comparer { get; set; }
         event Action<IReferredByBinder> ItemAdded;
         event Action<IReferredByBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromExperienceReferralUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExperienceReferralUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExperienceReferralUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExperienceReferralUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.ReferredBy
         public virtual IEnumerator<IActionableReferredByBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual ReferredByBinderCollection? GetRootSource() => _rootSource;
 
@@ -100,13 +100,13 @@ namespace GS2Studio.Generated.ReferredBy
 
     public sealed class ReferredByBinderCollection : ReadOnlyReferredByBinderCollection, IReferredByBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<ReferredByBinder> _binders = new List<ReferredByBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, ReferredByBinder> _bindersByRowKey = new Dictionary<string, ReferredByBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyReferredByBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyReferredByBinderCollection>>();
         private bool _disposed;
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.ReferredBy
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyReferredByBinder> _configuredComparer = ReferredByBinderComparer.Default;
         private IComparer<IReadOnlyReferredByBinder> _effectiveComparer =
@@ -136,7 +136,7 @@ namespace GS2Studio.Generated.ReferredBy
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new ReferredByBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -161,8 +161,8 @@ namespace GS2Studio.Generated.ReferredBy
         public event Action<IReferredByBinder>? ItemRemoved;
 
         public ReferredByBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -171,7 +171,7 @@ namespace GS2Studio.Generated.ReferredBy
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Experience.StatusArrayLoader("Referral").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Experience.StatusArrayLoader("Referral").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -218,42 +218,42 @@ namespace GS2Studio.Generated.ReferredBy
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<ReferredByBinderCollection> CreateFromExperienceReferralUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new ReferredByBinderCollection(gs2, session);
             await coll.MountFromExperienceReferralUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExperienceReferralUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExperienceReferralUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExperienceReferralUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExperienceReferralUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExperienceReferralUserItems");
             _pendingCollectionAxis = "ReconcileFromExperienceReferralUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Experience.StatusArrayLoader("Referral");
+                var arrayLoader = new global::Gs2Bind.Gs2Experience.StatusArrayLoader("Referral");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExperienceReferralUserItems", updateVersion)) return;
@@ -265,25 +265,25 @@ namespace GS2Studio.Generated.ReferredBy
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExperienceReferralUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExperienceReferralUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExperienceReferralUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExperienceReferralUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Experience.StatusArrayLoader("Referral");
+            var arrayLoader = new global::Gs2Bind.Gs2Experience.StatusArrayLoader("Referral");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -293,11 +293,11 @@ namespace GS2Studio.Generated.ReferredBy
                     var updateVersion = BeginAxisUpdate("ReconcileFromExperienceReferralUserItems");
                     try
                     {
-                        await ReconcileFromExperienceReferralUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExperienceReferralUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -311,14 +311,14 @@ namespace GS2Studio.Generated.ReferredBy
             }
         }
 
-        private async Task ReconcileFromExperienceReferralUserItems(IList<Gs2.Unity.Gs2Experience.Model.EzStatus> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExperienceReferralUserItems(IList<global::Gs2.Unity.Gs2Experience.Model.EzStatus> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExperienceReferralUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExperienceReferralUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -330,7 +330,7 @@ namespace GS2Studio.Generated.ReferredBy
                 if (existing != null && EqualityComparer<ReferredById>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExperienceReferralUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"experienceName\",\"string\"]"] = (object)item.ExperienceName!, ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"propertyId\",\"string\"]"] = (object)item.PropertyId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id)) == 1);
+                    existing.RegisterOwnedScope("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"experienceName\",\"string\"]"] = (object)item.ExperienceName!, ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"propertyId\",\"string\"]"] = (object)item.PropertyId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExperienceReferralUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -341,7 +341,7 @@ namespace GS2Studio.Generated.ReferredBy
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<ReferredById>.Default.Equals(raced.Id, nextId)) { ApplyExperienceReferralUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"experienceName\",\"string\"]"] = (object)item.ExperienceName!, ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"propertyId\",\"string\"]"] = (object)item.PropertyId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id)) == 1); }
+                        if (raced != null && EqualityComparer<ReferredById>.Default.Equals(raced.Id, nextId)) { ApplyExperienceReferralUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"experienceName\",\"string\"]"] = (object)item.ExperienceName!, ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"propertyId\",\"string\"]"] = (object)item.PropertyId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -349,18 +349,18 @@ namespace GS2Studio.Generated.ReferredBy
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"experienceName\",\"string\"]"] = (object)item.ExperienceName!, ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"propertyId\",\"string\"]"] = (object)item.PropertyId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"experienceName\",\"string\"]"] = (object)item.ExperienceName!, ["[\"micro-social-referral\",\"userData\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",\"experience\",\"Status\",\"propertyId\",\"string\"]"] = (object)item.PropertyId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "micro-social-referral", "udr_2S855YZQC7AP8SA8RYZ16E69K9", "experience", "Status", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExperienceReferralUserItems", updateVersion)) return;
@@ -372,7 +372,7 @@ namespace GS2Studio.Generated.ReferredBy
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -392,18 +392,18 @@ namespace GS2Studio.Generated.ReferredBy
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<ReferredByBinder?> BuildBinderFromExperienceReferralUserItem(Gs2.Unity.Gs2Experience.Model.EzStatus item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<ReferredByBinder?> BuildBinderFromExperienceReferralUserItem(global::Gs2.Unity.Gs2Experience.Model.EzStatus item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = ReferredByBinder.CreateModel((string.IsNullOrEmpty(item.PropertyId) ? default(ReferredById) : new ReferredById(item.PropertyId)));
             ApplyExperienceReferralUserItemTo(model, item);
@@ -412,25 +412,25 @@ namespace GS2Studio.Generated.ReferredBy
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExperienceReferralUserItemTo(MutableReferredBy model, Gs2.Unity.Gs2Experience.Model.EzStatus item)
+        private static void ApplyExperienceReferralUserItemTo(MutableReferredBy model, global::Gs2.Unity.Gs2Experience.Model.EzStatus item)
         {
             _ = item;
             _ = model;
         }
 
-        private ReferredById ExtractExperienceReferralUserIdentity(Gs2.Unity.Gs2Experience.Model.EzStatus item)
+        private ReferredById ExtractExperienceReferralUserIdentity(global::Gs2.Unity.Gs2Experience.Model.EzStatus item)
         {
             return (string.IsNullOrEmpty(item.PropertyId) ? default(ReferredById) : new ReferredById(item.PropertyId));
         }
 
-        private string? ExtractExperienceReferralUserRowKey(Gs2.Unity.Gs2Experience.Model.EzStatus item)
+        private string? ExtractExperienceReferralUserRowKey(global::Gs2.Unity.Gs2Experience.Model.EzStatus item)
         {
             var id = ExtractExperienceReferralUserIdentity(item);
             if (EqualityComparer<ReferredById>.Default.Equals(id, default)) return null;
             var __key0 = item.ExperienceName;
             var __key1 = item.PropertyId;
             if (string.IsNullOrEmpty(__key0) || string.IsNullOrEmpty(__key1)) return null;
-            return string.Concat("[\"user\",\"ExperienceReferral\",null,null,\"micro-social-referral\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",null,null,\"experience\",\"Status\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
+            return string.Concat("[\"user\",\"ExperienceReferral\",null,null,\"micro-social-referral\",\"udr_2S855YZQC7AP8SA8RYZ16E69K9\",null,null,\"experience\",\"Status\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
         }
 
         internal sealed class ReferredByBinderComparer : IComparer<IReadOnlyReferredByBinder>

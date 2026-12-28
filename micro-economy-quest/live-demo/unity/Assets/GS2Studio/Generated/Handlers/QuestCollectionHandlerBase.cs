@@ -9,14 +9,14 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.QuestCollection
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class QuestCollectionHandlerBase : MonoBehaviour
+    public abstract class QuestCollectionHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableQuestCollectionBinder? Binder { get; }
@@ -32,11 +32,11 @@ namespace GS2Studio.Generated.QuestCollection
 
         public event Action<IActionableQuestCollectionBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(QuestCollection model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableQuestCollectionBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

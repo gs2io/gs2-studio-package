@@ -14,10 +14,10 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Money2.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Money2;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Gs2Money2.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Money2;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.StoreProductPrices;
 using GS2Studio.Generated.CurrencyType;
 using Gs2.Util.LitJson;
@@ -50,11 +50,11 @@ namespace GS2Studio.Generated.StoreProduct
         StoreProductMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Money2.StoreContentModelLoader</c> load on <c>__money2CurrencyNamespaceStoreContentModelLoader</c>. False means this path does not supply <c>AppleAppStoreProductId</c>, <c>GooglePlayProductId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Money2.StoreContentModelLoader</c> load on <c>__money2CurrencyNamespaceStoreContentModelLoader</c>. False means this path does not supply <c>AppleAppStoreProductId</c>, <c>GooglePlayProductId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ShowcaseShopCurrencyMaster: does not supply SDK backing key name.</remarks>
         bool LoadedMoney2CurrencyNamespaceStoreContentModel { get; }
-        Task<IStoreProductPricesBinder> GetStoreProductPrices(CurrencyTypeId currencyType, CancellationToken cancellationToken = default);
+        Task<IStoreProductPricesBinder> GetStoreProductPrices(CurrencyTypeId currencyType, global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Collection consumers can dispatch actions without taking over subscription or disposal.</summary>
@@ -64,9 +64,9 @@ namespace GS2Studio.Generated.StoreProduct
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IStoreProductBinder : IActionableStoreProductBinder, IDisposable
+    public interface IStoreProductBinder : IActionableStoreProductBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -75,8 +75,8 @@ namespace GS2Studio.Generated.StoreProduct
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableStoreProduct _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableStoreProduct MutableModel => _model;
@@ -96,11 +96,11 @@ namespace GS2Studio.Generated.StoreProduct
         public abstract bool LoadedMoney2CurrencyNamespaceStoreContentModel { get; }
 
 
-        private protected ReadOnlyStoreProductBinder(MutableStoreProduct model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyStoreProductBinder(MutableStoreProduct model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -108,7 +108,7 @@ namespace GS2Studio.Generated.StoreProduct
         protected virtual bool __scopeNavigationOwnerAlive => true;
 
         #region Single-fetch navigation
-        public async Task<IStoreProductPricesBinder> GetStoreProductPrices(CurrencyTypeId currencyType, CancellationToken cancellationToken = default)
+        public async Task<IStoreProductPricesBinder> GetStoreProductPrices(CurrencyTypeId currencyType, global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposedForNavigation();
             return await StoreProductPricesBinder.CreateAsync(_model.Id, currencyType, _gs2, _session, cancellationToken);
@@ -141,7 +141,7 @@ namespace GS2Studio.Generated.StoreProduct
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -154,18 +154,18 @@ namespace GS2Studio.Generated.StoreProduct
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public StoreProduct Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public StoreProduct Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableStoreProduct? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableStoreProduct
@@ -203,7 +203,7 @@ namespace GS2Studio.Generated.StoreProduct
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -252,17 +252,17 @@ namespace GS2Studio.Generated.StoreProduct
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Money2.StoreContentModelLoader __money2CurrencyNamespaceStoreContentModelLoader;
+        private readonly global::Gs2Bind.Gs2Money2.StoreContentModelLoader __money2CurrencyNamespaceStoreContentModelLoader;
 
         private readonly StoreProductMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__money2CurrencyNamespaceStoreContentModelLoader</c> reads.</summary>
         /// <remarks>ShowcaseShopCurrencyMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__money2CurrencyNamespaceStoreContentModelLoader => _mountSurfaceValue is StoreProductMountSurface.Full or StoreProductMountSurface.Money2CurrencyMaster;
+        private bool Runs__money2CurrencyNamespaceStoreContentModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.StoreProduct.StoreProductMountSurface.Full or global::GS2Studio.Generated.StoreProduct.StoreProductMountSurface.Money2CurrencyMaster;
 
         /// <inheritdoc />
         public override StoreProductMountSurface MountSurface => _mountSurfaceValue;
@@ -273,15 +273,15 @@ namespace GS2Studio.Generated.StoreProduct
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal StoreProductBinder(
             MutableStoreProduct model,
-            Gs2Domain gs2,
-            IGameSession session,
-            StoreProductMountSurface _mountSurface = StoreProductMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            StoreProductMountSurface _mountSurface = global::GS2Studio.Generated.StoreProduct.StoreProductMountSurface.Full,
             string? __sdk__money2CurrencyNamespaceStoreContentModel_1 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __money2CurrencyNamespaceStoreContentModelLoader = Runs__money2CurrencyNamespaceStoreContentModelLoader ? new Gs2Bind.Gs2Money2.StoreContentModelLoader("Currency", (string.IsNullOrEmpty(__sdk__money2CurrencyNamespaceStoreContentModel_1) ? _model.Id : __sdk__money2CurrencyNamespaceStoreContentModel_1!)) : null!;
+            __money2CurrencyNamespaceStoreContentModelLoader = Runs__money2CurrencyNamespaceStoreContentModelLoader ? new global::Gs2Bind.Gs2Money2.StoreContentModelLoader("Currency", (string.IsNullOrEmpty(__sdk__money2CurrencyNamespaceStoreContentModel_1) ? _model.Id : __sdk__money2CurrencyNamespaceStoreContentModel_1!)) : null!;
         }
 
 
@@ -295,9 +295,9 @@ namespace GS2Studio.Generated.StoreProduct
 
         public static async Task<StoreProductBinder> CreateAsync(
             StoreProductId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__money2CurrencyNamespaceStoreContentModel_1 = null)
         {
             var model = CreateModel(id);
@@ -305,7 +305,7 @@ namespace GS2Studio.Generated.StoreProduct
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -318,7 +318,7 @@ namespace GS2Studio.Generated.StoreProduct
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__money2CurrencyNamespaceStoreContentModelLoader)
@@ -328,9 +328,9 @@ namespace GS2Studio.Generated.StoreProduct
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyMoney2CurrencyNamespaceStoreContentModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -350,7 +350,7 @@ namespace GS2Studio.Generated.StoreProduct
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(StoreProductBinder));
             }
         }
 
@@ -362,7 +362,7 @@ namespace GS2Studio.Generated.StoreProduct
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(StoreProductBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -383,12 +383,12 @@ namespace GS2Studio.Generated.StoreProduct
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyMoney2CurrencyNamespaceStoreContentModel(IMutableStoreProduct model, Gs2.Unity.Gs2Money2.Model.EzStoreContentModel? source)
+        public static void ApplyMoney2CurrencyNamespaceStoreContentModel(IMutableStoreProduct model, global::Gs2.Unity.Gs2Money2.Model.EzStoreContentModel? source)
         {
             if (source != null)
             {
@@ -403,7 +403,7 @@ namespace GS2Studio.Generated.StoreProduct
         }
 
         /// <summary>Collection construction, reconciliation and external stubs share the same master-item mapping.</summary>
-        public static void ApplyShowcaseShopCurrencyMasterItem(IMutableStoreProduct model, Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        public static void ApplyShowcaseShopCurrencyMasterItem(IMutableStoreProduct model, global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             var __restoredId = false;
             var __SalesItemConsumeActions = item.SalesItem?.ConsumeActions;
@@ -440,7 +440,7 @@ namespace GS2Studio.Generated.StoreProduct
         public static bool RestoreId(IMutableStoreProduct model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Money2:VerifyReceiptByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency")
             {
                 var __value = ReadRequestValue(request, new string[] { "contentName" });
@@ -456,22 +456,22 @@ namespace GS2Studio.Generated.StoreProduct
         public static bool RestoreCount(IMutableStoreProduct model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Money2:DepositByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency")
             {
                 var __value = ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "count" });
                 if (__value != null)
                 {
-                    model.Count = (int)Convert.ChangeType(__value, typeof(int));
+                    model.Count = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

@@ -20,15 +20,15 @@ namespace GS2Studio.Generated.Character.UI
     /// A non-positive range renders empty rather than dividing by zero.
     /// Companion bounds can change independently of the primary model, so their updates also redraw the gauge.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Character/Gauge/ExperienceGauge")]
-    public sealed class CharacterExperienceGauge : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Character/Gauge/ExperienceGauge")]
+    public sealed class CharacterExperienceGauge : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private CharacterHandlerBase? _handler;
         // Prefab rows cannot store scene references, so companions must be discoverable through their parent chain.
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterExperienceHandlerBase? _characterExperienceHandler;
-        [SerializeField] private Image? _target;
+        [global::UnityEngine.SerializeField] private CharacterExperienceHandlerBase? _characterExperienceHandler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Image? _target;
         private bool _warnedUnfilledTarget;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
@@ -48,7 +48,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterExperienceGauge)} on '{name}': no CharacterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -64,7 +64,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingCharacterExperienceHandler)
                 {
                     _warnedMissingCharacterExperienceHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterExperienceGauge)} on '{name}': no CharacterExperienceHandlerBase in the parent chain; " +
                         "place one on an ancestor of this component (typically the page root) so this component can read from it. " +
                         "Continuing without it.", this);
@@ -104,14 +104,14 @@ namespace GS2Studio.Generated.Character.UI
             WarnUnloadedLoadersOnce();
             if (_target == null) return;
             // fillAmount draws nothing different on an Image that is not Filled or has no sprite, so say so once.
-            if (!_warnedUnfilledTarget && (_target.type != Image.Type.Filled || _target.sprite == null))
+            if (!_warnedUnfilledTarget && (_target.type != global::UnityEngine.UI.Image.Type.Filled || _target.sprite == null))
             {
                 _warnedUnfilledTarget = true;
-                Debug.LogWarning(
+                global::UnityEngine.Debug.LogWarning(
                     $"{nameof(CharacterExperienceGauge)} on '{name}': the target Image '{_target.name}' does not show its fill; " +
                     "set its Image Type to Filled and give it a Source Image that is white to its edges with no border.", this);
             }
-            var current = System.Convert.ToDouble(model.Experience, System.Globalization.CultureInfo.InvariantCulture);
+            var current = global::System.Convert.ToDouble(model.Experience, global::System.Globalization.CultureInfo.InvariantCulture);
             var max = ResolveMaxBand(model);
             var min = ResolveMinBand(model);
             var span = max - min;
@@ -129,12 +129,12 @@ namespace GS2Studio.Generated.Character.UI
             if (binder == null) return;
             if (binder.LoadedUserdataExperienceCharacterExperienceExperienceModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CharacterExperienceGauge)} on '{name}': this row's mount surface did not run UserdataExperienceCharacterExperienceExperienceModel, which fills what this component reads (Experience); those readings render as their default, not as an absent value.", this);
         }
 
         // Companion values can change independently, but applying them still requires the current primary model.
-        private void OnCharacterExperienceUpdated(GS2Studio.Generated.CharacterExperience.CharacterExperience companionModel)
+        private void OnCharacterExperienceUpdated(global::GS2Studio.Generated.CharacterExperience.CharacterExperience companionModel)
         {
             if (_handler?.Model != null) OnUpdated(_handler.Model);
         }
@@ -146,12 +146,12 @@ namespace GS2Studio.Generated.Character.UI
         {
             var table = _characterExperienceHandler?.Model?.Threshold;
             if (table == null) return 0d;
-            var position = System.Convert.ToDouble(model.Experience, System.Globalization.CultureInfo.InvariantCulture);
+            var position = global::System.Convert.ToDouble(model.Experience, global::System.Globalization.CultureInfo.InvariantCulture);
             var found = false;
             var edge = 0d;
             foreach (var entry in table)
             {
-                var value = System.Convert.ToDouble(entry, System.Globalization.CultureInfo.InvariantCulture);
+                var value = global::System.Convert.ToDouble(entry, global::System.Globalization.CultureInfo.InvariantCulture);
                 if (value > position) continue;
                 if (found && value <= edge) continue;
                 found = true;
@@ -167,12 +167,12 @@ namespace GS2Studio.Generated.Character.UI
         {
             var table = _characterExperienceHandler?.Model?.Threshold;
             if (table == null) return 0d;
-            var position = System.Convert.ToDouble(model.Experience, System.Globalization.CultureInfo.InvariantCulture);
+            var position = global::System.Convert.ToDouble(model.Experience, global::System.Globalization.CultureInfo.InvariantCulture);
             var found = false;
             var edge = 0d;
             foreach (var entry in table)
             {
-                var value = System.Convert.ToDouble(entry, System.Globalization.CultureInfo.InvariantCulture);
+                var value = global::System.Convert.ToDouble(entry, global::System.Globalization.CultureInfo.InvariantCulture);
                 if (value <= position) continue;
                 if (found && value >= edge) continue;
                 found = true;

@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GS2Studio.Generated.Runtime
 {
     /// <summary>Allows authors to inspect runtime parent resolution without overriding the handler field.</summary>
-    public sealed class Gs2AutoResolvedHandlerAttribute : PropertyAttribute
+    public sealed class Gs2AutoResolvedHandlerAttribute : global::UnityEngine.PropertyAttribute
     {
     }
 }

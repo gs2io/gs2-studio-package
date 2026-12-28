@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Limit;
 
 namespace GS2Studio.Generated.UsageLimit
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.UsageLimit
     {
         Task<IUsageLimitBinder> CreateAsync(
             UsageLimitId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__limitLimitNamespaceLimitModel_1 = null);
-        IUsageLimitBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IUsageLimitBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultUsageLimitBinderFactory : IUsageLimitBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.UsageLimit
 
         public async Task<IUsageLimitBinder> CreateAsync(
             UsageLimitId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__limitLimitNamespaceLimitModel_1 = null)
         {
             return await UsageLimitBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__limitLimitNamespaceLimitModel_1);
         }
-        public IUsageLimitBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IUsageLimitBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new UsageLimitBinderCollection(gs2, session);
         }

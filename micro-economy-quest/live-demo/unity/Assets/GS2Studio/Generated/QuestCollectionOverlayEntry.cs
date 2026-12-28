@@ -10,11 +10,11 @@ using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.QuestCollection
 {
-    public class QuestCollectionOverlayEntry : ScriptableObject
+    public class QuestCollectionOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private bool _hasSchedule;
-        [SerializeField] private string _schedule = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private bool _hasSchedule;
+        [global::UnityEngine.SerializeField] private string _schedule = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

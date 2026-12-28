@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Progress.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Progress/TemplateLabel/IdleLabel")]
-    public sealed class ProgressIdleLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Progress/TemplateLabel/IdleLabel")]
+    public sealed class ProgressIdleLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private ProgressHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private ProgressHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.Progress.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(ProgressIdleLabel)} on '{name}': no ProgressHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

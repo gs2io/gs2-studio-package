@@ -31,7 +31,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         /// <summary>
         /// Time when this counter will next be reset.
         /// </summary>
-        DateTime NextResetAt { get; }
+        global::System.DateTime NextResetAt { get; }
 
         /// <summary>
         /// How many times this can be used for free in each period.
@@ -50,7 +50,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         new UsageLimitCounterId Id { get; set; }
         new UsageLimitId Limit { get; set; }
         new long Count { get; set; }
-        new DateTime NextResetAt { get; set; }
+        new global::System.DateTime NextResetAt { get; set; }
         new int FreeMax { get; set; }
         new int AdMax { get; set; }
     }
@@ -63,7 +63,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         public long Count { get; set; }
 
-        public DateTime NextResetAt { get; set; }
+        public global::System.DateTime NextResetAt { get; set; }
 
         public int FreeMax { get; set; }
 

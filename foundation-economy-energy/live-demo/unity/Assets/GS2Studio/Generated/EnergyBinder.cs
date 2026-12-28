@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Stamina.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Stamina;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Stamina.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Stamina;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -58,7 +58,7 @@ namespace GS2Studio.Generated.Energy
         EnergyMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeEnergyRecoverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeEnergyRecoverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key name.</remarks>
@@ -66,7 +66,7 @@ namespace GS2Studio.Generated.Energy
         bool LoadedExchangeEnergyRecoverNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key name.</remarks>
@@ -74,7 +74,7 @@ namespace GS2Studio.Generated.Energy
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeEnergyConsumeNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeEnergyConsumeNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
@@ -82,7 +82,7 @@ namespace GS2Studio.Generated.Energy
         bool LoadedExchangeEnergyConsumeNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
@@ -90,12 +90,12 @@ namespace GS2Studio.Generated.Energy
         bool LoadedTransactionConsumeAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Stamina.StaminaLoader</c> load on <c>__userdataStaminaEnergyStaminaModelLoader</c> or its composition from a list item. False means this path does not supply <c>CurrentMaximumValue</c>, <c>NextRecoveredAt</c>, <c>CurrentValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Stamina.StaminaLoader</c> load on <c>__userdataStaminaEnergyStaminaModelLoader</c> or its composition from a list item. False means this path does not supply <c>CurrentMaximumValue</c>, <c>NextRecoveredAt</c>, <c>CurrentValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataStaminaEnergyStaminaModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Stamina.StaminaModelLoader</c> load on <c>__staminaEnergyNamespaceStaminaModelLoader</c>. False means this path does not supply <c>DefaultMaximum</c>, <c>UseOverflow</c>, <c>OverflowedMaximum</c>, <c>RecoveryIntervalMinutes</c>, <c>RecoveryValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Stamina.StaminaModelLoader</c> load on <c>__staminaEnergyNamespaceStaminaModelLoader</c>. False means this path does not supply <c>DefaultMaximum</c>, <c>UseOverflow</c>, <c>OverflowedMaximum</c>, <c>RecoveryIntervalMinutes</c>, <c>RecoveryValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key name.</remarks>
@@ -106,14 +106,14 @@ namespace GS2Studio.Generated.Energy
     public interface IActionableEnergyBinder : IReadOnlyEnergyBinder
     {
         EnergyBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task Recover(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Spend(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Recover(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IEnergyBinder : IActionableEnergyBinder, IDisposable
+    public interface IEnergyBinder : IActionableEnergyBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -122,8 +122,8 @@ namespace GS2Studio.Generated.Energy
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableEnergy _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableEnergy MutableModel => _model;
@@ -144,7 +144,7 @@ namespace GS2Studio.Generated.Energy
         /// <inheritdoc cref="Energy.CurrentMaximumValue" />
         public int CurrentMaximumValue => _model.CurrentMaximumValue;
         /// <inheritdoc cref="Energy.NextRecoveredAt" />
-        public DateTime NextRecoveredAt => _model.NextRecoveredAt;
+        public global::System.DateTime NextRecoveredAt => _model.NextRecoveredAt;
 
         /// <inheritdoc />
         public abstract EnergyMountSurface MountSurface { get; }
@@ -168,11 +168,11 @@ namespace GS2Studio.Generated.Energy
         public abstract bool LoadedStaminaEnergyNamespaceStaminaModel { get; }
 
 
-        private protected ReadOnlyEnergyBinder(MutableEnergy model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyEnergyBinder(MutableEnergy model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -205,7 +205,7 @@ namespace GS2Studio.Generated.Energy
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -218,18 +218,18 @@ namespace GS2Studio.Generated.Energy
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Energy Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Energy Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableEnergy? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableEnergy
@@ -293,8 +293,8 @@ namespace GS2Studio.Generated.Energy
                     set { __setCurrentMaximumValue = true; __valueCurrentMaximumValue = value; }
                 }
                 internal bool __setNextRecoveredAt;
-                internal DateTime __valueNextRecoveredAt = default!;
-                public DateTime NextRecoveredAt
+                internal global::System.DateTime __valueNextRecoveredAt = default!;
+                public global::System.DateTime NextRecoveredAt
                 {
                     get => __setNextRecoveredAt ? __valueNextRecoveredAt : __scopeOwner.Value.NextRecoveredAt;
                     set { __setNextRecoveredAt = true; __valueNextRecoveredAt = value; }
@@ -302,7 +302,7 @@ namespace GS2Studio.Generated.Energy
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -356,16 +356,16 @@ namespace GS2Studio.Generated.Energy
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEnergyRecoverNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEnergyConsumeNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Stamina.StaminaModelLoader __staminaEnergyNamespaceStaminaModelLoader;
-        private readonly Gs2Bind.Gs2Stamina.StaminaLoader __userdataStaminaEnergyStaminaModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEnergyRecoverNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEnergyConsumeNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Stamina.StaminaModelLoader __staminaEnergyNamespaceStaminaModelLoader;
+        private readonly global::Gs2Bind.Gs2Stamina.StaminaLoader __userdataStaminaEnergyStaminaModelLoader;
 
         private readonly EnergyMountSurface _mountSurfaceValue;
 
@@ -373,36 +373,36 @@ namespace GS2Studio.Generated.Energy
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>StaminaEnergyUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeEnergyRecoverNamespaceRateModelLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.ExchangeEnergyRecoverMaster;
+        private bool Runs__exchangeEnergyRecoverNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyRecoverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>StaminaEnergyUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.ExchangeEnergyRecoverMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyRecoverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeEnergyConsumeNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>StaminaEnergyUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeEnergyConsumeNamespaceRateModelLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.ExchangeEnergyConsumeMaster;
+        private bool Runs__exchangeEnergyConsumeNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyConsumeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
         /// <remarks>StaminaEnergyMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>StaminaEnergyUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.ExchangeEnergyConsumeMaster;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyConsumeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataStaminaEnergyStaminaModelLoader</c> reads.</summary>
-        private bool Runs__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.StaminaEnergyMaster or EnergyMountSurface.ExchangeEnergyRecoverMaster or EnergyMountSurface.ExchangeEnergyConsumeMaster;
+        private bool Runs__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.StaminaEnergyMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyRecoverMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyConsumeMaster;
 
         /// <summary>On these paths the row comes from a copy of the master list <c>__userdataStaminaEnergyStaminaModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
-        private bool LoadsOrNull__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is EnergyMountSurface.StaminaEnergyMaster or EnergyMountSurface.ExchangeEnergyRecoverMaster or EnergyMountSurface.ExchangeEnergyConsumeMaster;
+        private bool LoadsOrNull__userdataStaminaEnergyStaminaModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.StaminaEnergyMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyRecoverMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyConsumeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__staminaEnergyNamespaceStaminaModelLoader</c> reads.</summary>
         /// <remarks>ExchangeEnergyRecoverMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeEnergyConsumeMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__staminaEnergyNamespaceStaminaModelLoader => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.StaminaEnergyMaster or EnergyMountSurface.StaminaEnergyUser;
+        private bool Runs__staminaEnergyNamespaceStaminaModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.StaminaEnergyMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.StaminaEnergyUser;
 
         /// <inheritdoc />
         public override EnergyMountSurface MountSurface => _mountSurfaceValue;
@@ -420,7 +420,7 @@ namespace GS2Studio.Generated.Energy
         public override bool LoadedTransactionConsumeAction => Runs__transactionConsumeActionLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataStaminaEnergyStaminaModel => _mountSurfaceValue is EnergyMountSurface.Full or EnergyMountSurface.StaminaEnergyMaster or EnergyMountSurface.ExchangeEnergyRecoverMaster or EnergyMountSurface.ExchangeEnergyConsumeMaster or EnergyMountSurface.StaminaEnergyUser;
+        public override bool LoadedUserdataStaminaEnergyStaminaModel => _mountSurfaceValue is global::GS2Studio.Generated.Energy.EnergyMountSurface.Full or global::GS2Studio.Generated.Energy.EnergyMountSurface.StaminaEnergyMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyRecoverMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.ExchangeEnergyConsumeMaster or global::GS2Studio.Generated.Energy.EnergyMountSurface.StaminaEnergyUser;
 
         /// <inheritdoc />
         public override bool LoadedStaminaEnergyNamespaceStaminaModel => Runs__staminaEnergyNamespaceStaminaModelLoader;
@@ -428,9 +428,9 @@ namespace GS2Studio.Generated.Energy
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EnergyBinder(
             MutableEnergy model,
-            Gs2Domain gs2,
-            IGameSession session,
-            EnergyMountSurface _mountSurface = EnergyMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            EnergyMountSurface _mountSurface = global::GS2Studio.Generated.Energy.EnergyMountSurface.Full,
             string? __sdk__exchangeEnergyRecoverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeEnergyConsumeNamespaceRateModel_1 = null,
@@ -441,12 +441,12 @@ namespace GS2Studio.Generated.Energy
         {
 
             _mountSurfaceValue = _mountSurface;
-            __exchangeEnergyRecoverNamespaceRateModelLoader = Runs__exchangeEnergyRecoverNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", (string.IsNullOrEmpty(__sdk__exchangeEnergyRecoverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyRecoverNamespaceRateModel_1!)) : null!;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EnergyRecover", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeEnergyConsumeNamespaceRateModelLoader = Runs__exchangeEnergyConsumeNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyConsume", (string.IsNullOrEmpty(__sdk__exchangeEnergyConsumeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyConsumeNamespaceRateModel_1!)) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EnergyConsume", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __staminaEnergyNamespaceStaminaModelLoader = Runs__staminaEnergyNamespaceStaminaModelLoader ? new Gs2Bind.Gs2Stamina.StaminaModelLoader("Energy", (string.IsNullOrEmpty(__sdk__staminaEnergyNamespaceStaminaModel_1) ? _model.Id : __sdk__staminaEnergyNamespaceStaminaModel_1!)) : null!;
-            __userdataStaminaEnergyStaminaModelLoader = Runs__userdataStaminaEnergyStaminaModelLoader ? new Gs2Bind.Gs2Stamina.StaminaLoader("Energy", (string.IsNullOrEmpty(__sdk__userdataStaminaEnergyStaminaModel_1) ? _model.Id : __sdk__userdataStaminaEnergyStaminaModel_1!)) : null!;
+            __exchangeEnergyRecoverNamespaceRateModelLoader = Runs__exchangeEnergyRecoverNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", (string.IsNullOrEmpty(__sdk__exchangeEnergyRecoverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyRecoverNamespaceRateModel_1!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EnergyRecover", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __exchangeEnergyConsumeNamespaceRateModelLoader = Runs__exchangeEnergyConsumeNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("EnergyConsume", (string.IsNullOrEmpty(__sdk__exchangeEnergyConsumeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyConsumeNamespaceRateModel_1!)) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EnergyConsume", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
+            __staminaEnergyNamespaceStaminaModelLoader = Runs__staminaEnergyNamespaceStaminaModelLoader ? new global::Gs2Bind.Gs2Stamina.StaminaModelLoader("Energy", (string.IsNullOrEmpty(__sdk__staminaEnergyNamespaceStaminaModel_1) ? _model.Id : __sdk__staminaEnergyNamespaceStaminaModel_1!)) : null!;
+            __userdataStaminaEnergyStaminaModelLoader = Runs__userdataStaminaEnergyStaminaModelLoader ? new global::Gs2Bind.Gs2Stamina.StaminaLoader("Energy", (string.IsNullOrEmpty(__sdk__userdataStaminaEnergyStaminaModel_1) ? _model.Id : __sdk__userdataStaminaEnergyStaminaModel_1!)) : null!;
         }
 
 
@@ -460,9 +460,9 @@ namespace GS2Studio.Generated.Energy
 
         public static async Task<EnergyBinder> CreateAsync(
             EnergyId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEnergyRecoverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeEnergyConsumeNamespaceRateModel_1 = null,
@@ -475,7 +475,7 @@ namespace GS2Studio.Generated.Energy
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -523,7 +523,7 @@ namespace GS2Studio.Generated.Energy
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__exchangeEnergyRecoverNamespaceRateModelLoader)
@@ -533,11 +533,11 @@ namespace GS2Studio.Generated.Energy
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -549,13 +549,13 @@ namespace GS2Studio.Generated.Energy
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireActionCache = null; else _RestoreId__transactionAcquireActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -567,11 +567,11 @@ namespace GS2Studio.Generated.Energy
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -583,13 +583,13 @@ namespace GS2Studio.Generated.Energy
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionConsumeActionCache = null; else _RestoreId__transactionConsumeActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -601,9 +601,9 @@ namespace GS2Studio.Generated.Energy
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyStaminaEnergyNamespaceStaminaModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -615,9 +615,9 @@ namespace GS2Studio.Generated.Energy
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataStaminaEnergyStaminaModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -657,7 +657,7 @@ namespace GS2Studio.Generated.Energy
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(EnergyBinder));
             }
         }
 
@@ -669,7 +669,7 @@ namespace GS2Studio.Generated.Energy
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(EnergyBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -690,26 +690,26 @@ namespace GS2Studio.Generated.Energy
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Spend(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyConsume", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("EnergyConsume", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Recover(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Recover(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyStaminaEnergyNamespaceStaminaModel(IMutableEnergy model, Gs2.Unity.Gs2Stamina.Model.EzStaminaModel? source)
+        public static void ApplyStaminaEnergyNamespaceStaminaModel(IMutableEnergy model, global::Gs2.Unity.Gs2Stamina.Model.EzStaminaModel? source)
         {
             if (source != null)
             {
@@ -730,12 +730,12 @@ namespace GS2Studio.Generated.Energy
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataStaminaEnergyStaminaModel(IMutableEnergy model, Gs2.Unity.Gs2Stamina.Model.EzStamina? source)
+        public static void ApplyUserdataStaminaEnergyStaminaModel(IMutableEnergy model, global::Gs2.Unity.Gs2Stamina.Model.EzStamina? source)
         {
             if (source != null)
             {
                 model.CurrentMaximumValue = source.MaxValue;
-                model.NextRecoveredAt = DateTimeOffset.FromUnixTimeMilliseconds(source.NextRecoverAt).UtcDateTime;
+                model.NextRecoveredAt = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.NextRecoverAt).UtcDateTime;
                 model.CurrentValue = source.Value;
             }
             else
@@ -754,7 +754,7 @@ namespace GS2Studio.Generated.Energy
         public static bool RestoreId(IMutableEnergy model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Stamina:RecoverStaminaByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Energy")
             {
                 var __value = ReadRequestValue(request, new string[] { "staminaName" });
@@ -783,9 +783,9 @@ namespace GS2Studio.Generated.Energy
             if (!__matched && _RestoreId__transactionConsumeActionCache.HasValue && RestoreId(_model, _RestoreId__transactionConsumeActionCache.Value.Action, _RestoreId__transactionConsumeActionCache.Value.Request)) __matched = true;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

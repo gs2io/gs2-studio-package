@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2SkillTree.Model;
-using Gs2Bind.Gs2SkillTree;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2SkillTree.Model;
+using global::Gs2Bind.Gs2SkillTree;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.SkillNode
@@ -23,13 +23,13 @@ namespace GS2Studio.Generated.SkillNode
     {
         Task<ISkillNodeBinder> CreateAsync(
             SkillNodeId id, string owner,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__skillTreeSkillTreeNamespaceNodeModel_1 = null,
             string? __sdk__membershipSkillTreeStatus_1 = null);
-        ISkillNodeBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string owner);
+        ISkillNodeBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string owner);
     }
 
     public sealed class DefaultSkillNodeBinderFactory : ISkillNodeBinderFactory
@@ -38,16 +38,16 @@ namespace GS2Studio.Generated.SkillNode
 
         public async Task<ISkillNodeBinder> CreateAsync(
             SkillNodeId id, string owner,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__skillTreeSkillTreeNamespaceNodeModel_1 = null,
             string? __sdk__membershipSkillTreeStatus_1 = null)
         {
             return await SkillNodeBinder.CreateAsync(id, owner, gs2, session, cancellationToken, __sdk__transactionConsumeAction_1, __sdk__skillTreeSkillTreeNamespaceNodeModel_1, __sdk__membershipSkillTreeStatus_1);
         }
-        public ISkillNodeBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string owner)
+        public ISkillNodeBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string owner)
         {
             return new SkillNodeBinderCollection(gs2, session, owner);
         }

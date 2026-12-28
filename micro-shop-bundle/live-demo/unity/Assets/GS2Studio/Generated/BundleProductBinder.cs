@@ -16,9 +16,9 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
 using GS2Studio.Generated.StoreProduct;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Showcase;
 
 namespace GS2Studio.Generated.BundleProduct
 {
@@ -31,7 +31,7 @@ namespace GS2Studio.Generated.BundleProduct
     public interface IActionableBundleProductBinder : IReadOnlyBundleProductBinder
     {
         BundleProductBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Buy(string storeProductId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
+        global::System.Threading.Tasks.Task Buy(string storeProductId, global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
         /// <summary>
         /// Grants a store receipt the game already holds, as <see cref="Buy"/> does once Unity IAP completes a purchase, without starting a new one:
         /// an order Unity IAP reports as pending at startup because the game stopped before granting it, or a purchase the game's own store code made.
@@ -40,19 +40,19 @@ namespace GS2Studio.Generated.BundleProduct
         /// This method does not confirm the store order: confirm it once this returns.
         /// GS2 refuses a receipt it already granted with <c>money2.event.transactionId.error.alreadyExists</c>; confirm the order then too.
         /// </summary>
-        Task BuyWithReceipt(string receipt, string transactionId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
+        global::System.Threading.Tasks.Task BuyWithReceipt(string receipt, string transactionId, global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null);
         /// <summary>
         /// Runs <see cref="Buy"/> with a fake store receipt instead of a purchase through Unity IAP, to test it without the store.
         /// GS2-Money2 accepts the receipt only while its namespace's <c>acceptFakeReceipt</c> is <c>Accept</c> (<c>enableFakeReceipt</c> of the currency package's store).
         /// Set it back to <c>Reject</c> before the game is released: while it is <c>Accept</c>, anyone can buy for free.
         /// </summary>
-        Task BuyWithFakeReceipt(Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task BuyWithFakeReceipt(global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IBundleProductBinder : IActionableBundleProductBinder, IDisposable
+    public interface IBundleProductBinder : IActionableBundleProductBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -61,8 +61,8 @@ namespace GS2Studio.Generated.BundleProduct
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableBundleProduct _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableBundleProduct MutableModel => _model;
@@ -87,11 +87,11 @@ namespace GS2Studio.Generated.BundleProduct
         /// <inheritdoc cref="BundleProduct.MaxPurchases" />
         public int? MaxPurchases => _model.MaxPurchases;
 
-        private protected ReadOnlyBundleProductBinder(MutableBundleProduct model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyBundleProductBinder(MutableBundleProduct model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.BundleProduct
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -137,18 +137,18 @@ namespace GS2Studio.Generated.BundleProduct
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public BundleProduct Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public BundleProduct Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableBundleProduct? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableBundleProduct
@@ -228,7 +228,7 @@ namespace GS2Studio.Generated.BundleProduct
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -283,22 +283,22 @@ namespace GS2Studio.Generated.BundleProduct
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Showcase.DisplayItemLoader __showcaseBundleNamespaceShowcaseDisplayItemLoader;
+        private readonly global::Gs2Bind.Gs2Showcase.DisplayItemLoader __showcaseBundleNamespaceShowcaseDisplayItemLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal BundleProductBinder(
             MutableBundleProduct model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2 = null
         ) : base(model, gs2, session)
         {
 
-            __showcaseBundleNamespaceShowcaseDisplayItemLoader = new Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", (string.IsNullOrEmpty(__sdk__showcaseBundleNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2!));
+            __showcaseBundleNamespaceShowcaseDisplayItemLoader = new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", (string.IsNullOrEmpty(__sdk__showcaseBundleNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2!));
         }
 
 
@@ -312,9 +312,9 @@ namespace GS2Studio.Generated.BundleProduct
 
         public static async Task<BundleProductBinder> CreateAsync(
             BundleProductId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2 = null)
         {
             var model = CreateModel(id);
@@ -322,7 +322,7 @@ namespace GS2Studio.Generated.BundleProduct
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -332,11 +332,11 @@ namespace GS2Studio.Generated.BundleProduct
             {
                 // CreateModel owns identity; applying SDK fields must not replace it.
             }
-            BundleProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.BundleProduct.BundleProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__showcaseBundleNamespaceShowcaseDisplayItemLoader.Subscribe(
@@ -344,13 +344,13 @@ namespace GS2Studio.Generated.BundleProduct
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                         // CreateModel owns identity; applying SDK fields must not replace it.
                     }
-                    BundleProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.BundleProduct.BundleProductOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -366,7 +366,7 @@ namespace GS2Studio.Generated.BundleProduct
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(BundleProductBinder));
             }
         }
 
@@ -378,7 +378,7 @@ namespace GS2Studio.Generated.BundleProduct
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(BundleProductBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -399,14 +399,14 @@ namespace GS2Studio.Generated.BundleProduct
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Buy(string storeProductId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null)
+        public async global::System.Threading.Tasks.Task Buy(string storeProductId, global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).BuyIncludePaidProduct(_gs2, _session, storeProductId: storeProductId, quantity: 1, config: config);
+            await new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).BuyIncludePaidProduct(_gs2, _session, storeProductId: storeProductId, quantity: 1, config: config);
         }
 
         /// <summary>
@@ -417,10 +417,10 @@ namespace GS2Studio.Generated.BundleProduct
         /// This method does not confirm the store order: confirm it once this returns.
         /// GS2 refuses a receipt it already granted with <c>money2.event.transactionId.error.alreadyExists</c>; confirm the order then too.
         /// </summary>
-        public async Task BuyWithReceipt(string receipt, string transactionId, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null)
+        public async global::System.Threading.Tasks.Task BuyWithReceipt(string receipt, string transactionId, global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).Buy(_gs2, _session, quantity: 1, config: (config ?? System.Array.Empty<Gs2.Unity.Gs2Showcase.Model.EzConfig>()).Append(new Gs2.Unity.Gs2Showcase.Model.EzConfig { Key = "receipt", Value = receipt }).ToArray(), duplicationAvoider: transactionId);
+            await new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).Buy(_gs2, _session, quantity: 1, config: (config ?? global::System.Array.Empty<global::Gs2.Unity.Gs2Showcase.Model.EzConfig>()).Append(new global::Gs2.Unity.Gs2Showcase.Model.EzConfig { Key = "receipt", Value = receipt }).ToArray(), duplicationAvoider: transactionId);
         }
 
         /// <summary>
@@ -428,10 +428,10 @@ namespace GS2Studio.Generated.BundleProduct
         /// GS2-Money2 accepts the receipt only while its namespace's <c>acceptFakeReceipt</c> is <c>Accept</c> (<c>enableFakeReceipt</c> of the currency package's store).
         /// Set it back to <c>Reject</c> before the game is released: while it is <c>Accept</c>, anyone can buy for free.
         /// </summary>
-        public async Task BuyWithFakeReceipt(Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task BuyWithFakeReceipt(global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).BuyWithFakeReceipt(_gs2, _session, quantity: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).BuyWithFakeReceipt(_gs2, _session, quantity: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.Character.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Character/ActiveToggle/UnacquiredActiveToggle")]
-    public sealed class CharacterUnacquiredActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Character/ActiveToggle/UnacquiredActiveToggle")]
+    public sealed class CharacterUnacquiredActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterHandlerBase? _handler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private CharacterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataDictionaryCharacterDictionaryEntryModel" };
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterUnacquiredActiveToggle)} on '{name}': no CharacterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -84,16 +84,16 @@ namespace GS2Studio.Generated.Character.UI
             if (binder == null) return;
             if (binder.LoadedUserdataDictionaryCharacterDictionaryEntryModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CharacterUnacquiredActiveToggle)} on '{name}': this row's mount surface did not run UserdataDictionaryCharacterDictionaryEntryModel, which fills what this component reads (Acquired); those readings render as their default, not as an absent value.", this);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }

@@ -11,15 +11,15 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Dictionary.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Experience.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Dictionary;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Experience;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Dictionary.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Experience.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Dictionary;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Experience;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Character
@@ -29,9 +29,9 @@ namespace GS2Studio.Generated.Character
     {
         Task<ICharacterBinder> CreateAsync(
             CharacterId id, string propertyId,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterTrainNamespaceRateModel_1 = null,
             string? __sdk__dictionaryCharacterDictionaryNamespaceEntryModel_1 = null,
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.Character
             string? __sdk__userdataInventoryCharacterItemModel_3 = null,
             string? __sdk__userdataExperienceCharacterExperienceExperienceModel_1 = null,
             string? __sdk__userdataExperienceCharacterExperienceExperienceModel_2 = null);
-        ICharacterBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ICharacterBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCharacterBinderFactory : ICharacterBinderFactory
@@ -53,9 +53,9 @@ namespace GS2Studio.Generated.Character
 
         public async Task<ICharacterBinder> CreateAsync(
             CharacterId id, string propertyId,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterTrainNamespaceRateModel_1 = null,
             string? __sdk__dictionaryCharacterDictionaryNamespaceEntryModel_1 = null,
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.Character
         {
             return await CharacterBinder.CreateAsync(id, propertyId, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__exchangeCharacterTrainNamespaceRateModel_1, __sdk__dictionaryCharacterDictionaryNamespaceEntryModel_1, __sdk__transactionAcquireAction2_1, __sdk__transactionAcquireAction3_1, __sdk__exchangeCharacterDexRecruitNamespaceRateModel_1, __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2, __sdk__userdataDictionaryCharacterDictionaryEntryModel_1, __sdk__userdataInventoryCharacterItemModel_2, __sdk__userdataInventoryCharacterItemModel_3, __sdk__userdataExperienceCharacterExperienceExperienceModel_1, __sdk__userdataExperienceCharacterExperienceExperienceModel_2);
         }
-        public ICharacterBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICharacterBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CharacterBinderCollection(gs2, session);
         }

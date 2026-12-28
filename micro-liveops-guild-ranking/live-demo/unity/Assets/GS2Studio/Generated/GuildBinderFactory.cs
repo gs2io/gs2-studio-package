@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.GuildRole;
-using Gs2.Unity.Gs2Guild.Model;
-using Gs2Bind.Gs2Guild;
+using global::Gs2.Unity.Gs2Guild.Model;
+using global::Gs2Bind.Gs2Guild;
 
 namespace GS2Studio.Generated.Guild
 {
@@ -22,13 +22,13 @@ namespace GS2Studio.Generated.Guild
     {
         Task<IGuildBinder> CreateAsync(
             GuildId id, string joinedGuildName,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__guildGuildNamespaceGuildModel_1 = null,
             string? __sdk__userdataGuildGuildGuildModel_1 = null,
             string? __sdk__userdataGuildGuildGuildModel_2 = null);
-        IGuildBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IGuildBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultGuildBinderFactory : IGuildBinderFactory
@@ -37,16 +37,16 @@ namespace GS2Studio.Generated.Guild
 
         public async Task<IGuildBinder> CreateAsync(
             GuildId id, string joinedGuildName,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__guildGuildNamespaceGuildModel_1 = null,
             string? __sdk__userdataGuildGuildGuildModel_1 = null,
             string? __sdk__userdataGuildGuildGuildModel_2 = null)
         {
             return await GuildBinder.CreateAsync(id, joinedGuildName, gs2, session, cancellationToken, __sdk__guildGuildNamespaceGuildModel_1, __sdk__userdataGuildGuildGuildModel_1, __sdk__userdataGuildGuildGuildModel_2);
         }
-        public IGuildBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IGuildBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new GuildBinderCollection(gs2, session);
         }

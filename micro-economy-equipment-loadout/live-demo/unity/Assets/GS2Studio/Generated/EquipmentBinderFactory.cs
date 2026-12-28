@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentCategory;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Equipment
@@ -26,15 +26,15 @@ namespace GS2Studio.Generated.Equipment
     {
         Task<IEquipmentBinder> CreateAsync(
             EquipmentId id, string propertyId,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEquipmentDiscardNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2 = null,
             string? __sdk__userdataInventoryEquipmentItemModel_2 = null,
             string? __sdk__userdataInventoryEquipmentItemModel_3 = null);
-        IEquipmentBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IEquipmentBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultEquipmentBinderFactory : IEquipmentBinderFactory
@@ -43,9 +43,9 @@ namespace GS2Studio.Generated.Equipment
 
         public async Task<IEquipmentBinder> CreateAsync(
             EquipmentId id, string propertyId,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEquipmentDiscardNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2 = null,
@@ -54,7 +54,7 @@ namespace GS2Studio.Generated.Equipment
         {
             return await EquipmentBinder.CreateAsync(id, propertyId, gs2, session, cancellationToken, __sdk__exchangeEquipmentDiscardNamespaceRateModel_1, __sdk__transactionConsumeAction_1, __sdk__inventoryEquipmentNamespaceInventoryModelItemModel_2, __sdk__userdataInventoryEquipmentItemModel_2, __sdk__userdataInventoryEquipmentItemModel_3);
         }
-        public IEquipmentBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IEquipmentBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new EquipmentBinderCollection(gs2, session);
         }

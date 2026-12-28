@@ -9,14 +9,14 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Ranking2.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Gs2Ranking2.Model;
+using global::Gs2Bind.Gs2Ranking2;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.GuildRanking
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class GuildRankingHandlerBase : MonoBehaviour
+    public abstract class GuildRankingHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableGuildRankingBinder? Binder { get; }
@@ -32,11 +32,11 @@ namespace GS2Studio.Generated.GuildRanking
 
         public event Action<IActionableGuildRankingBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(GuildRanking model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableGuildRankingBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

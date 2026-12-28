@@ -10,20 +10,20 @@ using GS2Studio.Generated.Item;
 
 namespace GS2Studio.Generated.ExchangeRate
 {
-    public class ExchangeRateOverlayEntry : ScriptableObject
+    public class ExchangeRateOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _kind = default!;
-        [SerializeField] private bool _hasCostItem;
-        [SerializeField] private string _costItem = default!;
-        [SerializeField] private bool _hasCostCount;
-        [SerializeField] private int _costCount = default!;
-        [SerializeField] private bool _hasRewardItem;
-        [SerializeField] private string _rewardItem = default!;
-        [SerializeField] private bool _hasRewardCount;
-        [SerializeField] private int _rewardCount = default!;
-        [SerializeField] private bool _hasStaminaRecovery;
-        [SerializeField] private int _staminaRecovery = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _kind = default!;
+        [global::UnityEngine.SerializeField] private bool _hasCostItem;
+        [global::UnityEngine.SerializeField] private string _costItem = default!;
+        [global::UnityEngine.SerializeField] private bool _hasCostCount;
+        [global::UnityEngine.SerializeField] private int _costCount = default!;
+        [global::UnityEngine.SerializeField] private bool _hasRewardItem;
+        [global::UnityEngine.SerializeField] private string _rewardItem = default!;
+        [global::UnityEngine.SerializeField] private bool _hasRewardCount;
+        [global::UnityEngine.SerializeField] private int _rewardCount = default!;
+        [global::UnityEngine.SerializeField] private bool _hasStaminaRecovery;
+        [global::UnityEngine.SerializeField] private int _staminaRecovery = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

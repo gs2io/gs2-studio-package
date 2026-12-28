@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.IdleStatus.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/IdleStatus/TemplateLabel/RuleLabel")]
-    public sealed class IdleStatusRuleLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/IdleStatus/TemplateLabel/RuleLabel")]
+    public sealed class IdleStatusRuleLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private IdleStatusHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private IdleStatusHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.IdleStatus.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(IdleStatusRuleLabel)} on '{name}': no IdleStatusHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

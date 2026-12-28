@@ -16,8 +16,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Quest;
 using GS2Studio.Generated.QuestCollection;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 
 namespace GS2Studio.Generated.Progress
 {
@@ -30,14 +30,14 @@ namespace GS2Studio.Generated.Progress
     public interface IActionableProgressBinder : IReadOnlyProgressBinder
     {
         ProgressBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Complete(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task Fail(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Complete(global::Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, global::Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Fail(global::Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, global::Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IProgressBinder : IActionableProgressBinder, IDisposable
+    public interface IProgressBinder : IActionableProgressBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -46,8 +46,8 @@ namespace GS2Studio.Generated.Progress
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableProgress _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableProgress MutableModel => _model;
@@ -60,13 +60,13 @@ namespace GS2Studio.Generated.Progress
         /// <inheritdoc cref="Progress.QuestCollection" />
         public QuestCollectionId QuestCollection => _model.QuestCollection;
         /// <inheritdoc cref="Progress.Rewards" />
-        public IReadOnlyList<GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards => _model.Rewards;
+        public IReadOnlyList<global::GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards => _model.Rewards;
 
-        private protected ReadOnlyProgressBinder(MutableProgress model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyProgressBinder(MutableProgress model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -99,7 +99,7 @@ namespace GS2Studio.Generated.Progress
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -112,18 +112,18 @@ namespace GS2Studio.Generated.Progress
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Progress Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Progress Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableProgress? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableProgress
@@ -159,8 +159,8 @@ namespace GS2Studio.Generated.Progress
                     set { __setQuestCollection = true; __valueQuestCollection = value; }
                 }
                 internal bool __setRewards;
-                internal IReadOnlyList<GS2Studio.Generated.ProgressReward.ProgressReward>? __valueRewards = default!;
-                public IReadOnlyList<GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards
+                internal IReadOnlyList<global::GS2Studio.Generated.ProgressReward.ProgressReward>? __valueRewards = default!;
+                public IReadOnlyList<global::GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards
                 {
                     get => __setRewards ? __valueRewards : __scopeOwner.Value.Rewards;
                     set { __setRewards = true; __valueRewards = value; }
@@ -168,7 +168,7 @@ namespace GS2Studio.Generated.Progress
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -218,21 +218,21 @@ namespace GS2Studio.Generated.Progress
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Quest.ProgressLoader __userdataQuestQuestQuestModelLoader;
+        private readonly global::Gs2Bind.Gs2Quest.ProgressLoader __userdataQuestQuestQuestModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal ProgressBinder(
             MutableProgress model,
-            Gs2Domain gs2,
-            IGameSession session
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
 
-            __userdataQuestQuestQuestModelLoader = new Gs2Bind.Gs2Quest.ProgressLoader("Quest");
+            __userdataQuestQuestQuestModelLoader = new global::Gs2Bind.Gs2Quest.ProgressLoader("Quest");
         }
 
 
@@ -246,31 +246,31 @@ namespace GS2Studio.Generated.Progress
 
         public static async Task<ProgressBinder> CreateAsync(
             ProgressId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var model = CreateModel(id);
             var binder = new ProgressBinder(model, gs2, session);
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             var _userdataQuestQuestQuestModel = await __userdataQuestQuestQuestModelLoader.LoadOrNull(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyUserdataQuestQuestQuestModel(_model, _userdataQuestQuestQuestModel);
-            var __rewardsItems = new List<GS2Studio.Generated.ProgressReward.ProgressReward>();
+            var __rewardsItems = new List<global::GS2Studio.Generated.ProgressReward.ProgressReward>();
             if (_userdataQuestQuestQuestModel?.Rewards != null)
             {
                 foreach (var __element in _userdataQuestQuestQuestModel.Rewards)
                 {
                     if (__element == null) continue;
                     if (__element.ItemId == null) continue;
-                    var row = new GS2Studio.Generated.ProgressReward.MutableProgressReward();
-                    row.Id = new GS2Studio.Generated.ProgressReward.ProgressRewardId(string.Empty);
+                    var row = new global::GS2Studio.Generated.ProgressReward.MutableProgressReward();
+                    row.Id = new global::GS2Studio.Generated.ProgressReward.ProgressRewardId(string.Empty);
                     row.ItemId = __element.ItemId;
                     row.Value = __element.Value;
                     __rewardsItems.Add(row);
@@ -280,7 +280,7 @@ namespace GS2Studio.Generated.Progress
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__userdataQuestQuestQuestModelLoader.Subscribe(
@@ -288,24 +288,24 @@ namespace GS2Studio.Generated.Progress
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyUserdataQuestQuestQuestModel(_model, value);
-                    var __rewardsItems = new List<GS2Studio.Generated.ProgressReward.ProgressReward>();
+                    var __rewardsItems = new List<global::GS2Studio.Generated.ProgressReward.ProgressReward>();
                     if (value?.Rewards != null)
                     {
                         foreach (var __element in value.Rewards)
                         {
                             if (__element == null) continue;
                             if (__element.ItemId == null) continue;
-                            var row = new GS2Studio.Generated.ProgressReward.MutableProgressReward();
-                            row.Id = new GS2Studio.Generated.ProgressReward.ProgressRewardId(string.Empty);
+                            var row = new global::GS2Studio.Generated.ProgressReward.MutableProgressReward();
+                            row.Id = new global::GS2Studio.Generated.ProgressReward.ProgressRewardId(string.Empty);
                             row.ItemId = __element.ItemId;
                             row.Value = __element.Value;
                             __rewardsItems.Add(row);
                         }
                     }
                     _model.Rewards = __rewardsItems;
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -321,7 +321,7 @@ namespace GS2Studio.Generated.Progress
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(ProgressBinder));
             }
         }
 
@@ -333,7 +333,7 @@ namespace GS2Studio.Generated.Progress
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(ProgressBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -354,32 +354,32 @@ namespace GS2Studio.Generated.Progress
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Complete(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Complete(global::Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, global::Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Quest.ProgressLoader("Quest").End(_gs2, _session, isComplete: true, rewards: rewards, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Quest.ProgressLoader("Quest").End(_gs2, _session, isComplete: true, rewards: rewards, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Fail(Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Fail(global::Gs2.Unity.Gs2Quest.Model.EzReward[]? rewards = null, global::Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Quest.ProgressLoader("Quest").End(_gs2, _session, isComplete: false, rewards: rewards, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Quest.ProgressLoader("Quest").End(_gs2, _session, isComplete: false, rewards: rewards, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataQuestQuestQuestModel(IMutableProgress model, Gs2.Unity.Gs2Quest.Model.EzProgress? source)
+        public static void ApplyUserdataQuestQuestQuestModel(IMutableProgress model, global::Gs2.Unity.Gs2Quest.Model.EzProgress? source)
         {
             model.InProgress = source != null;
             if (source != null)
             {
-                model.QuestCollection = string.IsNullOrEmpty(source.QuestModelId) || string.IsNullOrEmpty(Gs2.Gs2Quest.Model.QuestModel.GetQuestGroupNameFromGrn(source.QuestModelId)) ? new QuestCollectionId(string.Empty) : (QuestCollectionId)Gs2.Gs2Quest.Model.QuestModel.GetQuestGroupNameFromGrn(source.QuestModelId);
-                model.Quest = string.IsNullOrEmpty(source.QuestModelId) || string.IsNullOrEmpty(Gs2.Gs2Quest.Model.QuestModel.GetQuestNameFromGrn(source.QuestModelId)) ? new QuestId(string.Empty) : (QuestId)Gs2.Gs2Quest.Model.QuestModel.GetQuestNameFromGrn(source.QuestModelId);
+                model.QuestCollection = string.IsNullOrEmpty(source.QuestModelId) || string.IsNullOrEmpty(global::Gs2.Gs2Quest.Model.QuestModel.GetQuestGroupNameFromGrn(source.QuestModelId)) ? new QuestCollectionId(string.Empty) : (QuestCollectionId)global::Gs2.Gs2Quest.Model.QuestModel.GetQuestGroupNameFromGrn(source.QuestModelId);
+                model.Quest = string.IsNullOrEmpty(source.QuestModelId) || string.IsNullOrEmpty(global::Gs2.Gs2Quest.Model.QuestModel.GetQuestNameFromGrn(source.QuestModelId)) ? new QuestId(string.Empty) : (QuestId)global::Gs2.Gs2Quest.Model.QuestModel.GetQuestNameFromGrn(source.QuestModelId);
             }
             else
             {

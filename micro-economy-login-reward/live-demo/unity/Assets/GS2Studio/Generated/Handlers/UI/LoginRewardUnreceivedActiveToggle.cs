@@ -19,16 +19,16 @@ namespace GS2Studio.Generated.LoginReward.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/LoginReward/ActiveToggle/UnreceivedActiveToggle")]
-    public sealed class LoginRewardUnreceivedActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/LoginReward/ActiveToggle/UnreceivedActiveToggle")]
+    public sealed class LoginRewardUnreceivedActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private LoginRewardHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private LoginRewardHandlerBase? _handler;
         // Prefab rows cannot store scene references, so companions must be discoverable through their parent chain.
         [Gs2AutoResolvedHandler]
-        [SerializeField] private LoginRewardCollectionHandlerBase? _loginRewardCollectionHandler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private LoginRewardCollectionHandlerBase? _loginRewardCollectionHandler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -43,7 +43,7 @@ namespace GS2Studio.Generated.LoginReward.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(LoginRewardUnreceivedActiveToggle)} on '{name}': no LoginRewardHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -59,7 +59,7 @@ namespace GS2Studio.Generated.LoginReward.UI
                 if (!_warnedMissingLoginRewardCollectionHandler)
                 {
                     _warnedMissingLoginRewardCollectionHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(LoginRewardUnreceivedActiveToggle)} on '{name}': no LoginRewardCollectionHandlerBase in the parent chain; " +
                         "place one on an ancestor of this component (typically the page root) so this component can read from it. " +
                         "Continuing without it.", this);
@@ -102,17 +102,17 @@ namespace GS2Studio.Generated.LoginReward.UI
         }
 
         // Companion values can change independently, but applying them still requires the current primary model.
-        private void OnLoginRewardCollectionUpdated(GS2Studio.Generated.LoginRewardCollection.LoginRewardCollection companionModel)
+        private void OnLoginRewardCollectionUpdated(global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollection companionModel)
         {
             if (_handler?.Model != null) OnUpdated(_handler.Model);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }
@@ -128,12 +128,12 @@ namespace GS2Studio.Generated.LoginReward.UI
             if (binder == null) return false;
             var parentKey = ((object?)model.LoginRewardCollection.Value)?.ToString();
             var companionKey = ((object?)companion.Id)?.ToString();
-            if (string.IsNullOrEmpty(parentKey) || !string.Equals(parentKey, companionKey, StringComparison.Ordinal))
+            if (string.IsNullOrEmpty(parentKey) || !string.Equals(parentKey, companionKey, global::System.StringComparison.Ordinal))
             {
                 if (!_warnedLoginRewardCollectionReceivedStepsParentMismatch)
                 {
                     _warnedLoginRewardCollectionReceivedStepsParentMismatch = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(LoginRewardUnreceivedActiveToggle)} on '{name}': this row belongs to LoginRewardCollection '{parentKey}', but the LoginRewardCollectionHandlerBase above it holds '{companionKey}'; reading false instead of another row's ReceivedSteps.", this);
                 }
                 return false;

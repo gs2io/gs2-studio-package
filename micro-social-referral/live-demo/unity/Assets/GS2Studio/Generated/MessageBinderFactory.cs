@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Inbox.Model;
-using Gs2Bind.Gs2Inbox;
+using global::Gs2.Unity.Gs2Inbox.Model;
+using global::Gs2Bind.Gs2Inbox;
 
 namespace GS2Studio.Generated.Message
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.Message
     {
         Task<IMessageBinder> CreateAsync(
             MessageId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataInboxMessage_1 = null);
-        IMessageBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IMessageBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultMessageBinderFactory : IMessageBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.Message
 
         public async Task<IMessageBinder> CreateAsync(
             MessageId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataInboxMessage_1 = null)
         {
             return await MessageBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__userdataInboxMessage_1);
         }
-        public IMessageBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IMessageBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new MessageBinderCollection(gs2, session);
         }

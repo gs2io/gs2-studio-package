@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Stamina.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Stamina;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Stamina.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Stamina;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Energy
@@ -25,16 +25,16 @@ namespace GS2Studio.Generated.Energy
     {
         Task<IEnergyBinder> CreateAsync(
             EnergyId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEnergyRecoverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeEnergyConsumeNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__staminaEnergyNamespaceStaminaModel_1 = null,
             string? __sdk__userdataStaminaEnergyStaminaModel_1 = null);
-        IEnergyBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IEnergyBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultEnergyBinderFactory : IEnergyBinderFactory
@@ -43,9 +43,9 @@ namespace GS2Studio.Generated.Energy
 
         public async Task<IEnergyBinder> CreateAsync(
             EnergyId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEnergyRecoverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeEnergyConsumeNamespaceRateModel_1 = null,
@@ -55,7 +55,7 @@ namespace GS2Studio.Generated.Energy
         {
             return await EnergyBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__exchangeEnergyRecoverNamespaceRateModel_1, __sdk__transactionAcquireAction_1, __sdk__exchangeEnergyConsumeNamespaceRateModel_1, __sdk__transactionConsumeAction_1, __sdk__staminaEnergyNamespaceStaminaModel_1, __sdk__userdataStaminaEnergyStaminaModel_1);
         }
-        public IEnergyBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IEnergyBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new EnergyBinderCollection(gs2, session);
         }

@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Limit;
 
 namespace GS2Studio.Generated.StarterGift
 {
@@ -24,9 +24,9 @@ namespace GS2Studio.Generated.StarterGift
     {
         Task<IStarterGiftBinder> CreateAsync(
             StarterGiftId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeExchangeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__limitExchangeStarterGiftNamespaceLimitModel_1 = null);
@@ -38,9 +38,9 @@ namespace GS2Studio.Generated.StarterGift
 
         public async Task<IStarterGiftBinder> CreateAsync(
             StarterGiftId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeExchangeStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__limitExchangeStarterGiftNamespaceLimitModel_1 = null)

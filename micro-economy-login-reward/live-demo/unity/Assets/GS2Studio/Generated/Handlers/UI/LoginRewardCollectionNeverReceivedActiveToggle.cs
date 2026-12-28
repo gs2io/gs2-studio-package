@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/LoginRewardCollection/ActiveToggle/NeverReceivedActiveToggle")]
-    public sealed class LoginRewardCollectionNeverReceivedActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/LoginRewardCollection/ActiveToggle/NeverReceivedActiveToggle")]
+    public sealed class LoginRewardCollectionNeverReceivedActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private LoginRewardCollectionHandlerBase? _handler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private LoginRewardCollectionHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataLoginRewardLoginRewardBonusModel" };
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(LoginRewardCollectionNeverReceivedActiveToggle)} on '{name}': no LoginRewardCollectionHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -84,16 +84,16 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
             if (binder == null) return;
             if (binder.LoadedUserdataLoginRewardLoginRewardBonusModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(LoginRewardCollectionNeverReceivedActiveToggle)} on '{name}': this row's mount surface did not run UserdataLoginRewardLoginRewardBonusModel, which fills what this component reads (LastReceivedAt); those readings render as their default, not as an absent value.", this);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }

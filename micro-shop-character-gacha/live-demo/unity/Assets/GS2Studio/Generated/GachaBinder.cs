@@ -15,11 +15,11 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Lottery.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Lottery;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Lottery.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Lottery;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.GachaRarityRate;
 using GS2Studio.Generated.GachaRarity;
 using GS2Studio.Generated.Runtime;
@@ -56,32 +56,32 @@ namespace GS2Studio.Generated.Gacha
         GachaMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Lottery.LotteryModelLoader</c> load on <c>__lotteryCharacterGachaNamespaceLotteryModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Lottery.LotteryModelLoader</c> load on <c>__lotteryCharacterGachaNamespaceLotteryModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ShowcaseCharacterGacha_SalesItemMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ShowcaseCharacterGacha_DisplayItemMaster: does not supply SDK backing key name.</remarks>
         bool LoadedLotteryCharacterGachaNamespaceLotteryModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Showcase.DisplayItemLoader</c> load on <c>__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Showcase.DisplayItemLoader</c> load on <c>__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>LotteryCharacterGachaMaster: does not supply SDK backing key displayItemId.</remarks>
         bool LoadedShowcaseCharacterGachaNamespaceShowcaseDisplayItem { get; }
-        Task<IGachaRarityRateBinder> GetGachaRarityRate(GachaRarityId rarity, CancellationToken cancellationToken = default);
+        Task<IGachaRarityRateBinder> GetGachaRarityRate(GachaRarityId rarity, global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Collection consumers can dispatch actions without taking over subscription or disposal.</summary>
     public interface IActionableGachaBinder : IReadOnlyGachaBinder
     {
         GachaBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Buy(int? quantity = null, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task<GS2Studio.Generated.GachaOffer.IReadOnlyGachaOfferBinderCollection> GetGachaOffers(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task Buy(int? quantity = null, global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task<global::GS2Studio.Generated.GachaOffer.IReadOnlyGachaOfferBinderCollection> GetGachaOffers(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IGachaBinder : IActionableGachaBinder, IDisposable
+    public interface IGachaBinder : IActionableGachaBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -90,8 +90,8 @@ namespace GS2Studio.Generated.Gacha
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableGacha _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableGacha MutableModel => _model;
@@ -110,11 +110,11 @@ namespace GS2Studio.Generated.Gacha
         public abstract bool LoadedShowcaseCharacterGachaNamespaceShowcaseDisplayItem { get; }
 
 
-        private protected ReadOnlyGachaBinder(MutableGacha model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyGachaBinder(MutableGacha model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -122,7 +122,7 @@ namespace GS2Studio.Generated.Gacha
         protected virtual bool __scopeNavigationOwnerAlive => true;
 
         #region Single-fetch navigation
-        public async Task<IGachaRarityRateBinder> GetGachaRarityRate(GachaRarityId rarity, CancellationToken cancellationToken = default)
+        public async Task<IGachaRarityRateBinder> GetGachaRarityRate(GachaRarityId rarity, global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposedForNavigation();
             return await GachaRarityRateBinder.CreateAsync(_model.Id, rarity, _gs2, _session, cancellationToken);
@@ -155,7 +155,7 @@ namespace GS2Studio.Generated.Gacha
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -168,18 +168,18 @@ namespace GS2Studio.Generated.Gacha
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Gacha Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Gacha Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableGacha? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableGacha
@@ -203,7 +203,7 @@ namespace GS2Studio.Generated.Gacha
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -250,25 +250,25 @@ namespace GS2Studio.Generated.Gacha
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection? _gachaOffersRoot;
-        private Task<GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection>? _gachaOffersRootTask;
+        private global::GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection? _gachaOffersRoot;
+        private Task<global::GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection>? _gachaOffersRootTask;
 
-        private readonly Gs2Bind.Gs2Lottery.LotteryModelLoader __lotteryCharacterGachaNamespaceLotteryModelLoader;
-        private readonly Gs2Bind.Gs2Showcase.DisplayItemLoader __showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader;
+        private readonly global::Gs2Bind.Gs2Lottery.LotteryModelLoader __lotteryCharacterGachaNamespaceLotteryModelLoader;
+        private readonly global::Gs2Bind.Gs2Showcase.DisplayItemLoader __showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader;
 
         private readonly GachaMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__lotteryCharacterGachaNamespaceLotteryModelLoader</c> reads.</summary>
         /// <remarks>ShowcaseCharacterGacha_SalesItemMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ShowcaseCharacterGacha_DisplayItemMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__lotteryCharacterGachaNamespaceLotteryModelLoader => _mountSurfaceValue is GachaMountSurface.Full or GachaMountSurface.LotteryCharacterGachaMaster;
+        private bool Runs__lotteryCharacterGachaNamespaceLotteryModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Gacha.GachaMountSurface.Full or global::GS2Studio.Generated.Gacha.GachaMountSurface.LotteryCharacterGachaMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader</c> reads.</summary>
         /// <remarks>LotteryCharacterGachaMaster: does not supply SDK backing key displayItemId.</remarks>
-        private bool Runs__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader => _mountSurfaceValue is GachaMountSurface.Full or GachaMountSurface.ShowcaseCharacterGacha_SalesItemMaster or GachaMountSurface.ShowcaseCharacterGacha_DisplayItemMaster;
+        private bool Runs__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader => _mountSurfaceValue is global::GS2Studio.Generated.Gacha.GachaMountSurface.Full or global::GS2Studio.Generated.Gacha.GachaMountSurface.ShowcaseCharacterGacha_SalesItemMaster or global::GS2Studio.Generated.Gacha.GachaMountSurface.ShowcaseCharacterGacha_DisplayItemMaster;
 
         /// <inheritdoc />
         public override GachaMountSurface MountSurface => _mountSurfaceValue;
@@ -282,17 +282,17 @@ namespace GS2Studio.Generated.Gacha
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal GachaBinder(
             MutableGacha model,
-            Gs2Domain gs2,
-            IGameSession session,
-            GachaMountSurface _mountSurface = GachaMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            GachaMountSurface _mountSurface = global::GS2Studio.Generated.Gacha.GachaMountSurface.Full,
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null,
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __lotteryCharacterGachaNamespaceLotteryModelLoader = Runs__lotteryCharacterGachaNamespaceLotteryModelLoader ? new Gs2Bind.Gs2Lottery.LotteryModelLoader("CharacterGacha", (string.IsNullOrEmpty(__sdk__lotteryCharacterGachaNamespaceLotteryModel_1) ? _model.Id : __sdk__lotteryCharacterGachaNamespaceLotteryModel_1!)) : null!;
-            __showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader = Runs__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader ? new Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", (string.IsNullOrEmpty(__sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2!)) : null!;
+            __lotteryCharacterGachaNamespaceLotteryModelLoader = Runs__lotteryCharacterGachaNamespaceLotteryModelLoader ? new global::Gs2Bind.Gs2Lottery.LotteryModelLoader("CharacterGacha", (string.IsNullOrEmpty(__sdk__lotteryCharacterGachaNamespaceLotteryModel_1) ? _model.Id : __sdk__lotteryCharacterGachaNamespaceLotteryModel_1!)) : null!;
+            __showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader = Runs__showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader ? new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", (string.IsNullOrEmpty(__sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2!)) : null!;
         }
 
 
@@ -306,9 +306,9 @@ namespace GS2Studio.Generated.Gacha
 
         public static async Task<GachaBinder> CreateAsync(
             GachaId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null,
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null)
         {
@@ -317,7 +317,7 @@ namespace GS2Studio.Generated.Gacha
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -333,11 +333,11 @@ namespace GS2Studio.Generated.Gacha
             {
                 // CreateModel owns identity; applying SDK fields must not replace it.
             }
-            GachaOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.Gacha.GachaOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__lotteryCharacterGachaNamespaceLotteryModelLoader)
@@ -347,13 +347,13 @@ namespace GS2Studio.Generated.Gacha
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                             // CreateModel owns identity; applying SDK fields must not replace it.
                         }
-                        GachaOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.Gacha.GachaOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -365,13 +365,13 @@ namespace GS2Studio.Generated.Gacha
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                             // CreateModel owns identity; applying SDK fields must not replace it.
                         }
-                        GachaOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.Gacha.GachaOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -395,7 +395,7 @@ namespace GS2Studio.Generated.Gacha
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(GachaBinder));
             }
         }
 
@@ -407,7 +407,7 @@ namespace GS2Studio.Generated.Gacha
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(GachaBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -429,19 +429,19 @@ namespace GS2Studio.Generated.Gacha
             _unsubscribers.Clear();
             _gachaOffersRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Buy(int? quantity = null, Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Buy(int? quantity = null, global::Gs2.Unity.Gs2Showcase.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", _model.Id).Buy(_gs2, _session, quantity: quantity, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", _model.Id).Buy(_gs2, _session, quantity: quantity, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.GachaOffer.IReadOnlyGachaOfferBinderCollection> GetGachaOffers(CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.GachaOffer.IReadOnlyGachaOfferBinderCollection> GetGachaOffers(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureGachaOffersRootAsync(cancellationToken);
@@ -450,14 +450,14 @@ namespace GS2Studio.Generated.Gacha
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection> EnsureGachaOffersRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection> EnsureGachaOffersRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
             if (_gachaOffersRootTask == null)
             {
                 _gachaOffersRootTask = BuildGachaOffersRootAsync(cancellationToken);
             }
             var task = _gachaOffersRootTask;
-            GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection root;
+            global::GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection root;
             try
             {
                 root = await task;
@@ -473,9 +473,9 @@ namespace GS2Studio.Generated.Gacha
             return _gachaOffersRoot;
         }
 
-        private async Task<GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection> BuildGachaOffersRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection> BuildGachaOffersRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection.CreateFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(_gs2, _session, cancellationToken);
+            var root = await global::GS2Studio.Generated.GachaOffer.GachaOfferBinderCollection.CreateFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(_gs2, _session, cancellationToken);
             try { root.SubscribeFromShowcaseCharacterGacha_DisplayItemMasterData(); }
             catch { root.Dispose(); throw; }
             return root;

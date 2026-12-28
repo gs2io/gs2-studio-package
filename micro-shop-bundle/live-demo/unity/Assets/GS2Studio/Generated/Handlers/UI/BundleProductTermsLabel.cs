@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.BundleProduct.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/BundleProduct/TemplateLabel/TermsLabel")]
-    public sealed class BundleProductTermsLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/BundleProduct/TemplateLabel/TermsLabel")]
+    public sealed class BundleProductTermsLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private BundleProductHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private BundleProductHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.BundleProduct.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(BundleProductTermsLabel)} on '{name}': no BundleProductHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

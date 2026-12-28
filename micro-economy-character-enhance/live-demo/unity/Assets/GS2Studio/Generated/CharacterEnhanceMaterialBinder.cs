@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -54,26 +54,26 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         CharacterEnhanceMaterialMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterEnhanceMaterialUser: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterEnhanceMaterialUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeCharacterEnhanceMaterialGetNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Count</c>, <c>ItemId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Count</c>, <c>ItemId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemModelLoader</c> load on <c>__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader</c>. False means this path does not supply <c>Metadata</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader</c> load on <c>__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader</c>. False means this path does not supply <c>Metadata</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeCharacterEnhanceMaterialGetMaster: does not supply SDK backing key name.</remarks>
         bool LoadedInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel { get; }
@@ -83,13 +83,13 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
     public interface IActionableCharacterEnhanceMaterialBinder : IReadOnlyCharacterEnhanceMaterialBinder
     {
         CharacterEnhanceMaterialBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Get(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Get(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ICharacterEnhanceMaterialBinder : IActionableCharacterEnhanceMaterialBinder, IDisposable
+    public interface ICharacterEnhanceMaterialBinder : IActionableCharacterEnhanceMaterialBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -98,8 +98,8 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableCharacterEnhanceMaterial _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableCharacterEnhanceMaterial MutableModel => _model;
@@ -128,11 +128,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public abstract bool LoadedInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel { get; }
 
 
-        private protected ReadOnlyCharacterEnhanceMaterialBinder(MutableCharacterEnhanceMaterial model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyCharacterEnhanceMaterialBinder(MutableCharacterEnhanceMaterial model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -165,7 +165,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -178,18 +178,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public CharacterEnhanceMaterial Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public CharacterEnhanceMaterial Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableCharacterEnhanceMaterial? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableCharacterEnhanceMaterial
@@ -227,7 +227,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -276,36 +276,36 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.SimpleItemModelLoader __inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.SimpleItemLoader __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader __inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.SimpleItemLoader __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader;
 
         private readonly CharacterEnhanceMaterialMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterEnhanceMaterialUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.Full or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterEnhanceMaterialMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterEnhanceMaterialUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
+        private bool Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.Full or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> reads.</summary>
-        private bool Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
+        private bool Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.Full or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
 
         /// <summary>On these paths the row comes from a copy of the master list <c>__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
-        private bool LoadsOrNull__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
+        private bool LoadsOrNull__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>ExchangeCharacterEnhanceMaterialGetMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialUser;
+        private bool Runs__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.Full or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialUser;
 
         /// <inheritdoc />
         public override CharacterEnhanceMaterialMountSurface MountSurface => _mountSurfaceValue;
@@ -317,7 +317,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public override bool LoadedExchangeCharacterEnhanceMaterialGetNamespaceRateModel => Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel => _mountSurfaceValue is CharacterEnhanceMaterialMountSurface.Full or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster or CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialUser;
+        public override bool LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel => _mountSurfaceValue is global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.Full or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialMaster or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.ExchangeCharacterEnhanceMaterialGetMaster or global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.InventoryCharacterEnhanceMaterialUser;
 
         /// <inheritdoc />
         public override bool LoadedInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel => Runs__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader;
@@ -325,9 +325,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal CharacterEnhanceMaterialBinder(
             MutableCharacterEnhanceMaterial model,
-            Gs2Domain gs2,
-            IGameSession session,
-            CharacterEnhanceMaterialMountSurface _mountSurface = CharacterEnhanceMaterialMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            CharacterEnhanceMaterialMountSurface _mountSurface = global::GS2Studio.Generated.CharacterEnhanceMaterial.CharacterEnhanceMaterialMountSurface.Full,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1 = null,
             string? __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
@@ -336,10 +336,10 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         {
 
             _mountSurfaceValue = _mountSurface;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterEnhanceMaterialGet", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader = Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceMaterialGet", (string.IsNullOrEmpty(__sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1!)) : null!;
-            __inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader ? new Gs2Bind.Gs2Inventory.SimpleItemModelLoader("CharacterEnhanceMaterial", "Material", (string.IsNullOrEmpty(__sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
-            __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader = Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader ? new Gs2Bind.Gs2Inventory.SimpleItemLoader("CharacterEnhanceMaterial", "Material", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterEnhanceMaterialSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCharacterEnhanceMaterialSimpleItemModel_2!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterEnhanceMaterialGet", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader = Runs__exchangeCharacterEnhanceMaterialGetNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceMaterialGet", (string.IsNullOrEmpty(__sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1!)) : null!;
+            __inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader("CharacterEnhanceMaterial", "Material", (string.IsNullOrEmpty(__sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
+            __userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader = Runs__userdataInventoryCharacterEnhanceMaterialSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemLoader("CharacterEnhanceMaterial", "Material", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterEnhanceMaterialSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCharacterEnhanceMaterialSimpleItemModel_2!)) : null!;
         }
 
 
@@ -353,9 +353,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
 
         public static async Task<CharacterEnhanceMaterialBinder> CreateAsync(
             CharacterEnhanceMaterialId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1 = null,
             string? __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
@@ -366,7 +366,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -399,7 +399,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__transactionAcquireActionLoader)
@@ -409,12 +409,12 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value != null) RestoreId(_model, value.Action, value.Request);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -426,11 +426,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -442,9 +442,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -456,9 +456,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInventoryCharacterEnhanceMaterialSimpleItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -490,7 +490,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(CharacterEnhanceMaterialBinder));
             }
         }
 
@@ -502,7 +502,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(CharacterEnhanceMaterialBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -523,20 +523,20 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Get(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Get(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceMaterialGet", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterEnhanceMaterialGet", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel(IMutableCharacterEnhanceMaterial model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel? source)
+        public static void ApplyInventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel(IMutableCharacterEnhanceMaterial model, global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel? source)
         {
             if (source != null)
             {
@@ -549,7 +549,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInventoryCharacterEnhanceMaterialSimpleItemModel(IMutableCharacterEnhanceMaterial model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItem? source)
+        public static void ApplyUserdataInventoryCharacterEnhanceMaterialSimpleItemModel(IMutableCharacterEnhanceMaterial model, global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem? source)
         {
             if (source != null)
             {
@@ -569,7 +569,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public static bool RestoreId(IMutableCharacterEnhanceMaterial model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inventory:AcquireSimpleItemsByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "CharacterEnhanceMaterial" && ReadRequestValue(request, new string[] { "inventoryName" }) == "Material")
             {
                 var __value = ReadRequestValue(request, new string[] { "acquireCounts", "[0]", "itemName" });
@@ -582,9 +582,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

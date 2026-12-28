@@ -14,11 +14,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Mission.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Mission;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Mission.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Mission;
 
 namespace GS2Studio.Generated.MissionCounter
 {
@@ -28,18 +28,18 @@ namespace GS2Studio.Generated.MissionCounter
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IMissionCounterBinderCollection : IReadOnlyMissionCounterBinderCollection, IDisposable
+    public interface IMissionCounterBinderCollection : IReadOnlyMissionCounterBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyMissionCounterBinder> Comparer { get; set; }
         event Action<IMissionCounterBinder> ItemAdded;
         event Action<IMissionCounterBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromMissionMissionMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromMissionMissionMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeMissionAdvanceMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeMissionAdvanceMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromMissionMissionUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromMissionMissionUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromMissionMissionMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromMissionMissionMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeMissionAdvanceMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeMissionAdvanceMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromMissionMissionUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromMissionMissionUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -78,7 +78,7 @@ namespace GS2Studio.Generated.MissionCounter
         public virtual IEnumerator<IActionableMissionCounterBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual MissionCounterBinderCollection? GetRootSource() => _rootSource;
 
@@ -107,13 +107,13 @@ namespace GS2Studio.Generated.MissionCounter
 
     public sealed class MissionCounterBinderCollection : ReadOnlyMissionCounterBinderCollection, IMissionCounterBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<MissionCounterBinder> _binders = new List<MissionCounterBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, MissionCounterBinder> _bindersByRowKey = new Dictionary<string, MissionCounterBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyMissionCounterBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyMissionCounterBinderCollection>>();
         private bool _disposed;
@@ -131,7 +131,7 @@ namespace GS2Studio.Generated.MissionCounter
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyMissionCounterBinder> _configuredComparer = MissionCounterBinderComparer.Default;
         private IComparer<IReadOnlyMissionCounterBinder> _effectiveComparer =
@@ -143,7 +143,7 @@ namespace GS2Studio.Generated.MissionCounter
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new MissionCounterBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -168,8 +168,8 @@ namespace GS2Studio.Generated.MissionCounter
         public event Action<IMissionCounterBinder>? ItemRemoved;
 
         public MissionCounterBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -178,9 +178,9 @@ namespace GS2Studio.Generated.MissionCounter
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Mission.CounterModelArrayLoader("Mission").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("MissionAdvance").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Mission.CounterArrayLoader("Mission").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Mission.CounterModelArrayLoader("Mission").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("MissionAdvance").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Mission.CounterArrayLoader("Mission").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -227,42 +227,42 @@ namespace GS2Studio.Generated.MissionCounter
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<MissionCounterBinderCollection> CreateFromMissionMissionMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new MissionCounterBinderCollection(gs2, session);
             await coll.MountFromMissionMissionMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromMissionMissionMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromMissionMissionMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromMissionMissionMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromMissionMissionMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromMissionMissionMasterItems");
             _pendingCollectionAxis = "ReconcileFromMissionMissionMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Mission.CounterModelArrayLoader("Mission");
+                var arrayLoader = new global::Gs2Bind.Gs2Mission.CounterModelArrayLoader("Mission");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionMasterItems", updateVersion)) return;
@@ -274,25 +274,25 @@ namespace GS2Studio.Generated.MissionCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromMissionMissionMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromMissionMissionMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromMissionMissionMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromMissionMissionMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Mission.CounterModelArrayLoader("Mission");
+            var arrayLoader = new global::Gs2Bind.Gs2Mission.CounterModelArrayLoader("Mission");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -302,11 +302,11 @@ namespace GS2Studio.Generated.MissionCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromMissionMissionMasterItems");
                     try
                     {
-                        await ReconcileFromMissionMissionMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromMissionMissionMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -320,14 +320,14 @@ namespace GS2Studio.Generated.MissionCounter
             }
         }
 
-        private async Task ReconcileFromMissionMissionMasterItems(IList<Gs2.Unity.Gs2Mission.Model.EzCounterModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromMissionMissionMasterItems(IList<global::Gs2.Unity.Gs2Mission.Model.EzCounterModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractMissionMissionMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -339,7 +339,7 @@ namespace GS2Studio.Generated.MissionCounter
                 if (existing != null && EqualityComparer<MissionCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyMissionMissionMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"masterData\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"masterData\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromMissionMissionMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -350,7 +350,7 @@ namespace GS2Studio.Generated.MissionCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<MissionCounterId>.Default.Equals(raced.Id, nextId)) { ApplyMissionMissionMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"masterData\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<MissionCounterId>.Default.Equals(raced.Id, nextId)) { ApplyMissionMissionMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"masterData\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -358,18 +358,18 @@ namespace GS2Studio.Generated.MissionCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"masterData\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"masterData\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "masterData", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "micro-economy-mission", "mdr_5Z7G0Z6F359G1APS9TBY5BFARQ", "mission", "CounterModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionMasterItems", updateVersion)) return;
@@ -381,7 +381,7 @@ namespace GS2Studio.Generated.MissionCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -401,18 +401,18 @@ namespace GS2Studio.Generated.MissionCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<MissionCounterBinder?> BuildBinderFromMissionMissionMasterItem(Gs2.Unity.Gs2Mission.Model.EzCounterModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<MissionCounterBinder?> BuildBinderFromMissionMissionMasterItem(global::Gs2.Unity.Gs2Mission.Model.EzCounterModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = MissionCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(MissionCounterId) : new MissionCounterId(item.Name)));
             ApplyMissionMissionMasterItemTo(model, item);
@@ -421,51 +421,51 @@ namespace GS2Studio.Generated.MissionCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyMissionMissionMasterItemTo(MutableMissionCounter model, Gs2.Unity.Gs2Mission.Model.EzCounterModel item)
+        private static void ApplyMissionMissionMasterItemTo(MutableMissionCounter model, global::Gs2.Unity.Gs2Mission.Model.EzCounterModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private MissionCounterId ExtractMissionMissionMasterIdentity(Gs2.Unity.Gs2Mission.Model.EzCounterModel item)
+        private MissionCounterId ExtractMissionMissionMasterIdentity(global::Gs2.Unity.Gs2Mission.Model.EzCounterModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(MissionCounterId) : new MissionCounterId(item.Name));
         }
 
-        private string? ExtractMissionMissionMasterRowKey(Gs2.Unity.Gs2Mission.Model.EzCounterModel item)
+        private string? ExtractMissionMissionMasterRowKey(global::Gs2.Unity.Gs2Mission.Model.EzCounterModel item)
         {
             var id = ExtractMissionMissionMasterIdentity(item);
             if (EqualityComparer<MissionCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"MissionMission\",\"micro-economy-mission\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",null,null,\"micro-economy-mission\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"MissionMission\",\"micro-economy-mission\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",null,null,\"micro-economy-mission\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<MissionCounterBinderCollection> CreateFromExchangeMissionAdvanceMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new MissionCounterBinderCollection(gs2, session);
             await coll.MountFromExchangeMissionAdvanceMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeMissionAdvanceMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeMissionAdvanceMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeMissionAdvanceMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeMissionAdvanceMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeMissionAdvanceMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeMissionAdvanceMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("MissionAdvance");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("MissionAdvance");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeMissionAdvanceMasterItems", updateVersion)) return;
@@ -477,25 +477,25 @@ namespace GS2Studio.Generated.MissionCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeMissionAdvanceMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeMissionAdvanceMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeMissionAdvanceMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeMissionAdvanceMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("MissionAdvance");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("MissionAdvance");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -505,11 +505,11 @@ namespace GS2Studio.Generated.MissionCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeMissionAdvanceMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeMissionAdvanceMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeMissionAdvanceMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -523,14 +523,14 @@ namespace GS2Studio.Generated.MissionCounter
             }
         }
 
-        private async Task ReconcileFromExchangeMissionAdvanceMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeMissionAdvanceMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeMissionAdvanceMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeMissionAdvanceMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -542,7 +542,7 @@ namespace GS2Studio.Generated.MissionCounter
                 if (existing != null && EqualityComparer<MissionCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeMissionAdvanceMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission-demo\",\"masterData\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission-demo\",\"masterData\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeMissionAdvanceMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -553,7 +553,7 @@ namespace GS2Studio.Generated.MissionCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<MissionCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeMissionAdvanceMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission-demo\",\"masterData\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<MissionCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeMissionAdvanceMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission-demo\",\"masterData\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -561,18 +561,18 @@ namespace GS2Studio.Generated.MissionCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission-demo\",\"masterData\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission-demo\",\"masterData\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission-demo", "masterData", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "micro-economy-mission-demo", "mdr_21DB51BXCRBDQBFYF1JB1TQQ8M", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeMissionAdvanceMasterItems", updateVersion)) return;
@@ -584,7 +584,7 @@ namespace GS2Studio.Generated.MissionCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -604,18 +604,18 @@ namespace GS2Studio.Generated.MissionCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<MissionCounterBinder?> BuildBinderFromExchangeMissionAdvanceMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<MissionCounterBinder?> BuildBinderFromExchangeMissionAdvanceMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = MissionCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(MissionCounterId) : new MissionCounterId(item.Name)));
             ApplyExchangeMissionAdvanceMasterItemTo(model, item);
@@ -624,51 +624,51 @@ namespace GS2Studio.Generated.MissionCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeMissionAdvanceMasterItemTo(MutableMissionCounter model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeMissionAdvanceMasterItemTo(MutableMissionCounter model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private MissionCounterId ExtractExchangeMissionAdvanceMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private MissionCounterId ExtractExchangeMissionAdvanceMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(MissionCounterId) : new MissionCounterId(item.Name));
         }
 
-        private string? ExtractExchangeMissionAdvanceMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeMissionAdvanceMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeMissionAdvanceMasterIdentity(item);
             if (EqualityComparer<MissionCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeMissionAdvance\",\"micro-economy-mission-demo\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",null,null,\"micro-economy-mission-demo\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeMissionAdvance\",\"micro-economy-mission-demo\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",null,null,\"micro-economy-mission-demo\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<MissionCounterBinderCollection> CreateFromMissionMissionUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new MissionCounterBinderCollection(gs2, session);
             await coll.MountFromMissionMissionUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromMissionMissionUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromMissionMissionUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromMissionMissionUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromMissionMissionUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromMissionMissionUserItems");
             _pendingCollectionAxis = "ReconcileFromMissionMissionUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Mission.CounterArrayLoader("Mission");
+                var arrayLoader = new global::Gs2Bind.Gs2Mission.CounterArrayLoader("Mission");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionUserItems", updateVersion)) return;
@@ -680,25 +680,25 @@ namespace GS2Studio.Generated.MissionCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromMissionMissionUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromMissionMissionUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromMissionMissionUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromMissionMissionUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Mission.CounterArrayLoader("Mission");
+            var arrayLoader = new global::Gs2Bind.Gs2Mission.CounterArrayLoader("Mission");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -708,11 +708,11 @@ namespace GS2Studio.Generated.MissionCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromMissionMissionUserItems");
                     try
                     {
-                        await ReconcileFromMissionMissionUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromMissionMissionUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -726,14 +726,14 @@ namespace GS2Studio.Generated.MissionCounter
             }
         }
 
-        private async Task ReconcileFromMissionMissionUserItems(IList<Gs2.Unity.Gs2Mission.Model.EzCounter> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromMissionMissionUserItems(IList<global::Gs2.Unity.Gs2Mission.Model.EzCounter> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractMissionMissionUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -745,7 +745,7 @@ namespace GS2Studio.Generated.MissionCounter
                 if (existing != null && EqualityComparer<MissionCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyMissionMissionUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"userData\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",\"mission\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"userData\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",\"mission\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromMissionMissionUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -756,7 +756,7 @@ namespace GS2Studio.Generated.MissionCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<MissionCounterId>.Default.Equals(raced.Id, nextId)) { ApplyMissionMissionUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"userData\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",\"mission\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id)) == 1); }
+                        if (raced != null && EqualityComparer<MissionCounterId>.Default.Equals(raced.Id, nextId)) { ApplyMissionMissionUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"userData\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",\"mission\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -764,18 +764,18 @@ namespace GS2Studio.Generated.MissionCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"userData\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",\"mission\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-mission\",\"userData\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",\"mission\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-mission", "userData", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "micro-economy-mission", "udr_2D1KXNH7QQ9KMS364S53H0YHWB", "mission", "Counter", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromMissionMissionUserItems", updateVersion)) return;
@@ -787,7 +787,7 @@ namespace GS2Studio.Generated.MissionCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -807,18 +807,18 @@ namespace GS2Studio.Generated.MissionCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<MissionCounterBinder?> BuildBinderFromMissionMissionUserItem(Gs2.Unity.Gs2Mission.Model.EzCounter item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<MissionCounterBinder?> BuildBinderFromMissionMissionUserItem(global::Gs2.Unity.Gs2Mission.Model.EzCounter item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = MissionCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(MissionCounterId) : new MissionCounterId(item.Name)));
             ApplyMissionMissionUserItemTo(model, item);
@@ -827,23 +827,23 @@ namespace GS2Studio.Generated.MissionCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyMissionMissionUserItemTo(MutableMissionCounter model, Gs2.Unity.Gs2Mission.Model.EzCounter item)
+        private static void ApplyMissionMissionUserItemTo(MutableMissionCounter model, global::Gs2.Unity.Gs2Mission.Model.EzCounter item)
         {
             MissionCounterBinder.ApplyUserdataMissionMissionCounterModel(model, item);
         }
 
-        private MissionCounterId ExtractMissionMissionUserIdentity(Gs2.Unity.Gs2Mission.Model.EzCounter item)
+        private MissionCounterId ExtractMissionMissionUserIdentity(global::Gs2.Unity.Gs2Mission.Model.EzCounter item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(MissionCounterId) : new MissionCounterId(item.Name));
         }
 
-        private string? ExtractMissionMissionUserRowKey(Gs2.Unity.Gs2Mission.Model.EzCounter item)
+        private string? ExtractMissionMissionUserRowKey(global::Gs2.Unity.Gs2Mission.Model.EzCounter item)
         {
             var id = ExtractMissionMissionUserIdentity(item);
             if (EqualityComparer<MissionCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"MissionMission\",null,null,\"micro-economy-mission\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",null,null,\"mission\",\"Counter\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"MissionMission\",null,null,\"micro-economy-mission\",\"udr_2D1KXNH7QQ9KMS364S53H0YHWB\",null,null,\"mission\",\"Counter\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class MissionCounterBinderComparer : IComparer<IReadOnlyMissionCounterBinder>

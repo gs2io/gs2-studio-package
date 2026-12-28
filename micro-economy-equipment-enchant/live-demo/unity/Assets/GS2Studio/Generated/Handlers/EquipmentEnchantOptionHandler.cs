@@ -15,17 +15,17 @@ using UnityEngine;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentEnchant;
-using Gs2.Unity.Gs2Enchant.Model;
-using Gs2Bind.Gs2Enchant;
+using global::Gs2.Unity.Gs2Enchant.Model;
+using global::Gs2Bind.Gs2Enchant;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
 {
-    [AddComponentMenu("GS2 Studio/DomainType/EquipmentEnchantOption/EquipmentEnchantOption Handler")]
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/EquipmentEnchantOption/EquipmentEnchantOption Handler")]
     public sealed class EquipmentEnchantOptionHandler : EquipmentEnchantOptionHandlerBase
     {
-        [SerializeField] private string? _id;
-        [SerializeField] private string? _enchant;
+        [global::UnityEngine.SerializeField] private string? _id;
+        [global::UnityEngine.SerializeField] private string? _enchant;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
         private IGs2RuntimeContextProvider? _runtimeOverride;
@@ -85,7 +85,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         }
 
         /// <inheritdoc cref="Reload"/>
-        public async Task ReloadAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task ReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             if (_isDestroyed) return;
             // Advance before validation so even an unusable new target supersedes an older in-flight reload.
@@ -96,13 +96,13 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 if (generation != _bindingIntentGeneration) return;
                 var provider = ResolveRuntimeProvider();
                 if (provider == null)
-                    throw new InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
+                    throw new global::System.InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
                 if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null)
-                    throw new InvalidOperationException("GS2 runtime context is not available.");
+                    throw new global::System.InvalidOperationException("GS2 runtime context is not available.");
                 if (string.IsNullOrEmpty(_id))
-                    throw new InvalidOperationException("Identity key '_id' is not set.");
+                    throw new global::System.InvalidOperationException("Identity key '_id' is not set.");
                 if (string.IsNullOrEmpty(_enchant))
-                    throw new InvalidOperationException("Identity key '_enchant' is not set.");
+                    throw new global::System.InvalidOperationException("Identity key '_enchant' is not set.");
                 var binder = await ResolveBinderFactory().CreateAsync(new EquipmentEnchantOptionId(_id), new EquipmentEnchantId(_enchant), gs2, session, cancellationToken);
                 // A stale factory result still needs disposal even though it must never become the active binder.
                 if (generation != _bindingIntentGeneration)
@@ -113,12 +113,12 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 _ownsBinder = true;
                 Attach(binder, subscribe: true, generation);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Cancellation must reach the awaiting caller without being reported as a binding failure.
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
                 // Superseded reloads must not raise Failed for the current target; their awaiting callers still receive the exception.
                 if (generation == _bindingIntentGeneration) RaiseFailed(ex);
@@ -130,20 +130,20 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         /// Log failures instead of letting exceptions escape Unity lifecycle async-void entry points.
         /// Cancellation still propagates to their cancellation handler.
         /// </summary>
-        public async Task<bool> TryReloadAsync(CancellationToken cancellationToken = default)
+        public async Task<bool> TryReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
                 await ReloadAsync(cancellationToken);
                 return true;
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
-                Debug.LogException(ex, this);
+                global::UnityEngine.Debug.LogException(ex, this);
                 return false;
             }
         }
@@ -176,11 +176,11 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             try
             {
                 if (_binder != null) return;
-                await UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
+                await global::Cysharp.Threading.Tasks.UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
                 if (_binder != null) return;
                 await TryReloadAsync(cancellationToken);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Destruction while waiting for runtime readiness is an expected shutdown path.
             }

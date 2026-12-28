@@ -9,15 +9,15 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.Energy;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EnergyProduct
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class EnergyProductHandlerBase : MonoBehaviour
+    public abstract class EnergyProductHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableEnergyProductBinder? Binder { get; }
@@ -30,11 +30,11 @@ namespace GS2Studio.Generated.EnergyProduct
 
         public event Action<IActionableEnergyProductBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(EnergyProduct model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableEnergyProductBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

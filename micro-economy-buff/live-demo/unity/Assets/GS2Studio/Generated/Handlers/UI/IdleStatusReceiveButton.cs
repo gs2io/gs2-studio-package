@@ -19,21 +19,21 @@ using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.IdleStatus.UI
 {
-    [AddComponentMenu("GS2 Studio/DomainType/IdleStatus/ButtonAction/ReceiveButton")]
-    public sealed class IdleStatusReceiveButton : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/IdleStatus/ButtonAction/ReceiveButton")]
+    public sealed class IdleStatusReceiveButton : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private IdleStatusHandlerBase? _handler;
-        [SerializeField] private Button? _button;
+        [global::UnityEngine.SerializeField] private IdleStatusHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Button? _button;
 
         /// <summary>Completion hooks serve screen effects; bound values refresh through binder subscriptions.</summary>
-        [SerializeField] private UnityEvent _onCompleted = new UnityEvent();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.Events.UnityEvent _onCompleted = new global::UnityEngine.Events.UnityEvent();
 
         /// <summary>The SDK error-event shape lets existing GS2 error handlers receive failures directly.</summary>
-        [SerializeField] private ErrorEvent _onFailed = new ErrorEvent();
+        [global::UnityEngine.SerializeField] private global::Gs2.Unity.Util.ErrorEvent _onFailed = new global::Gs2.Unity.Util.ErrorEvent();
 
-        public UnityEvent OnCompleted => _onCompleted;
-        public ErrorEvent OnFailed => _onFailed;
+        public global::UnityEngine.Events.UnityEvent OnCompleted => _onCompleted;
+        public global::Gs2.Unity.Util.ErrorEvent OnFailed => _onFailed;
 
         private bool _wired;
         private bool _warnedMissingHandler;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.IdleStatus.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(IdleStatusReceiveButton)} on '{name}': no IdleStatusHandlerBase found in the parent chain; click ignored.", this);
                 }
                 return;
@@ -85,18 +85,18 @@ namespace GS2Studio.Generated.IdleStatus.UI
             {
                 await model.Receive();
             }
-            catch (Gs2Exception gs2Error)
+            catch (global::Gs2.Core.Exception.Gs2Exception gs2Error)
             {
                 // GS2's answer reaches OnFailed and Gs2StudioActionFailures, so it is a warning; other exceptions are faults.
-                UnityEngine.Debug.LogWarning($"IdleStatusReceiveButton: Receive failed: {gs2Error}");
+                global::UnityEngine.Debug.LogWarning($"IdleStatusReceiveButton: Receive failed: {gs2Error}");
                 // A click has no resumable operation to supply as the SDK retry callback.
                 _onFailed.Invoke(gs2Error, null);
                 Gs2StudioActionFailures.Report(this, gs2Error, null);
                 return;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
-                UnityEngine.Debug.LogError($"IdleStatusReceiveButton: Receive failed: {ex}");
+                global::UnityEngine.Debug.LogError($"IdleStatusReceiveButton: Receive failed: {ex}");
                 return;
             }
             finally

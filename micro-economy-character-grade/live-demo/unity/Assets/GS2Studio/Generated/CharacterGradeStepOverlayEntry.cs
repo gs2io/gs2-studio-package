@@ -9,12 +9,12 @@ using UnityEngine;
 
 namespace GS2Studio.Generated.CharacterGradeStep
 {
-    public class CharacterGradeStepOverlayEntry : ScriptableObject
+    public class CharacterGradeStepOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private long _rankCapValue = default!;
-        [SerializeField] private string _propertyIdRegex = default!;
-        [SerializeField] private string _gradeUpPropertyIdRegex = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private long _rankCapValue = default!;
+        [global::UnityEngine.SerializeField] private string _propertyIdRegex = default!;
+        [global::UnityEngine.SerializeField] private string _gradeUpPropertyIdRegex = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

@@ -20,14 +20,14 @@ namespace GS2Studio.Generated.Energy.UI
     /// OnUpdate publishes the time left as m:ss (h:mm:ss from an hour on) and OnRemaining as whole seconds; while the property holds no time,
     /// as a full stamina's next recovery does, OnUpdate publishes the fallback text and OnCounting false.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Energy/Countdown/NextRecoveryCountdown")]
-    public sealed class EnergyNextRecoveryCountdown : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Energy/Countdown/NextRecoveryCountdown")]
+    public sealed class EnergyNextRecoveryCountdown : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EnergyHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
-        [SerializeField] private UnityEvent<global::System.TimeSpan> _onRemaining = new UnityEvent<global::System.TimeSpan>();
-        [SerializeField] private UnityEvent<bool> _onCounting = new UnityEvent<bool>();
+        [global::UnityEngine.SerializeField] private EnergyHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.TimeSpan> _onRemaining = new UnityEvent<global::System.TimeSpan>();
+        [global::UnityEngine.SerializeField] private UnityEvent<bool> _onCounting = new UnityEvent<bool>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
         public UnityEvent<global::System.TimeSpan> OnRemaining => _onRemaining;
@@ -54,7 +54,7 @@ namespace GS2Studio.Generated.Energy.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EnergyNextRecoveryCountdown)} on '{name}': no EnergyHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -96,7 +96,7 @@ namespace GS2Studio.Generated.Energy.UI
             if (binder == null) return;
             if (binder.LoadedUserdataStaminaEnergyStaminaModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(EnergyNextRecoveryCountdown)} on '{name}': this row's mount surface did not run UserdataStaminaEnergyStaminaModel, which fills what this component reads (NextRecoveredAt); those readings render as their default, not as an absent value.", this);
         }
 
@@ -143,7 +143,7 @@ namespace GS2Studio.Generated.Energy.UI
             if (!_warnedMissingSession)
             {
                 _warnedMissingSession = true;
-                Debug.LogWarning(
+                global::UnityEngine.Debug.LogWarning(
                     $"{nameof(EnergyNextRecoveryCountdown)} on '{name}': no GS2 session from a runtime provider; counting on UTC without the session's time offset.", this);
             }
             return null;

@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.EquipmentEnchant.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/EquipmentEnchant/TemplateLabel/RuleLabel")]
-    public sealed class EquipmentEnchantRuleLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/EquipmentEnchant/TemplateLabel/RuleLabel")]
+    public sealed class EquipmentEnchantRuleLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EquipmentEnchantHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private EquipmentEnchantHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.EquipmentEnchant.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EquipmentEnchantRuleLabel)} on '{name}': no EquipmentEnchantHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

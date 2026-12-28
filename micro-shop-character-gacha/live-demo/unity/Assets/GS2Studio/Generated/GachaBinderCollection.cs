@@ -15,11 +15,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Lottery.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Lottery;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Lottery.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Lottery;
+using global::Gs2Bind.Gs2Showcase;
 
 namespace GS2Studio.Generated.Gacha
 {
@@ -30,18 +30,18 @@ namespace GS2Studio.Generated.Gacha
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IGachaBinderCollection : IReadOnlyGachaBinderCollection, IDisposable
+    public interface IGachaBinderCollection : IReadOnlyGachaBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyGachaBinder> Comparer { get; set; }
         event Action<IGachaBinder> ItemAdded;
         event Action<IGachaBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromShowcaseCharacterGacha_SalesItemMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromShowcaseCharacterGacha_SalesItemMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromLotteryCharacterGachaMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromLotteryCharacterGachaMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromShowcaseCharacterGacha_DisplayItemMasterData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromShowcaseCharacterGacha_SalesItemMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromShowcaseCharacterGacha_SalesItemMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromLotteryCharacterGachaMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromLotteryCharacterGachaMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromShowcaseCharacterGacha_DisplayItemMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -80,7 +80,7 @@ namespace GS2Studio.Generated.Gacha
         public virtual IEnumerator<IActionableGachaBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual GachaBinderCollection? GetRootSource() => _rootSource;
 
@@ -127,13 +127,13 @@ namespace GS2Studio.Generated.Gacha
 
     public sealed class GachaBinderCollection : ReadOnlyGachaBinderCollection, IGachaBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<GachaBinder> _binders = new List<GachaBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GachaBinder> _bindersByRowKey = new Dictionary<string, GachaBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyGachaBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyGachaBinderCollection>>();
         private bool _disposed;
@@ -151,7 +151,7 @@ namespace GS2Studio.Generated.Gacha
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyGachaBinder> _configuredComparer = GachaBinderComparer.Default;
         private IComparer<IReadOnlyGachaBinder> _effectiveComparer =
@@ -163,7 +163,7 @@ namespace GS2Studio.Generated.Gacha
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new GachaBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -188,8 +188,8 @@ namespace GS2Studio.Generated.Gacha
         public event Action<IGachaBinder>? ItemRemoved;
 
         public GachaBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -198,9 +198,9 @@ namespace GS2Studio.Generated.Gacha
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -247,42 +247,42 @@ namespace GS2Studio.Generated.Gacha
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GachaBinderCollection> CreateFromShowcaseCharacterGacha_SalesItemMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GachaBinderCollection(gs2, session);
             await coll.MountFromShowcaseCharacterGacha_SalesItemMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromShowcaseCharacterGacha_SalesItemMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromShowcaseCharacterGacha_SalesItemMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems");
             _pendingCollectionAxis = "ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
+                var arrayLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems", updateVersion)) return;
@@ -294,25 +294,25 @@ namespace GS2Studio.Generated.Gacha
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromShowcaseCharacterGacha_SalesItemMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromShowcaseCharacterGacha_SalesItemMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
+            var arrayLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -322,11 +322,11 @@ namespace GS2Studio.Generated.Gacha
                     var updateVersion = BeginAxisUpdate("ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems");
                     try
                     {
-                        await ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -340,16 +340,16 @@ namespace GS2Studio.Generated.Gacha
             }
         }
 
-        private async Task ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems(IList<Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems(IList<global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems", updateVersion)) return;
             // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
-            items = items.Where(item => !string.Equals(item.SalesItem?.Metadata, "gachaOffer", StringComparison.Ordinal)).ToList();
+            items = items.Where(item => !string.Equals(item.SalesItem?.Metadata, "gachaOffer", global::System.StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractShowcaseCharacterGacha_SalesItemMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -361,7 +361,7 @@ namespace GS2Studio.Generated.Gacha
                 if (existing != null && EqualityComparer<GachaId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyShowcaseCharacterGacha_SalesItemMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
+                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromShowcaseCharacterGacha_SalesItemMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -372,7 +372,7 @@ namespace GS2Studio.Generated.Gacha
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GachaId>.Default.Equals(raced.Id, nextId)) { ApplyShowcaseCharacterGacha_SalesItemMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1); }
+                        if (raced != null && EqualityComparer<GachaId>.Default.Equals(raced.Id, nextId)) { ApplyShowcaseCharacterGacha_SalesItemMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -380,18 +380,18 @@ namespace GS2Studio.Generated.Gacha
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_028ZABCBPXBJYV9XV7741Q468N", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_SalesItemMasterItems", updateVersion)) return;
@@ -403,7 +403,7 @@ namespace GS2Studio.Generated.Gacha
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -423,18 +423,18 @@ namespace GS2Studio.Generated.Gacha
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GachaBinder?> BuildBinderFromShowcaseCharacterGacha_SalesItemMasterItem(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GachaBinder?> BuildBinderFromShowcaseCharacterGacha_SalesItemMasterItem(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GachaBinder.CreateModel(((item.SalesItem == null || string.IsNullOrEmpty(item.SalesItem.Name)) ? default(GachaId) : new GachaId(item.SalesItem.Name)));
             ApplyShowcaseCharacterGacha_SalesItemMasterItemTo(model, item);
@@ -443,51 +443,51 @@ namespace GS2Studio.Generated.Gacha
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyShowcaseCharacterGacha_SalesItemMasterItemTo(MutableGacha model, Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private static void ApplyShowcaseCharacterGacha_SalesItemMasterItemTo(MutableGacha model, global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private GachaId ExtractShowcaseCharacterGacha_SalesItemMasterIdentity(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private GachaId ExtractShowcaseCharacterGacha_SalesItemMasterIdentity(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             return ((item.SalesItem == null || string.IsNullOrEmpty(item.SalesItem.Name)) ? default(GachaId) : new GachaId(item.SalesItem.Name));
         }
 
-        private string? ExtractShowcaseCharacterGacha_SalesItemMasterRowKey(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private string? ExtractShowcaseCharacterGacha_SalesItemMasterRowKey(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             var id = ExtractShowcaseCharacterGacha_SalesItemMasterIdentity(item);
             if (EqualityComparer<GachaId>.Default.Equals(id, default)) return null;
             var __key0 = item.DisplayItemId;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ShowcaseCharacterGacha_SalesItem\",\"micro-shop-character-gacha\",\"mdr_028ZABCBPXBJYV9XV7741Q468N\",null,null,\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ShowcaseCharacterGacha_SalesItem\",\"micro-shop-character-gacha\",\"mdr_028ZABCBPXBJYV9XV7741Q468N\",null,null,\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GachaBinderCollection> CreateFromLotteryCharacterGachaMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GachaBinderCollection(gs2, session);
             await coll.MountFromLotteryCharacterGachaMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromLotteryCharacterGachaMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromLotteryCharacterGachaMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromLotteryCharacterGachaMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromLotteryCharacterGachaMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems");
             _pendingCollectionAxis = "ReconcileFromLotteryCharacterGachaMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
+                var arrayLoader = new global::Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
@@ -499,25 +499,25 @@ namespace GS2Studio.Generated.Gacha
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromLotteryCharacterGachaMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromLotteryCharacterGachaMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromLotteryCharacterGachaMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromLotteryCharacterGachaMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
+            var arrayLoader = new global::Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -527,11 +527,11 @@ namespace GS2Studio.Generated.Gacha
                     var updateVersion = BeginAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems");
                     try
                     {
-                        await ReconcileFromLotteryCharacterGachaMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromLotteryCharacterGachaMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -545,16 +545,16 @@ namespace GS2Studio.Generated.Gacha
             }
         }
 
-        private async Task ReconcileFromLotteryCharacterGachaMasterItems(IList<Gs2.Unity.Gs2Lottery.Model.EzLotteryModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromLotteryCharacterGachaMasterItems(IList<global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
             // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
-            items = items.Where(item => !string.Equals(item.Metadata, "gachaPool", StringComparison.Ordinal)).ToList();
+            items = items.Where(item => !string.Equals(item.Metadata, "gachaPool", global::System.StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractLotteryCharacterGachaMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -566,7 +566,7 @@ namespace GS2Studio.Generated.Gacha
                 if (existing != null && EqualityComparer<GachaId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyLotteryCharacterGachaMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromLotteryCharacterGachaMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -577,7 +577,7 @@ namespace GS2Studio.Generated.Gacha
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GachaId>.Default.Equals(raced.Id, nextId)) { ApplyLotteryCharacterGachaMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<GachaId>.Default.Equals(raced.Id, nextId)) { ApplyLotteryCharacterGachaMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -585,18 +585,18 @@ namespace GS2Studio.Generated.Gacha
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "micro-shop-character-gacha", "mdr_0RHJ2THW6N8MT9CJQ9W0309GPP", "lottery", "LotteryModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
@@ -608,7 +608,7 @@ namespace GS2Studio.Generated.Gacha
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -628,18 +628,18 @@ namespace GS2Studio.Generated.Gacha
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GachaBinder?> BuildBinderFromLotteryCharacterGachaMasterItem(Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GachaBinder?> BuildBinderFromLotteryCharacterGachaMasterItem(global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GachaBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(GachaId) : new GachaId(item.Name)));
             ApplyLotteryCharacterGachaMasterItemTo(model, item);
@@ -648,51 +648,51 @@ namespace GS2Studio.Generated.Gacha
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyLotteryCharacterGachaMasterItemTo(MutableGacha model, Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
+        private static void ApplyLotteryCharacterGachaMasterItemTo(MutableGacha model, global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private GachaId ExtractLotteryCharacterGachaMasterIdentity(Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
+        private GachaId ExtractLotteryCharacterGachaMasterIdentity(global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(GachaId) : new GachaId(item.Name));
         }
 
-        private string? ExtractLotteryCharacterGachaMasterRowKey(Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
+        private string? ExtractLotteryCharacterGachaMasterRowKey(global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
         {
             var id = ExtractLotteryCharacterGachaMasterIdentity(item);
             if (EqualityComparer<GachaId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"LotteryCharacterGacha\",\"micro-shop-character-gacha\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",null,null,\"micro-shop-character-gacha\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"LotteryCharacterGacha\",\"micro-shop-character-gacha\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",null,null,\"micro-shop-character-gacha\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GachaBinderCollection> CreateFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GachaBinderCollection(gs2, session);
             await coll.MountFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems");
             _pendingCollectionAxis = "ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
+                var arrayLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems", updateVersion)) return;
@@ -704,25 +704,25 @@ namespace GS2Studio.Generated.Gacha
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromShowcaseCharacterGacha_DisplayItemMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromShowcaseCharacterGacha_DisplayItemMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
+            var arrayLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("CharacterGacha", "Showcase");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -732,11 +732,11 @@ namespace GS2Studio.Generated.Gacha
                     var updateVersion = BeginAxisUpdate("ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems");
                     try
                     {
-                        await ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -750,16 +750,16 @@ namespace GS2Studio.Generated.Gacha
             }
         }
 
-        private async Task ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems(IList<Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems(IList<global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems", updateVersion)) return;
             // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
-            items = items.Where(item => !string.Equals(item.SalesItem?.Metadata, "gachaOffer", StringComparison.Ordinal)).ToList();
+            items = items.Where(item => !string.Equals(item.SalesItem?.Metadata, "gachaOffer", global::System.StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractShowcaseCharacterGacha_DisplayItemMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -771,7 +771,7 @@ namespace GS2Studio.Generated.Gacha
                 if (existing != null && EqualityComparer<GachaId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyShowcaseCharacterGacha_DisplayItemMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
+                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromShowcaseCharacterGacha_DisplayItemMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -782,7 +782,7 @@ namespace GS2Studio.Generated.Gacha
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GachaId>.Default.Equals(raced.Id, nextId)) { ApplyShowcaseCharacterGacha_DisplayItemMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1); }
+                        if (raced != null && EqualityComparer<GachaId>.Default.Equals(raced.Id, nextId)) { ApplyShowcaseCharacterGacha_DisplayItemMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -790,18 +790,18 @@ namespace GS2Studio.Generated.Gacha
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_5PRP4NWC3688X91404V01TV2F9", "micro-shop-character-gacha", "mdr_5PRP4NWC3688X91404V01TV2F9", "showcase", "DisplayItem", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseCharacterGacha_DisplayItemMasterItems", updateVersion)) return;
@@ -813,7 +813,7 @@ namespace GS2Studio.Generated.Gacha
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -833,18 +833,18 @@ namespace GS2Studio.Generated.Gacha
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GachaBinder?> BuildBinderFromShowcaseCharacterGacha_DisplayItemMasterItem(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GachaBinder?> BuildBinderFromShowcaseCharacterGacha_DisplayItemMasterItem(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GachaBinder.CreateModel((string.IsNullOrEmpty(item.DisplayItemId) ? default(GachaId) : new GachaId(item.DisplayItemId)));
             ApplyShowcaseCharacterGacha_DisplayItemMasterItemTo(model, item);
@@ -853,25 +853,25 @@ namespace GS2Studio.Generated.Gacha
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyShowcaseCharacterGacha_DisplayItemMasterItemTo(MutableGacha model, Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private static void ApplyShowcaseCharacterGacha_DisplayItemMasterItemTo(MutableGacha model, global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private GachaId ExtractShowcaseCharacterGacha_DisplayItemMasterIdentity(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private GachaId ExtractShowcaseCharacterGacha_DisplayItemMasterIdentity(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             return (string.IsNullOrEmpty(item.DisplayItemId) ? default(GachaId) : new GachaId(item.DisplayItemId));
         }
 
-        private string? ExtractShowcaseCharacterGacha_DisplayItemMasterRowKey(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private string? ExtractShowcaseCharacterGacha_DisplayItemMasterRowKey(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             var id = ExtractShowcaseCharacterGacha_DisplayItemMasterIdentity(item);
             if (EqualityComparer<GachaId>.Default.Equals(id, default)) return null;
             var __key0 = item.DisplayItemId;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ShowcaseCharacterGacha_DisplayItem\",\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",null,null,\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ShowcaseCharacterGacha_DisplayItem\",\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",null,null,\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class GachaBinderComparer : IComparer<IReadOnlyGachaBinder>

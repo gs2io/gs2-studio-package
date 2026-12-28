@@ -37,7 +37,7 @@ namespace GS2Studio.Generated.Progress
         /// <summary>
         /// Rewards granted when the quest in progress is completed; decided when it starts.
         /// </summary>
-        IReadOnlyList<GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards { get; }
+        IReadOnlyList<global::GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -47,7 +47,7 @@ namespace GS2Studio.Generated.Progress
         new bool InProgress { get; set; }
         new QuestId Quest { get; set; }
         new QuestCollectionId QuestCollection { get; set; }
-        new IReadOnlyList<GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards { get; set; }
+        new IReadOnlyList<global::GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards { get; set; }
     }
 
     internal sealed class MutableProgress : IMutableProgress
@@ -60,6 +60,6 @@ namespace GS2Studio.Generated.Progress
 
         public QuestCollectionId QuestCollection { get; set; }
 
-        public IReadOnlyList<GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards { get; set; }
+        public IReadOnlyList<global::GS2Studio.Generated.ProgressReward.ProgressReward>? Rewards { get; set; }
     }
 }

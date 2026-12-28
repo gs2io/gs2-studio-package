@@ -21,9 +21,9 @@ namespace GS2Studio.Generated.GachaRarityRate
     {
         Task<IGachaRarityRateBinder> CreateAsync(
             GachaId gacha, GachaRarityId rarity,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     public sealed class DefaultGachaRarityRateBinderFactory : IGachaRarityRateBinderFactory
@@ -32,9 +32,9 @@ namespace GS2Studio.Generated.GachaRarityRate
 
         public async Task<IGachaRarityRateBinder> CreateAsync(
             GachaId gacha, GachaRarityId rarity,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await GachaRarityRateBinder.CreateAsync(gacha, rarity, gs2, session, cancellationToken);
         }

@@ -10,10 +10,10 @@ using GS2Studio.Generated.EquipmentEnchant;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
 {
-    public class EquipmentEnchantOptionOverlayEntry : ScriptableObject
+    public class EquipmentEnchantOptionOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _enchant = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _enchant = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

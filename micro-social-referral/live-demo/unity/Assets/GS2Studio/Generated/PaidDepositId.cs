@@ -13,14 +13,14 @@ namespace GS2Studio.Generated.PaidDeposit
         public string Value { get; }
 
         public PaidDepositId(string value)
-        {            Value = value ?? throw new ArgumentNullException(nameof(value));        }        public bool Equals(PaidDepositId other) => Value == other.Value;
+        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(PaidDepositId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is PaidDepositId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
 
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(PaidDepositId other) =>
-            string.Compare(Value, other.Value, StringComparison.Ordinal);
+            string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
         public static implicit operator string(PaidDepositId id) => id.Value;
         public static explicit operator PaidDepositId(string value) => new PaidDepositId(value);
 

@@ -8,8 +8,8 @@
 using System;
 using System.Collections.Generic;
 using GS2Studio.Generated.GuildRole;
-using Gs2.Unity.Gs2Guild.Model;
-using Gs2Bind.Gs2Guild;
+using global::Gs2.Unity.Gs2Guild.Model;
+using global::Gs2Bind.Gs2Guild;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Guild
@@ -20,6 +20,6 @@ namespace GS2Studio.Generated.Guild
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableGuildBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

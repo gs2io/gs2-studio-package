@@ -15,11 +15,11 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.UsageLimit;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Limit;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -59,7 +59,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         UsageLimitCounterMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
@@ -67,7 +67,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedTransactionConsumeAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLimitFreeUseNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLimitFreeUseNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -75,7 +75,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedExchangeLimitFreeUseNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction2Loader</c>. False means this path does not supply <c>Limit</c>, <c>Id</c>, <c>FreeMax</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction2Loader</c>. False means this path does not supply <c>Limit</c>, <c>Id</c>, <c>FreeMax</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedTransactionConsumeAction2 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLimitAdUseNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLimitAdUseNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
@@ -91,7 +91,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedExchangeLimitAdUseNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction3Loader</c>. False means this path does not supply <c>Limit</c>, <c>Id</c>, <c>AdMax</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction3Loader</c>. False means this path does not supply <c>Limit</c>, <c>Id</c>, <c>AdMax</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
@@ -99,7 +99,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedTransactionConsumeAction3 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Limit.CounterLoader</c> load on <c>__userdataLimitLimitLimitModelLoader</c>. False means this path does not supply <c>Count</c>, <c>NextResetAt</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Limit.CounterLoader</c> load on <c>__userdataLimitLimitLimitModelLoader</c>. False means this path does not supply <c>Count</c>, <c>NextResetAt</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key limitName.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key limitName.</remarks>
@@ -108,7 +108,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedUserdataLimitLimitLimitModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -116,7 +116,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLimitResetNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLimitResetNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedExchangeLimitResetNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction2Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction2Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -132,7 +132,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedTransactionAcquireAction2 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction3Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction3Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -140,7 +140,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         bool LoadedTransactionAcquireAction3 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction4Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction4Loader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
@@ -152,15 +152,15 @@ namespace GS2Studio.Generated.UsageLimitCounter
     public interface IActionableUsageLimitCounterBinder : IReadOnlyUsageLimitCounterBinder
     {
         UsageLimitCounterBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task UseFree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task UseWithAd(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task ResetEveryAllowance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task UseFree(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task UseWithAd(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task ResetEveryAllowance(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IUsageLimitCounterBinder : IActionableUsageLimitCounterBinder, IDisposable
+    public interface IUsageLimitCounterBinder : IActionableUsageLimitCounterBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -169,8 +169,8 @@ namespace GS2Studio.Generated.UsageLimitCounter
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableUsageLimitCounter _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableUsageLimitCounter MutableModel => _model;
@@ -181,7 +181,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         /// <inheritdoc cref="UsageLimitCounter.Count" />
         public long Count => _model.Count;
         /// <inheritdoc cref="UsageLimitCounter.NextResetAt" />
-        public DateTime NextResetAt => _model.NextResetAt;
+        public global::System.DateTime NextResetAt => _model.NextResetAt;
         /// <inheritdoc cref="UsageLimitCounter.FreeMax" />
         public int FreeMax => _model.FreeMax;
         /// <inheritdoc cref="UsageLimitCounter.AdMax" />
@@ -224,11 +224,11 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public abstract bool LoadedTransactionAcquireAction4 { get; }
 
 
-        private protected ReadOnlyUsageLimitCounterBinder(MutableUsageLimitCounter model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyUsageLimitCounterBinder(MutableUsageLimitCounter model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -261,7 +261,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -274,18 +274,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public UsageLimitCounter Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public UsageLimitCounter Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableUsageLimitCounter? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableUsageLimitCounter
@@ -314,8 +314,8 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     set { __setCount = true; __valueCount = value; }
                 }
                 internal bool __setNextResetAt;
-                internal DateTime __valueNextResetAt = default!;
-                public DateTime NextResetAt
+                internal global::System.DateTime __valueNextResetAt = default!;
+                public global::System.DateTime NextResetAt
                 {
                     get => __setNextResetAt ? __valueNextResetAt : __scopeOwner.Value.NextResetAt;
                     set { __setNextResetAt = true; __valueNextResetAt = value; }
@@ -337,7 +337,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -388,21 +388,21 @@ namespace GS2Studio.Generated.UsageLimitCounter
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLimitResetNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLimitFreeUseNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction4Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLimitAdUseNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction3Loader;
-        private readonly Gs2Bind.Gs2Limit.CounterLoader __userdataLimitLimitLimitModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLimitResetNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLimitFreeUseNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction4Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLimitAdUseNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction3Loader;
+        private readonly global::Gs2Bind.Gs2Limit.CounterLoader __userdataLimitLimitLimitModelLoader;
 
         private readonly UsageLimitCounterMountSurface _mountSurfaceValue;
 
@@ -410,68 +410,68 @@ namespace GS2Studio.Generated.UsageLimitCounter
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeLimitFreeUseNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeLimitFreeUseNamespaceRateModelLoader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitFreeUseMaster;
+        private bool Runs__exchangeLimitFreeUseNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitFreeUseMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeAction2Loader</c> reads.</summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeAction2Loader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitFreeUseMaster;
+        private bool Runs__transactionConsumeAction2Loader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitFreeUseMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeLimitAdUseNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeLimitAdUseNamespaceRateModelLoader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster;
+        private bool Runs__exchangeLimitAdUseNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeAction3Loader</c> reads.</summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeAction3Loader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster;
+        private bool Runs__transactionConsumeAction3Loader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataLimitLimitLimitModelLoader</c> reads.</summary>
         /// <remarks>ExchangeLimitResetMaster: does not supply SDK backing key limitName.</remarks>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key limitName.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key limitName.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key limitName.</remarks>
-        private bool Runs__userdataLimitLimitLimitModelLoader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full;
+        private bool Runs__userdataLimitLimitLimitModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeLimitResetNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeLimitResetNamespaceRateModelLoader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
+        private bool Runs__exchangeLimitResetNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction2Loader</c> reads.</summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction2Loader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
+        private bool Runs__transactionAcquireAction2Loader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction3Loader</c> reads.</summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction3Loader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
+        private bool Runs__transactionAcquireAction3Loader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction4Loader</c> reads.</summary>
         /// <remarks>ExchangeLimitFreeUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeLimitAdUseMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LimitLimitUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction4Loader => _mountSurfaceValue is UsageLimitCounterMountSurface.Full or UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
+        private bool Runs__transactionAcquireAction4Loader => _mountSurfaceValue is global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full or global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.ExchangeLimitResetMaster;
 
         /// <inheritdoc />
         public override UsageLimitCounterMountSurface MountSurface => _mountSurfaceValue;
@@ -512,9 +512,9 @@ namespace GS2Studio.Generated.UsageLimitCounter
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal UsageLimitCounterBinder(
             MutableUsageLimitCounter model,
-            Gs2Domain gs2,
-            IGameSession session,
-            UsageLimitCounterMountSurface _mountSurface = UsageLimitCounterMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            UsageLimitCounterMountSurface _mountSurface = global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterMountSurface.Full,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeLimitResetNamespaceRateModel_1 = null,
@@ -531,17 +531,17 @@ namespace GS2Studio.Generated.UsageLimitCounter
         {
 
             _mountSurfaceValue = _mountSurface;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 1) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("LimitAdUse", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __exchangeLimitResetNamespaceRateModelLoader = Runs__exchangeLimitResetNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("LimitReset", (string.IsNullOrEmpty(__sdk__exchangeLimitResetNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLimitResetNamespaceRateModel_1!)) : null!;
-            __transactionAcquireAction2Loader = Runs__transactionAcquireAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 3) : null!;
-            __exchangeLimitFreeUseNamespaceRateModelLoader = Runs__exchangeLimitFreeUseNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("LimitFreeUse", (string.IsNullOrEmpty(__sdk__exchangeLimitFreeUseNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLimitFreeUseNamespaceRateModel_1!)) : null!;
-            __transactionAcquireAction3Loader = Runs__transactionAcquireAction3Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? _model.Id : __sdk__transactionAcquireAction3_1!), 0) : null!;
-            __transactionAcquireAction4Loader = Runs__transactionAcquireAction4Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? _model.Id : __sdk__transactionAcquireAction4_1!), 2) : null!;
-            __transactionConsumeAction2Loader = Runs__transactionConsumeAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("LimitFreeUse", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? _model.Id : __sdk__transactionConsumeAction2_1!), 0) : null!;
-            __exchangeLimitAdUseNamespaceRateModelLoader = Runs__exchangeLimitAdUseNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("LimitAdUse", (string.IsNullOrEmpty(__sdk__exchangeLimitAdUseNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLimitAdUseNamespaceRateModel_1!)) : null!;
-            __transactionConsumeAction3Loader = Runs__transactionConsumeAction3Loader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("LimitAdUse", (string.IsNullOrEmpty(__sdk__transactionConsumeAction3_1) ? _model.Id : __sdk__transactionConsumeAction3_1!), 1) : null!;
-            __userdataLimitLimitLimitModelLoader = Runs__userdataLimitLimitLimitModelLoader ? new Gs2Bind.Gs2Limit.CounterLoader("Limit", (string.IsNullOrEmpty(__sdk__userdataLimitLimitLimitModel_1) ? _model.Limit : __sdk__userdataLimitLimitLimitModel_1!), (string.IsNullOrEmpty(__sdk__userdataLimitLimitLimitModel_2) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataLimitLimitLimitModel_2!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 1) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("LimitAdUse", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
+            __exchangeLimitResetNamespaceRateModelLoader = Runs__exchangeLimitResetNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("LimitReset", (string.IsNullOrEmpty(__sdk__exchangeLimitResetNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLimitResetNamespaceRateModel_1!)) : null!;
+            __transactionAcquireAction2Loader = Runs__transactionAcquireAction2Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 3) : null!;
+            __exchangeLimitFreeUseNamespaceRateModelLoader = Runs__exchangeLimitFreeUseNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("LimitFreeUse", (string.IsNullOrEmpty(__sdk__exchangeLimitFreeUseNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLimitFreeUseNamespaceRateModel_1!)) : null!;
+            __transactionAcquireAction3Loader = Runs__transactionAcquireAction3Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? _model.Id : __sdk__transactionAcquireAction3_1!), 0) : null!;
+            __transactionAcquireAction4Loader = Runs__transactionAcquireAction4Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LimitReset", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? _model.Id : __sdk__transactionAcquireAction4_1!), 2) : null!;
+            __transactionConsumeAction2Loader = Runs__transactionConsumeAction2Loader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("LimitFreeUse", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? _model.Id : __sdk__transactionConsumeAction2_1!), 0) : null!;
+            __exchangeLimitAdUseNamespaceRateModelLoader = Runs__exchangeLimitAdUseNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("LimitAdUse", (string.IsNullOrEmpty(__sdk__exchangeLimitAdUseNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLimitAdUseNamespaceRateModel_1!)) : null!;
+            __transactionConsumeAction3Loader = Runs__transactionConsumeAction3Loader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("LimitAdUse", (string.IsNullOrEmpty(__sdk__transactionConsumeAction3_1) ? _model.Id : __sdk__transactionConsumeAction3_1!), 1) : null!;
+            __userdataLimitLimitLimitModelLoader = Runs__userdataLimitLimitLimitModelLoader ? new global::Gs2Bind.Gs2Limit.CounterLoader("Limit", (string.IsNullOrEmpty(__sdk__userdataLimitLimitLimitModel_1) ? _model.Limit : __sdk__userdataLimitLimitLimitModel_1!), (string.IsNullOrEmpty(__sdk__userdataLimitLimitLimitModel_2) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataLimitLimitLimitModel_2!)) : null!;
         }
 
 
@@ -556,9 +556,9 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         public static async Task<UsageLimitCounterBinder> CreateAsync(
             UsageLimitCounterId id, UsageLimitId limit,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeLimitResetNamespaceRateModel_1 = null,
@@ -577,7 +577,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -637,7 +637,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             {
                 ApplyUserdataLimitLimitLimitModel(_model, _userdataLimitLimitLimitModel);
             }
-            UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             if (Runs__transactionConsumeAction2Loader)
             {
                 if (_transactionConsumeAction2 == null) _RestoreLimit__transactionConsumeAction2Cache = null; else _RestoreLimit__transactionConsumeAction2Cache = (_transactionConsumeAction2.Action, _transactionConsumeAction2.Request);
@@ -669,7 +669,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__transactionAcquireActionLoader)
@@ -679,12 +679,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -696,12 +696,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -713,12 +713,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -730,12 +730,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -747,12 +747,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -764,12 +764,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -781,12 +781,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -798,7 +798,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
@@ -808,8 +808,8 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         RestoreIdFromSources();
                         _model.FreeMax = default;
                         if (value != null) RestoreFreeMax(_model, value.Action, value.Request);
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -821,12 +821,12 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -838,7 +838,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
@@ -848,8 +848,8 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         RestoreIdFromSources();
                         _model.AdMax = default;
                         if (value != null) RestoreAdMax(_model, value.Action, value.Request);
-                        UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -861,9 +861,9 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataLimitLimitLimitModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -923,7 +923,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(UsageLimitCounterBinder));
             }
         }
 
@@ -935,7 +935,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(UsageLimitCounterBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -956,38 +956,38 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task UseFree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task UseFree(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitFreeUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("LimitFreeUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task UseWithAd(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task UseWithAd(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitAdUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("LimitAdUse", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task ResetEveryAllowance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task ResetEveryAllowance(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LimitReset", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("LimitReset", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataLimitLimitLimitModel(IMutableUsageLimitCounter model, Gs2.Unity.Gs2Limit.Model.EzCounter? source)
+        public static void ApplyUserdataLimitLimitLimitModel(IMutableUsageLimitCounter model, global::Gs2.Unity.Gs2Limit.Model.EzCounter? source)
         {
             if (source != null)
             {
                 model.Count = source.Count;
                 // CreateModel owns identity; applying SDK fields must not replace it.
-                model.NextResetAt = DateTimeOffset.FromUnixTimeMilliseconds(source.NextResetAt).UtcDateTime;
+                model.NextResetAt = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.NextResetAt).UtcDateTime;
             }
             else
             {
@@ -1004,7 +1004,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static bool RestoreLimit(IMutableUsageLimitCounter model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Limit:CountUpByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Limit")
             {
                 var __value = ReadRequestValue(request, new string[] { "limitName" });
@@ -1029,7 +1029,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static bool RestoreId(IMutableUsageLimitCounter model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Limit:CountUpByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Limit")
             {
                 var __value = ReadRequestValue(request, new string[] { "counterName" });
@@ -1052,13 +1052,13 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static bool RestoreFreeMax(IMutableUsageLimitCounter model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Limit:CountUpByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Limit")
             {
                 var __value = ReadRequestValue(request, new string[] { "maxValue" });
                 if (__value != null)
                 {
-                    model.FreeMax = (int)Convert.ChangeType(__value, typeof(int));
+                    model.FreeMax = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
@@ -1068,22 +1068,22 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static bool RestoreAdMax(IMutableUsageLimitCounter model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Limit:CountUpByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Limit")
             {
                 var __value = ReadRequestValue(request, new string[] { "maxValue" });
                 if (__value != null)
                 {
-                    model.AdMax = (int)Convert.ChangeType(__value, typeof(int));
+                    model.AdMax = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

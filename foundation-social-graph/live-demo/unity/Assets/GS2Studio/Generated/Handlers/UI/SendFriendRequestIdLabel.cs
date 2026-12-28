@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.SendFriendRequest.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/SendFriendRequest/TemplateLabel/IdLabel")]
-    public sealed class SendFriendRequestIdLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/SendFriendRequest/TemplateLabel/IdLabel")]
+    public sealed class SendFriendRequestIdLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private SendFriendRequestHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private SendFriendRequestHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.SendFriendRequest.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(SendFriendRequestIdLabel)} on '{name}': no SendFriendRequestHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

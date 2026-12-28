@@ -7,8 +7,8 @@
 
 using System;
 using System.Collections.Generic;
-using Gs2.Unity.Gs2Account.Model;
-using Gs2Bind.Gs2Account;
+using global::Gs2.Unity.Gs2Account.Model;
+using global::Gs2Bind.Gs2Account;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.TransferCode
@@ -19,6 +19,6 @@ namespace GS2Studio.Generated.TransferCode
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableTransferCodeBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

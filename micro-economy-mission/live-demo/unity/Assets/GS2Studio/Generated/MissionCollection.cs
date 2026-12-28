@@ -31,7 +31,7 @@ namespace GS2Studio.Generated.MissionCollection
         /// <summary>
         /// When the completion and claim state of this group next resets, as of when the row was read. It has a value for a player who has completed nothing yet. A group whose reset scope is notReset never resets and has a time in 2099.
         /// </summary>
-        DateTime? NextResetAt { get; }
+        global::System.DateTime? NextResetAt { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -40,7 +40,7 @@ namespace GS2Studio.Generated.MissionCollection
         new MissionCollectionId Id { get; set; }
         new ScheduleId? Schedule { get; set; }
         new string Scope { get; set; }
-        new DateTime? NextResetAt { get; set; }
+        new global::System.DateTime? NextResetAt { get; set; }
     }
 
     internal sealed class MutableMissionCollection : IMutableMissionCollection
@@ -51,6 +51,6 @@ namespace GS2Studio.Generated.MissionCollection
 
         public string Scope { get; set; } = string.Empty;
 
-        public DateTime? NextResetAt { get; set; }
+        public global::System.DateTime? NextResetAt { get; set; }
     }
 }

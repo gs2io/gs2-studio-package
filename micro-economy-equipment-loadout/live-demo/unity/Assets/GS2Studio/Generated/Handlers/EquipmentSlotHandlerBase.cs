@@ -8,14 +8,14 @@
 using System;
 
 using UnityEngine;
-using Gs2.Unity.Gs2Formation.Model;
-using Gs2Bind.Gs2Formation;
+using global::Gs2.Unity.Gs2Formation.Model;
+using global::Gs2Bind.Gs2Formation;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EquipmentSlot
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class EquipmentSlotHandlerBase : MonoBehaviour
+    public abstract class EquipmentSlotHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableEquipmentSlotBinder? Binder { get; }
@@ -28,11 +28,11 @@ namespace GS2Studio.Generated.EquipmentSlot
 
         public event Action<IActionableEquipmentSlotBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(EquipmentSlot model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableEquipmentSlotBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

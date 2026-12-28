@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Schedule.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Schedule/TemplateLabel/PeriodLabel")]
-    public sealed class SchedulePeriodLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Schedule/TemplateLabel/PeriodLabel")]
+    public sealed class SchedulePeriodLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private ScheduleHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private ScheduleHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.Schedule.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(SchedulePeriodLabel)} on '{name}': no ScheduleHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -67,7 +67,7 @@ namespace GS2Studio.Generated.Schedule.UI
 
         private void OnUpdated(Schedule model)
         {
-            _onUpdate.Invoke($"{(model.StartAt.HasValue ? model.StartAt.Value.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) : string.Empty)} - {(model.EndAt.HasValue ? model.EndAt.Value.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) : string.Empty)}");
+            _onUpdate.Invoke($"{(model.StartAt.HasValue ? model.StartAt.Value.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture) : string.Empty)} - {(model.EndAt.HasValue ? model.EndAt.Value.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture) : string.Empty)}");
         }
     }
 }

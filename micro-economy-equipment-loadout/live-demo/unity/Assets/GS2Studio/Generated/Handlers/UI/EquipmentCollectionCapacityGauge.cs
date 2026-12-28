@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.EquipmentCollection.UI
     /// <summary>
     /// A non-positive range renders empty rather than dividing by zero.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/EquipmentCollection/Gauge/CapacityGauge")]
-    public sealed class EquipmentCollectionCapacityGauge : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/EquipmentCollection/Gauge/CapacityGauge")]
+    public sealed class EquipmentCollectionCapacityGauge : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EquipmentCollectionHandlerBase? _handler;
-        [SerializeField] private Image? _target;
+        [global::UnityEngine.SerializeField] private EquipmentCollectionHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Image? _target;
         private bool _warnedUnfilledTarget;
 
         private bool _subscribed;
@@ -37,7 +37,7 @@ namespace GS2Studio.Generated.EquipmentCollection.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EquipmentCollectionCapacityGauge)} on '{name}': no EquipmentCollectionHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -68,15 +68,15 @@ namespace GS2Studio.Generated.EquipmentCollection.UI
         {
             if (_target == null) return;
             // fillAmount draws nothing different on an Image that is not Filled or has no sprite, so say so once.
-            if (!_warnedUnfilledTarget && (_target.type != Image.Type.Filled || _target.sprite == null))
+            if (!_warnedUnfilledTarget && (_target.type != global::UnityEngine.UI.Image.Type.Filled || _target.sprite == null))
             {
                 _warnedUnfilledTarget = true;
-                Debug.LogWarning(
+                global::UnityEngine.Debug.LogWarning(
                     $"{nameof(EquipmentCollectionCapacityGauge)} on '{name}': the target Image '{_target.name}' does not show its fill; " +
                     "set its Image Type to Filled and give it a Source Image that is white to its edges with no border.", this);
             }
-            var current = System.Convert.ToDouble(model.CurrentCapacityUsage, System.Globalization.CultureInfo.InvariantCulture);
-            var max = System.Convert.ToDouble(model.CurrentMaximumCapacity, System.Globalization.CultureInfo.InvariantCulture);
+            var current = global::System.Convert.ToDouble(model.CurrentCapacityUsage, global::System.Globalization.CultureInfo.InvariantCulture);
+            var max = global::System.Convert.ToDouble(model.CurrentMaximumCapacity, global::System.Globalization.CultureInfo.InvariantCulture);
             var fraction = max > 0d ? current / max : 0d;
             if (fraction < 0d) fraction = 0d;
             else if (fraction > 1d) fraction = 1d;

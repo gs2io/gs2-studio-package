@@ -10,10 +10,10 @@ using GS2Studio.Generated.GuildRanking;
 
 namespace GS2Studio.Generated.GuildRankingReward
 {
-    public class GuildRankingRewardOverlayEntry : ScriptableObject
+    public class GuildRankingRewardOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _ranking = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _ranking = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

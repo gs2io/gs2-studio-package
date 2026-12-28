@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.CharacterEnhanceMaterial
@@ -25,14 +25,14 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
     {
         Task<ICharacterEnhanceMaterialBinder> CreateAsync(
             CharacterEnhanceMaterialId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1 = null,
             string? __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
             string? __sdk__userdataInventoryCharacterEnhanceMaterialSimpleItemModel_2 = null);
-        ICharacterEnhanceMaterialBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ICharacterEnhanceMaterialBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCharacterEnhanceMaterialBinderFactory : ICharacterEnhanceMaterialBinderFactory
@@ -41,9 +41,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
 
         public async Task<ICharacterEnhanceMaterialBinder> CreateAsync(
             CharacterEnhanceMaterialId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1 = null,
             string? __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
@@ -51,7 +51,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         {
             return await CharacterEnhanceMaterialBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__exchangeCharacterEnhanceMaterialGetNamespaceRateModel_1, __sdk__inventoryCharacterEnhanceMaterialNamespaceSimpleInventoryModelSimpleItemModel_2, __sdk__userdataInventoryCharacterEnhanceMaterialSimpleItemModel_2);
         }
-        public ICharacterEnhanceMaterialBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICharacterEnhanceMaterialBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CharacterEnhanceMaterialBinderCollection(gs2, session);
         }

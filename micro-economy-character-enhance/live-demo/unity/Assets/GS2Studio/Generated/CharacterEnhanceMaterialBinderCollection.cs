@@ -14,11 +14,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 
 namespace GS2Studio.Generated.CharacterEnhanceMaterial
 {
@@ -28,18 +28,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface ICharacterEnhanceMaterialBinderCollection : IReadOnlyCharacterEnhanceMaterialBinderCollection, IDisposable
+    public interface ICharacterEnhanceMaterialBinderCollection : IReadOnlyCharacterEnhanceMaterialBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyCharacterEnhanceMaterialBinder> Comparer { get; set; }
         event Action<ICharacterEnhanceMaterialBinder> ItemAdded;
         event Action<ICharacterEnhanceMaterialBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromInventoryCharacterEnhanceMaterialMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromInventoryCharacterEnhanceMaterialMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeCharacterEnhanceMaterialGetMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromInventoryCharacterEnhanceMaterialUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromInventoryCharacterEnhanceMaterialUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromInventoryCharacterEnhanceMaterialMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromInventoryCharacterEnhanceMaterialMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeCharacterEnhanceMaterialGetMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromInventoryCharacterEnhanceMaterialUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromInventoryCharacterEnhanceMaterialUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -78,7 +78,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public virtual IEnumerator<IActionableCharacterEnhanceMaterialBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual CharacterEnhanceMaterialBinderCollection? GetRootSource() => _rootSource;
 
@@ -107,13 +107,13 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
 
     public sealed class CharacterEnhanceMaterialBinderCollection : ReadOnlyCharacterEnhanceMaterialBinderCollection, ICharacterEnhanceMaterialBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<CharacterEnhanceMaterialBinder> _binders = new List<CharacterEnhanceMaterialBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterEnhanceMaterialBinder> _bindersByRowKey = new Dictionary<string, CharacterEnhanceMaterialBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyCharacterEnhanceMaterialBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyCharacterEnhanceMaterialBinderCollection>>();
         private bool _disposed;
@@ -131,7 +131,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyCharacterEnhanceMaterialBinder> _configuredComparer = CharacterEnhanceMaterialBinderComparer.Default;
         private IComparer<IReadOnlyCharacterEnhanceMaterialBinder> _effectiveComparer =
@@ -143,7 +143,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new CharacterEnhanceMaterialBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -168,8 +168,8 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public event Action<ICharacterEnhanceMaterialBinder>? ItemRemoved;
 
         public CharacterEnhanceMaterialBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -178,9 +178,9 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Inventory.SimpleItemModelArrayLoader("CharacterEnhanceMaterial", "Material").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("CharacterEnhanceMaterialGet").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Inventory.SimpleItemArrayLoader("CharacterEnhanceMaterial", "Material").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Inventory.SimpleItemModelArrayLoader("CharacterEnhanceMaterial", "Material").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("CharacterEnhanceMaterialGet").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Inventory.SimpleItemArrayLoader("CharacterEnhanceMaterial", "Material").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -227,42 +227,42 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterEnhanceMaterialBinderCollection> CreateFromInventoryCharacterEnhanceMaterialMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new CharacterEnhanceMaterialBinderCollection(gs2, session);
             await coll.MountFromInventoryCharacterEnhanceMaterialMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromInventoryCharacterEnhanceMaterialMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromInventoryCharacterEnhanceMaterialMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromInventoryCharacterEnhanceMaterialMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromInventoryCharacterEnhanceMaterialMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialMasterItems");
             _pendingCollectionAxis = "ReconcileFromInventoryCharacterEnhanceMaterialMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Inventory.SimpleItemModelArrayLoader("CharacterEnhanceMaterial", "Material");
+                var arrayLoader = new global::Gs2Bind.Gs2Inventory.SimpleItemModelArrayLoader("CharacterEnhanceMaterial", "Material");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialMasterItems", updateVersion)) return;
@@ -274,25 +274,25 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromInventoryCharacterEnhanceMaterialMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromInventoryCharacterEnhanceMaterialMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromInventoryCharacterEnhanceMaterialMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromInventoryCharacterEnhanceMaterialMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Inventory.SimpleItemModelArrayLoader("CharacterEnhanceMaterial", "Material");
+            var arrayLoader = new global::Gs2Bind.Gs2Inventory.SimpleItemModelArrayLoader("CharacterEnhanceMaterial", "Material");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -302,11 +302,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     var updateVersion = BeginAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialMasterItems");
                     try
                     {
-                        await ReconcileFromInventoryCharacterEnhanceMaterialMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromInventoryCharacterEnhanceMaterialMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -320,14 +320,14 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             }
         }
 
-        private async Task ReconcileFromInventoryCharacterEnhanceMaterialMasterItems(IList<Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromInventoryCharacterEnhanceMaterialMasterItems(IList<global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractInventoryCharacterEnhanceMaterialMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -339,7 +339,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 if (existing != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyInventoryCharacterEnhanceMaterialMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"masterData\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"masterData\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromInventoryCharacterEnhanceMaterialMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -350,7 +350,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryCharacterEnhanceMaterialMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"masterData\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryCharacterEnhanceMaterialMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"masterData\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -358,18 +358,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"masterData\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"masterData\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "masterData", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "micro-economy-character-enhance", "mdr_2PEA8RQ1MGA16V5HGXBZA28G57", "inventory", "SimpleItemModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialMasterItems", updateVersion)) return;
@@ -381,7 +381,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -401,18 +401,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<CharacterEnhanceMaterialBinder?> BuildBinderFromInventoryCharacterEnhanceMaterialMasterItem(Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<CharacterEnhanceMaterialBinder?> BuildBinderFromInventoryCharacterEnhanceMaterialMasterItem(global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = CharacterEnhanceMaterialBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(CharacterEnhanceMaterialId) : new CharacterEnhanceMaterialId(item.Name)));
             ApplyInventoryCharacterEnhanceMaterialMasterItemTo(model, item);
@@ -421,51 +421,51 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyInventoryCharacterEnhanceMaterialMasterItemTo(MutableCharacterEnhanceMaterial model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item)
+        private static void ApplyInventoryCharacterEnhanceMaterialMasterItemTo(MutableCharacterEnhanceMaterial model, global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private CharacterEnhanceMaterialId ExtractInventoryCharacterEnhanceMaterialMasterIdentity(Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item)
+        private CharacterEnhanceMaterialId ExtractInventoryCharacterEnhanceMaterialMasterIdentity(global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(CharacterEnhanceMaterialId) : new CharacterEnhanceMaterialId(item.Name));
         }
 
-        private string? ExtractInventoryCharacterEnhanceMaterialMasterRowKey(Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item)
+        private string? ExtractInventoryCharacterEnhanceMaterialMasterRowKey(global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItemModel item)
         {
             var id = ExtractInventoryCharacterEnhanceMaterialMasterIdentity(item);
             if (EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"InventoryCharacterEnhanceMaterial\",\"micro-economy-character-enhance\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",null,null,\"micro-economy-character-enhance\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"InventoryCharacterEnhanceMaterial\",\"micro-economy-character-enhance\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",null,null,\"micro-economy-character-enhance\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterEnhanceMaterialBinderCollection> CreateFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new CharacterEnhanceMaterialBinderCollection(gs2, session);
             await coll.MountFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("CharacterEnhanceMaterialGet");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("CharacterEnhanceMaterialGet");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems", updateVersion)) return;
@@ -477,25 +477,25 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeCharacterEnhanceMaterialGetMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeCharacterEnhanceMaterialGetMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("CharacterEnhanceMaterialGet");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("CharacterEnhanceMaterialGet");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -505,11 +505,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -523,14 +523,14 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             }
         }
 
-        private async Task ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeCharacterEnhanceMaterialGetMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -542,7 +542,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 if (existing != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeCharacterEnhanceMaterialGetMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance-demo\",\"masterData\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance-demo\",\"masterData\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeCharacterEnhanceMaterialGetMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -553,7 +553,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeCharacterEnhanceMaterialGetMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance-demo\",\"masterData\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeCharacterEnhanceMaterialGetMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance-demo\",\"masterData\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -561,18 +561,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance-demo\",\"masterData\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance-demo\",\"masterData\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance-demo", "masterData", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "micro-economy-character-enhance-demo", "mdr_5MBDT874NCB50AGHC6NS8XH9NP", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeCharacterEnhanceMaterialGetMasterItems", updateVersion)) return;
@@ -584,7 +584,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -604,18 +604,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<CharacterEnhanceMaterialBinder?> BuildBinderFromExchangeCharacterEnhanceMaterialGetMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<CharacterEnhanceMaterialBinder?> BuildBinderFromExchangeCharacterEnhanceMaterialGetMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = CharacterEnhanceMaterialBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(CharacterEnhanceMaterialId) : new CharacterEnhanceMaterialId(item.Name)));
             ApplyExchangeCharacterEnhanceMaterialGetMasterItemTo(model, item);
@@ -624,51 +624,51 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeCharacterEnhanceMaterialGetMasterItemTo(MutableCharacterEnhanceMaterial model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeCharacterEnhanceMaterialGetMasterItemTo(MutableCharacterEnhanceMaterial model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private CharacterEnhanceMaterialId ExtractExchangeCharacterEnhanceMaterialGetMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private CharacterEnhanceMaterialId ExtractExchangeCharacterEnhanceMaterialGetMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(CharacterEnhanceMaterialId) : new CharacterEnhanceMaterialId(item.Name));
         }
 
-        private string? ExtractExchangeCharacterEnhanceMaterialGetMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeCharacterEnhanceMaterialGetMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeCharacterEnhanceMaterialGetMasterIdentity(item);
             if (EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeCharacterEnhanceMaterialGet\",\"micro-economy-character-enhance-demo\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",null,null,\"micro-economy-character-enhance-demo\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeCharacterEnhanceMaterialGet\",\"micro-economy-character-enhance-demo\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",null,null,\"micro-economy-character-enhance-demo\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterEnhanceMaterialBinderCollection> CreateFromInventoryCharacterEnhanceMaterialUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new CharacterEnhanceMaterialBinderCollection(gs2, session);
             await coll.MountFromInventoryCharacterEnhanceMaterialUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromInventoryCharacterEnhanceMaterialUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromInventoryCharacterEnhanceMaterialUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromInventoryCharacterEnhanceMaterialUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromInventoryCharacterEnhanceMaterialUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialUserItems");
             _pendingCollectionAxis = "ReconcileFromInventoryCharacterEnhanceMaterialUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Inventory.SimpleItemArrayLoader("CharacterEnhanceMaterial", "Material");
+                var arrayLoader = new global::Gs2Bind.Gs2Inventory.SimpleItemArrayLoader("CharacterEnhanceMaterial", "Material");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialUserItems", updateVersion)) return;
@@ -680,25 +680,25 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromInventoryCharacterEnhanceMaterialUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromInventoryCharacterEnhanceMaterialUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromInventoryCharacterEnhanceMaterialUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromInventoryCharacterEnhanceMaterialUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Inventory.SimpleItemArrayLoader("CharacterEnhanceMaterial", "Material");
+            var arrayLoader = new global::Gs2Bind.Gs2Inventory.SimpleItemArrayLoader("CharacterEnhanceMaterial", "Material");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -708,11 +708,11 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     var updateVersion = BeginAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialUserItems");
                     try
                     {
-                        await ReconcileFromInventoryCharacterEnhanceMaterialUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromInventoryCharacterEnhanceMaterialUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -726,14 +726,14 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             }
         }
 
-        private async Task ReconcileFromInventoryCharacterEnhanceMaterialUserItems(IList<Gs2.Unity.Gs2Inventory.Model.EzSimpleItem> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromInventoryCharacterEnhanceMaterialUserItems(IList<global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractInventoryCharacterEnhanceMaterialUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -745,7 +745,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 if (existing != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyInventoryCharacterEnhanceMaterialUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"userData\",\"udr_363K170NVHBVJASSCHEFC31QD9\",\"inventory\",\"SimpleItem\",\"itemName\",\"string\"]"] = (object)item.ItemName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"userData\",\"udr_363K170NVHBVJASSCHEFC31QD9\",\"inventory\",\"SimpleItem\",\"itemName\",\"string\"]"] = (object)item.ItemName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromInventoryCharacterEnhanceMaterialUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -756,7 +756,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryCharacterEnhanceMaterialUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"userData\",\"udr_363K170NVHBVJASSCHEFC31QD9\",\"inventory\",\"SimpleItem\",\"itemName\",\"string\"]"] = (object)item.ItemName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id)) == 1); }
+                        if (raced != null && EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryCharacterEnhanceMaterialUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"userData\",\"udr_363K170NVHBVJASSCHEFC31QD9\",\"inventory\",\"SimpleItem\",\"itemName\",\"string\"]"] = (object)item.ItemName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -764,18 +764,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"userData\",\"udr_363K170NVHBVJASSCHEFC31QD9\",\"inventory\",\"SimpleItem\",\"itemName\",\"string\"]"] = (object)item.ItemName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-character-enhance\",\"userData\",\"udr_363K170NVHBVJASSCHEFC31QD9\",\"inventory\",\"SimpleItem\",\"itemName\",\"string\"]"] = (object)item.ItemName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-character-enhance", "userData", "udr_363K170NVHBVJASSCHEFC31QD9", "micro-economy-character-enhance", "udr_363K170NVHBVJASSCHEFC31QD9", "inventory", "SimpleItem", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryCharacterEnhanceMaterialUserItems", updateVersion)) return;
@@ -787,7 +787,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -807,18 +807,18 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<CharacterEnhanceMaterialBinder?> BuildBinderFromInventoryCharacterEnhanceMaterialUserItem(Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<CharacterEnhanceMaterialBinder?> BuildBinderFromInventoryCharacterEnhanceMaterialUserItem(global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = CharacterEnhanceMaterialBinder.CreateModel((string.IsNullOrEmpty(item.ItemName) ? default(CharacterEnhanceMaterialId) : new CharacterEnhanceMaterialId(item.ItemName)));
             ApplyInventoryCharacterEnhanceMaterialUserItemTo(model, item);
@@ -827,23 +827,23 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyInventoryCharacterEnhanceMaterialUserItemTo(MutableCharacterEnhanceMaterial model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
+        private static void ApplyInventoryCharacterEnhanceMaterialUserItemTo(MutableCharacterEnhanceMaterial model, global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
         {
             CharacterEnhanceMaterialBinder.ApplyUserdataInventoryCharacterEnhanceMaterialSimpleItemModel(model, item);
         }
 
-        private CharacterEnhanceMaterialId ExtractInventoryCharacterEnhanceMaterialUserIdentity(Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
+        private CharacterEnhanceMaterialId ExtractInventoryCharacterEnhanceMaterialUserIdentity(global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
         {
             return (string.IsNullOrEmpty(item.ItemName) ? default(CharacterEnhanceMaterialId) : new CharacterEnhanceMaterialId(item.ItemName));
         }
 
-        private string? ExtractInventoryCharacterEnhanceMaterialUserRowKey(Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
+        private string? ExtractInventoryCharacterEnhanceMaterialUserRowKey(global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem item)
         {
             var id = ExtractInventoryCharacterEnhanceMaterialUserIdentity(item);
             if (EqualityComparer<CharacterEnhanceMaterialId>.Default.Equals(id, default)) return null;
             var __key0 = item.ItemName;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"InventoryCharacterEnhanceMaterial\",null,null,\"micro-economy-character-enhance\",\"udr_363K170NVHBVJASSCHEFC31QD9\",null,null,\"inventory\",\"SimpleItem\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"InventoryCharacterEnhanceMaterial\",null,null,\"micro-economy-character-enhance\",\"udr_363K170NVHBVJASSCHEFC31QD9\",null,null,\"inventory\",\"SimpleItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class CharacterEnhanceMaterialBinderComparer : IComparer<IReadOnlyCharacterEnhanceMaterialBinder>

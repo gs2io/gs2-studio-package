@@ -20,10 +20,10 @@ namespace GS2Studio.Generated.CharacterGradeStep
     {
         Task<ICharacterGradeStepBinder> CreateAsync(
             CharacterGradeStepId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
-        ICharacterGradeStepBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        ICharacterGradeStepBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCharacterGradeStepBinderFactory : ICharacterGradeStepBinderFactory
@@ -32,13 +32,13 @@ namespace GS2Studio.Generated.CharacterGradeStep
 
         public async Task<ICharacterGradeStepBinder> CreateAsync(
             CharacterGradeStepId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await CharacterGradeStepBinder.CreateAsync(id, gs2, session, cancellationToken);
         }
-        public ICharacterGradeStepBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICharacterGradeStepBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CharacterGradeStepBinderCollection(gs2, session);
         }

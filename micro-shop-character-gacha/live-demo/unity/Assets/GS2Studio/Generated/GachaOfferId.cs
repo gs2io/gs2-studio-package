@@ -13,14 +13,14 @@ namespace GS2Studio.Generated.GachaOffer
         public string Value { get; }
 
         public GachaOfferId(string value)
-        {            Value = value ?? throw new ArgumentNullException(nameof(value));        }        public bool Equals(GachaOfferId other) => Value == other.Value;
+        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(GachaOfferId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is GachaOfferId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
 
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(GachaOfferId other) =>
-            string.Compare(Value, other.Value, StringComparison.Ordinal);
+            string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
         public static implicit operator string(GachaOfferId id) => id.Value;
         public static explicit operator GachaOfferId(string value) => new GachaOfferId(value);
 

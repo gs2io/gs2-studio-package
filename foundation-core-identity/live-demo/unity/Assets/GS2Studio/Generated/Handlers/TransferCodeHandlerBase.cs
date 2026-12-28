@@ -8,14 +8,14 @@
 using System;
 
 using UnityEngine;
-using Gs2.Unity.Gs2Account.Model;
-using Gs2Bind.Gs2Account;
+using global::Gs2.Unity.Gs2Account.Model;
+using global::Gs2Bind.Gs2Account;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.TransferCode
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class TransferCodeHandlerBase : MonoBehaviour
+    public abstract class TransferCodeHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableTransferCodeBinder? Binder { get; }
@@ -31,11 +31,11 @@ namespace GS2Studio.Generated.TransferCode
 
         public event Action<IActionableTransferCodeBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(TransferCode model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableTransferCodeBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

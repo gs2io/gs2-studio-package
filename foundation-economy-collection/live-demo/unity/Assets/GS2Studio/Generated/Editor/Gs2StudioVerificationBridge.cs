@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace GS2Studio.Generated.Runtime
 {
-    [InitializeOnLoad]
+    [global::UnityEditor.InitializeOnLoad]
     internal static class Gs2StudioVerificationBridge
     {
         private const string RequestPath = "ProjectSettings/GS2StudioVerification.json";
@@ -26,13 +26,13 @@ namespace GS2Studio.Generated.Runtime
 
         static Gs2StudioVerificationBridge()
         {
-            CompilationPipeline.compilationStarted += OnCompilationStarted;
-            CompilationPipeline.assemblyCompilationFinished += OnAssemblyCompilationFinished;
-            CompilationPipeline.compilationFinished += OnCompilationFinished;
-            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
-            EditorApplication.update += OnEditorUpdate;
-            Application.logMessageReceived += OnLogMessageReceived;
-            EditorApplication.delayCall += InitializeFromDisk;
+            global::UnityEditor.Compilation.CompilationPipeline.compilationStarted += OnCompilationStarted;
+            global::UnityEditor.Compilation.CompilationPipeline.assemblyCompilationFinished += OnAssemblyCompilationFinished;
+            global::UnityEditor.Compilation.CompilationPipeline.compilationFinished += OnCompilationFinished;
+            global::UnityEditor.EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+            global::UnityEditor.EditorApplication.update += OnEditorUpdate;
+            global::UnityEngine.Application.logMessageReceived += OnLogMessageReceived;
+            global::UnityEditor.EditorApplication.delayCall += InitializeFromDisk;
         }
 
         private static void InitializeFromDisk()
@@ -55,15 +55,15 @@ namespace GS2Studio.Generated.Runtime
             if (!MatchesCurrentRequest(receipt, requestState))
             {
                 WriteReceipt(requestState, VerificationPhase.ResolvingPackages, string.Empty);
-                EditorApplication.delayCall += () => AdvanceAfterResolution(requestState);
+                global::UnityEditor.EditorApplication.delayCall += () => AdvanceAfterResolution(requestState);
                 return;
             }
 
-            if (EditorApplication.isCompiling)
+            if (global::UnityEditor.EditorApplication.isCompiling)
             {
                 WriteReceipt(requestState, VerificationPhase.Compiling, string.Empty);
             }
-            else if (EditorApplication.isPlayingOrWillChangePlaymode)
+            else if (global::UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 WriteReceipt(requestState, VerificationPhase.RunningPlayMode, string.Empty);
             }
@@ -75,12 +75,12 @@ namespace GS2Studio.Generated.Runtime
 
         private static void OnEditorUpdate()
         {
-            if (EditorApplication.timeSinceStartup < nextRequestPollAt)
+            if (global::UnityEditor.EditorApplication.timeSinceStartup < nextRequestPollAt)
             {
                 return;
             }
 
-            nextRequestPollAt = EditorApplication.timeSinceStartup + RequestPollIntervalSeconds;
+            nextRequestPollAt = global::UnityEditor.EditorApplication.timeSinceStartup + RequestPollIntervalSeconds;
             VerificationRequestState requestState = ReadAndAdoptRequest(out bool requestChanged);
             if (requestState == null)
             {
@@ -97,19 +97,19 @@ namespace GS2Studio.Generated.Runtime
 
         private static void BeginRequest(VerificationRequestState requestState)
         {
-            if (EditorApplication.isPlaying)
+            if (global::UnityEditor.EditorApplication.isPlaying)
             {
                 requestState.playModeNeedsRestart = true;
                 SchedulePlayModeRestart(requestState);
             }
 
-            if (EditorApplication.isCompiling)
+            if (global::UnityEditor.EditorApplication.isCompiling)
             {
                 requestState.compilationAwaitingBoundary = true;
             }
 
             WriteReceipt(requestState, VerificationPhase.ResolvingPackages, string.Empty);
-            EditorApplication.delayCall += () => AdvanceAfterResolution(requestState);
+            global::UnityEditor.EditorApplication.delayCall += () => AdvanceAfterResolution(requestState);
         }
 
         private static void AdvanceAfterResolution(VerificationRequestState requestState)
@@ -127,7 +127,7 @@ namespace GS2Studio.Generated.Runtime
                 return;
             }
 
-            if (EditorApplication.isCompiling)
+            if (global::UnityEditor.EditorApplication.isCompiling)
             {
                 WriteReceipt(requestState, VerificationPhase.Compiling, string.Empty);
                 requestState.compilationAwaitingBoundary = true;
@@ -141,7 +141,7 @@ namespace GS2Studio.Generated.Runtime
                 return;
             }
 
-            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            if (global::UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 WriteReceipt(
                     requestState,
@@ -174,7 +174,7 @@ namespace GS2Studio.Generated.Runtime
             WriteReceipt(requestState, VerificationPhase.Compiling, string.Empty);
         }
 
-        private static void OnAssemblyCompilationFinished(string _, CompilerMessage[] messages)
+        private static void OnAssemblyCompilationFinished(string _, global::UnityEditor.Compilation.CompilerMessage[] messages)
         {
             VerificationRequestState requestState = ReadAndAdoptRequest(out bool requestChanged);
             if (requestState == null)
@@ -196,8 +196,8 @@ namespace GS2Studio.Generated.Runtime
 
             for (int index = 0; index < messages.Length; index += 1)
             {
-                CompilerMessage message = messages[index];
-                if (message.type != CompilerMessageType.Error)
+                global::UnityEditor.Compilation.CompilerMessage message = messages[index];
+                if (message.type != global::UnityEditor.Compilation.CompilerMessageType.Error)
                 {
                     continue;
                 }
@@ -243,7 +243,7 @@ namespace GS2Studio.Generated.Runtime
             );
         }
 
-        private static void OnPlayModeStateChanged(PlayModeStateChange state)
+        private static void OnPlayModeStateChanged(global::UnityEditor.PlayModeStateChange state)
         {
             VerificationRequestState requestState = ReadAndAdoptRequest(out bool requestChanged);
             if (requestState == null)
@@ -254,8 +254,8 @@ namespace GS2Studio.Generated.Runtime
             if (requestChanged)
             {
                 if (
-                    state == PlayModeStateChange.ExitingEditMode ||
-                    state == PlayModeStateChange.EnteredPlayMode
+                    state == global::UnityEditor.PlayModeStateChange.ExitingEditMode ||
+                    state == global::UnityEditor.PlayModeStateChange.EnteredPlayMode
                 )
                 {
                     if (requestState.playModeNeedsRestart || requestState.playModeRestartScheduled)
@@ -274,19 +274,19 @@ namespace GS2Studio.Generated.Runtime
                 return;
             }
 
-            if (state == PlayModeStateChange.ExitingEditMode)
+            if (state == global::UnityEditor.PlayModeStateChange.ExitingEditMode)
             {
                 StartPlayMode(requestState);
                 return;
             }
 
-            if (state == PlayModeStateChange.EnteredPlayMode)
+            if (state == global::UnityEditor.PlayModeStateChange.EnteredPlayMode)
             {
                 StartPlayMode(requestState);
                 return;
             }
 
-            if (state == PlayModeStateChange.ExitingPlayMode)
+            if (state == global::UnityEditor.PlayModeStateChange.ExitingPlayMode)
             {
                 if (!requestState.playModeInProgress)
                 {
@@ -310,9 +310,9 @@ namespace GS2Studio.Generated.Runtime
             }
         }
 
-        private static void OnLogMessageReceived(string condition, string _, LogType type)
+        private static void OnLogMessageReceived(string condition, string _, global::UnityEngine.LogType type)
         {
-            if (!EditorApplication.isPlaying)
+            if (!global::UnityEditor.EditorApplication.isPlaying)
             {
                 return;
             }
@@ -330,7 +330,7 @@ namespace GS2Studio.Generated.Runtime
                 return;
             }
 
-            if (type != LogType.Error && type != LogType.Assert && type != LogType.Exception)
+            if (type != global::UnityEngine.LogType.Error && type != global::UnityEngine.LogType.Assert && type != global::UnityEngine.LogType.Exception)
             {
                 return;
             }
@@ -365,7 +365,7 @@ namespace GS2Studio.Generated.Runtime
             }
 
             requestState.playModeRestartScheduled = true;
-            EditorApplication.delayCall += () => RestartPlayMode(requestState);
+            global::UnityEditor.EditorApplication.delayCall += () => RestartPlayMode(requestState);
         }
 
         private static void RestartPlayMode(VerificationRequestState requestState)
@@ -385,14 +385,14 @@ namespace GS2Studio.Generated.Runtime
                 return;
             }
 
-            if (EditorApplication.isCompiling || EditorApplication.isPlayingOrWillChangePlaymode)
+            if (global::UnityEditor.EditorApplication.isCompiling || global::UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 SchedulePlayModeRestart(requestState);
                 return;
             }
 
             requestState.playModeNeedsRestart = false;
-            EditorApplication.isPlaying = true;
+            global::UnityEditor.EditorApplication.isPlaying = true;
         }
 
         private static void StartPlayMode(VerificationRequestState requestState)
@@ -420,7 +420,7 @@ namespace GS2Studio.Generated.Runtime
 
             requestState.compilationRecompileRequested = true;
             WriteReceipt(requestState, VerificationPhase.Compiling, string.Empty);
-            CompilationPipeline.RequestScriptCompilation();
+            global::UnityEditor.Compilation.CompilationPipeline.RequestScriptCompilation();
         }
 
         private static bool AdoptRequest(VerificationRequest request)
@@ -450,13 +450,13 @@ namespace GS2Studio.Generated.Runtime
         {
             try
             {
-                if (!File.Exists(RequestPath))
+                if (!global::System.IO.File.Exists(RequestPath))
                 {
                     return null;
                 }
 
-                VerificationRequest request = JsonUtility.FromJson<VerificationRequest>(
-                    File.ReadAllText(RequestPath)
+                VerificationRequest request = global::UnityEngine.JsonUtility.FromJson<VerificationRequest>(
+                    global::System.IO.File.ReadAllText(RequestPath)
                 );
                 if (
                     request == null ||
@@ -470,7 +470,7 @@ namespace GS2Studio.Generated.Runtime
 
                 return request;
             }
-            catch (Exception)
+            catch (global::System.Exception)
             {
                 return null;
             }
@@ -480,11 +480,11 @@ namespace GS2Studio.Generated.Runtime
         {
             try
             {
-                return File.Exists(ReceiptPath)
-                    ? JsonUtility.FromJson<VerificationReceipt>(File.ReadAllText(ReceiptPath))
+                return global::System.IO.File.Exists(ReceiptPath)
+                    ? global::UnityEngine.JsonUtility.FromJson<VerificationReceipt>(global::System.IO.File.ReadAllText(ReceiptPath))
                     : null;
             }
-            catch (Exception)
+            catch (global::System.Exception)
             {
                 return null;
             }
@@ -570,7 +570,7 @@ namespace GS2Studio.Generated.Runtime
                     playModePassed = false;
                     break;
                 default:
-                    throw new ArgumentOutOfRangeException("phase", phase, "Unknown verification phase");
+                    throw new global::System.ArgumentOutOfRangeException("phase", phase, "Unknown verification phase");
             }
 
             VerificationReceipt receipt = new VerificationReceipt
@@ -580,39 +580,39 @@ namespace GS2Studio.Generated.Runtime
                 compilationPassed = compilationPassed,
                 playModePassed = playModePassed,
                 deploymentArtifactRevision = requestState.request.deploymentArtifactRevision,
-                verifiedAt = DateTime.UtcNow.ToString("O"),
+                verifiedAt = global::System.DateTime.UtcNow.ToString("O"),
                 phase = receiptPhase,
                 message = LimitMessage(message),
             };
             string temporaryPath = ReceiptPath + ".tmp";
             try
             {
-                Directory.CreateDirectory(ReceiptDirectory);
-                File.WriteAllText(temporaryPath, JsonUtility.ToJson(receipt, true) + "\n");
-                if (File.Exists(ReceiptPath))
+                global::System.IO.Directory.CreateDirectory(ReceiptDirectory);
+                global::System.IO.File.WriteAllText(temporaryPath, global::UnityEngine.JsonUtility.ToJson(receipt, true) + "\n");
+                if (global::System.IO.File.Exists(ReceiptPath))
                 {
-                    File.Replace(temporaryPath, ReceiptPath, null);
+                    global::System.IO.File.Replace(temporaryPath, ReceiptPath, null);
                 }
                 else
                 {
-                    File.Move(temporaryPath, ReceiptPath);
+                    global::System.IO.File.Move(temporaryPath, ReceiptPath);
                 }
             }
-            catch (Exception error)
+            catch (global::System.Exception error)
             {
                 try
                 {
-                    if (File.Exists(temporaryPath))
+                    if (global::System.IO.File.Exists(temporaryPath))
                     {
-                        File.Delete(temporaryPath);
+                        global::System.IO.File.Delete(temporaryPath);
                     }
                 }
-                catch (Exception)
+                catch (global::System.Exception)
                 {
                     // Preserve the original write failure.
                 }
 
-                Debug.LogWarning("GS2 Studio verification receipt could not be written: " + error.Message);
+                global::UnityEngine.Debug.LogWarning("GS2 Studio verification receipt could not be written: " + error.Message);
             }
         }
 
@@ -648,7 +648,7 @@ namespace GS2Studio.Generated.Runtime
             }
         }
 
-        [Serializable]
+        [global::System.Serializable]
         private sealed class VerificationRequest
         {
             public int schemaVersion;
@@ -656,7 +656,7 @@ namespace GS2Studio.Generated.Runtime
             public string deploymentArtifactRevision = string.Empty;
         }
 
-        [Serializable]
+        [global::System.Serializable]
         private sealed class VerificationReceipt
         {
             public int schemaVersion;

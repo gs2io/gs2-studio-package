@@ -25,12 +25,12 @@ namespace GS2Studio.Generated.Trigger
         /// <summary>
         /// Time when the trigger fired.
         /// </summary>
-        DateTime TriggeredAt { get; }
+        global::System.DateTime TriggeredAt { get; }
 
         /// <summary>
         /// Time until which the trigger state remains valid.
         /// </summary>
-        DateTime ExpiresAt { get; }
+        global::System.DateTime ExpiresAt { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -38,8 +38,8 @@ namespace GS2Studio.Generated.Trigger
     {
         new TriggerId Id { get; set; }
         new bool Triggered { get; set; }
-        new DateTime TriggeredAt { get; set; }
-        new DateTime ExpiresAt { get; set; }
+        new global::System.DateTime TriggeredAt { get; set; }
+        new global::System.DateTime ExpiresAt { get; set; }
     }
 
     internal sealed class MutableTrigger : IMutableTrigger
@@ -48,8 +48,8 @@ namespace GS2Studio.Generated.Trigger
 
         public bool Triggered { get; set; }
 
-        public DateTime TriggeredAt { get; set; }
+        public global::System.DateTime TriggeredAt { get; set; }
 
-        public DateTime ExpiresAt { get; set; }
+        public global::System.DateTime ExpiresAt { get; set; }
     }
 }

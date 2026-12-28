@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2LoginReward.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2LoginReward;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2LoginReward.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2LoginReward;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.LoginRewardCollection
@@ -26,15 +26,15 @@ namespace GS2Studio.Generated.LoginRewardCollection
     {
         Task<ILoginRewardCollectionBinder> CreateAsync(
             LoginRewardCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__loginRewardLoginRewardNamespaceBonusModel_1 = null,
             string? __sdk__userdataLoginRewardLoginRewardBonusModel_1 = null);
-        ILoginRewardCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ILoginRewardCollectionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultLoginRewardCollectionBinderFactory : ILoginRewardCollectionBinderFactory
@@ -43,9 +43,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
 
         public async Task<ILoginRewardCollectionBinder> CreateAsync(
             LoginRewardCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
@@ -54,7 +54,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         {
             return await LoginRewardCollectionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1, __sdk__transactionConsumeAction_1, __sdk__loginRewardLoginRewardNamespaceBonusModel_1, __sdk__userdataLoginRewardLoginRewardBonusModel_1);
         }
-        public ILoginRewardCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ILoginRewardCollectionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new LoginRewardCollectionBinderCollection(gs2, session);
         }

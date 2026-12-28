@@ -15,23 +15,23 @@ using UnityEngine;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Schedule;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.GlobalMessage
 {
-    [AddComponentMenu("GS2 Studio/DomainType/GlobalMessage/GlobalMessage List Handler")]
-    public sealed class GlobalMessageListHandler : MonoBehaviour, IGlobalMessageBinderListSource, IGs2ListState
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/GlobalMessage/GlobalMessage List Handler")]
+    public sealed class GlobalMessageListHandler : global::UnityEngine.MonoBehaviour, IGlobalMessageBinderListSource, IGs2ListState
     {
         // Share the collection axis enum so plain and ref-scoped handlers cannot diverge on axis names.
-        [SerializeField] private GlobalMessageListAxis _axis;
-        [SerializeField] private GlobalMessageListItemHandler? _itemPrefab;
-        [SerializeField] private Transform? _contentParent;
-        [SerializeField] private bool _autoSubscribe = true;
+        [global::UnityEngine.SerializeField] private GlobalMessageListAxis _axis;
+        [global::UnityEngine.SerializeField] private GlobalMessageListItemHandler? _itemPrefab;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.Transform? _contentParent;
+        [global::UnityEngine.SerializeField] private bool _autoSubscribe = true;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
         private IGs2RuntimeContextProvider? _runtimeOverride;
@@ -53,9 +53,9 @@ namespace GS2Studio.Generated.GlobalMessage
 
         /// <summary>Expose ordered binder references because model IDs may repeat across rows.</summary>
         public IReadOnlyList<IActionableGlobalMessageBinder> Binders =>
-            (IReadOnlyList<IActionableGlobalMessageBinder>?)_collection ?? Array.Empty<IActionableGlobalMessageBinder>();
+            (IReadOnlyList<IActionableGlobalMessageBinder>?)_collection ?? global::System.Array.Empty<IActionableGlobalMessageBinder>();
 
-        public event Action? ListChanged;
+        public event global::System.Action? ListChanged;
 
         /// <summary>Loading and a mounted empty list both have zero rows; use this state to distinguish them.</summary>
         public bool IsLoaded => _isLoaded;
@@ -66,7 +66,7 @@ namespace GS2Studio.Generated.GlobalMessage
 
         public event Action<IActionableGlobalMessageBinder>? ItemRemoved;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         /// <summary>
         /// The Inspector cannot serialize IComparer. Preserve this override across reloads;
@@ -148,7 +148,7 @@ namespace GS2Studio.Generated.GlobalMessage
         /// ReloadAsync rebuilds the list from that cache; GS2 is asked only for a missing or expired list.
         /// Use it after changing the runtime provider, its session or the binder factory, or to retry after Failed.
         /// </summary>
-        public async Task ReloadAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task ReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             if (_isDestroyed) return;
             var operationGeneration = ++_reloadGeneration;
@@ -162,12 +162,12 @@ namespace GS2Studio.Generated.GlobalMessage
                 if (operationGeneration != _reloadGeneration) return;
                 var provider = ResolveRuntimeProvider();
                 if (provider == null)
-                    throw new InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
+                    throw new global::System.InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
                 if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null)
-                    throw new InvalidOperationException("GS2 runtime context is not available.");
+                    throw new global::System.InvalidOperationException("GS2 runtime context is not available.");
                 var unusableAxisReason = UnusableAxisReason();
                 if (unusableAxisReason != null)
-                    throw new InvalidOperationException(unusableAxisReason);
+                    throw new global::System.InvalidOperationException(unusableAxisReason);
 
                 var collection = ResolveBinderFactory().CreateCollection(gs2, session);
                 operationCollection = collection;
@@ -204,8 +204,8 @@ namespace GS2Studio.Generated.GlobalMessage
                 if (_autoSubscribe)
                 {
                     if (!IsCurrentOperation(operationGeneration, collection)) return;
-                    Action collectionChanged = () => OnCollectionChanged(operationGeneration, collection);
-                    Action<Exception> collectionFailed = ex => OnCollectionFailed(operationGeneration, collection, ex);
+                    global::System.Action collectionChanged = () => OnCollectionChanged(operationGeneration, collection);
+                    Action<global::System.Exception> collectionFailed = ex => OnCollectionFailed(operationGeneration, collection, ex);
                     switch (_axis)
                     {
                         case GlobalMessageListAxis.ExchangeInboxDeliverMaster:
@@ -221,7 +221,7 @@ namespace GS2Studio.Generated.GlobalMessage
                 _isLoaded = true;
                 ListChanged?.Invoke();
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Clear current items on cancellation without reporting an expected lifecycle exit as Failed.
                 if (IsCurrentOperation(operationGeneration, operationCollection))
@@ -231,7 +231,7 @@ namespace GS2Studio.Generated.GlobalMessage
                 }
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
                 // Cleanup and event callbacks can start another reload; recheck ownership before each notification.
                 if (IsCurrentOperation(operationGeneration, operationCollection))
@@ -251,20 +251,20 @@ namespace GS2Studio.Generated.GlobalMessage
         /// Log failures instead of letting exceptions escape Unity lifecycle async-void entry points.
         /// Cancellation still propagates to their cancellation handler.
         /// </summary>
-        public async Task<bool> TryReloadAsync(CancellationToken cancellationToken = default)
+        public async Task<bool> TryReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
                 await ReloadAsync(cancellationToken);
                 return true;
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
-                Debug.LogException(ex, this);
+                global::UnityEngine.Debug.LogException(ex, this);
                 return false;
             }
         }
@@ -284,11 +284,11 @@ namespace GS2Studio.Generated.GlobalMessage
             try
             {
                 if (_collection != null) return;
-                await UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
+                await global::Cysharp.Threading.Tasks.UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
                 if (_collection != null) return;
                 await TryReloadAsync(cancellationToken);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Destruction cancels initialization; no live handler remains to report a failure.
             }
@@ -309,7 +309,7 @@ namespace GS2Studio.Generated.GlobalMessage
                 return "'_axis' is not set: this list has not been told which axis to read from. " +
                     "Set it to one of: " + AxisMemberNames + ".";
             }
-            if (!Enum.IsDefined(typeof(GlobalMessageListAxis), _axis))
+            if (!global::System.Enum.IsDefined(typeof(GlobalMessageListAxis), _axis))
             {
                 return "'_axis' names a mount axis this package no longer generates. " +
                     "Set it to one of: " + AxisMemberNames + ".";
@@ -329,7 +329,7 @@ namespace GS2Studio.Generated.GlobalMessage
                 if (!_warnedAxis)
                 {
                     _warnedAxis = true;
-                    Debug.LogError(unusableAxisReason, this);
+                    global::UnityEngine.Debug.LogError(unusableAxisReason, this);
                 }
                 return false;
             }
@@ -421,11 +421,11 @@ namespace GS2Studio.Generated.GlobalMessage
         private void OnCollectionFailed(
             long operationGeneration,
             IGlobalMessageBinderCollection collection,
-            Exception ex)
+            global::System.Exception ex)
         {
             if (!IsCurrentOperation(operationGeneration, collection)) return;
             Failed?.Invoke(ex);
-            Debug.LogException(ex, this);
+            global::UnityEngine.Debug.LogException(ex, this);
         }
 
         private void CreateItem(
@@ -438,7 +438,7 @@ namespace GS2Studio.Generated.GlobalMessage
             if (_itemPrefab == null && _contentParent == null) return;
             if (_itemPrefab == null || _contentParent == null)
             {
-                Failed?.Invoke(new InvalidOperationException("itemPrefab or contentParent is not assigned."));
+                Failed?.Invoke(new global::System.InvalidOperationException("itemPrefab or contentParent is not assigned."));
                 return;
             }
             var handler = Instantiate(_itemPrefab, _contentParent);

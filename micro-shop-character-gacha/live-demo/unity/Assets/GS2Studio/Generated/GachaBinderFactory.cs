@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Lottery.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Lottery;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Lottery.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Lottery;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.GachaRarityRate;
 using GS2Studio.Generated.GachaRarity;
 
@@ -27,12 +27,12 @@ namespace GS2Studio.Generated.Gacha
     {
         Task<IGachaBinder> CreateAsync(
             GachaId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null,
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null);
-        IGachaBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IGachaBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultGachaBinderFactory : IGachaBinderFactory
@@ -41,15 +41,15 @@ namespace GS2Studio.Generated.Gacha
 
         public async Task<IGachaBinder> CreateAsync(
             GachaId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null,
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null)
         {
             return await GachaBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__lotteryCharacterGachaNamespaceLotteryModel_1, __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2);
         }
-        public IGachaBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IGachaBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new GachaBinderCollection(gs2, session);
         }

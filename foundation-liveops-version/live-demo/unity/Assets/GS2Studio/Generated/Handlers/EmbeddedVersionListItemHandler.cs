@@ -8,19 +8,19 @@
 using System;
 
 using UnityEngine;
-using Gs2.Unity.Gs2Version.Model;
-using Gs2Bind.Gs2Version;
+using global::Gs2.Unity.Gs2Version.Model;
+using global::Gs2Bind.Gs2Version;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.EmbeddedVersion
 {
-    [AddComponentMenu("GS2 Studio/DomainType/EmbeddedVersion/EmbeddedVersion List Item Handler")]
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/EmbeddedVersion/EmbeddedVersion List Item Handler")]
     public sealed class EmbeddedVersionListItemHandler : EmbeddedVersionHandlerBase
     {
-        [SerializeField] private int _index;
+        [global::UnityEngine.SerializeField] private int _index;
         // Empty fixed slots hide descendant content so their handler host stays active. Instantiated items can be removed by the owning list.
-        [Tooltip("Fixed-slot wiring: required strict descendant GameObject toggled for empty-state. List-instantiated items may leave this unassigned.")]
-        [SerializeField] private GameObject? _content;
+        [global::UnityEngine.Tooltip("Fixed-slot wiring: required strict descendant GameObject toggled for empty-state. List-instantiated items may leave this unassigned.")]
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject? _content;
 
         private IEmbeddedVersionBinderListSource? _list;
         // The parent list owns subscription and disposal; a slot must not take over the binder lifecycle.
@@ -36,7 +36,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
         /// <summary>Explicit attachment permits list-instantiated items without the fixed-slot empty-state target.</summary>
         public void AttachTo(IEmbeddedVersionBinderListSource list, int index)
         {
-            if (list == null) throw new ArgumentNullException(nameof(list));
+            if (list == null) throw new global::System.ArgumentNullException(nameof(list));
             if (!ReferenceEquals(_list, list))
             {
                 Detach();
@@ -67,14 +67,14 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 || ReferenceEquals(_content, gameObject)
                 || !_content.transform.IsChildOf(transform))
             {
-                RaiseFailed(new InvalidOperationException(
+                RaiseFailed(new global::System.InvalidOperationException(
                     "_content must be assigned to a descendant GameObject of this handler (never self or an ancestor)."));
                 return;
             }
             var list = GetComponentInParent<IEmbeddedVersionBinderListSource>();
             if (list == null)
             {
-                RaiseFailed(new InvalidOperationException(
+                RaiseFailed(new global::System.InvalidOperationException(
                     "No ancestor IEmbeddedVersionBinderListSource found in the parent chain."));
                 SetContentVisible(false);
                 return;

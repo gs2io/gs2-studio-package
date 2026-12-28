@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Datastore.Model;
-using Gs2Bind.Gs2Datastore;
+using global::Gs2.Unity.Gs2Datastore.Model;
+using global::Gs2Bind.Gs2Datastore;
 
 namespace GS2Studio.Generated.CloudSaveData
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.CloudSaveData
     {
         Task<ICloudSaveDataBinder> CreateAsync(
             CloudSaveDataId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataDatastoreDataObject_1 = null);
-        ICloudSaveDataBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ICloudSaveDataBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCloudSaveDataBinderFactory : ICloudSaveDataBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.CloudSaveData
 
         public async Task<ICloudSaveDataBinder> CreateAsync(
             CloudSaveDataId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataDatastoreDataObject_1 = null)
         {
             return await CloudSaveDataBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__userdataDatastoreDataObject_1);
         }
-        public ICloudSaveDataBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICloudSaveDataBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CloudSaveDataBinderCollection(gs2, session);
         }

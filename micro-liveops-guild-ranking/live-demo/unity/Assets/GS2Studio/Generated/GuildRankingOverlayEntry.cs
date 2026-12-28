@@ -10,10 +10,10 @@ using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.GuildRanking
 {
-    public class GuildRankingOverlayEntry : ScriptableObject
+    public class GuildRankingOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _schedule = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _schedule = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

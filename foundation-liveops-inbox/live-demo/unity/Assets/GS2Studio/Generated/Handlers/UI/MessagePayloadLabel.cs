@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Message.UI
     /// <summary>
     /// UnityEvent output keeps the text-rendering target under the consuming project's control.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Message/Label/PayloadLabel")]
-    public sealed class MessagePayloadLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Message/Label/PayloadLabel")]
+    public sealed class MessagePayloadLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private MessageHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private MessageHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Message.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(MessagePayloadLabel)} on '{name}': no MessageHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.Message.UI
         private void OnUpdated(Message model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke(System.Convert.ToString(model.Payload) ?? "");
+            _onUpdate.Invoke(global::System.Convert.ToString(model.Payload) ?? "");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.Message.UI
             if (binder == null) return;
             if (binder.LoadedUserdataInboxMessage) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(MessagePayloadLabel)} on '{name}': this row's mount surface did not run UserdataInboxMessage, which fills what this component reads (Payload); those readings render as their default, not as an absent value.", this);
         }
     }

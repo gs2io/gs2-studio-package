@@ -10,12 +10,12 @@ using System;
 namespace GS2Studio.Generated.Runtime
 {
     /// <summary>Scene baking has no binder instance, so skipped loaders must be discoverable from the mount-surface type.</summary>
-    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
-    public sealed class Gs2SkipsLoadersAttribute : Attribute
+    [global::System.AttributeUsage(global::System.AttributeTargets.Field, AllowMultiple = false, Inherited = false)]
+    public sealed class Gs2SkipsLoadersAttribute : global::System.Attribute
     {
         public Gs2SkipsLoadersAttribute(params string[] loaderNames)
         {
-            LoaderNames = loaderNames ?? Array.Empty<string>();
+            LoaderNames = loaderNames ?? global::System.Array.Empty<string>();
         }
 
         /// <summary>Uses the same public loader names as component requirements so scene baking can compare them without running a binder.</summary>

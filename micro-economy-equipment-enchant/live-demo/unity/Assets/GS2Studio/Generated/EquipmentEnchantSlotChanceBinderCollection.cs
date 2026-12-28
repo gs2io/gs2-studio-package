@@ -25,13 +25,13 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IEquipmentEnchantSlotChanceBinderCollection : IReadOnlyEquipmentEnchantSlotChanceBinderCollection, IDisposable
+    public interface IEquipmentEnchantSlotChanceBinderCollection : IReadOnlyEquipmentEnchantSlotChanceBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyEquipmentEnchantSlotChanceBinder> Comparer { get; set; }
         event Action<IEquipmentEnchantSlotChanceBinder> ItemAdded;
         event Action<IEquipmentEnchantSlotChanceBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromOverlayAsync(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task MountFromOverlayAsync(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -70,7 +70,7 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
         public virtual IEnumerator<IActionableEquipmentEnchantSlotChanceBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual EquipmentEnchantSlotChanceBinderCollection? GetRootSource() => _rootSource;
 
@@ -117,17 +117,17 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
 
     public sealed class EquipmentEnchantSlotChanceBinderCollection : ReadOnlyEquipmentEnchantSlotChanceBinderCollection, IEquipmentEnchantSlotChanceBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<EquipmentEnchantSlotChanceBinder> _binders = new List<EquipmentEnchantSlotChanceBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EquipmentEnchantSlotChanceBinder> _bindersByRowKey = new Dictionary<string, EquipmentEnchantSlotChanceBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyEquipmentEnchantSlotChanceBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyEquipmentEnchantSlotChanceBinderCollection>>();
         private bool _disposed;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyEquipmentEnchantSlotChanceBinder> _configuredComparer = EquipmentEnchantSlotChanceBinderComparer.Default;
         private IComparer<IReadOnlyEquipmentEnchantSlotChanceBinder> _effectiveComparer =
@@ -139,7 +139,7 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new EquipmentEnchantSlotChanceBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -164,8 +164,8 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
         public event Action<IEquipmentEnchantSlotChanceBinder>? ItemRemoved;
 
         public EquipmentEnchantSlotChanceBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -221,29 +221,29 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentEnchantSlotChanceBinderCollection> CreateFromOverlayAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EquipmentEnchantSlotChanceBinderCollection(gs2, session);
             await coll.MountFromOverlayAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromOverlayAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromOverlayAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -289,7 +289,7 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var staleRowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(staleRowKey, out var binder)) continue;
@@ -309,11 +309,11 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }

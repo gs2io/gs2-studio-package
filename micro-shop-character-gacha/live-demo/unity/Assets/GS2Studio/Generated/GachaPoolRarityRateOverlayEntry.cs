@@ -11,12 +11,12 @@ using GS2Studio.Generated.GachaRarity;
 
 namespace GS2Studio.Generated.GachaPoolRarityRate
 {
-    public class GachaPoolRarityRateOverlayEntry : ScriptableObject
+    public class GachaPoolRarityRateOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _pool = default!;
-        [SerializeField] private string _rarity = default!;
-        [SerializeField] private int _weight = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _pool = default!;
+        [global::UnityEngine.SerializeField] private string _rarity = default!;
+        [global::UnityEngine.SerializeField] private int _weight = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

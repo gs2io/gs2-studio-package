@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.StoreProductPrices.UI
     /// <summary>
     /// UnityEvent output keeps the text-rendering target under the consuming project's control.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/StoreProductPrices/Label/PriceLabel")]
-    public sealed class StoreProductPricesPriceLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/StoreProductPrices/Label/PriceLabel")]
+    public sealed class StoreProductPricesPriceLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private StoreProductPricesHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private StoreProductPricesHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.StoreProductPrices.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(StoreProductPricesPriceLabel)} on '{name}': no StoreProductPricesHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -67,7 +67,7 @@ namespace GS2Studio.Generated.StoreProductPrices.UI
 
         private void OnUpdated(StoreProductPrices model)
         {
-            _onUpdate.Invoke(System.Convert.ToString(model.Price) ?? "");
+            _onUpdate.Invoke(global::System.Convert.ToString(model.Price) ?? "");
         }
     }
 }

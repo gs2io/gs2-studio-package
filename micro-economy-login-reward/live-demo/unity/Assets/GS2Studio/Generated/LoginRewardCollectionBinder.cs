@@ -15,11 +15,11 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2LoginReward.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2LoginReward;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2LoginReward.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2LoginReward;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -55,34 +55,34 @@ namespace GS2Studio.Generated.LoginRewardCollection
         LoginRewardCollectionMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LoginRewardLoginRewardUser: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLoginRewardStartOverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeLoginRewardStartOverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LoginRewardLoginRewardUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeLoginRewardStartOverNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2LoginReward.ReceiveStatusLoader</c> load on <c>__userdataLoginRewardLoginRewardBonusModelLoader</c> or its composition from a list item. False means this path does not supply <c>LastReceivedAt</c>, <c>NextReceivableAt</c>, <c>Receivable</c>, <c>ReceivedSteps</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2LoginReward.ReceiveStatusLoader</c> load on <c>__userdataLoginRewardLoginRewardBonusModelLoader</c> or its composition from a list item. False means this path does not supply <c>LastReceivedAt</c>, <c>NextReceivableAt</c>, <c>Receivable</c>, <c>ReceivedSteps</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key bonusModelName.</remarks>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key bonusModelName.</remarks>
         bool LoadedUserdataLoginRewardLoginRewardBonusModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2LoginReward.BonusModelConsumeActionArrayLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2LoginReward.BonusModelConsumeActionArrayLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionConsumeAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2LoginReward.BonusModelLoader</c> load on <c>__loginRewardLoginRewardNamespaceBonusModelLoader</c>. False means this path does not supply <c>MissedReceiveRelief</c>, <c>Mode</c>, <c>Repeat</c>, <c>ResetHour</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2LoginReward.BonusModelLoader</c> load on <c>__loginRewardLoginRewardNamespaceBonusModelLoader</c>. False means this path does not supply <c>MissedReceiveRelief</c>, <c>Mode</c>, <c>Repeat</c>, <c>ResetHour</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key name.</remarks>
         bool LoadedLoginRewardLoginRewardNamespaceBonusModel { get; }
@@ -92,16 +92,16 @@ namespace GS2Studio.Generated.LoginRewardCollection
     public interface IActionableLoginRewardCollectionBinder : IReadOnlyLoginRewardCollectionBinder
     {
         LoginRewardCollectionBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Receive(Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task MissedReceive(int? stepNumber = null, Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task<GS2Studio.Generated.LoginReward.IReadOnlyLoginRewardBinderCollection> GetLoginRewards(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task Receive(global::Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task MissedReceive(int? stepNumber = null, global::Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task StartOver(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task<global::GS2Studio.Generated.LoginReward.IReadOnlyLoginRewardBinderCollection> GetLoginRewards(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ILoginRewardCollectionBinder : IActionableLoginRewardCollectionBinder, IDisposable
+    public interface ILoginRewardCollectionBinder : IActionableLoginRewardCollectionBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -110,8 +110,8 @@ namespace GS2Studio.Generated.LoginRewardCollection
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableLoginRewardCollection _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableLoginRewardCollection MutableModel => _model;
@@ -130,11 +130,11 @@ namespace GS2Studio.Generated.LoginRewardCollection
         /// <inheritdoc cref="LoginRewardCollection.ReceivedSteps" />
         public IReadOnlyList<bool>? ReceivedSteps => _model.ReceivedSteps;
         /// <inheritdoc cref="LoginRewardCollection.LastReceivedAt" />
-        public DateTime? LastReceivedAt => _model.LastReceivedAt;
+        public global::System.DateTime? LastReceivedAt => _model.LastReceivedAt;
         /// <inheritdoc cref="LoginRewardCollection.Receivable" />
         public bool? Receivable => _model.Receivable;
         /// <inheritdoc cref="LoginRewardCollection.NextReceivableAt" />
-        public DateTime? NextReceivableAt => _model.NextReceivableAt;
+        public global::System.DateTime? NextReceivableAt => _model.NextReceivableAt;
 
         /// <inheritdoc />
         public abstract LoginRewardCollectionMountSurface MountSurface { get; }
@@ -155,11 +155,11 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public abstract bool LoadedLoginRewardLoginRewardNamespaceBonusModel { get; }
 
 
-        private protected ReadOnlyLoginRewardCollectionBinder(MutableLoginRewardCollection model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyLoginRewardCollectionBinder(MutableLoginRewardCollection model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -192,7 +192,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -205,18 +205,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public LoginRewardCollection Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public LoginRewardCollection Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableLoginRewardCollection? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableLoginRewardCollection
@@ -273,8 +273,8 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     set { __setReceivedSteps = true; __valueReceivedSteps = value; }
                 }
                 internal bool __setLastReceivedAt;
-                internal DateTime? __valueLastReceivedAt = default!;
-                public DateTime? LastReceivedAt
+                internal global::System.DateTime? __valueLastReceivedAt = default!;
+                public global::System.DateTime? LastReceivedAt
                 {
                     get => __setLastReceivedAt ? __valueLastReceivedAt : __scopeOwner.Value.LastReceivedAt;
                     set { __setLastReceivedAt = true; __valueLastReceivedAt = value; }
@@ -287,8 +287,8 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     set { __setReceivable = true; __valueReceivable = value; }
                 }
                 internal bool __setNextReceivableAt;
-                internal DateTime? __valueNextReceivableAt = default!;
-                public DateTime? NextReceivableAt
+                internal global::System.DateTime? __valueNextReceivableAt = default!;
+                public global::System.DateTime? NextReceivableAt
                 {
                     get => __setNextReceivableAt ? __valueNextReceivableAt : __scopeOwner.Value.NextReceivableAt;
                     set { __setNextReceivableAt = true; __valueNextReceivableAt = value; }
@@ -296,7 +296,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -351,42 +351,42 @@ namespace GS2Studio.Generated.LoginRewardCollection
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.LoginReward.LoginRewardBinderCollection? _loginRewardsRoot;
-        private Task<GS2Studio.Generated.LoginReward.LoginRewardBinderCollection>? _loginRewardsRootTask;
+        private global::GS2Studio.Generated.LoginReward.LoginRewardBinderCollection? _loginRewardsRoot;
+        private Task<global::GS2Studio.Generated.LoginReward.LoginRewardBinderCollection>? _loginRewardsRootTask;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLoginRewardStartOverNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2LoginReward.BonusModelConsumeActionArrayLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2LoginReward.BonusModelLoader __loginRewardLoginRewardNamespaceBonusModelLoader;
-        private readonly Gs2Bind.Gs2LoginReward.ReceiveStatusLoader __userdataLoginRewardLoginRewardBonusModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeLoginRewardStartOverNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2LoginReward.BonusModelConsumeActionArrayLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2LoginReward.BonusModelLoader __loginRewardLoginRewardNamespaceBonusModelLoader;
+        private readonly global::Gs2Bind.Gs2LoginReward.ReceiveStatusLoader __userdataLoginRewardLoginRewardBonusModelLoader;
 
         private readonly LoginRewardCollectionMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LoginRewardLoginRewardUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is LoginRewardCollectionMountSurface.Full or LoginRewardCollectionMountSurface.ExchangeLoginRewardStartOverMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.ExchangeLoginRewardStartOverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeLoginRewardStartOverNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>LoginRewardLoginRewardUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeLoginRewardStartOverNamespaceRateModelLoader => _mountSurfaceValue is LoginRewardCollectionMountSurface.Full or LoginRewardCollectionMountSurface.ExchangeLoginRewardStartOverMaster;
+        private bool Runs__exchangeLoginRewardStartOverNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.ExchangeLoginRewardStartOverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataLoginRewardLoginRewardBonusModelLoader</c> reads.</summary>
         /// <remarks>LoginRewardLoginRewardMaster: does not supply SDK backing key bonusModelName.</remarks>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key bonusModelName.</remarks>
-        private bool Runs__userdataLoginRewardLoginRewardBonusModelLoader => _mountSurfaceValue is LoginRewardCollectionMountSurface.Full;
+        private bool Runs__userdataLoginRewardLoginRewardBonusModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is LoginRewardCollectionMountSurface.Full or LoginRewardCollectionMountSurface.LoginRewardLoginRewardMaster or LoginRewardCollectionMountSurface.LoginRewardLoginRewardUser;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.LoginRewardLoginRewardMaster or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.LoginRewardLoginRewardUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__loginRewardLoginRewardNamespaceBonusModelLoader</c> reads.</summary>
         /// <remarks>ExchangeLoginRewardStartOverMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__loginRewardLoginRewardNamespaceBonusModelLoader => _mountSurfaceValue is LoginRewardCollectionMountSurface.Full or LoginRewardCollectionMountSurface.LoginRewardLoginRewardMaster or LoginRewardCollectionMountSurface.LoginRewardLoginRewardUser;
+        private bool Runs__loginRewardLoginRewardNamespaceBonusModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.LoginRewardLoginRewardMaster or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.LoginRewardLoginRewardUser;
 
         /// <inheritdoc />
         public override LoginRewardCollectionMountSurface MountSurface => _mountSurfaceValue;
@@ -398,7 +398,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public override bool LoadedExchangeLoginRewardStartOverNamespaceRateModel => Runs__exchangeLoginRewardStartOverNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataLoginRewardLoginRewardBonusModel => _mountSurfaceValue is LoginRewardCollectionMountSurface.Full or LoginRewardCollectionMountSurface.LoginRewardLoginRewardUser;
+        public override bool LoadedUserdataLoginRewardLoginRewardBonusModel => _mountSurfaceValue is global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full or global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.LoginRewardLoginRewardUser;
 
         /// <inheritdoc />
         public override bool LoadedTransactionConsumeAction => Runs__transactionConsumeActionLoader;
@@ -409,9 +409,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal LoginRewardCollectionBinder(
             MutableLoginRewardCollection model,
-            Gs2Domain gs2,
-            IGameSession session,
-            LoginRewardCollectionMountSurface _mountSurface = LoginRewardCollectionMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            LoginRewardCollectionMountSurface _mountSurface = global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionMountSurface.Full,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
@@ -421,11 +421,11 @@ namespace GS2Studio.Generated.LoginRewardCollection
         {
 
             _mountSurfaceValue = _mountSurface;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LoginRewardStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeLoginRewardStartOverNamespaceRateModelLoader = Runs__exchangeLoginRewardStartOverNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", (string.IsNullOrEmpty(__sdk__exchangeLoginRewardStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1!)) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2LoginReward.BonusModelConsumeActionArrayLoader("LoginReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!)) : null!;
-            __loginRewardLoginRewardNamespaceBonusModelLoader = Runs__loginRewardLoginRewardNamespaceBonusModelLoader ? new Gs2Bind.Gs2LoginReward.BonusModelLoader("LoginReward", (string.IsNullOrEmpty(__sdk__loginRewardLoginRewardNamespaceBonusModel_1) ? _model.Id : __sdk__loginRewardLoginRewardNamespaceBonusModel_1!)) : null!;
-            __userdataLoginRewardLoginRewardBonusModelLoader = Runs__userdataLoginRewardLoginRewardBonusModelLoader ? new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", (string.IsNullOrEmpty(__sdk__userdataLoginRewardLoginRewardBonusModel_1) ? _model.Id : __sdk__userdataLoginRewardLoginRewardBonusModel_1!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LoginRewardStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __exchangeLoginRewardStartOverNamespaceRateModelLoader = Runs__exchangeLoginRewardStartOverNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", (string.IsNullOrEmpty(__sdk__exchangeLoginRewardStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1!)) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2LoginReward.BonusModelConsumeActionArrayLoader("LoginReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!)) : null!;
+            __loginRewardLoginRewardNamespaceBonusModelLoader = Runs__loginRewardLoginRewardNamespaceBonusModelLoader ? new global::Gs2Bind.Gs2LoginReward.BonusModelLoader("LoginReward", (string.IsNullOrEmpty(__sdk__loginRewardLoginRewardNamespaceBonusModel_1) ? _model.Id : __sdk__loginRewardLoginRewardNamespaceBonusModel_1!)) : null!;
+            __userdataLoginRewardLoginRewardBonusModelLoader = Runs__userdataLoginRewardLoginRewardBonusModelLoader ? new global::Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", (string.IsNullOrEmpty(__sdk__userdataLoginRewardLoginRewardBonusModel_1) ? _model.Id : __sdk__userdataLoginRewardLoginRewardBonusModel_1!)) : null!;
         }
 
 
@@ -439,9 +439,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
 
         public static async Task<LoginRewardCollectionBinder> CreateAsync(
             LoginRewardCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
@@ -453,7 +453,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -484,7 +484,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             {
                 ApplyUserdataLoginRewardLoginRewardBonusModel(_model, _userdataLoginRewardLoginRewardBonusModel);
             }
-            LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             if (Runs__transactionAcquireActionLoader)
             {
                 if (_transactionAcquireAction != null) RestoreId(_model, _transactionAcquireAction.Action, _transactionAcquireAction.Request);
@@ -492,7 +492,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__transactionAcquireActionLoader)
@@ -502,13 +502,13 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value != null) RestoreId(_model, value.Action, value.Request);
-                        LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -520,12 +520,12 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -537,12 +537,12 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -554,10 +554,10 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyLoginRewardLoginRewardNamespaceBonusModel(_model, value);
-                        LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.LoginRewardCollection.LoginRewardCollectionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -569,9 +569,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataLoginRewardLoginRewardBonusModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -607,7 +607,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(LoginRewardCollectionBinder));
             }
         }
 
@@ -619,7 +619,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(LoginRewardCollectionBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -641,31 +641,31 @@ namespace GS2Studio.Generated.LoginRewardCollection
             _unsubscribers.Clear();
             _loginRewardsRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Receive(Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Receive(global::Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).Receive(_gs2, _session, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).Receive(_gs2, _session, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task MissedReceive(int? stepNumber = null, Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task MissedReceive(int? stepNumber = null, global::Gs2.Unity.Gs2LoginReward.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).MissedReceive(_gs2, _session, stepNumber: stepNumber, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", _model.Id).MissedReceive(_gs2, _session, stepNumber: stepNumber, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task StartOver(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.LoginReward.IReadOnlyLoginRewardBinderCollection> GetLoginRewards(CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.LoginReward.IReadOnlyLoginRewardBinderCollection> GetLoginRewards(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureLoginRewardsRootAsync(cancellationToken);
@@ -674,14 +674,14 @@ namespace GS2Studio.Generated.LoginRewardCollection
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.LoginReward.LoginRewardBinderCollection> EnsureLoginRewardsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.LoginReward.LoginRewardBinderCollection> EnsureLoginRewardsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
             if (_loginRewardsRootTask == null)
             {
                 _loginRewardsRootTask = BuildLoginRewardsRootAsync(cancellationToken);
             }
             var task = _loginRewardsRootTask;
-            GS2Studio.Generated.LoginReward.LoginRewardBinderCollection root;
+            global::GS2Studio.Generated.LoginReward.LoginRewardBinderCollection root;
             try
             {
                 root = await task;
@@ -697,9 +697,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
             return _loginRewardsRoot;
         }
 
-        private async Task<GS2Studio.Generated.LoginReward.LoginRewardBinderCollection> BuildLoginRewardsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.LoginReward.LoginRewardBinderCollection> BuildLoginRewardsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.LoginReward.LoginRewardBinderCollection.CreateFromLoginRewardLoginRewardMasterDataAsync(_gs2, _session, _model.Id, cancellationToken);
+            var root = await global::GS2Studio.Generated.LoginReward.LoginRewardBinderCollection.CreateFromLoginRewardLoginRewardMasterDataAsync(_gs2, _session, _model.Id, cancellationToken);
             try { root.SubscribeFromLoginRewardLoginRewardMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -708,7 +708,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyLoginRewardLoginRewardNamespaceBonusModel(IMutableLoginRewardCollection model, Gs2.Unity.Gs2LoginReward.Model.EzBonusModel? source)
+        public static void ApplyLoginRewardLoginRewardNamespaceBonusModel(IMutableLoginRewardCollection model, global::Gs2.Unity.Gs2LoginReward.Model.EzBonusModel? source)
         {
             if (source != null)
             {
@@ -727,13 +727,13 @@ namespace GS2Studio.Generated.LoginRewardCollection
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataLoginRewardLoginRewardBonusModel(IMutableLoginRewardCollection model, Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus? source)
+        public static void ApplyUserdataLoginRewardLoginRewardBonusModel(IMutableLoginRewardCollection model, global::Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus? source)
         {
             if (source != null)
             {
                 // CreateModel owns identity; applying SDK fields must not replace it.
-                model.LastReceivedAt = source.LastReceivedAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.LastReceivedAt).UtcDateTime;
-                model.NextReceivableAt = source.NextReceivableAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.NextReceivableAt).UtcDateTime;
+                model.LastReceivedAt = source.LastReceivedAt == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.LastReceivedAt).UtcDateTime;
+                model.NextReceivableAt = source.NextReceivableAt == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.NextReceivableAt).UtcDateTime;
                 model.Receivable = source.Receivable;
                 model.ReceivedSteps = source.ReceivedSteps == null ? null : source.ReceivedSteps;
             }
@@ -752,7 +752,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public static bool RestoreId(IMutableLoginRewardCollection model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2LoginReward:DeleteReceiveStatusByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "LoginReward")
             {
                 var __value = ReadRequestValue(request, new string[] { "bonusModelName" });
@@ -765,9 +765,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

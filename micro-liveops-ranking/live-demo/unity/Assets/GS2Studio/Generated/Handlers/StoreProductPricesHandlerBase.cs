@@ -10,14 +10,14 @@ using System;
 using UnityEngine;
 using GS2Studio.Generated.CurrencyType;
 using GS2Studio.Generated.StoreProduct;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.StoreProductPrices
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class StoreProductPricesHandlerBase : MonoBehaviour
+    public abstract class StoreProductPricesHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableStoreProductPricesBinder? Binder { get; }
@@ -30,11 +30,11 @@ namespace GS2Studio.Generated.StoreProductPrices
 
         public event Action<IActionableStoreProductPricesBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(StoreProductPrices model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableStoreProductPricesBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

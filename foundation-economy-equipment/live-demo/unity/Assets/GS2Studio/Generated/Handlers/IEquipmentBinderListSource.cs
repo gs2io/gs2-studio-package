@@ -8,11 +8,11 @@
 using System;
 using System.Collections.Generic;
 using GS2Studio.Generated.EquipmentCategory;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Equipment
@@ -23,6 +23,6 @@ namespace GS2Studio.Generated.Equipment
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableEquipmentBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

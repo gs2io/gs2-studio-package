@@ -51,7 +51,7 @@ namespace GS2Studio.Generated.IdleStatus
         /// <summary>
         /// Time when the next idle reward becomes available.
         /// </summary>
-        DateTime NextRewardsAt { get; }
+        global::System.DateTime NextRewardsAt { get; }
 
         /// <summary>
         /// Current maximum idle duration applied to the player.
@@ -69,7 +69,7 @@ namespace GS2Studio.Generated.IdleStatus
         new ScheduleId? IdlePeriodSchedule { get; set; }
         new ScheduleId? ReceivePeriodSchedule { get; set; }
         new int CurrentIdleMinutes { get; set; }
-        new DateTime NextRewardsAt { get; set; }
+        new global::System.DateTime NextRewardsAt { get; set; }
         new int MaximumIdleMinutes { get; set; }
     }
 
@@ -89,7 +89,7 @@ namespace GS2Studio.Generated.IdleStatus
 
         public int CurrentIdleMinutes { get; set; }
 
-        public DateTime NextRewardsAt { get; set; }
+        public global::System.DateTime NextRewardsAt { get; set; }
 
         public int MaximumIdleMinutes { get; set; }
     }

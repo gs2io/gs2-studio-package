@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.TransferCode.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/TransferCode/TemplateLabel/IdentifierLabel")]
-    public sealed class TransferCodeIdentifierLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/TransferCode/TemplateLabel/IdentifierLabel")]
+    public sealed class TransferCodeIdentifierLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private TransferCodeHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private TransferCodeHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.TransferCode.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(TransferCodeIdentifierLabel)} on '{name}': no TransferCodeHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -84,7 +84,7 @@ namespace GS2Studio.Generated.TransferCode.UI
             if (binder == null) return;
             if (binder.LoadedUserdataAccountTakeOver) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(TransferCodeIdentifierLabel)} on '{name}': this row's mount surface did not run UserdataAccountTakeOver, which fills what this component reads (UserIdentifier); those readings render as their default, not as an absent value.", this);
         }
     }

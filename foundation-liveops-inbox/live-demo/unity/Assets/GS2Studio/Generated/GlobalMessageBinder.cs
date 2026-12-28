@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Schedule;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -50,19 +50,19 @@ namespace GS2Studio.Generated.GlobalMessage
         GlobalMessageMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Schedule.EventLoader</c> load on <c>__scheduleInboxScheduleNamespaceEventLoader</c>. False means this path does not supply <c>Begin</c>, <c>End</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Schedule.EventLoader</c> load on <c>__scheduleInboxScheduleNamespaceEventLoader</c>. False means this path does not supply <c>Begin</c>, <c>End</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeInboxDeliverMaster: does not supply SDK backing key name.</remarks>
         bool LoadedScheduleInboxScheduleNamespaceEvent { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeInboxDeliverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeInboxDeliverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ScheduleInboxScheduleMaster: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeInboxDeliverNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Payload</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Payload</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ScheduleInboxScheduleMaster: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
@@ -72,13 +72,13 @@ namespace GS2Studio.Generated.GlobalMessage
     public interface IActionableGlobalMessageBinder : IReadOnlyGlobalMessageBinder
     {
         GlobalMessageBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Deliver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Deliver(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IGlobalMessageBinder : IActionableGlobalMessageBinder, IDisposable
+    public interface IGlobalMessageBinder : IActionableGlobalMessageBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -87,8 +87,8 @@ namespace GS2Studio.Generated.GlobalMessage
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableGlobalMessage _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableGlobalMessage MutableModel => _model;
@@ -97,9 +97,9 @@ namespace GS2Studio.Generated.GlobalMessage
         /// <inheritdoc cref="GlobalMessage.Payload" />
         public string Payload => _model.Payload;
         /// <inheritdoc cref="GlobalMessage.Begin" />
-        public DateTime Begin => _model.Begin;
+        public global::System.DateTime Begin => _model.Begin;
         /// <inheritdoc cref="GlobalMessage.End" />
-        public DateTime End => _model.End;
+        public global::System.DateTime End => _model.End;
 
         /// <inheritdoc />
         public abstract GlobalMessageMountSurface MountSurface { get; }
@@ -114,11 +114,11 @@ namespace GS2Studio.Generated.GlobalMessage
         public abstract bool LoadedTransactionAcquireAction { get; }
 
 
-        private protected ReadOnlyGlobalMessageBinder(MutableGlobalMessage model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyGlobalMessageBinder(MutableGlobalMessage model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -151,7 +151,7 @@ namespace GS2Studio.Generated.GlobalMessage
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -164,18 +164,18 @@ namespace GS2Studio.Generated.GlobalMessage
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public GlobalMessage Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public GlobalMessage Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableGlobalMessage? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableGlobalMessage
@@ -197,15 +197,15 @@ namespace GS2Studio.Generated.GlobalMessage
                     set { __setPayload = true; __valuePayload = value; }
                 }
                 internal bool __setBegin;
-                internal DateTime __valueBegin = default!;
-                public DateTime Begin
+                internal global::System.DateTime __valueBegin = default!;
+                public global::System.DateTime Begin
                 {
                     get => __setBegin ? __valueBegin : __scopeOwner.Value.Begin;
                     set { __setBegin = true; __valueBegin = value; }
                 }
                 internal bool __setEnd;
-                internal DateTime __valueEnd = default!;
-                public DateTime End
+                internal global::System.DateTime __valueEnd = default!;
+                public global::System.DateTime End
                 {
                     get => __setEnd ? __valueEnd : __scopeOwner.Value.End;
                     set { __setEnd = true; __valueEnd = value; }
@@ -213,7 +213,7 @@ namespace GS2Studio.Generated.GlobalMessage
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -262,27 +262,27 @@ namespace GS2Studio.Generated.GlobalMessage
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeInboxDeliverNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Schedule.EventLoader __scheduleInboxScheduleNamespaceEventLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeInboxDeliverNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Schedule.EventLoader __scheduleInboxScheduleNamespaceEventLoader;
 
         private readonly GlobalMessageMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__scheduleInboxScheduleNamespaceEventLoader</c> reads.</summary>
         /// <remarks>ExchangeInboxDeliverMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__scheduleInboxScheduleNamespaceEventLoader => _mountSurfaceValue is GlobalMessageMountSurface.Full or GlobalMessageMountSurface.ScheduleInboxScheduleMaster;
+        private bool Runs__scheduleInboxScheduleNamespaceEventLoader => _mountSurfaceValue is global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.Full or global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.ScheduleInboxScheduleMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeInboxDeliverNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ScheduleInboxScheduleMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeInboxDeliverNamespaceRateModelLoader => _mountSurfaceValue is GlobalMessageMountSurface.Full or GlobalMessageMountSurface.ExchangeInboxDeliverMaster;
+        private bool Runs__exchangeInboxDeliverNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.Full or global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.ExchangeInboxDeliverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>ScheduleInboxScheduleMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is GlobalMessageMountSurface.Full or GlobalMessageMountSurface.ExchangeInboxDeliverMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.Full or global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.ExchangeInboxDeliverMaster;
 
         /// <inheritdoc />
         public override GlobalMessageMountSurface MountSurface => _mountSurfaceValue;
@@ -299,9 +299,9 @@ namespace GS2Studio.Generated.GlobalMessage
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal GlobalMessageBinder(
             MutableGlobalMessage model,
-            Gs2Domain gs2,
-            IGameSession session,
-            GlobalMessageMountSurface _mountSurface = GlobalMessageMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            GlobalMessageMountSurface _mountSurface = global::GS2Studio.Generated.GlobalMessage.GlobalMessageMountSurface.Full,
             string? __sdk__exchangeInboxDeliverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__scheduleInboxScheduleNamespaceEvent_1 = null
@@ -309,9 +309,9 @@ namespace GS2Studio.Generated.GlobalMessage
         {
 
             _mountSurfaceValue = _mountSurface;
-            __exchangeInboxDeliverNamespaceRateModelLoader = Runs__exchangeInboxDeliverNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("InboxDeliver", (string.IsNullOrEmpty(__sdk__exchangeInboxDeliverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeInboxDeliverNamespaceRateModel_1!)) : null!;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("InboxDeliver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __scheduleInboxScheduleNamespaceEventLoader = Runs__scheduleInboxScheduleNamespaceEventLoader ? new Gs2Bind.Gs2Schedule.EventLoader("InboxSchedule", (string.IsNullOrEmpty(__sdk__scheduleInboxScheduleNamespaceEvent_1) ? _model.Id : __sdk__scheduleInboxScheduleNamespaceEvent_1!)) : null!;
+            __exchangeInboxDeliverNamespaceRateModelLoader = Runs__exchangeInboxDeliverNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("InboxDeliver", (string.IsNullOrEmpty(__sdk__exchangeInboxDeliverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeInboxDeliverNamespaceRateModel_1!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("InboxDeliver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __scheduleInboxScheduleNamespaceEventLoader = Runs__scheduleInboxScheduleNamespaceEventLoader ? new global::Gs2Bind.Gs2Schedule.EventLoader("InboxSchedule", (string.IsNullOrEmpty(__sdk__scheduleInboxScheduleNamespaceEvent_1) ? _model.Id : __sdk__scheduleInboxScheduleNamespaceEvent_1!)) : null!;
         }
 
 
@@ -325,9 +325,9 @@ namespace GS2Studio.Generated.GlobalMessage
 
         public static async Task<GlobalMessageBinder> CreateAsync(
             GlobalMessageId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeInboxDeliverNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__scheduleInboxScheduleNamespaceEvent_1 = null)
@@ -337,7 +337,7 @@ namespace GS2Studio.Generated.GlobalMessage
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -365,7 +365,7 @@ namespace GS2Studio.Generated.GlobalMessage
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__exchangeInboxDeliverNamespaceRateModelLoader)
@@ -375,11 +375,11 @@ namespace GS2Studio.Generated.GlobalMessage
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -391,13 +391,13 @@ namespace GS2Studio.Generated.GlobalMessage
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         _model.Payload = string.Empty;
                         if (value != null) RestorePayload(_model, value.Action, value.Request);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -409,9 +409,9 @@ namespace GS2Studio.Generated.GlobalMessage
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyScheduleInboxScheduleNamespaceEvent(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -439,7 +439,7 @@ namespace GS2Studio.Generated.GlobalMessage
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(GlobalMessageBinder));
             }
         }
 
@@ -451,7 +451,7 @@ namespace GS2Studio.Generated.GlobalMessage
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(GlobalMessageBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -472,25 +472,25 @@ namespace GS2Studio.Generated.GlobalMessage
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Deliver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Deliver(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("InboxDeliver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("InboxDeliver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyScheduleInboxScheduleNamespaceEvent(IMutableGlobalMessage model, Gs2.Unity.Gs2Schedule.Model.EzEvent? source)
+        public static void ApplyScheduleInboxScheduleNamespaceEvent(IMutableGlobalMessage model, global::Gs2.Unity.Gs2Schedule.Model.EzEvent? source)
         {
             if (source != null)
             {
-                model.Begin = DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteBegin).UtcDateTime;
-                model.End = DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteEnd).UtcDateTime;
+                model.Begin = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteBegin).UtcDateTime;
+                model.End = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteEnd).UtcDateTime;
             }
             else
             {
@@ -505,7 +505,7 @@ namespace GS2Studio.Generated.GlobalMessage
         public static bool RestorePayload(IMutableGlobalMessage model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inbox:SendMessageByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Inbox")
             {
                 var __value = ReadRequestValue(request, new string[] { "metadata" });
@@ -518,9 +518,9 @@ namespace GS2Studio.Generated.GlobalMessage
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

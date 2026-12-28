@@ -16,26 +16,26 @@ using UnityEngine;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Ranking2.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Gs2Ranking2.Model;
+using global::Gs2Bind.Gs2Ranking2;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.GuildRanking
 {
-    [AddComponentMenu("GS2 Studio/DomainType/GuildRanking/GuildRanking List By Schedule Handler")]
-    public sealed class GuildRankingListByScheduleHandler : MonoBehaviour, IGuildRankingBinderListSource, IGs2ListState
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/GuildRanking/GuildRanking List By Schedule Handler")]
+    public sealed class GuildRankingListByScheduleHandler : global::UnityEngine.MonoBehaviour, IGuildRankingBinderListSource, IGs2ListState
     {
         // Share the collection axis enum so plain and ref-scoped handlers cannot diverge on axis names.
-        [SerializeField] private GuildRankingListAxis _axis;
-        [SerializeField] private string? _rankingName;
-        [SerializeField] private string? _clusterName;
-        [SerializeField] private long _season;
+        [global::UnityEngine.SerializeField] private GuildRankingListAxis _axis;
+        [global::UnityEngine.SerializeField] private string? _rankingName;
+        [global::UnityEngine.SerializeField] private string? _clusterName;
+        [global::UnityEngine.SerializeField] private long _season;
         // Keep the Inspector reference read-only because the parent hierarchy owns handler selection.
         [Gs2AutoResolvedHandler]
-        [SerializeField] private ScheduleHandlerBase? _parentHandler;
-        [SerializeField] private GuildRankingListItemHandler? _itemPrefab;
-        [SerializeField] private Transform? _contentParent;
-        [SerializeField] private bool _autoSubscribe = true;
+        [global::UnityEngine.SerializeField] private ScheduleHandlerBase? _parentHandler;
+        [global::UnityEngine.SerializeField] private GuildRankingListItemHandler? _itemPrefab;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.Transform? _contentParent;
+        [global::UnityEngine.SerializeField] private bool _autoSubscribe = true;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
         private IGs2RuntimeContextProvider? _runtimeOverride;
@@ -68,7 +68,7 @@ namespace GS2Studio.Generated.GuildRanking
         /// <summary>Use visible slot order because model IDs may repeat and the backing collection includes other parents.</summary>
         public IReadOnlyList<IActionableGuildRankingBinder> Binders => _visibleBinders;
 
-        public event Action? ListChanged;
+        public event global::System.Action? ListChanged;
 
         /// <summary>Loading and a mounted empty list both have zero rows; use this state to distinguish them.</summary>
         public bool IsLoaded => _isLoaded;
@@ -80,7 +80,7 @@ namespace GS2Studio.Generated.GuildRanking
 
         public event Action<IActionableGuildRankingBinder>? ItemRemoved;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         /// <summary>
         /// The Inspector cannot serialize IComparer. Preserve this override across reloads;
@@ -177,7 +177,7 @@ namespace GS2Studio.Generated.GuildRanking
         /// ReloadAsync rebuilds the list from that cache; GS2 is asked only for a missing or expired list.
         /// Use it after changing the runtime provider, its session or the binder factory, or to retry after Failed.
         /// </summary>
-        public async Task ReloadAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task ReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             if (_isDestroyed) return;
             var operationGeneration = ++_reloadGeneration;
@@ -191,19 +191,19 @@ namespace GS2Studio.Generated.GuildRanking
                 if (operationGeneration != _reloadGeneration) return;
                 var provider = ResolveRuntimeProvider();
                 if (provider == null)
-                    throw new InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
+                    throw new global::System.InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
                 if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null)
-                    throw new InvalidOperationException("GS2 runtime context is not available.");
+                    throw new global::System.InvalidOperationException("GS2 runtime context is not available.");
                 var unusableAxisReason = UnusableAxisReason();
                 if (unusableAxisReason != null)
-                    throw new InvalidOperationException(unusableAxisReason);
+                    throw new global::System.InvalidOperationException(unusableAxisReason);
                 ResolveParentHandler();
                 if (_parentHandler == null)
-                    throw new InvalidOperationException("Parent ScheduleHandlerBase is not assigned and none was found in the parent hierarchy.");
+                    throw new global::System.InvalidOperationException("Parent ScheduleHandlerBase is not assigned and none was found in the parent hierarchy.");
                 SubscribeParent();
                 var parentBinder = _parentHandler.Binder;
                 if (parentBinder == null)
-                    throw new InvalidOperationException("Parent ScheduleHandlerBase has no bound binder yet.");
+                    throw new global::System.InvalidOperationException("Parent ScheduleHandlerBase has no bound binder yet.");
                 _parentId = parentBinder.Id;
 
                 var collection = ResolveBinderFactory().CreateCollection(gs2, session, (string.IsNullOrEmpty(_rankingName) ? null : _rankingName), (string.IsNullOrEmpty(_clusterName) ? null : _clusterName), _season);
@@ -241,8 +241,8 @@ namespace GS2Studio.Generated.GuildRanking
                 if (_autoSubscribe)
                 {
                     if (!IsCurrentOperation(operationGeneration, collection)) return;
-                    Action collectionChanged = () => OnCollectionChanged(operationGeneration, collection);
-                    Action<Exception> collectionFailed = ex => OnCollectionFailed(operationGeneration, collection, ex);
+                    global::System.Action collectionChanged = () => OnCollectionChanged(operationGeneration, collection);
+                    Action<global::System.Exception> collectionFailed = ex => OnCollectionFailed(operationGeneration, collection, ex);
                     switch (_axis)
                     {
                         case GuildRankingListAxis.Ranking2GuildRankingMaster:
@@ -258,7 +258,7 @@ namespace GS2Studio.Generated.GuildRanking
                 _isLoaded = true;
                 ListChanged?.Invoke();
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Clear current items on cancellation without reporting an expected lifecycle exit as Failed.
                 if (IsCurrentOperation(operationGeneration, operationCollection))
@@ -268,7 +268,7 @@ namespace GS2Studio.Generated.GuildRanking
                 }
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
                 // Cleanup and event callbacks can start another reload; recheck ownership before each notification.
                 if (IsCurrentOperation(operationGeneration, operationCollection))
@@ -288,20 +288,20 @@ namespace GS2Studio.Generated.GuildRanking
         /// Log failures instead of letting exceptions escape Unity lifecycle async-void entry points.
         /// Cancellation still propagates to their cancellation handler.
         /// </summary>
-        public async Task<bool> TryReloadAsync(CancellationToken cancellationToken = default)
+        public async Task<bool> TryReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
                 await ReloadAsync(cancellationToken);
                 return true;
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
-                Debug.LogException(ex, this);
+                global::UnityEngine.Debug.LogException(ex, this);
                 return false;
             }
         }
@@ -360,11 +360,11 @@ namespace GS2Studio.Generated.GuildRanking
             try
             {
                 if (_collection != null) return;
-                await UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
+                await global::Cysharp.Threading.Tasks.UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
                 if (_collection != null) return;
                 await TryReloadAsync(cancellationToken);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Destruction cancels initialization; no live handler remains to report a failure.
             }
@@ -385,7 +385,7 @@ namespace GS2Studio.Generated.GuildRanking
                 return "'_axis' is not set: this list has not been told which axis to read from. " +
                     "Set it to one of: " + AxisMemberNames + ".";
             }
-            if (!Enum.IsDefined(typeof(GuildRankingListAxis), _axis))
+            if (!global::System.Enum.IsDefined(typeof(GuildRankingListAxis), _axis))
             {
                 return "'_axis' names a mount axis this package no longer generates. " +
                     "Set it to one of: " + AxisMemberNames + ".";
@@ -408,7 +408,7 @@ namespace GS2Studio.Generated.GuildRanking
                 if (!_warnedAxis)
                 {
                     _warnedAxis = true;
-                    Debug.LogError(unusableAxisReason, this);
+                    global::UnityEngine.Debug.LogError(unusableAxisReason, this);
                 }
                 return false;
             }
@@ -539,11 +539,11 @@ namespace GS2Studio.Generated.GuildRanking
         private void OnCollectionFailed(
             long operationGeneration,
             IGuildRankingBinderCollection collection,
-            Exception ex)
+            global::System.Exception ex)
         {
             if (!IsCurrentOperation(operationGeneration, collection)) return;
             Failed?.Invoke(ex);
-            Debug.LogException(ex, this);
+            global::UnityEngine.Debug.LogException(ex, this);
         }
 
         private void CreateItem(
@@ -556,7 +556,7 @@ namespace GS2Studio.Generated.GuildRanking
             if (_itemPrefab == null && _contentParent == null) return;
             if (_itemPrefab == null || _contentParent == null)
             {
-                Failed?.Invoke(new InvalidOperationException("itemPrefab or contentParent is not assigned."));
+                Failed?.Invoke(new global::System.InvalidOperationException("itemPrefab or contentParent is not assigned."));
                 return;
             }
             var handler = Instantiate(_itemPrefab, _contentParent);

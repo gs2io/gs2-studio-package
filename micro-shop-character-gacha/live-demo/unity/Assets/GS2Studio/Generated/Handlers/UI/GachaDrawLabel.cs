@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Gacha.UI
     /// <summary>
     /// UnityEvent output keeps the text-rendering target under the consuming project's control.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Gacha/Label/DrawLabel")]
-    public sealed class GachaDrawLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Gacha/Label/DrawLabel")]
+    public sealed class GachaDrawLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private GachaHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private GachaHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.Gacha.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(GachaDrawLabel)} on '{name}': no GachaHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

@@ -10,11 +10,11 @@ using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.Buff
 {
-    public class BuffOverlayEntry : ScriptableObject
+    public class BuffOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private bool _hasSchedule;
-        [SerializeField] private string _schedule = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private bool _hasSchedule;
+        [global::UnityEngine.SerializeField] private string _schedule = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

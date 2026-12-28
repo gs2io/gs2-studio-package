@@ -14,10 +14,10 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Money2.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Money2;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Gs2Money2.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Money2;
+using global::Gs2Bind.Gs2Showcase;
 
 namespace GS2Studio.Generated.StoreProduct
 {
@@ -27,16 +27,16 @@ namespace GS2Studio.Generated.StoreProduct
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IStoreProductBinderCollection : IReadOnlyStoreProductBinderCollection, IDisposable
+    public interface IStoreProductBinderCollection : IReadOnlyStoreProductBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyStoreProductBinder> Comparer { get; set; }
         event Action<IStoreProductBinder> ItemAdded;
         event Action<IStoreProductBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromShowcaseShopCurrencyMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromShowcaseShopCurrencyMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromMoney2CurrencyMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromMoney2CurrencyMasterData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromShowcaseShopCurrencyMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromShowcaseShopCurrencyMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromMoney2CurrencyMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromMoney2CurrencyMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -75,7 +75,7 @@ namespace GS2Studio.Generated.StoreProduct
         public virtual IEnumerator<IActionableStoreProductBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual StoreProductBinderCollection? GetRootSource() => _rootSource;
 
@@ -104,13 +104,13 @@ namespace GS2Studio.Generated.StoreProduct
 
     public sealed class StoreProductBinderCollection : ReadOnlyStoreProductBinderCollection, IStoreProductBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
         private readonly string? _showcaseName;
         private readonly List<StoreProductBinder> _binders = new List<StoreProductBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, StoreProductBinder> _bindersByRowKey = new Dictionary<string, StoreProductBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyStoreProductBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyStoreProductBinderCollection>>();
         private bool _disposed;
@@ -128,7 +128,7 @@ namespace GS2Studio.Generated.StoreProduct
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyStoreProductBinder> _configuredComparer = StoreProductBinderComparer.Default;
         private IComparer<IReadOnlyStoreProductBinder> _effectiveComparer =
@@ -140,7 +140,7 @@ namespace GS2Studio.Generated.StoreProduct
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new StoreProductBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -165,8 +165,8 @@ namespace GS2Studio.Generated.StoreProduct
         public event Action<IStoreProductBinder>? ItemRemoved;
 
         public StoreProductBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? showcaseName)
         {
             _gs2 = gs2;
@@ -177,8 +177,8 @@ namespace GS2Studio.Generated.StoreProduct
         public void Invalidate()
         {
             ThrowIfDisposed();
-            if (_showcaseName != null) new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("ShopCurrency", (_showcaseName ?? throw new InvalidOperationException("_showcaseName is not set; the mounted axis reads it."))).Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Money2.StoreContentModelArrayLoader("Currency").Invalidate(_gs2, _session);
+            if (_showcaseName != null) new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("ShopCurrency", (_showcaseName ?? throw new global::System.InvalidOperationException("_showcaseName is not set; the mounted axis reads it."))).Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Money2.StoreContentModelArrayLoader("Currency").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -225,43 +225,43 @@ namespace GS2Studio.Generated.StoreProduct
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<StoreProductBinderCollection> CreateFromShowcaseShopCurrencyMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? showcaseName,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new StoreProductBinderCollection(gs2, session, showcaseName);
             await coll.MountFromShowcaseShopCurrencyMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromShowcaseShopCurrencyMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromShowcaseShopCurrencyMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromShowcaseShopCurrencyMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromShowcaseShopCurrencyMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromShowcaseShopCurrencyMasterItems");
             _pendingCollectionAxis = "ReconcileFromShowcaseShopCurrencyMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("ShopCurrency", (_showcaseName ?? throw new InvalidOperationException("_showcaseName is not set; the mounted axis reads it.")));
+                var arrayLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("ShopCurrency", (_showcaseName ?? throw new global::System.InvalidOperationException("_showcaseName is not set; the mounted axis reads it.")));
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromShowcaseShopCurrencyMasterItems", updateVersion)) return;
@@ -273,25 +273,25 @@ namespace GS2Studio.Generated.StoreProduct
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromShowcaseShopCurrencyMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromShowcaseShopCurrencyMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromShowcaseShopCurrencyMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromShowcaseShopCurrencyMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("ShopCurrency", (_showcaseName ?? throw new InvalidOperationException("_showcaseName is not set; the mounted axis reads it.")));
+            var arrayLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseDisplayItemArrayLoader("ShopCurrency", (_showcaseName ?? throw new global::System.InvalidOperationException("_showcaseName is not set; the mounted axis reads it.")));
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -301,11 +301,11 @@ namespace GS2Studio.Generated.StoreProduct
                     var updateVersion = BeginAxisUpdate("ReconcileFromShowcaseShopCurrencyMasterItems");
                     try
                     {
-                        await ReconcileFromShowcaseShopCurrencyMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromShowcaseShopCurrencyMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -319,14 +319,14 @@ namespace GS2Studio.Generated.StoreProduct
             }
         }
 
-        private async Task ReconcileFromShowcaseShopCurrencyMasterItems(IList<Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromShowcaseShopCurrencyMasterItems(IList<global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseShopCurrencyMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractShowcaseShopCurrencyMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -338,7 +338,7 @@ namespace GS2Studio.Generated.StoreProduct
                 if (existing != null && EqualityComparer<StoreProductId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyShowcaseShopCurrencyMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-currency\",\"masterData\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id)) == 1);
+                    existing.RegisterOwnedScope("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-currency\",\"masterData\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromShowcaseShopCurrencyMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -349,7 +349,7 @@ namespace GS2Studio.Generated.StoreProduct
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<StoreProductId>.Default.Equals(raced.Id, nextId)) { ApplyShowcaseShopCurrencyMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-currency\",\"masterData\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id)) == 1); }
+                        if (raced != null && EqualityComparer<StoreProductId>.Default.Equals(raced.Id, nextId)) { ApplyShowcaseShopCurrencyMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-currency\",\"masterData\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -357,18 +357,18 @@ namespace GS2Studio.Generated.StoreProduct
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-currency\",\"masterData\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-currency\",\"masterData\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\",\"displayItemId\",\"string\"]"] = (object)item.DisplayItemId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-currency", "masterData", "mdr_536KCCGT1ABNT9C0MQ4D79H9GE", "micro-shop-currency", "mdr_5G3AX0767581SRB6QPW3FRXDBR", "showcase", "DisplayItem", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromShowcaseShopCurrencyMasterItems", updateVersion)) return;
@@ -380,7 +380,7 @@ namespace GS2Studio.Generated.StoreProduct
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -400,18 +400,18 @@ namespace GS2Studio.Generated.StoreProduct
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<StoreProductBinder?> BuildBinderFromShowcaseShopCurrencyMasterItem(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<StoreProductBinder?> BuildBinderFromShowcaseShopCurrencyMasterItem(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = StoreProductBinder.CreateModel(((item.SalesItem == null || string.IsNullOrEmpty(item.SalesItem.Name)) ? default(StoreProductId) : new StoreProductId(item.SalesItem.Name)));
             ApplyShowcaseShopCurrencyMasterItemTo(model, item);
@@ -420,50 +420,50 @@ namespace GS2Studio.Generated.StoreProduct
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyShowcaseShopCurrencyMasterItemTo(MutableStoreProduct model, Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private static void ApplyShowcaseShopCurrencyMasterItemTo(MutableStoreProduct model, global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             StoreProductBinder.ApplyShowcaseShopCurrencyMasterItem(model, item);
         }
 
-        private StoreProductId ExtractShowcaseShopCurrencyMasterIdentity(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private StoreProductId ExtractShowcaseShopCurrencyMasterIdentity(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             return ((item.SalesItem == null || string.IsNullOrEmpty(item.SalesItem.Name)) ? default(StoreProductId) : new StoreProductId(item.SalesItem.Name));
         }
 
-        private string? ExtractShowcaseShopCurrencyMasterRowKey(Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
+        private string? ExtractShowcaseShopCurrencyMasterRowKey(global::Gs2.Unity.Gs2Showcase.Model.EzDisplayItem item)
         {
             var id = ExtractShowcaseShopCurrencyMasterIdentity(item);
             if (EqualityComparer<StoreProductId>.Default.Equals(id, default)) return null;
             var __key0 = item.DisplayItemId;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ShowcaseShopCurrency\",\"micro-shop-currency\",\"mdr_536KCCGT1ABNT9C0MQ4D79H9GE\",null,null,\"micro-shop-currency\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ShowcaseShopCurrency\",\"micro-shop-currency\",\"mdr_536KCCGT1ABNT9C0MQ4D79H9GE\",null,null,\"micro-shop-currency\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<StoreProductBinderCollection> CreateFromMoney2CurrencyMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? showcaseName,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new StoreProductBinderCollection(gs2, session, showcaseName);
             await coll.MountFromMoney2CurrencyMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromMoney2CurrencyMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromMoney2CurrencyMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromMoney2CurrencyMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromMoney2CurrencyMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromMoney2CurrencyMasterItems");
             _pendingCollectionAxis = "ReconcileFromMoney2CurrencyMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Money2.StoreContentModelArrayLoader("Currency");
+                var arrayLoader = new global::Gs2Bind.Gs2Money2.StoreContentModelArrayLoader("Currency");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromMoney2CurrencyMasterItems", updateVersion)) return;
@@ -475,25 +475,25 @@ namespace GS2Studio.Generated.StoreProduct
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromMoney2CurrencyMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromMoney2CurrencyMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromMoney2CurrencyMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromMoney2CurrencyMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Money2.StoreContentModelArrayLoader("Currency");
+            var arrayLoader = new global::Gs2Bind.Gs2Money2.StoreContentModelArrayLoader("Currency");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -503,11 +503,11 @@ namespace GS2Studio.Generated.StoreProduct
                     var updateVersion = BeginAxisUpdate("ReconcileFromMoney2CurrencyMasterItems");
                     try
                     {
-                        await ReconcileFromMoney2CurrencyMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromMoney2CurrencyMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -521,14 +521,14 @@ namespace GS2Studio.Generated.StoreProduct
             }
         }
 
-        private async Task ReconcileFromMoney2CurrencyMasterItems(IList<Gs2.Unity.Gs2Money2.Model.EzStoreContentModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromMoney2CurrencyMasterItems(IList<global::Gs2.Unity.Gs2Money2.Model.EzStoreContentModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromMoney2CurrencyMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractMoney2CurrencyMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -540,7 +540,7 @@ namespace GS2Studio.Generated.StoreProduct
                 if (existing != null && EqualityComparer<StoreProductId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyMoney2CurrencyMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-currency\",\"masterData\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\",\"contentName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-currency\",\"masterData\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\",\"contentName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromMoney2CurrencyMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -551,7 +551,7 @@ namespace GS2Studio.Generated.StoreProduct
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<StoreProductId>.Default.Equals(raced.Id, nextId)) { ApplyMoney2CurrencyMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-currency\",\"masterData\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\",\"contentName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<StoreProductId>.Default.Equals(raced.Id, nextId)) { ApplyMoney2CurrencyMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-currency\",\"masterData\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\",\"contentName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -559,18 +559,18 @@ namespace GS2Studio.Generated.StoreProduct
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-currency\",\"masterData\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\",\"contentName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-currency\",\"masterData\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\",\"contentName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-currency", "masterData", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "foundation-economy-currency", "mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX", "money2", "StoreContentModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromMoney2CurrencyMasterItems", updateVersion)) return;
@@ -582,7 +582,7 @@ namespace GS2Studio.Generated.StoreProduct
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -602,18 +602,18 @@ namespace GS2Studio.Generated.StoreProduct
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<StoreProductBinder?> BuildBinderFromMoney2CurrencyMasterItem(Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<StoreProductBinder?> BuildBinderFromMoney2CurrencyMasterItem(global::Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = StoreProductBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(StoreProductId) : new StoreProductId(item.Name)));
             ApplyMoney2CurrencyMasterItemTo(model, item);
@@ -622,25 +622,25 @@ namespace GS2Studio.Generated.StoreProduct
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyMoney2CurrencyMasterItemTo(MutableStoreProduct model, Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item)
+        private static void ApplyMoney2CurrencyMasterItemTo(MutableStoreProduct model, global::Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private StoreProductId ExtractMoney2CurrencyMasterIdentity(Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item)
+        private StoreProductId ExtractMoney2CurrencyMasterIdentity(global::Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(StoreProductId) : new StoreProductId(item.Name));
         }
 
-        private string? ExtractMoney2CurrencyMasterRowKey(Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item)
+        private string? ExtractMoney2CurrencyMasterRowKey(global::Gs2.Unity.Gs2Money2.Model.EzStoreContentModel item)
         {
             var id = ExtractMoney2CurrencyMasterIdentity(item);
             if (EqualityComparer<StoreProductId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"Money2Currency\",\"foundation-economy-currency\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",null,null,\"foundation-economy-currency\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"Money2Currency\",\"foundation-economy-currency\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",null,null,\"foundation-economy-currency\",\"mdr_27YZ4W2PM4BV7VAGFDD8Z4A7AX\",\"money2\",\"StoreContentModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class StoreProductBinderComparer : IComparer<IReadOnlyStoreProductBinder>

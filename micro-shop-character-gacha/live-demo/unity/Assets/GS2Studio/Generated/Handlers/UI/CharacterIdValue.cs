@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.Character.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Character/Value/IdValue")]
-    public sealed class CharacterIdValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Character/Value/IdValue")]
+    public sealed class CharacterIdValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
-        [SerializeField] private UnityEvent<string> _onSelect = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CharacterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onSelect = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
         public UnityEvent<string> OnSelect => _onSelect;
@@ -40,7 +40,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterIdValue)} on '{name}': no CharacterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

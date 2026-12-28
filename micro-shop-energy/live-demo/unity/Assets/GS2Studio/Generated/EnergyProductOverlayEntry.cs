@@ -9,11 +9,11 @@ using UnityEngine;
 
 namespace GS2Studio.Generated.EnergyProduct
 {
-    public class EnergyProductOverlayEntry : ScriptableObject
+    public class EnergyProductOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private bool _hasMaxValueBeforeRefill;
-        [SerializeField] private int _maxValueBeforeRefill = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private bool _hasMaxValueBeforeRefill;
+        [global::UnityEngine.SerializeField] private int _maxValueBeforeRefill = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

@@ -15,11 +15,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2LoginReward.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2LoginReward;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2LoginReward.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2LoginReward;
 
 namespace GS2Studio.Generated.LoginRewardCollection
 {
@@ -30,18 +30,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface ILoginRewardCollectionBinderCollection : IReadOnlyLoginRewardCollectionBinderCollection, IDisposable
+    public interface ILoginRewardCollectionBinderCollection : IReadOnlyLoginRewardCollectionBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyLoginRewardCollectionBinder> Comparer { get; set; }
         event Action<ILoginRewardCollectionBinder> ItemAdded;
         event Action<ILoginRewardCollectionBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromLoginRewardLoginRewardMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromLoginRewardLoginRewardMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeLoginRewardStartOverMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeLoginRewardStartOverMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromLoginRewardLoginRewardUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromLoginRewardLoginRewardUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromLoginRewardLoginRewardMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromLoginRewardLoginRewardMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeLoginRewardStartOverMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeLoginRewardStartOverMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromLoginRewardLoginRewardUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromLoginRewardLoginRewardUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -80,7 +80,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public virtual IEnumerator<IActionableLoginRewardCollectionBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual LoginRewardCollectionBinderCollection? GetRootSource() => _rootSource;
 
@@ -127,13 +127,13 @@ namespace GS2Studio.Generated.LoginRewardCollection
 
     public sealed class LoginRewardCollectionBinderCollection : ReadOnlyLoginRewardCollectionBinderCollection, ILoginRewardCollectionBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<LoginRewardCollectionBinder> _binders = new List<LoginRewardCollectionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, LoginRewardCollectionBinder> _bindersByRowKey = new Dictionary<string, LoginRewardCollectionBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyLoginRewardCollectionBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyLoginRewardCollectionBinderCollection>>();
         private bool _disposed;
@@ -151,7 +151,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyLoginRewardCollectionBinder> _configuredComparer = LoginRewardCollectionBinderComparer.Default;
         private IComparer<IReadOnlyLoginRewardCollectionBinder> _effectiveComparer =
@@ -163,7 +163,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new LoginRewardCollectionBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -188,8 +188,8 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public event Action<ILoginRewardCollectionBinder>? ItemRemoved;
 
         public LoginRewardCollectionBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -198,9 +198,9 @@ namespace GS2Studio.Generated.LoginRewardCollection
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2LoginReward.BonusModelArrayLoader("LoginReward").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LoginRewardStartOver").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2LoginReward.ReceiveStatusArrayLoader("LoginReward").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2LoginReward.BonusModelArrayLoader("LoginReward").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LoginRewardStartOver").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2LoginReward.ReceiveStatusArrayLoader("LoginReward").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -247,42 +247,42 @@ namespace GS2Studio.Generated.LoginRewardCollection
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<LoginRewardCollectionBinderCollection> CreateFromLoginRewardLoginRewardMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new LoginRewardCollectionBinderCollection(gs2, session);
             await coll.MountFromLoginRewardLoginRewardMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromLoginRewardLoginRewardMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromLoginRewardLoginRewardMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromLoginRewardLoginRewardMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromLoginRewardLoginRewardMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromLoginRewardLoginRewardMasterItems");
             _pendingCollectionAxis = "ReconcileFromLoginRewardLoginRewardMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2LoginReward.BonusModelArrayLoader("LoginReward");
+                var arrayLoader = new global::Gs2Bind.Gs2LoginReward.BonusModelArrayLoader("LoginReward");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromLoginRewardLoginRewardMasterItems", updateVersion)) return;
@@ -294,25 +294,25 @@ namespace GS2Studio.Generated.LoginRewardCollection
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromLoginRewardLoginRewardMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromLoginRewardLoginRewardMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromLoginRewardLoginRewardMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromLoginRewardLoginRewardMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2LoginReward.BonusModelArrayLoader("LoginReward");
+            var arrayLoader = new global::Gs2Bind.Gs2LoginReward.BonusModelArrayLoader("LoginReward");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -322,11 +322,11 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     var updateVersion = BeginAxisUpdate("ReconcileFromLoginRewardLoginRewardMasterItems");
                     try
                     {
-                        await ReconcileFromLoginRewardLoginRewardMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromLoginRewardLoginRewardMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -340,14 +340,14 @@ namespace GS2Studio.Generated.LoginRewardCollection
             }
         }
 
-        private async Task ReconcileFromLoginRewardLoginRewardMasterItems(IList<Gs2.Unity.Gs2LoginReward.Model.EzBonusModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromLoginRewardLoginRewardMasterItems(IList<global::Gs2.Unity.Gs2LoginReward.Model.EzBonusModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromLoginRewardLoginRewardMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractLoginRewardLoginRewardMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -359,7 +359,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 if (existing != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyLoginRewardLoginRewardMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"masterData\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\",\"bonusModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"masterData\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\",\"bonusModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromLoginRewardLoginRewardMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -370,7 +370,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyLoginRewardLoginRewardMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"masterData\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\",\"bonusModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyLoginRewardLoginRewardMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"masterData\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\",\"bonusModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -378,18 +378,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"masterData\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\",\"bonusModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"masterData\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\",\"bonusModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "masterData", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "micro-economy-login-reward", "mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7", "loginReward", "BonusModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromLoginRewardLoginRewardMasterItems", updateVersion)) return;
@@ -401,7 +401,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -421,18 +421,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<LoginRewardCollectionBinder?> BuildBinderFromLoginRewardLoginRewardMasterItem(Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<LoginRewardCollectionBinder?> BuildBinderFromLoginRewardLoginRewardMasterItem(global::Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = LoginRewardCollectionBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(LoginRewardCollectionId) : new LoginRewardCollectionId(item.Name)));
             ApplyLoginRewardLoginRewardMasterItemTo(model, item);
@@ -441,51 +441,51 @@ namespace GS2Studio.Generated.LoginRewardCollection
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyLoginRewardLoginRewardMasterItemTo(MutableLoginRewardCollection model, Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item)
+        private static void ApplyLoginRewardLoginRewardMasterItemTo(MutableLoginRewardCollection model, global::Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private LoginRewardCollectionId ExtractLoginRewardLoginRewardMasterIdentity(Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item)
+        private LoginRewardCollectionId ExtractLoginRewardLoginRewardMasterIdentity(global::Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(LoginRewardCollectionId) : new LoginRewardCollectionId(item.Name));
         }
 
-        private string? ExtractLoginRewardLoginRewardMasterRowKey(Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item)
+        private string? ExtractLoginRewardLoginRewardMasterRowKey(global::Gs2.Unity.Gs2LoginReward.Model.EzBonusModel item)
         {
             var id = ExtractLoginRewardLoginRewardMasterIdentity(item);
             if (EqualityComparer<LoginRewardCollectionId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"LoginRewardLoginReward\",\"micro-economy-login-reward\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",null,null,\"micro-economy-login-reward\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"LoginRewardLoginReward\",\"micro-economy-login-reward\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",null,null,\"micro-economy-login-reward\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<LoginRewardCollectionBinderCollection> CreateFromExchangeLoginRewardStartOverMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new LoginRewardCollectionBinderCollection(gs2, session);
             await coll.MountFromExchangeLoginRewardStartOverMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeLoginRewardStartOverMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeLoginRewardStartOverMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeLoginRewardStartOverMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeLoginRewardStartOverMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLoginRewardStartOverMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeLoginRewardStartOverMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LoginRewardStartOver");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LoginRewardStartOver");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeLoginRewardStartOverMasterItems", updateVersion)) return;
@@ -497,25 +497,25 @@ namespace GS2Studio.Generated.LoginRewardCollection
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeLoginRewardStartOverMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeLoginRewardStartOverMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeLoginRewardStartOverMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeLoginRewardStartOverMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LoginRewardStartOver");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LoginRewardStartOver");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -525,11 +525,11 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLoginRewardStartOverMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeLoginRewardStartOverMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeLoginRewardStartOverMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -543,14 +543,14 @@ namespace GS2Studio.Generated.LoginRewardCollection
             }
         }
 
-        private async Task ReconcileFromExchangeLoginRewardStartOverMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeLoginRewardStartOverMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLoginRewardStartOverMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeLoginRewardStartOverMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -562,7 +562,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 if (existing != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeLoginRewardStartOverMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward-demo\",\"masterData\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward-demo\",\"masterData\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeLoginRewardStartOverMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -573,7 +573,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLoginRewardStartOverMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward-demo\",\"masterData\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLoginRewardStartOverMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward-demo\",\"masterData\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -581,18 +581,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward-demo\",\"masterData\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward-demo\",\"masterData\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward-demo", "masterData", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "micro-economy-login-reward-demo", "mdr_764ATR9HCQB89B3EVDJZ7D08VS", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLoginRewardStartOverMasterItems", updateVersion)) return;
@@ -604,7 +604,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -624,18 +624,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<LoginRewardCollectionBinder?> BuildBinderFromExchangeLoginRewardStartOverMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<LoginRewardCollectionBinder?> BuildBinderFromExchangeLoginRewardStartOverMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = LoginRewardCollectionBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(LoginRewardCollectionId) : new LoginRewardCollectionId(item.Name)));
             ApplyExchangeLoginRewardStartOverMasterItemTo(model, item);
@@ -644,51 +644,51 @@ namespace GS2Studio.Generated.LoginRewardCollection
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeLoginRewardStartOverMasterItemTo(MutableLoginRewardCollection model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeLoginRewardStartOverMasterItemTo(MutableLoginRewardCollection model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private LoginRewardCollectionId ExtractExchangeLoginRewardStartOverMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private LoginRewardCollectionId ExtractExchangeLoginRewardStartOverMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(LoginRewardCollectionId) : new LoginRewardCollectionId(item.Name));
         }
 
-        private string? ExtractExchangeLoginRewardStartOverMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeLoginRewardStartOverMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeLoginRewardStartOverMasterIdentity(item);
             if (EqualityComparer<LoginRewardCollectionId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeLoginRewardStartOver\",\"micro-economy-login-reward-demo\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",null,null,\"micro-economy-login-reward-demo\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeLoginRewardStartOver\",\"micro-economy-login-reward-demo\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",null,null,\"micro-economy-login-reward-demo\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<LoginRewardCollectionBinderCollection> CreateFromLoginRewardLoginRewardUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new LoginRewardCollectionBinderCollection(gs2, session);
             await coll.MountFromLoginRewardLoginRewardUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromLoginRewardLoginRewardUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromLoginRewardLoginRewardUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromLoginRewardLoginRewardUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromLoginRewardLoginRewardUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromLoginRewardLoginRewardUserItems");
             _pendingCollectionAxis = "ReconcileFromLoginRewardLoginRewardUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2LoginReward.ReceiveStatusArrayLoader("LoginReward");
+                var arrayLoader = new global::Gs2Bind.Gs2LoginReward.ReceiveStatusArrayLoader("LoginReward");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromLoginRewardLoginRewardUserItems", updateVersion)) return;
@@ -700,25 +700,25 @@ namespace GS2Studio.Generated.LoginRewardCollection
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromLoginRewardLoginRewardUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromLoginRewardLoginRewardUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromLoginRewardLoginRewardUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromLoginRewardLoginRewardUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2LoginReward.ReceiveStatusArrayLoader("LoginReward");
+            var arrayLoader = new global::Gs2Bind.Gs2LoginReward.ReceiveStatusArrayLoader("LoginReward");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -728,11 +728,11 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     var updateVersion = BeginAxisUpdate("ReconcileFromLoginRewardLoginRewardUserItems");
                     try
                     {
-                        await ReconcileFromLoginRewardLoginRewardUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromLoginRewardLoginRewardUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -746,14 +746,14 @@ namespace GS2Studio.Generated.LoginRewardCollection
             }
         }
 
-        private async Task ReconcileFromLoginRewardLoginRewardUserItems(IList<Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromLoginRewardLoginRewardUserItems(IList<global::Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromLoginRewardLoginRewardUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractLoginRewardLoginRewardUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -765,7 +765,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 if (existing != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyLoginRewardLoginRewardUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"userData\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",\"loginReward\",\"ReceiveStatus\",\"bonusModelName\",\"string\"]"] = (object)item.BonusModelName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"userData\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",\"loginReward\",\"ReceiveStatus\",\"bonusModelName\",\"string\"]"] = (object)item.BonusModelName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromLoginRewardLoginRewardUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -776,7 +776,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyLoginRewardLoginRewardUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"userData\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",\"loginReward\",\"ReceiveStatus\",\"bonusModelName\",\"string\"]"] = (object)item.BonusModelName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id)) == 1); }
+                        if (raced != null && EqualityComparer<LoginRewardCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyLoginRewardLoginRewardUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"userData\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",\"loginReward\",\"ReceiveStatus\",\"bonusModelName\",\"string\"]"] = (object)item.BonusModelName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -784,18 +784,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"userData\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",\"loginReward\",\"ReceiveStatus\",\"bonusModelName\",\"string\"]"] = (object)item.BonusModelName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-login-reward\",\"userData\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",\"loginReward\",\"ReceiveStatus\",\"bonusModelName\",\"string\"]"] = (object)item.BonusModelName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-login-reward", "userData", "udr_1P119645K49QZA8WP1Z2M8DV2J", "micro-economy-login-reward", "udr_1P119645K49QZA8WP1Z2M8DV2J", "loginReward", "ReceiveStatus", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromLoginRewardLoginRewardUserItems", updateVersion)) return;
@@ -807,7 +807,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -827,18 +827,18 @@ namespace GS2Studio.Generated.LoginRewardCollection
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<LoginRewardCollectionBinder?> BuildBinderFromLoginRewardLoginRewardUserItem(Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<LoginRewardCollectionBinder?> BuildBinderFromLoginRewardLoginRewardUserItem(global::Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = LoginRewardCollectionBinder.CreateModel((string.IsNullOrEmpty(item.BonusModelName) ? default(LoginRewardCollectionId) : new LoginRewardCollectionId(item.BonusModelName)));
             ApplyLoginRewardLoginRewardUserItemTo(model, item);
@@ -847,23 +847,23 @@ namespace GS2Studio.Generated.LoginRewardCollection
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyLoginRewardLoginRewardUserItemTo(MutableLoginRewardCollection model, Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item)
+        private static void ApplyLoginRewardLoginRewardUserItemTo(MutableLoginRewardCollection model, global::Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item)
         {
             LoginRewardCollectionBinder.ApplyUserdataLoginRewardLoginRewardBonusModel(model, item);
         }
 
-        private LoginRewardCollectionId ExtractLoginRewardLoginRewardUserIdentity(Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item)
+        private LoginRewardCollectionId ExtractLoginRewardLoginRewardUserIdentity(global::Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item)
         {
             return (string.IsNullOrEmpty(item.BonusModelName) ? default(LoginRewardCollectionId) : new LoginRewardCollectionId(item.BonusModelName));
         }
 
-        private string? ExtractLoginRewardLoginRewardUserRowKey(Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item)
+        private string? ExtractLoginRewardLoginRewardUserRowKey(global::Gs2.Unity.Gs2LoginReward.Model.EzReceiveStatus item)
         {
             var id = ExtractLoginRewardLoginRewardUserIdentity(item);
             if (EqualityComparer<LoginRewardCollectionId>.Default.Equals(id, default)) return null;
             var __key0 = item.BonusModelName;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"LoginRewardLoginReward\",null,null,\"micro-economy-login-reward\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",null,null,\"loginReward\",\"ReceiveStatus\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"LoginRewardLoginReward\",null,null,\"micro-economy-login-reward\",\"udr_1P119645K49QZA8WP1Z2M8DV2J\",null,null,\"loginReward\",\"ReceiveStatus\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class LoginRewardCollectionBinderComparer : IComparer<IReadOnlyLoginRewardCollectionBinder>

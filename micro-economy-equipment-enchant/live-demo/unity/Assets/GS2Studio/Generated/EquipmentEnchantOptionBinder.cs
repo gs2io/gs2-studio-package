@@ -15,8 +15,8 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentEnchant;
-using Gs2.Unity.Gs2Enchant.Model;
-using Gs2Bind.Gs2Enchant;
+using global::Gs2.Unity.Gs2Enchant.Model;
+using global::Gs2Bind.Gs2Enchant;
 
 namespace GS2Studio.Generated.EquipmentEnchantOption
 {
@@ -32,9 +32,9 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IEquipmentEnchantOptionBinder : IActionableEquipmentEnchantOptionBinder, IDisposable
+    public interface IEquipmentEnchantOptionBinder : IActionableEquipmentEnchantOptionBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -43,8 +43,8 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableEquipmentEnchantOption _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableEquipmentEnchantOption MutableModel => _model;
@@ -59,11 +59,11 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         /// <inheritdoc cref="EquipmentEnchantOption.Weight" />
         public int Weight => _model.Weight;
 
-        private protected ReadOnlyEquipmentEnchantOptionBinder(MutableEquipmentEnchantOption model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyEquipmentEnchantOptionBinder(MutableEquipmentEnchantOption model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -96,7 +96,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -109,18 +109,18 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public EquipmentEnchantOption Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public EquipmentEnchantOption Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableEquipmentEnchantOption? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableEquipmentEnchantOption
@@ -165,7 +165,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -215,22 +215,22 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader __enchantRarityParameterValueModelLoader;
+        private readonly global::Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader __enchantRarityParameterValueModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EquipmentEnchantOptionBinder(
             MutableEquipmentEnchantOption model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__enchantRarityParameterValueModel_1 = null
         ) : base(model, gs2, session)
         {
 
-            __enchantRarityParameterValueModelLoader = new Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader("EquipmentEnchant", (string.IsNullOrEmpty(__sdk__enchantRarityParameterValueModel_1) ? _model.Enchant : __sdk__enchantRarityParameterValueModel_1!), _model.Id);
+            __enchantRarityParameterValueModelLoader = new global::Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader("EquipmentEnchant", (string.IsNullOrEmpty(__sdk__enchantRarityParameterValueModel_1) ? _model.Enchant : __sdk__enchantRarityParameterValueModel_1!), _model.Id);
         }
 
 
@@ -245,9 +245,9 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
 
         public static async Task<EquipmentEnchantOptionBinder> CreateAsync(
             EquipmentEnchantOptionId id, EquipmentEnchantId enchant,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__enchantRarityParameterValueModel_1 = null)
         {
             var model = CreateModel(id, enchant);
@@ -255,18 +255,18 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             var _enchantRarityParameterValueModel = await __enchantRarityParameterValueModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyEnchantRarityParameterValueModel(_model, _enchantRarityParameterValueModel);
-            EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.EquipmentEnchantOption.EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__enchantRarityParameterValueModelLoader.Subscribe(
@@ -274,10 +274,10 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyEnchantRarityParameterValueModel(_model, value);
-                    EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.EquipmentEnchantOption.EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -293,7 +293,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(EquipmentEnchantOptionBinder));
             }
         }
 
@@ -305,7 +305,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(EquipmentEnchantOptionBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -326,12 +326,12 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyEnchantRarityParameterValueModel(IMutableEquipmentEnchantOption model, Gs2.Unity.Gs2Enchant.Model.EzRarityParameterValueModel? source)
+        public static void ApplyEnchantRarityParameterValueModel(IMutableEquipmentEnchantOption model, global::Gs2.Unity.Gs2Enchant.Model.EzRarityParameterValueModel? source)
         {
             if (source != null)
             {

@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -82,7 +82,7 @@ namespace GS2Studio.Generated.CollectionItem
         CollectionItemMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader</c> load on <c>__transactionVerifyActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader</c> load on <c>__transactionVerifyActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionStartOverMaster: does not supply SDK backing key name.</remarks>
@@ -96,7 +96,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionVerifyAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionUpgradeNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionUpgradeNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionStartOverMaster: does not supply SDK backing key name.</remarks>
@@ -110,7 +110,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedExchangeCollectionUpgradeNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction2Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction2Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -138,7 +138,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionAcquireAction2 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionStartOverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionStartOverNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -152,7 +152,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedExchangeCollectionStartOverNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionGetOneNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionGetOneNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -166,7 +166,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedExchangeCollectionGetOneNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionStartOverMaster: does not supply SDK backing key name.</remarks>
@@ -180,7 +180,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionConsumeAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction2Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeAction2Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -194,7 +194,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionConsumeAction2 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction3Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction3Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -208,7 +208,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionAcquireAction3 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction4Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction4Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -222,7 +222,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionAcquireAction4 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction5Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireAction5Loader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionStartOverMaster: does not supply SDK backing key name.</remarks>
@@ -236,7 +236,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedTransactionAcquireAction5 { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionGetThreeNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCollectionGetThreeNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -250,7 +250,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedExchangeCollectionGetThreeNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemModelLoader</c> load on <c>__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader</c> load on <c>__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -263,7 +263,7 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedInventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemModelLoader</c> load on <c>__inventoryCollectionNamespaceInventoryModelItemModelLoader</c>. False means this path does not supply <c>PiecesPerDuplicate</c>, <c>Sort</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.ItemModelLoader</c> load on <c>__inventoryCollectionNamespaceInventoryModelItemModelLoader</c>. False means this path does not supply <c>PiecesPerDuplicate</c>, <c>Sort</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -276,28 +276,28 @@ namespace GS2Studio.Generated.CollectionItem
         bool LoadedInventoryCollectionNamespaceInventoryModelItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCollectionStarSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Stars</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCollectionStarSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Stars</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryCollectionStarSimpleItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCollectionSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Pieces</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.SimpleItemLoader</c> load on <c>__userdataInventoryCollectionSimpleItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Pieces</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryCollectionSimpleItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryCollectionItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Owned</c>, <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryCollectionItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>Owned</c>, <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key itemName.</remarks>
         bool LoadedUserdataInventoryCollectionItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.SimpleItemModelLoader</c> load on <c>__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader</c> load on <c>__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeCollectionStartOverMaster: does not supply SDK backing key name.</remarks>
@@ -314,16 +314,16 @@ namespace GS2Studio.Generated.CollectionItem
     public interface IActionableCollectionItemBinder : IReadOnlyCollectionItemBinder
     {
         CollectionItemBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task GetOne(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task GetThree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task Upgrade(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task GetOne(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task GetThree(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Upgrade(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task StartOver(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ICollectionItemBinder : IActionableCollectionItemBinder, IDisposable
+    public interface ICollectionItemBinder : IActionableCollectionItemBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -332,8 +332,8 @@ namespace GS2Studio.Generated.CollectionItem
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableCollectionItem _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableCollectionItem MutableModel => _model;
@@ -410,11 +410,11 @@ namespace GS2Studio.Generated.CollectionItem
         public abstract bool LoadedInventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel { get; }
 
 
-        private protected ReadOnlyCollectionItemBinder(MutableCollectionItem model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyCollectionItemBinder(MutableCollectionItem model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -447,7 +447,7 @@ namespace GS2Studio.Generated.CollectionItem
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -460,18 +460,18 @@ namespace GS2Studio.Generated.CollectionItem
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public CollectionItem Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public CollectionItem Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableCollectionItem? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableCollectionItem
@@ -530,7 +530,7 @@ namespace GS2Studio.Generated.CollectionItem
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -582,28 +582,28 @@ namespace GS2Studio.Generated.CollectionItem
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader __transactionVerifyActionLoader;
-        private readonly Gs2Bind.Gs2Inventory.SimpleItemModelLoader __inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionUpgradeNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionStartOverNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionGetOneNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction4Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction5Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionGetThreeNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.SimpleItemModelLoader __inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryCollectionNamespaceInventoryModelItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.SimpleItemLoader __userdataInventoryCollectionStarSimpleItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.SimpleItemLoader __userdataInventoryCollectionSimpleItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryCollectionItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader __transactionVerifyActionLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader __inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionUpgradeNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionStartOverNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionGetOneNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction4Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction5Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCollectionGetThreeNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader __inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryCollectionNamespaceInventoryModelItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.SimpleItemLoader __userdataInventoryCollectionStarSimpleItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.SimpleItemLoader __userdataInventoryCollectionSimpleItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryCollectionItemModelLoader;
 
         private readonly CollectionItemMountSurface _mountSurfaceValue;
 
@@ -617,7 +617,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionVerifyActionLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
+        private bool Runs__transactionVerifyActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeCollectionUpgradeNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -629,7 +629,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeCollectionUpgradeNamespaceRateModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
+        private bool Runs__exchangeCollectionUpgradeNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -641,7 +641,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction2Loader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -653,7 +653,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction2Loader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
+        private bool Runs__transactionAcquireAction2Loader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeCollectionStartOverNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -665,7 +665,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeCollectionStartOverNamespaceRateModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
+        private bool Runs__exchangeCollectionStartOverNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeCollectionGetOneNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -677,7 +677,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeCollectionGetOneNamespaceRateModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionGetOneMaster;
+        private bool Runs__exchangeCollectionGetOneNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -689,7 +689,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeAction2Loader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -701,7 +701,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeAction2Loader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
+        private bool Runs__transactionConsumeAction2Loader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction3Loader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -713,7 +713,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction3Loader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionGetOneMaster;
+        private bool Runs__transactionAcquireAction3Loader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction4Loader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -725,7 +725,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction4Loader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
+        private bool Runs__transactionAcquireAction4Loader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireAction5Loader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -737,7 +737,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireAction5Loader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
+        private bool Runs__transactionAcquireAction5Loader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeCollectionGetThreeNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -749,7 +749,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeCollectionGetThreeNamespaceRateModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster;
+        private bool Runs__exchangeCollectionGetThreeNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -760,7 +760,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollection_ItemModelMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
+        private bool Runs__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryCollectionNamespaceInventoryModelItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarMaster: does not supply SDK backing key name.</remarks>
@@ -771,31 +771,31 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollection_SimpleItemModelMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemSetUser;
+        private bool Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemSetUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCollectionStarSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
-        private bool Runs__userdataInventoryCollectionStarSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
+        private bool Runs__userdataInventoryCollectionStarSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>On these paths the row comes from a copy of the master list <c>__userdataInventoryCollectionStarSimpleItemModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
-        private bool LoadsOrNull__userdataInventoryCollectionStarSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
+        private bool LoadsOrNull__userdataInventoryCollectionStarSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCollectionSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key itemName.</remarks>
-        private bool Runs__userdataInventoryCollectionSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
+        private bool Runs__userdataInventoryCollectionSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>On these paths the row comes from a copy of the master list <c>__userdataInventoryCollectionSimpleItemModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
-        private bool LoadsOrNull__userdataInventoryCollectionSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
+        private bool LoadsOrNull__userdataInventoryCollectionSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCollectionItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCollectionStarUser: does not supply SDK backing key itemName.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key itemName.</remarks>
-        private bool Runs__userdataInventoryCollectionItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
+        private bool Runs__userdataInventoryCollectionItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>On these paths the row comes from a copy of the master list <c>__userdataInventoryCollectionItemModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
-        private bool LoadsOrNull__userdataInventoryCollectionItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
+        private bool LoadsOrNull__userdataInventoryCollectionItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader</c> reads.</summary>
         /// <remarks>ExchangeCollectionUpgradeMaster: does not supply SDK backing key name.</remarks>
@@ -806,7 +806,7 @@ namespace GS2Studio.Generated.CollectionItem
         /// <remarks>InventoryCollection_ItemModelMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_SimpleItemUser: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCollection_ItemSetUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.InventoryCollectionStarUser;
+        private bool Runs__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarUser;
 
         /// <inheritdoc />
         public override CollectionItemMountSurface MountSurface => _mountSurfaceValue;
@@ -854,13 +854,13 @@ namespace GS2Studio.Generated.CollectionItem
         public override bool LoadedInventoryCollectionNamespaceInventoryModelItemModel => Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCollectionStarSimpleItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollectionStarUser;
+        public override bool LoadedUserdataInventoryCollectionStarSimpleItemModel => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarUser;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCollectionSimpleItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
+        public override bool LoadedUserdataInventoryCollectionSimpleItemModel => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemUser;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCollectionItemModel => _mountSurfaceValue is CollectionItemMountSurface.Full or CollectionItemMountSurface.InventoryCollectionStarMaster or CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or CollectionItemMountSurface.ExchangeCollectionStartOverMaster or CollectionItemMountSurface.ExchangeCollectionGetOneMaster or CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemModelMaster or CollectionItemMountSurface.InventoryCollection_ItemSetUser;
+        public override bool LoadedUserdataInventoryCollectionItemModel => _mountSurfaceValue is global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollectionStarMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionUpgradeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionStartOverMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetOneMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.ExchangeCollectionGetThreeMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_SimpleItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemModelMaster or global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.InventoryCollection_ItemSetUser;
 
         /// <inheritdoc />
         public override bool LoadedInventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel => Runs__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader;
@@ -868,9 +868,9 @@ namespace GS2Studio.Generated.CollectionItem
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal CollectionItemBinder(
             MutableCollectionItem model,
-            Gs2Domain gs2,
-            IGameSession session,
-            CollectionItemMountSurface _mountSurface = CollectionItemMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            CollectionItemMountSurface _mountSurface = global::GS2Studio.Generated.CollectionItem.CollectionItemMountSurface.Full,
             string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
             string? __sdk__exchangeCollectionUpgradeNamespaceRateModel_1 = null,
@@ -893,24 +893,24 @@ namespace GS2Studio.Generated.CollectionItem
         {
 
             _mountSurfaceValue = _mountSurface;
-            __transactionVerifyActionLoader = Runs__transactionVerifyActionLoader ? new Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!), 0) : null!;
-            __inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader ? new Gs2Bind.Gs2Inventory.SimpleItemModelLoader("CollectionStar", "Star", (string.IsNullOrEmpty(__sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
-            __exchangeCollectionUpgradeNamespaceRateModelLoader = Runs__exchangeCollectionUpgradeNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__exchangeCollectionUpgradeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionUpgradeNamespaceRateModel_1!)) : null!;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionGetThree", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __transactionAcquireAction2Loader = Runs__transactionAcquireAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 0) : null!;
-            __exchangeCollectionStartOverNamespaceRateModelLoader = Runs__exchangeCollectionStartOverNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__exchangeCollectionStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionStartOverNamespaceRateModel_1!)) : null!;
-            __exchangeCollectionGetOneNamespaceRateModelLoader = Runs__exchangeCollectionGetOneNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetOne", (string.IsNullOrEmpty(__sdk__exchangeCollectionGetOneNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionGetOneNamespaceRateModel_1!)) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __transactionConsumeAction2Loader = Runs__transactionConsumeAction2Loader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? _model.Id : __sdk__transactionConsumeAction2_1!), 0) : null!;
-            __transactionAcquireAction3Loader = Runs__transactionAcquireAction3Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionGetOne", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? _model.Id : __sdk__transactionAcquireAction3_1!), 0) : null!;
-            __transactionAcquireAction4Loader = Runs__transactionAcquireAction4Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? _model.Id : __sdk__transactionAcquireAction4_1!), 1) : null!;
-            __transactionAcquireAction5Loader = Runs__transactionAcquireAction5Loader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionAcquireAction5_1) ? _model.Id : __sdk__transactionAcquireAction5_1!), 0) : null!;
-            __exchangeCollectionGetThreeNamespaceRateModelLoader = Runs__exchangeCollectionGetThreeNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetThree", (string.IsNullOrEmpty(__sdk__exchangeCollectionGetThreeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionGetThreeNamespaceRateModel_1!)) : null!;
-            __inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader ? new Gs2Bind.Gs2Inventory.SimpleItemModelLoader("Collection", "CollectionPiece", (string.IsNullOrEmpty(__sdk__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
-            __inventoryCollectionNamespaceInventoryModelItemModelLoader = Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemModelLoader("Collection", "Collection", (string.IsNullOrEmpty(__sdk__inventoryCollectionNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryCollectionNamespaceInventoryModelItemModel_2!)) : null!;
-            __userdataInventoryCollectionStarSimpleItemModelLoader = Runs__userdataInventoryCollectionStarSimpleItemModelLoader ? new Gs2Bind.Gs2Inventory.SimpleItemLoader("CollectionStar", "Star", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionStarSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionStarSimpleItemModel_2!)) : null!;
-            __userdataInventoryCollectionSimpleItemModelLoader = Runs__userdataInventoryCollectionSimpleItemModelLoader ? new Gs2Bind.Gs2Inventory.SimpleItemLoader("Collection", "CollectionPiece", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionSimpleItemModel_2!)) : null!;
-            __userdataInventoryCollectionItemModelLoader = Runs__userdataInventoryCollectionItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemSetLoader("Collection", "Collection", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionItemModel_2!)) : null!;
+            __transactionVerifyActionLoader = Runs__transactionVerifyActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!), 0) : null!;
+            __inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader("CollectionStar", "Star", (string.IsNullOrEmpty(__sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
+            __exchangeCollectionUpgradeNamespaceRateModelLoader = Runs__exchangeCollectionUpgradeNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__exchangeCollectionUpgradeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionUpgradeNamespaceRateModel_1!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionGetThree", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __transactionAcquireAction2Loader = Runs__transactionAcquireAction2Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 0) : null!;
+            __exchangeCollectionStartOverNamespaceRateModelLoader = Runs__exchangeCollectionStartOverNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__exchangeCollectionStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionStartOverNamespaceRateModel_1!)) : null!;
+            __exchangeCollectionGetOneNamespaceRateModelLoader = Runs__exchangeCollectionGetOneNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetOne", (string.IsNullOrEmpty(__sdk__exchangeCollectionGetOneNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionGetOneNamespaceRateModel_1!)) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
+            __transactionConsumeAction2Loader = Runs__transactionConsumeAction2Loader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? _model.Id : __sdk__transactionConsumeAction2_1!), 0) : null!;
+            __transactionAcquireAction3Loader = Runs__transactionAcquireAction3Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionGetOne", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? _model.Id : __sdk__transactionAcquireAction3_1!), 0) : null!;
+            __transactionAcquireAction4Loader = Runs__transactionAcquireAction4Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? _model.Id : __sdk__transactionAcquireAction4_1!), 1) : null!;
+            __transactionAcquireAction5Loader = Runs__transactionAcquireAction5Loader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionAcquireAction5_1) ? _model.Id : __sdk__transactionAcquireAction5_1!), 0) : null!;
+            __exchangeCollectionGetThreeNamespaceRateModelLoader = Runs__exchangeCollectionGetThreeNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetThree", (string.IsNullOrEmpty(__sdk__exchangeCollectionGetThreeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCollectionGetThreeNamespaceRateModel_1!)) : null!;
+            __inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader("Collection", "CollectionPiece", (string.IsNullOrEmpty(__sdk__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
+            __inventoryCollectionNamespaceInventoryModelItemModelLoader = Runs__inventoryCollectionNamespaceInventoryModelItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemModelLoader("Collection", "Collection", (string.IsNullOrEmpty(__sdk__inventoryCollectionNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryCollectionNamespaceInventoryModelItemModel_2!)) : null!;
+            __userdataInventoryCollectionStarSimpleItemModelLoader = Runs__userdataInventoryCollectionStarSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemLoader("CollectionStar", "Star", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionStarSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionStarSimpleItemModel_2!)) : null!;
+            __userdataInventoryCollectionSimpleItemModelLoader = Runs__userdataInventoryCollectionSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemLoader("Collection", "CollectionPiece", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionSimpleItemModel_2!)) : null!;
+            __userdataInventoryCollectionItemModelLoader = Runs__userdataInventoryCollectionItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemSetLoader("Collection", "Collection", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionItemModel_2!)) : null!;
         }
 
 
@@ -924,9 +924,9 @@ namespace GS2Studio.Generated.CollectionItem
 
         public static async Task<CollectionItemBinder> CreateAsync(
             CollectionItemId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
             string? __sdk__exchangeCollectionUpgradeNamespaceRateModel_1 = null,
@@ -951,7 +951,7 @@ namespace GS2Studio.Generated.CollectionItem
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -1085,7 +1085,7 @@ namespace GS2Studio.Generated.CollectionItem
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__transactionVerifyActionLoader)
@@ -1095,13 +1095,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionVerifyActionCache = null; else _RestoreId__transactionVerifyActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1113,11 +1113,11 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1129,11 +1129,11 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1145,13 +1145,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireActionCache = null; else _RestoreId__transactionAcquireActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1163,13 +1163,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireAction2Cache = null; else _RestoreId__transactionAcquireAction2Cache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1181,11 +1181,11 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1197,11 +1197,11 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1213,13 +1213,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionConsumeActionCache = null; else _RestoreId__transactionConsumeActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1231,13 +1231,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionConsumeAction2Cache = null; else _RestoreId__transactionConsumeAction2Cache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1249,13 +1249,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireAction3Cache = null; else _RestoreId__transactionAcquireAction3Cache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1267,13 +1267,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireAction4Cache = null; else _RestoreId__transactionAcquireAction4Cache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1285,13 +1285,13 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireAction5Cache = null; else _RestoreId__transactionAcquireAction5Cache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1303,11 +1303,11 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1319,11 +1319,11 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1335,9 +1335,9 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyInventoryCollectionNamespaceInventoryModelItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1349,9 +1349,9 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInventoryCollectionStarSimpleItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1363,9 +1363,9 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInventoryCollectionSimpleItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1377,9 +1377,9 @@ namespace GS2Studio.Generated.CollectionItem
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInventoryCollectionItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -1467,7 +1467,7 @@ namespace GS2Studio.Generated.CollectionItem
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(CollectionItemBinder));
             }
         }
 
@@ -1479,7 +1479,7 @@ namespace GS2Studio.Generated.CollectionItem
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(CollectionItemBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -1500,38 +1500,38 @@ namespace GS2Studio.Generated.CollectionItem
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task GetOne(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task GetOne(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetOne", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetOne", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task GetThree(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task GetThree(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetThree", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionGetThree", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Upgrade(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Upgrade(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionUpgrade", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionUpgrade", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task StartOver(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task StartOver(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CollectionStartOver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("CollectionStartOver", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyInventoryCollectionNamespaceInventoryModelItemModel(IMutableCollectionItem model, Gs2.Unity.Gs2Inventory.Model.EzItemModel? source)
+        public static void ApplyInventoryCollectionNamespaceInventoryModelItemModel(IMutableCollectionItem model, global::Gs2.Unity.Gs2Inventory.Model.EzItemModel? source)
         {
             if (source != null)
             {
@@ -1546,7 +1546,7 @@ namespace GS2Studio.Generated.CollectionItem
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInventoryCollectionStarSimpleItemModel(IMutableCollectionItem model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItem? source)
+        public static void ApplyUserdataInventoryCollectionStarSimpleItemModel(IMutableCollectionItem model, global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem? source)
         {
             if (source != null)
             {
@@ -1559,7 +1559,7 @@ namespace GS2Studio.Generated.CollectionItem
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInventoryCollectionSimpleItemModel(IMutableCollectionItem model, Gs2.Unity.Gs2Inventory.Model.EzSimpleItem? source)
+        public static void ApplyUserdataInventoryCollectionSimpleItemModel(IMutableCollectionItem model, global::Gs2.Unity.Gs2Inventory.Model.EzSimpleItem? source)
         {
             if (source != null)
             {
@@ -1572,7 +1572,7 @@ namespace GS2Studio.Generated.CollectionItem
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInventoryCollectionItemModel(IMutableCollectionItem model, Gs2.Unity.Gs2Inventory.Model.EzItemSet? source)
+        public static void ApplyUserdataInventoryCollectionItemModel(IMutableCollectionItem model, global::Gs2.Unity.Gs2Inventory.Model.EzItemSet? source)
         {
             if (source != null)
             {
@@ -1600,7 +1600,7 @@ namespace GS2Studio.Generated.CollectionItem
         public static bool RestoreId(IMutableCollectionItem model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inventory:VerifyItemSetByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Collection" && ReadRequestValue(request, new string[] { "inventoryName" }) == "Collection" && ReadRequestValue(request, new string[] { "verifyType" }) == "greaterEqual" && ReadRequestValue(request, new string[] { "count" }) == (1L).ToString())
             {
                 var __value = ReadRequestValue(request, new string[] { "itemName" });
@@ -1680,9 +1680,9 @@ namespace GS2Studio.Generated.CollectionItem
             if (!__matched && _RestoreId__transactionAcquireAction5Cache.HasValue && RestoreId(_model, _RestoreId__transactionAcquireAction5Cache.Value.Action, _RestoreId__transactionAcquireAction5Cache.Value.Request)) __matched = true;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

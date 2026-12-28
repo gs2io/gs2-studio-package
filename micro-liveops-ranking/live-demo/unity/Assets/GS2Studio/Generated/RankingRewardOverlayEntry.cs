@@ -10,10 +10,10 @@ using GS2Studio.Generated.Ranking;
 
 namespace GS2Studio.Generated.RankingReward
 {
-    public class RankingRewardOverlayEntry : ScriptableObject
+    public class RankingRewardOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _ranking = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _ranking = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

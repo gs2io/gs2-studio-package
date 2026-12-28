@@ -14,16 +14,16 @@ using UnityEngine;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2AdReward.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2AdReward;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2AdReward.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2AdReward;
+using global::Gs2Bind.Gs2Exchange;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.AdViewPoint
 {
-    [AddComponentMenu("GS2 Studio/DomainType/AdViewPoint/AdViewPoint Handler")]
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/AdViewPoint/AdViewPoint Handler")]
     public sealed class AdViewPointHandler : AdViewPointHandlerBase
     {
         private Gs2HolderRuntimeContextProvider? _runtime;
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.AdViewPoint
         }
 
         /// <inheritdoc cref="Reload"/>
-        public async Task ReloadAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task ReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             if (_isDestroyed) return;
             // Advance before validation so even an unusable new target supersedes an older in-flight reload.
@@ -94,9 +94,9 @@ namespace GS2Studio.Generated.AdViewPoint
                 if (generation != _bindingIntentGeneration) return;
                 var provider = ResolveRuntimeProvider();
                 if (provider == null)
-                    throw new InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
+                    throw new global::System.InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
                 if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null)
-                    throw new InvalidOperationException("GS2 runtime context is not available.");
+                    throw new global::System.InvalidOperationException("GS2 runtime context is not available.");
                 var binder = await ResolveBinderFactory().CreateAsync(new AdViewPointId("adviewpoint"), gs2, session, cancellationToken);
                 // A stale factory result still needs disposal even though it must never become the active binder.
                 if (generation != _bindingIntentGeneration)
@@ -107,12 +107,12 @@ namespace GS2Studio.Generated.AdViewPoint
                 _ownsBinder = true;
                 Attach(binder, subscribe: true, generation);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Cancellation must reach the awaiting caller without being reported as a binding failure.
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
                 // Superseded reloads must not raise Failed for the current target; their awaiting callers still receive the exception.
                 if (generation == _bindingIntentGeneration) RaiseFailed(ex);
@@ -124,20 +124,20 @@ namespace GS2Studio.Generated.AdViewPoint
         /// Log failures instead of letting exceptions escape Unity lifecycle async-void entry points.
         /// Cancellation still propagates to their cancellation handler.
         /// </summary>
-        public async Task<bool> TryReloadAsync(CancellationToken cancellationToken = default)
+        public async Task<bool> TryReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
                 await ReloadAsync(cancellationToken);
                 return true;
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
-                Debug.LogException(ex, this);
+                global::UnityEngine.Debug.LogException(ex, this);
                 return false;
             }
         }
@@ -170,11 +170,11 @@ namespace GS2Studio.Generated.AdViewPoint
             try
             {
                 if (_binder != null) return;
-                await UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
+                await global::Cysharp.Threading.Tasks.UniTask.WaitUntil(IsReadyForReload, cancellationToken: cancellationToken);
                 if (_binder != null) return;
                 await TryReloadAsync(cancellationToken);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Destruction while waiting for runtime readiness is an expected shutdown path.
             }

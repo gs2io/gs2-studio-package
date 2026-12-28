@@ -13,8 +13,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Ranking;
 using GS2Studio.Generated.RankingReward;
-using Gs2.Unity.Core.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2Bind.Gs2Ranking2;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.RankingReward
@@ -24,11 +24,11 @@ namespace GS2Studio.Generated.RankingReward
     {
         Task<IRankingRewardBinder> CreateAsync(
             RankingId ranking, RankingRewardThresholdRank thresholdRank,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null);
-        IRankingRewardBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IRankingRewardBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultRankingRewardBinderFactory : IRankingRewardBinderFactory
@@ -37,14 +37,14 @@ namespace GS2Studio.Generated.RankingReward
 
         public async Task<IRankingRewardBinder> CreateAsync(
             RankingId ranking, RankingRewardThresholdRank thresholdRank,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null)
         {
             return await RankingRewardBinder.CreateAsync(ranking, thresholdRank, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1);
         }
-        public IRankingRewardBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IRankingRewardBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new RankingRewardBinderCollection(gs2, session);
         }

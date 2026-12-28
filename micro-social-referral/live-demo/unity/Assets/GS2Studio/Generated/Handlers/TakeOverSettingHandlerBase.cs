@@ -8,14 +8,14 @@
 using System;
 
 using UnityEngine;
-using Gs2.Unity.Gs2Account.Model;
-using Gs2Bind.Gs2Account;
+using global::Gs2.Unity.Gs2Account.Model;
+using global::Gs2Bind.Gs2Account;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.TakeOverSetting
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class TakeOverSettingHandlerBase : MonoBehaviour
+    public abstract class TakeOverSettingHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableTakeOverSettingBinder? Binder { get; }
@@ -28,11 +28,11 @@ namespace GS2Studio.Generated.TakeOverSetting
 
         public event Action<IActionableTakeOverSettingBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(TakeOverSetting model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableTakeOverSettingBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

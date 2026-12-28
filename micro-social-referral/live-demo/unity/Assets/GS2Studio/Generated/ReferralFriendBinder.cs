@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Friend.Model;
-using Gs2Bind.Gs2Friend;
+using global::Gs2.Unity.Gs2Friend.Model;
+using global::Gs2Bind.Gs2Friend;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.ReferralFriend
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.ReferralFriend
         ReferralFriendMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Friend.FriendUserLoader</c> load on <c>__userdataFriendFriendUserLoader</c> or its composition from a list item. False means this path does not supply <c>Settled</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Friend.FriendUserLoader</c> load on <c>__userdataFriendFriendUserLoader</c> or its composition from a list item. False means this path does not supply <c>Settled</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataFriendFriendUser { get; }
     }
@@ -53,9 +53,9 @@ namespace GS2Studio.Generated.ReferralFriend
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IReferralFriendBinder : IActionableReferralFriendBinder, IDisposable
+    public interface IReferralFriendBinder : IActionableReferralFriendBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -64,8 +64,8 @@ namespace GS2Studio.Generated.ReferralFriend
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableReferralFriend _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableReferralFriend MutableModel => _model;
@@ -81,11 +81,11 @@ namespace GS2Studio.Generated.ReferralFriend
         public abstract bool LoadedUserdataFriendFriendUser { get; }
 
 
-        private protected ReadOnlyReferralFriendBinder(MutableReferralFriend model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyReferralFriendBinder(MutableReferralFriend model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -118,7 +118,7 @@ namespace GS2Studio.Generated.ReferralFriend
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -131,18 +131,18 @@ namespace GS2Studio.Generated.ReferralFriend
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public ReferralFriend Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public ReferralFriend Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableReferralFriend? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableReferralFriend
@@ -166,7 +166,7 @@ namespace GS2Studio.Generated.ReferralFriend
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -213,35 +213,35 @@ namespace GS2Studio.Generated.ReferralFriend
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Friend.FriendUserLoader __userdataFriendFriendUserLoader;
+        private readonly global::Gs2Bind.Gs2Friend.FriendUserLoader __userdataFriendFriendUserLoader;
 
         private readonly ReferralFriendMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataFriendFriendUserLoader</c> reads.</summary>
-        private bool Runs__userdataFriendFriendUserLoader => _mountSurfaceValue is ReferralFriendMountSurface.Full;
+        private bool Runs__userdataFriendFriendUserLoader => _mountSurfaceValue is global::GS2Studio.Generated.ReferralFriend.ReferralFriendMountSurface.Full;
 
         /// <inheritdoc />
         public override ReferralFriendMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataFriendFriendUser => _mountSurfaceValue is ReferralFriendMountSurface.Full or ReferralFriendMountSurface.FriendReferralUser;
+        public override bool LoadedUserdataFriendFriendUser => _mountSurfaceValue is global::GS2Studio.Generated.ReferralFriend.ReferralFriendMountSurface.Full or global::GS2Studio.Generated.ReferralFriend.ReferralFriendMountSurface.FriendReferralUser;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal ReferralFriendBinder(
             MutableReferralFriend model,
-            Gs2Domain gs2,
-            IGameSession session,
-            ReferralFriendMountSurface _mountSurface = ReferralFriendMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            ReferralFriendMountSurface _mountSurface = global::GS2Studio.Generated.ReferralFriend.ReferralFriendMountSurface.Full,
             string? __sdk__userdataFriendFriendUser_1 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __userdataFriendFriendUserLoader = Runs__userdataFriendFriendUserLoader ? new Gs2Bind.Gs2Friend.FriendUserLoader("Referral", (string.IsNullOrEmpty(__sdk__userdataFriendFriendUser_1) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataFriendFriendUser_1!), withProfile: false) : null!;
+            __userdataFriendFriendUserLoader = Runs__userdataFriendFriendUserLoader ? new global::Gs2Bind.Gs2Friend.FriendUserLoader("Referral", (string.IsNullOrEmpty(__sdk__userdataFriendFriendUser_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataFriendFriendUser_1!), withProfile: false) : null!;
         }
 
 
@@ -255,9 +255,9 @@ namespace GS2Studio.Generated.ReferralFriend
 
         public static async Task<ReferralFriendBinder> CreateAsync(
             ReferralFriendId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataFriendFriendUser_1 = null)
         {
             var model = CreateModel(id);
@@ -265,7 +265,7 @@ namespace GS2Studio.Generated.ReferralFriend
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -278,7 +278,7 @@ namespace GS2Studio.Generated.ReferralFriend
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__userdataFriendFriendUserLoader)
@@ -288,9 +288,9 @@ namespace GS2Studio.Generated.ReferralFriend
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataFriendFriendUser(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -310,7 +310,7 @@ namespace GS2Studio.Generated.ReferralFriend
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(ReferralFriendBinder));
             }
         }
 
@@ -322,7 +322,7 @@ namespace GS2Studio.Generated.ReferralFriend
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(ReferralFriendBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -343,12 +343,12 @@ namespace GS2Studio.Generated.ReferralFriend
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataFriendFriendUser(IMutableReferralFriend model, Gs2.Unity.Gs2Friend.Model.EzFriendUser? source)
+        public static void ApplyUserdataFriendFriendUser(IMutableReferralFriend model, global::Gs2.Unity.Gs2Friend.Model.EzFriendUser? source)
         {
             model.Settled = source != null;
             if (source != null)

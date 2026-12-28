@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.Character.UI
     /// <summary>
     /// Separate target groups allow inverse conditions without changing GameObject lifetime or handler subscriptions.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Character/Interactable/LevelInteractable")]
-    public sealed class CharacterLevelInteractable : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Character/Interactable/LevelInteractable")]
+    public sealed class CharacterLevelInteractable : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterHandlerBase? _handler;
-        [SerializeField] private Selectable[] _interactableWhenTrue = System.Array.Empty<Selectable>();
-        [SerializeField] private Selectable[] _interactableWhenFalse = System.Array.Empty<Selectable>();
+        [global::UnityEngine.SerializeField] private CharacterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Selectable[] _interactableWhenTrue = global::System.Array.Empty<global::UnityEngine.UI.Selectable>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Selectable[] _interactableWhenFalse = global::System.Array.Empty<global::UnityEngine.UI.Selectable>();
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataExperienceCharacterExperienceExperienceModel" };
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterLevelInteractable)} on '{name}': no CharacterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.Character.UI
         private void OnUpdated(Character model)
         {
             WarnUnloadedLoadersOnce();
-            bool result = (System.Convert.ToInt64(model.Level, System.Globalization.CultureInfo.InvariantCulture) == System.Convert.ToInt64(model.LevelCap, System.Globalization.CultureInfo.InvariantCulture));
+            bool result = (global::System.Convert.ToInt64(model.Level, global::System.Globalization.CultureInfo.InvariantCulture) == global::System.Convert.ToInt64(model.LevelCap, global::System.Globalization.CultureInfo.InvariantCulture));
             ApplyInteractableState(_interactableWhenTrue, result);
             ApplyInteractableState(_interactableWhenFalse, !result);
         }
@@ -84,16 +84,16 @@ namespace GS2Studio.Generated.Character.UI
             if (binder == null) return;
             if (binder.LoadedUserdataExperienceCharacterExperienceExperienceModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CharacterLevelInteractable)} on '{name}': this row's mount surface did not run UserdataExperienceCharacterExperienceExperienceModel, which fills what this component reads (Level, LevelCap); those readings render as their default, not as an absent value.", this);
         }
 
-        private static void ApplyInteractableState(Selectable[]? targets, bool interactable)
+        private static void ApplyInteractableState(global::UnityEngine.UI.Selectable[]? targets, bool interactable)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                Selectable? entry = targets[i];
+                global::UnityEngine.UI.Selectable? entry = targets[i];
                 if (entry != null) entry.interactable = interactable;
             }
         }

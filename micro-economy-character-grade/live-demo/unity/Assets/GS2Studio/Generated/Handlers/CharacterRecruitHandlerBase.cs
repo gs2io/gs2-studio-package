@@ -9,15 +9,15 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.Character;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.CharacterRecruit
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class CharacterRecruitHandlerBase : MonoBehaviour
+    public abstract class CharacterRecruitHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableCharacterRecruitBinder? Binder { get; }
@@ -30,11 +30,11 @@ namespace GS2Studio.Generated.CharacterRecruit
 
         public event Action<IActionableCharacterRecruitBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(CharacterRecruit model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableCharacterRecruitBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

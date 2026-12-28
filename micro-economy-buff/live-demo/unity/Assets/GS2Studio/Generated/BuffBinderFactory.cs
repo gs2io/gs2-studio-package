@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Buff.Model;
-using Gs2Bind.Gs2Buff;
+using global::Gs2.Unity.Gs2Buff.Model;
+using global::Gs2Bind.Gs2Buff;
 
 namespace GS2Studio.Generated.Buff
 {
@@ -22,11 +22,11 @@ namespace GS2Studio.Generated.Buff
     {
         Task<IBuffBinder> CreateAsync(
             BuffId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__buffBuffNamespaceBuffEntryModel_1 = null);
-        IBuffBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IBuffBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultBuffBinderFactory : IBuffBinderFactory
@@ -35,14 +35,14 @@ namespace GS2Studio.Generated.Buff
 
         public async Task<IBuffBinder> CreateAsync(
             BuffId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__buffBuffNamespaceBuffEntryModel_1 = null)
         {
             return await BuffBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__buffBuffNamespaceBuffEntryModel_1);
         }
-        public IBuffBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IBuffBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new BuffBinderCollection(gs2, session);
         }

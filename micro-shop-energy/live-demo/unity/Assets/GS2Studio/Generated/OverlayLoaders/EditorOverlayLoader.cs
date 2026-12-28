@@ -14,7 +14,7 @@ namespace GS2Studio.Generated
 {
     /// <summary>Project-wide asset search makes Editor loading independent of placement, so Play Mode cannot prove player-time paths.</summary>
     public sealed class EditorOverlayLoader<TEntry> : IOverlayLoader<TEntry>
-        where TEntry : ScriptableObject
+        where TEntry : global::UnityEngine.ScriptableObject
     {
         // A collection looks up every row, and each project-wide search takes milliseconds.
         private Dictionary<string, string>? _pathsByName;
@@ -32,25 +32,25 @@ namespace GS2Studio.Generated
                 var pathsByName = new Dictionary<string, string>();
                 foreach (var asset in GetAll())
                 {
-                    pathsByName.TryAdd(asset.name, AssetDatabase.GetAssetPath(asset));
+                    pathsByName.TryAdd(asset.name, global::UnityEditor.AssetDatabase.GetAssetPath(asset));
                 }
                 _pathsByName = pathsByName;
                 _searchedVersion = EditorOverlayAssetChanges.Version;
             }
             return _pathsByName.TryGetValue(OverlayInstanceIdNormalizer.ToSafeFileName(instanceId), out var path)
-                ? AssetDatabase.LoadAssetAtPath<TEntry>(path)
+                ? global::UnityEditor.AssetDatabase.LoadAssetAtPath<TEntry>(path)
                 : null;
         }
 
         public IReadOnlyList<TEntry> GetAll()
         {
             var filter = $"t:{typeof(TEntry).Name}";
-            var guids = AssetDatabase.FindAssets(filter);
+            var guids = global::UnityEditor.AssetDatabase.FindAssets(filter);
             var result = new List<TEntry>(guids.Length);
             for (var i = 0; i < guids.Length; i++)
             {
-                var path = AssetDatabase.GUIDToAssetPath(guids[i]);
-                var asset = AssetDatabase.LoadAssetAtPath<TEntry>(path);
+                var path = global::UnityEditor.AssetDatabase.GUIDToAssetPath(guids[i]);
+                var asset = global::UnityEditor.AssetDatabase.LoadAssetAtPath<TEntry>(path);
                 if (asset != null)
                 {
                     result.Add(asset);
@@ -60,7 +60,7 @@ namespace GS2Studio.Generated
         }
     }
 
-    internal sealed class EditorOverlayAssetChanges : AssetPostprocessor
+    internal sealed class EditorOverlayAssetChanges : global::UnityEditor.AssetPostprocessor
     {
         internal static int Version { get; private set; }
 

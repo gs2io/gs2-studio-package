@@ -18,16 +18,16 @@ namespace GS2Studio.Generated.Character.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Character/Value/AcquiredAtValue")]
-    public sealed class CharacterAcquiredAtValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Character/Value/AcquiredAtValue")]
+    public sealed class CharacterAcquiredAtValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterHandlerBase? _handler;
-        [SerializeField] private UnityEvent<DateTime> _onUpdate = new UnityEvent<DateTime>();
-        [SerializeField] private UnityEvent<DateTime> _onSelect = new UnityEvent<DateTime>();
+        [global::UnityEngine.SerializeField] private CharacterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onUpdate = new UnityEvent<global::System.DateTime>();
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onSelect = new UnityEvent<global::System.DateTime>();
 
-        public UnityEvent<DateTime> OnUpdate => _onUpdate;
-        public UnityEvent<DateTime> OnSelect => _onSelect;
+        public UnityEvent<global::System.DateTime> OnUpdate => _onUpdate;
+        public UnityEvent<global::System.DateTime> OnSelect => _onSelect;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataDictionaryCharacterDictionaryEntryModel" };
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterAcquiredAtValue)} on '{name}': no CharacterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -85,12 +85,12 @@ namespace GS2Studio.Generated.Character.UI
             if (binder == null) return;
             if (binder.LoadedUserdataDictionaryCharacterDictionaryEntryModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CharacterAcquiredAtValue)} on '{name}': this row's mount surface did not run UserdataDictionaryCharacterDictionaryEntryModel, which fills what this component reads (AcquiredAt); those readings render as their default, not as an absent value.", this);
         }
 
         /// <summary>Selection consumers own persistence; publishing a choice does not mutate the displayed model.</summary>
-        public void Select(DateTime value)
+        public void Select(global::System.DateTime value)
         {
             _onSelect.Invoke(value);
         }

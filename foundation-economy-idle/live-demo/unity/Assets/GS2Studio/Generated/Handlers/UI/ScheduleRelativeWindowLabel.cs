@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Schedule.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Schedule/TemplateLabel/RelativeWindowLabel")]
-    public sealed class ScheduleRelativeWindowLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Schedule/TemplateLabel/RelativeWindowLabel")]
+    public sealed class ScheduleRelativeWindowLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private ScheduleHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private ScheduleHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Schedule.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(ScheduleRelativeWindowLabel)} on '{name}': no ScheduleHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.Schedule.UI
         private void OnUpdated(Schedule model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke($"{(model.RelativeStartAt.HasValue ? model.RelativeStartAt.Value.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) : string.Empty)} - {(model.RelativeEndAt.HasValue ? model.RelativeEndAt.Value.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) : string.Empty)}");
+            _onUpdate.Invoke($"{(model.RelativeStartAt.HasValue ? model.RelativeStartAt.Value.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture) : string.Empty)} - {(model.RelativeEndAt.HasValue ? model.RelativeEndAt.Value.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture) : string.Empty)}");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.Schedule.UI
             if (binder == null) return;
             if (binder.LoadedUserdataScheduleTrigger) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(ScheduleRelativeWindowLabel)} on '{name}': this row's mount surface did not run UserdataScheduleTrigger, which fills what this component reads (RelativeStartAt, RelativeEndAt); those readings render as their default, not as an absent value.", this);
         }
     }

@@ -8,11 +8,11 @@
 using System;
 using System.Collections.Generic;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Lottery.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Lottery;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Lottery.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Lottery;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Gacha
@@ -23,6 +23,6 @@ namespace GS2Studio.Generated.Gacha
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableGachaBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

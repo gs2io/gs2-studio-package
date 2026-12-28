@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.CharacterRecruit.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CharacterRecruit/TemplateLabel/CharacterLabel")]
-    public sealed class CharacterRecruitCharacterLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CharacterRecruit/TemplateLabel/CharacterLabel")]
+    public sealed class CharacterRecruitCharacterLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterRecruitHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CharacterRecruitHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.CharacterRecruit.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterRecruitCharacterLabel)} on '{name}': no CharacterRecruitHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.Item.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Item/Value/CountValue")]
-    public sealed class ItemCountValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Item/Value/CountValue")]
+    public sealed class ItemCountValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private ItemHandlerBase? _handler;
-        [SerializeField] private UnityEvent<long> _onUpdate = new UnityEvent<long>();
-        [SerializeField] private UnityEvent<long> _onSelect = new UnityEvent<long>();
+        [global::UnityEngine.SerializeField] private ItemHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<long> _onUpdate = new UnityEvent<long>();
+        [global::UnityEngine.SerializeField] private UnityEvent<long> _onSelect = new UnityEvent<long>();
 
         public UnityEvent<long> OnUpdate => _onUpdate;
         public UnityEvent<long> OnSelect => _onSelect;
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.Item.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(ItemCountValue)} on '{name}': no ItemHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -85,7 +85,7 @@ namespace GS2Studio.Generated.Item.UI
             if (binder == null) return;
             if (binder.LoadedUserdataInventoryInventorySimpleItemModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(ItemCountValue)} on '{name}': this row's mount surface did not run UserdataInventoryInventorySimpleItemModel, which fills what this component reads (Count); those readings render as their default, not as an absent value.", this);
         }
 

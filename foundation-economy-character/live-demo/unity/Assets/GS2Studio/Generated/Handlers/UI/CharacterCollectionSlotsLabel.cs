@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.CharacterCollection.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CharacterCollection/TemplateLabel/SlotsLabel")]
-    public sealed class CharacterCollectionSlotsLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CharacterCollection/TemplateLabel/SlotsLabel")]
+    public sealed class CharacterCollectionSlotsLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterCollectionHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CharacterCollectionHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.CharacterCollection.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterCollectionSlotsLabel)} on '{name}': no CharacterCollectionHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

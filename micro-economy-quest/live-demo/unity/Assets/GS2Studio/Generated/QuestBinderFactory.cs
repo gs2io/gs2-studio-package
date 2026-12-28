@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.QuestCollection;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Quest
@@ -24,16 +24,16 @@ namespace GS2Studio.Generated.Quest
     {
         Task<IQuestBinder> CreateAsync(
             QuestId id, QuestCollectionId collection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__questQuestQuestModel_2 = null,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__transactionConsumeAction_2 = null,
             string? __sdk__transactionAcquireAction2_2 = null,
             string? __sdk__transactionAcquireAction3_2 = null,
             string? __sdk__membershipQuestCompletedQuestList_1 = null);
-        IQuestBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, QuestCollectionId collection);
+        IQuestBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, QuestCollectionId collection);
     }
 
     public sealed class DefaultQuestBinderFactory : IQuestBinderFactory
@@ -42,9 +42,9 @@ namespace GS2Studio.Generated.Quest
 
         public async Task<IQuestBinder> CreateAsync(
             QuestId id, QuestCollectionId collection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__questQuestQuestModel_2 = null,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__transactionConsumeAction_2 = null,
@@ -54,7 +54,7 @@ namespace GS2Studio.Generated.Quest
         {
             return await QuestBinder.CreateAsync(id, collection, gs2, session, cancellationToken, __sdk__questQuestQuestModel_2, __sdk__transactionAcquireAction_2, __sdk__transactionConsumeAction_2, __sdk__transactionAcquireAction2_2, __sdk__transactionAcquireAction3_2, __sdk__membershipQuestCompletedQuestList_1);
         }
-        public IQuestBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, QuestCollectionId collection)
+        public IQuestBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, QuestCollectionId collection)
         {
             return new QuestBinderCollection(gs2, session, collection);
         }

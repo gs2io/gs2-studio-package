@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/UsageLimitCounter/ActiveToggle/AdUsesUnavailableActiveToggle")]
-    public sealed class UsageLimitCounterAdUsesUnavailableActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/UsageLimitCounter/ActiveToggle/AdUsesUnavailableActiveToggle")]
+    public sealed class UsageLimitCounterAdUsesUnavailableActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private UsageLimitCounterHandlerBase? _handler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private UsageLimitCounterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "TransactionConsumeAction2", "TransactionConsumeAction3", "UserdataLimitLimitLimitModel" };
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(UsageLimitCounterAdUsesUnavailableActiveToggle)} on '{name}': no UsageLimitCounterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
         private void OnUpdated(UsageLimitCounter model)
         {
             WarnUnloadedLoadersOnce();
-            bool result = ((System.Convert.ToInt64(model.Count, System.Globalization.CultureInfo.InvariantCulture) < System.Convert.ToInt64(model.FreeMax, System.Globalization.CultureInfo.InvariantCulture)) || (System.Convert.ToInt64(model.Count, System.Globalization.CultureInfo.InvariantCulture) >= System.Convert.ToInt64(model.AdMax, System.Globalization.CultureInfo.InvariantCulture)));
+            bool result = ((global::System.Convert.ToInt64(model.Count, global::System.Globalization.CultureInfo.InvariantCulture) < global::System.Convert.ToInt64(model.FreeMax, global::System.Globalization.CultureInfo.InvariantCulture)) || (global::System.Convert.ToInt64(model.Count, global::System.Globalization.CultureInfo.InvariantCulture) >= global::System.Convert.ToInt64(model.AdMax, global::System.Globalization.CultureInfo.InvariantCulture)));
             ApplyActiveState(_activeWhenTrue, result);
             ApplyActiveState(_activeWhenFalse, !result);
         }
@@ -84,16 +84,16 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
             if (binder == null) return;
             if (binder.LoadedUserdataLimitLimitLimitModel && binder.LoadedTransactionConsumeAction2 && binder.LoadedTransactionConsumeAction3) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(UsageLimitCounterAdUsesUnavailableActiveToggle)} on '{name}': this row's mount surface did not run TransactionConsumeAction2, TransactionConsumeAction3, UserdataLimitLimitLimitModel, which fills what this component reads (Count, FreeMax, AdMax); those readings render as their default, not as an absent value.", this);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }

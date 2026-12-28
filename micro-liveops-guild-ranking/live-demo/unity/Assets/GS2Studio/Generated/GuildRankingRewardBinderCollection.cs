@@ -16,8 +16,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.GuildRanking;
 using GS2Studio.Generated.GuildRankingReward;
-using Gs2.Unity.Core.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2Bind.Gs2Ranking2;
 
 namespace GS2Studio.Generated.GuildRankingReward
 {
@@ -28,13 +28,13 @@ namespace GS2Studio.Generated.GuildRankingReward
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IGuildRankingRewardBinderCollection : IReadOnlyGuildRankingRewardBinderCollection, IDisposable
+    public interface IGuildRankingRewardBinderCollection : IReadOnlyGuildRankingRewardBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyGuildRankingRewardBinder> Comparer { get; set; }
         event Action<IGuildRankingRewardBinder> ItemAdded;
         event Action<IGuildRankingRewardBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromOverlayAsync(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task MountFromOverlayAsync(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -73,7 +73,7 @@ namespace GS2Studio.Generated.GuildRankingReward
         public virtual IEnumerator<IActionableGuildRankingRewardBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual GuildRankingRewardBinderCollection? GetRootSource() => _rootSource;
 
@@ -120,17 +120,17 @@ namespace GS2Studio.Generated.GuildRankingReward
 
     public sealed class GuildRankingRewardBinderCollection : ReadOnlyGuildRankingRewardBinderCollection, IGuildRankingRewardBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<GuildRankingRewardBinder> _binders = new List<GuildRankingRewardBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GuildRankingRewardBinder> _bindersByRowKey = new Dictionary<string, GuildRankingRewardBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyGuildRankingRewardBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyGuildRankingRewardBinderCollection>>();
         private bool _disposed;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyGuildRankingRewardBinder> _configuredComparer = GuildRankingRewardBinderComparer.Default;
         private IComparer<IReadOnlyGuildRankingRewardBinder> _effectiveComparer =
@@ -142,7 +142,7 @@ namespace GS2Studio.Generated.GuildRankingReward
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new GuildRankingRewardBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -167,8 +167,8 @@ namespace GS2Studio.Generated.GuildRankingReward
         public event Action<IGuildRankingRewardBinder>? ItemRemoved;
 
         public GuildRankingRewardBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -224,29 +224,29 @@ namespace GS2Studio.Generated.GuildRankingReward
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GuildRankingRewardBinderCollection> CreateFromOverlayAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GuildRankingRewardBinderCollection(gs2, session);
             await coll.MountFromOverlayAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromOverlayAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromOverlayAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -291,7 +291,7 @@ namespace GS2Studio.Generated.GuildRankingReward
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var staleRowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(staleRowKey, out var binder)) continue;
@@ -311,11 +311,11 @@ namespace GS2Studio.Generated.GuildRankingReward
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }

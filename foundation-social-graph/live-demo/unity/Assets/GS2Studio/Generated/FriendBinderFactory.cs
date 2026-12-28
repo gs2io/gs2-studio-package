@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Friend.Model;
-using Gs2Bind.Gs2Friend;
+using global::Gs2.Unity.Gs2Friend.Model;
+using global::Gs2Bind.Gs2Friend;
 
 namespace GS2Studio.Generated.Friend
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.Friend
     {
         Task<IFriendBinder> CreateAsync(
             FriendId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataFriendFriendUser_1 = null);
-        IFriendBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IFriendBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultFriendBinderFactory : IFriendBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.Friend
 
         public async Task<IFriendBinder> CreateAsync(
             FriendId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataFriendFriendUser_1 = null)
         {
             return await FriendBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__userdataFriendFriendUser_1);
         }
-        public IFriendBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IFriendBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new FriendBinderCollection(gs2, session);
         }

@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2AdReward.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2AdReward;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2AdReward.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2AdReward;
+using global::Gs2Bind.Gs2Exchange;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.AdViewPoint
@@ -49,25 +49,25 @@ namespace GS2Studio.Generated.AdViewPoint
         AdViewPointMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeAdWatchMaster: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionConsumeAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeAdSpendNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeAdSpendNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeAdWatchMaster: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeAdSpendNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeAdWatchNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeAdWatchNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeAdSpendMaster: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeAdWatchNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeAdSpendMaster: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
@@ -77,14 +77,14 @@ namespace GS2Studio.Generated.AdViewPoint
     public interface IActionableAdViewPointBinder : IReadOnlyAdViewPointBinder
     {
         AdViewPointBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Watch(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Watch(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Spend(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IAdViewPointBinder : IActionableAdViewPointBinder, IDisposable
+    public interface IAdViewPointBinder : IActionableAdViewPointBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -93,8 +93,8 @@ namespace GS2Studio.Generated.AdViewPoint
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableAdViewPoint _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableAdViewPoint MutableModel => _model;
@@ -119,11 +119,11 @@ namespace GS2Studio.Generated.AdViewPoint
         public abstract bool LoadedTransactionAcquireAction { get; }
 
 
-        private protected ReadOnlyAdViewPointBinder(MutableAdViewPoint model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyAdViewPointBinder(MutableAdViewPoint model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -156,7 +156,7 @@ namespace GS2Studio.Generated.AdViewPoint
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -169,18 +169,18 @@ namespace GS2Studio.Generated.AdViewPoint
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public AdViewPoint Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public AdViewPoint Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableAdViewPoint? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableAdViewPoint
@@ -204,7 +204,7 @@ namespace GS2Studio.Generated.AdViewPoint
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -251,33 +251,33 @@ namespace GS2Studio.Generated.AdViewPoint
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeAdWatchNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeAdSpendNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2AdReward.PointLoader __userdataAdRewardPointLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeAdWatchNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeAdSpendNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2AdReward.PointLoader __userdataAdRewardPointLoader;
 
         private readonly AdViewPointMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
         /// <remarks>ExchangeAdWatchMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is AdViewPointMountSurface.Full or AdViewPointMountSurface.ExchangeAdSpendMaster;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.Full or global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.ExchangeAdSpendMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeAdSpendNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeAdWatchMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeAdSpendNamespaceRateModelLoader => _mountSurfaceValue is AdViewPointMountSurface.Full or AdViewPointMountSurface.ExchangeAdSpendMaster;
+        private bool Runs__exchangeAdSpendNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.Full or global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.ExchangeAdSpendMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeAdWatchNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeAdSpendMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeAdWatchNamespaceRateModelLoader => _mountSurfaceValue is AdViewPointMountSurface.Full or AdViewPointMountSurface.ExchangeAdWatchMaster;
+        private bool Runs__exchangeAdWatchNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.Full or global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.ExchangeAdWatchMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>ExchangeAdSpendMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is AdViewPointMountSurface.Full or AdViewPointMountSurface.ExchangeAdWatchMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.Full or global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.ExchangeAdWatchMaster;
 
         /// <inheritdoc />
         public override AdViewPointMountSurface MountSurface => _mountSurfaceValue;
@@ -297,9 +297,9 @@ namespace GS2Studio.Generated.AdViewPoint
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal AdViewPointBinder(
             MutableAdViewPoint model,
-            Gs2Domain gs2,
-            IGameSession session,
-            AdViewPointMountSurface _mountSurface = AdViewPointMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            AdViewPointMountSurface _mountSurface = global::GS2Studio.Generated.AdViewPoint.AdViewPointMountSurface.Full,
             string? __sdk__exchangeAdWatchNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
@@ -308,11 +308,11 @@ namespace GS2Studio.Generated.AdViewPoint
         {
 
             _mountSurfaceValue = _mountSurface;
-            __exchangeAdWatchNamespaceRateModelLoader = Runs__exchangeAdWatchNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("AdWatch", (string.IsNullOrEmpty(__sdk__exchangeAdWatchNamespaceRateModel_1) ? _model.Id : __sdk__exchangeAdWatchNamespaceRateModel_1!)) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("AdSpend", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("AdWatch", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeAdSpendNamespaceRateModelLoader = Runs__exchangeAdSpendNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("AdSpend", (string.IsNullOrEmpty(__sdk__exchangeAdSpendNamespaceRateModel_1) ? _model.Id : __sdk__exchangeAdSpendNamespaceRateModel_1!)) : null!;
-            __userdataAdRewardPointLoader = new Gs2Bind.Gs2AdReward.PointLoader("Ad");
+            __exchangeAdWatchNamespaceRateModelLoader = Runs__exchangeAdWatchNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("AdWatch", (string.IsNullOrEmpty(__sdk__exchangeAdWatchNamespaceRateModel_1) ? _model.Id : __sdk__exchangeAdWatchNamespaceRateModel_1!)) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("AdSpend", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("AdWatch", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __exchangeAdSpendNamespaceRateModelLoader = Runs__exchangeAdSpendNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("AdSpend", (string.IsNullOrEmpty(__sdk__exchangeAdSpendNamespaceRateModel_1) ? _model.Id : __sdk__exchangeAdSpendNamespaceRateModel_1!)) : null!;
+            __userdataAdRewardPointLoader = new global::Gs2Bind.Gs2AdReward.PointLoader("Ad");
         }
 
 
@@ -326,9 +326,9 @@ namespace GS2Studio.Generated.AdViewPoint
 
         public static async Task<AdViewPointBinder> CreateAsync(
             AdViewPointId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeAdWatchNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
@@ -339,7 +339,7 @@ namespace GS2Studio.Generated.AdViewPoint
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -369,7 +369,7 @@ namespace GS2Studio.Generated.AdViewPoint
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__exchangeAdWatchNamespaceRateModelLoader)
@@ -379,11 +379,11 @@ namespace GS2Studio.Generated.AdViewPoint
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -395,11 +395,11 @@ namespace GS2Studio.Generated.AdViewPoint
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -411,11 +411,11 @@ namespace GS2Studio.Generated.AdViewPoint
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -427,11 +427,11 @@ namespace GS2Studio.Generated.AdViewPoint
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -441,9 +441,9 @@ namespace GS2Studio.Generated.AdViewPoint
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyUserdataAdRewardPoint(_model, value);
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -475,7 +475,7 @@ namespace GS2Studio.Generated.AdViewPoint
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(AdViewPointBinder));
             }
         }
 
@@ -487,7 +487,7 @@ namespace GS2Studio.Generated.AdViewPoint
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(AdViewPointBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -508,26 +508,26 @@ namespace GS2Studio.Generated.AdViewPoint
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Watch(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Watch(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("AdWatch", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("AdWatch", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Spend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Spend(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("AdSpend", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("AdSpend", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataAdRewardPoint(IMutableAdViewPoint model, Gs2.Unity.Gs2AdReward.Model.EzPoint? source)
+        public static void ApplyUserdataAdRewardPoint(IMutableAdViewPoint model, global::Gs2.Unity.Gs2AdReward.Model.EzPoint? source)
         {
             if (source != null)
             {

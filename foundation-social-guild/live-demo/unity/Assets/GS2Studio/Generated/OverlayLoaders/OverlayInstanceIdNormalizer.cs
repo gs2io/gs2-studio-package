@@ -21,7 +21,7 @@ namespace GS2Studio.Generated
                 return name;
             }
 
-            var withBoundaries = new StringBuilder(name.Length + 8);
+            var withBoundaries = new global::System.Text.StringBuilder(name.Length + 8);
             for (var i = 0; i < name.Length; i++)
             {
                 var c = name[i];
@@ -32,7 +32,7 @@ namespace GS2Studio.Generated
                 withBoundaries.Append(c);
             }
 
-            var collapsed = new StringBuilder(withBoundaries.Length);
+            var collapsed = new global::System.Text.StringBuilder(withBoundaries.Length);
             var lastWasHyphen = false;
             for (var i = 0; i < withBoundaries.Length; i++)
             {

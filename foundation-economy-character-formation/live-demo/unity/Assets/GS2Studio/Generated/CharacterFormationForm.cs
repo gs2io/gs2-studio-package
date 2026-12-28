@@ -20,20 +20,20 @@ namespace GS2Studio.Generated.CharacterFormationForm
         /// <summary>
         /// Character assignments contained in the saved formation.
         /// </summary>
-        IReadOnlyList<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots { get; }
+        IReadOnlyList<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
     public interface IMutableCharacterFormationForm : CharacterFormationForm
     {
         new CharacterFormationFormId Id { get; set; }
-        new IReadOnlyList<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots { get; set; }
+        new IReadOnlyList<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots { get; set; }
     }
 
     internal sealed class MutableCharacterFormationForm : IMutableCharacterFormationForm
     {
         public CharacterFormationFormId Id { get; set; }
 
-        public IReadOnlyList<GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots { get; set; }
+        public IReadOnlyList<global::GS2Studio.Generated.CharacterFormationFormSlot.CharacterFormationFormSlot>? Slots { get; set; }
     }
 }

@@ -13,9 +13,9 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.MissionCollection;
 using GS2Studio.Generated.MissionCounter;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Mission.Model;
-using Gs2Bind.Gs2Mission;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Mission.Model;
+using global::Gs2Bind.Gs2Mission;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Mission
@@ -25,13 +25,13 @@ namespace GS2Studio.Generated.Mission
     {
         Task<IMissionBinder> CreateAsync(
             MissionId id, MissionCollectionId missionCollection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__missionMissionMissionTaskModel_2 = null,
             string? __sdk__membershipMissionComplete_1 = null);
-        IMissionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, MissionCollectionId missionCollection);
+        IMissionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, MissionCollectionId missionCollection);
     }
 
     public sealed class DefaultMissionBinderFactory : IMissionBinderFactory
@@ -40,16 +40,16 @@ namespace GS2Studio.Generated.Mission
 
         public async Task<IMissionBinder> CreateAsync(
             MissionId id, MissionCollectionId missionCollection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__missionMissionMissionTaskModel_2 = null,
             string? __sdk__membershipMissionComplete_1 = null)
         {
             return await MissionBinder.CreateAsync(id, missionCollection, gs2, session, cancellationToken, __sdk__transactionAcquireAction_2, __sdk__missionMissionMissionTaskModel_2, __sdk__membershipMissionComplete_1);
         }
-        public IMissionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, MissionCollectionId missionCollection)
+        public IMissionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, MissionCollectionId missionCollection)
         {
             return new MissionBinderCollection(gs2, session, missionCollection);
         }

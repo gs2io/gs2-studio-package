@@ -9,11 +9,11 @@ using UnityEngine;
 
 namespace GS2Studio.Generated.Schedule
 {
-    public class ScheduleOverlayEntry : ScriptableObject
+    public class ScheduleOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private bool _hasTrigger;
-        [SerializeField] private string _trigger = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private bool _hasTrigger;
+        [global::UnityEngine.SerializeField] private string _trigger = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

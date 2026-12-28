@@ -13,9 +13,9 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
 using GS2Studio.Generated.StoreProduct;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Showcase;
 
 namespace GS2Studio.Generated.BundleProduct
 {
@@ -24,11 +24,11 @@ namespace GS2Studio.Generated.BundleProduct
     {
         Task<IBundleProductBinder> CreateAsync(
             BundleProductId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2 = null);
-        IBundleProductBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IBundleProductBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultBundleProductBinderFactory : IBundleProductBinderFactory
@@ -37,14 +37,14 @@ namespace GS2Studio.Generated.BundleProduct
 
         public async Task<IBundleProductBinder> CreateAsync(
             BundleProductId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2 = null)
         {
             return await BundleProductBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2);
         }
-        public IBundleProductBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IBundleProductBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new BundleProductBinderCollection(gs2, session);
         }

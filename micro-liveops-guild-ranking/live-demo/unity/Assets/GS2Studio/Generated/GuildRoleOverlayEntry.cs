@@ -9,10 +9,10 @@ using UnityEngine;
 
 namespace GS2Studio.Generated.GuildRole
 {
-    public class GuildRoleOverlayEntry : ScriptableObject
+    public class GuildRoleOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _policyDocument = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _policyDocument = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

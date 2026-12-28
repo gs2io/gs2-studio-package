@@ -7,8 +7,8 @@
 
 using System;
 using System.Collections.Generic;
-using Gs2.Unity.Gs2Formation.Model;
-using Gs2Bind.Gs2Formation;
+using global::Gs2.Unity.Gs2Formation.Model;
+using global::Gs2Bind.Gs2Formation;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.CharacterFormationForm
@@ -19,6 +19,6 @@ namespace GS2Studio.Generated.CharacterFormationForm
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableCharacterFormationFormBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

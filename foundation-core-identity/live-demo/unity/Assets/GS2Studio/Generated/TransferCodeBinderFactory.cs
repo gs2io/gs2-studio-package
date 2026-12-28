@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Account.Model;
-using Gs2Bind.Gs2Account;
+using global::Gs2.Unity.Gs2Account.Model;
+using global::Gs2Bind.Gs2Account;
 
 namespace GS2Studio.Generated.TransferCode
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.TransferCode
     {
         Task<ITransferCodeBinder> CreateAsync(
             TransferCodeId id, int type,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataAccountTakeOver_1 = null);
-        ITransferCodeBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ITransferCodeBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultTransferCodeBinderFactory : ITransferCodeBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.TransferCode
 
         public async Task<ITransferCodeBinder> CreateAsync(
             TransferCodeId id, int type,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataAccountTakeOver_1 = null)
         {
             return await TransferCodeBinder.CreateAsync(id, type, gs2, session, cancellationToken, __sdk__userdataAccountTakeOver_1);
         }
-        public ITransferCodeBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ITransferCodeBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new TransferCodeBinderCollection(gs2, session);
         }

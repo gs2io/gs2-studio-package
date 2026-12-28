@@ -31,9 +31,9 @@ namespace GS2Studio.Generated.GachaRarityRate
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IGachaRarityRateBinder : IActionableGachaRarityRateBinder, IDisposable
+    public interface IGachaRarityRateBinder : IActionableGachaRarityRateBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -42,8 +42,8 @@ namespace GS2Studio.Generated.GachaRarityRate
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableGachaRarityRate _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableGachaRarityRate MutableModel => _model;
@@ -56,11 +56,11 @@ namespace GS2Studio.Generated.GachaRarityRate
         /// <inheritdoc cref="GachaRarityRate.Weight" />
         public int Weight => _model.Weight;
 
-        private protected ReadOnlyGachaRarityRateBinder(MutableGachaRarityRate model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyGachaRarityRateBinder(MutableGachaRarityRate model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -93,7 +93,7 @@ namespace GS2Studio.Generated.GachaRarityRate
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -106,18 +106,18 @@ namespace GS2Studio.Generated.GachaRarityRate
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public GachaRarityRate Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public GachaRarityRate Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableGachaRarityRate? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableGachaRarityRate
@@ -155,7 +155,7 @@ namespace GS2Studio.Generated.GachaRarityRate
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -204,7 +204,7 @@ namespace GS2Studio.Generated.GachaRarityRate
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
@@ -213,8 +213,8 @@ namespace GS2Studio.Generated.GachaRarityRate
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal GachaRarityRateBinder(
             MutableGachaRarityRate model,
-            Gs2Domain gs2,
-            IGameSession session
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
 
@@ -233,9 +233,9 @@ namespace GS2Studio.Generated.GachaRarityRate
 
         public static async Task<GachaRarityRateBinder> CreateAsync(
             GachaId gacha, GachaRarityId rarity,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var id = new GachaRarityRateId($"{gacha.ToString()}.{rarity.ToString()}");
             var model = CreateModel(id, gacha, rarity);
@@ -243,16 +243,16 @@ namespace GS2Studio.Generated.GachaRarityRate
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
-            await Task.CompletedTask;
-            GachaRarityRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            await global::System.Threading.Tasks.Task.CompletedTask;
+            global::GS2Studio.Generated.GachaRarityRate.GachaRarityRateOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
 
@@ -268,7 +268,7 @@ namespace GS2Studio.Generated.GachaRarityRate
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(GachaRarityRateBinder));
             }
         }
 
@@ -280,7 +280,7 @@ namespace GS2Studio.Generated.GachaRarityRate
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(GachaRarityRateBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -301,7 +301,7 @@ namespace GS2Studio.Generated.GachaRarityRate
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
     }

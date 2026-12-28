@@ -10,15 +10,15 @@ using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.IdleStatus
 {
-    public class IdleStatusOverlayEntry : ScriptableObject
+    public class IdleStatusOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private bool _hasRewardResetMode;
-        [SerializeField] private string _rewardResetMode = default!;
-        [SerializeField] private bool _hasIdlePeriodSchedule;
-        [SerializeField] private string _idlePeriodSchedule = default!;
-        [SerializeField] private bool _hasReceivePeriodSchedule;
-        [SerializeField] private string _receivePeriodSchedule = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private bool _hasRewardResetMode;
+        [global::UnityEngine.SerializeField] private string _rewardResetMode = default!;
+        [global::UnityEngine.SerializeField] private bool _hasIdlePeriodSchedule;
+        [global::UnityEngine.SerializeField] private string _idlePeriodSchedule = default!;
+        [global::UnityEngine.SerializeField] private bool _hasReceivePeriodSchedule;
+        [global::UnityEngine.SerializeField] private string _receivePeriodSchedule = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

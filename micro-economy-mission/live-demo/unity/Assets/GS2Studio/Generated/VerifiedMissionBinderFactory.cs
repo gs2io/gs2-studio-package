@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.MissionCollection;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Mission.Model;
-using Gs2Bind.Gs2Mission;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Mission.Model;
+using global::Gs2Bind.Gs2Mission;
 
 namespace GS2Studio.Generated.VerifiedMission
 {
@@ -23,14 +23,14 @@ namespace GS2Studio.Generated.VerifiedMission
     {
         Task<IVerifiedMissionBinder> CreateAsync(
             VerifiedMissionId id, MissionCollectionId missionCollection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__transactionVerifyAction_2 = null,
             string? __sdk__missionMissionMissionTaskModel_2 = null,
             string? __sdk__membershipMissionComplete_1 = null);
-        IVerifiedMissionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, MissionCollectionId missionCollection);
+        IVerifiedMissionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, MissionCollectionId missionCollection);
     }
 
     public sealed class DefaultVerifiedMissionBinderFactory : IVerifiedMissionBinderFactory
@@ -39,9 +39,9 @@ namespace GS2Studio.Generated.VerifiedMission
 
         public async Task<IVerifiedMissionBinder> CreateAsync(
             VerifiedMissionId id, MissionCollectionId missionCollection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__transactionVerifyAction_2 = null,
             string? __sdk__missionMissionMissionTaskModel_2 = null,
@@ -49,7 +49,7 @@ namespace GS2Studio.Generated.VerifiedMission
         {
             return await VerifiedMissionBinder.CreateAsync(id, missionCollection, gs2, session, cancellationToken, __sdk__transactionAcquireAction_2, __sdk__transactionVerifyAction_2, __sdk__missionMissionMissionTaskModel_2, __sdk__membershipMissionComplete_1);
         }
-        public IVerifiedMissionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, MissionCollectionId missionCollection)
+        public IVerifiedMissionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, MissionCollectionId missionCollection)
         {
             return new VerifiedMissionBinderCollection(gs2, session, missionCollection);
         }

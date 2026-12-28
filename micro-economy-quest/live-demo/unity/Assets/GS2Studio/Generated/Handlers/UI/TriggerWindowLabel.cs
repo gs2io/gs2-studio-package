@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Trigger.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Trigger/TemplateLabel/WindowLabel")]
-    public sealed class TriggerWindowLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Trigger/TemplateLabel/WindowLabel")]
+    public sealed class TriggerWindowLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private TriggerHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private TriggerHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Trigger.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(TriggerWindowLabel)} on '{name}': no TriggerHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.Trigger.UI
         private void OnUpdated(Trigger model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke($"{model.TriggeredAt.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)} - {model.ExpiresAt.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)}");
+            _onUpdate.Invoke($"{model.TriggeredAt.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture)} - {model.ExpiresAt.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture)}");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.Trigger.UI
             if (binder == null) return;
             if (binder.LoadedUserdataScheduleTrigger) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(TriggerWindowLabel)} on '{name}': this row's mount surface did not run UserdataScheduleTrigger, which fills what this component reads (TriggeredAt, ExpiresAt); those readings render as their default, not as an absent value.", this);
         }
     }

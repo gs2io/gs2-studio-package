@@ -18,16 +18,16 @@ namespace GS2Studio.Generated.Schedule.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Schedule/Value/EndsInValue")]
-    public sealed class ScheduleEndsInValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Schedule/Value/EndsInValue")]
+    public sealed class ScheduleEndsInValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private ScheduleHandlerBase? _handler;
-        [SerializeField] private UnityEvent<DateTime> _onUpdate = new UnityEvent<DateTime>();
-        [SerializeField] private UnityEvent<DateTime> _onSelect = new UnityEvent<DateTime>();
+        [global::UnityEngine.SerializeField] private ScheduleHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onUpdate = new UnityEvent<global::System.DateTime>();
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onSelect = new UnityEvent<global::System.DateTime>();
 
-        public UnityEvent<DateTime> OnUpdate => _onUpdate;
-        public UnityEvent<DateTime> OnSelect => _onSelect;
+        public UnityEvent<global::System.DateTime> OnUpdate => _onUpdate;
+        public UnityEvent<global::System.DateTime> OnSelect => _onSelect;
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -40,7 +40,7 @@ namespace GS2Studio.Generated.Schedule.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(ScheduleEndsInValue)} on '{name}': no ScheduleHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -73,7 +73,7 @@ namespace GS2Studio.Generated.Schedule.UI
         }
 
         /// <summary>Selection consumers own persistence; publishing a choice does not mutate the displayed model.</summary>
-        public void Select(DateTime value)
+        public void Select(global::System.DateTime value)
         {
             _onSelect.Invoke(value);
         }

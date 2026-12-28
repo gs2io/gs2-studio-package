@@ -21,16 +21,16 @@ namespace GS2Studio.Generated.Runtime
     public static class Gs2StudioActionFailures
     {
         /// <summary>The failed button action, the GS2 error, and the retry its OnFailed received (null when it has none).</summary>
-        public static event Action<MonoBehaviour, Gs2Exception, Func<IEnumerator>?>? Failed;
+        public static event Action<global::UnityEngine.MonoBehaviour, global::Gs2.Core.Exception.Gs2Exception, Func<global::System.Collections.IEnumerator>?>? Failed;
 
         /// <summary>Generated button actions call this after their OnFailed, with the same error and retry.</summary>
-        public static void Report(MonoBehaviour button, Gs2Exception error, Func<IEnumerator>? retry)
+        public static void Report(global::UnityEngine.MonoBehaviour button, global::Gs2.Core.Exception.Gs2Exception error, Func<global::System.Collections.IEnumerator>? retry)
         {
             Failed?.Invoke(button, error, retry);
         }
 
         // Entering Play Mode without a domain reload keeps static state, so subscribers left by the previous session are dropped.
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        [global::UnityEngine.RuntimeInitializeOnLoadMethod(global::UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetSubscribers()
         {
             Failed = null;

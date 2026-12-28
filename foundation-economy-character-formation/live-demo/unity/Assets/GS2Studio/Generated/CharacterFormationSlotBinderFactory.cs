@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Formation.Model;
-using Gs2Bind.Gs2Formation;
+using global::Gs2.Unity.Gs2Formation.Model;
+using global::Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.CharacterFormationSlot
 {
@@ -21,9 +21,9 @@ namespace GS2Studio.Generated.CharacterFormationSlot
     {
         Task<ICharacterFormationSlotBinder> CreateAsync(
             CharacterFormationSlotId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     public sealed class DefaultCharacterFormationSlotBinderFactory : ICharacterFormationSlotBinderFactory
@@ -32,9 +32,9 @@ namespace GS2Studio.Generated.CharacterFormationSlot
 
         public async Task<ICharacterFormationSlotBinder> CreateAsync(
             CharacterFormationSlotId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await CharacterFormationSlotBinder.CreateAsync(id, gs2, session, cancellationToken);
         }

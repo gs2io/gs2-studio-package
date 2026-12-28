@@ -9,17 +9,17 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.UsageLimit;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Limit;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.UsageLimitCounter
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class UsageLimitCounterHandlerBase : MonoBehaviour
+    public abstract class UsageLimitCounterHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableUsageLimitCounterBinder? Binder { get; }
@@ -35,11 +35,11 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         public event Action<IActionableUsageLimitCounterBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(UsageLimitCounter model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableUsageLimitCounterBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

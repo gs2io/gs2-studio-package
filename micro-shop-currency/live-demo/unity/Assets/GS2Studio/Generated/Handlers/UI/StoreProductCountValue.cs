@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.StoreProduct.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/StoreProduct/Value/CountValue")]
-    public sealed class StoreProductCountValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/StoreProduct/Value/CountValue")]
+    public sealed class StoreProductCountValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private StoreProductHandlerBase? _handler;
-        [SerializeField] private UnityEvent<int> _onUpdate = new UnityEvent<int>();
-        [SerializeField] private UnityEvent<int> _onSelect = new UnityEvent<int>();
+        [global::UnityEngine.SerializeField] private StoreProductHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<int> _onUpdate = new UnityEvent<int>();
+        [global::UnityEngine.SerializeField] private UnityEvent<int> _onSelect = new UnityEvent<int>();
 
         public UnityEvent<int> OnUpdate => _onUpdate;
         public UnityEvent<int> OnSelect => _onSelect;
@@ -40,7 +40,7 @@ namespace GS2Studio.Generated.StoreProduct.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(StoreProductCountValue)} on '{name}': no StoreProductHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

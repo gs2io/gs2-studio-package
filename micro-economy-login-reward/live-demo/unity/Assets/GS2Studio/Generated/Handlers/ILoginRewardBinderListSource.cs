@@ -8,9 +8,9 @@
 using System;
 using System.Collections.Generic;
 using GS2Studio.Generated.LoginRewardCollection;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2LoginReward.Model;
-using Gs2Bind.Gs2LoginReward;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2LoginReward.Model;
+using global::Gs2Bind.Gs2LoginReward;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.LoginReward
@@ -21,6 +21,6 @@ namespace GS2Studio.Generated.LoginReward
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableLoginRewardBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

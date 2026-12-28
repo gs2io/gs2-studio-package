@@ -13,19 +13,19 @@ using UnityEngine;
 namespace GS2Studio.Generated.Runtime
 {
     /// <summary>Attribute registration covers all generated handler fields without per-component editor extensions.</summary>
-    [CustomPropertyDrawer(typeof(Gs2AutoResolvedHandlerAttribute))]
-    public sealed class Gs2AutoResolvedHandlerDrawer : PropertyDrawer
+    [global::UnityEditor.CustomPropertyDrawer(typeof(Gs2AutoResolvedHandlerAttribute))]
+    public sealed class Gs2AutoResolvedHandlerDrawer : global::UnityEditor.PropertyDrawer
     {
-        public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
+        public override void OnGUI(global::UnityEngine.Rect position, global::UnityEditor.SerializedProperty property, global::UnityEngine.GUIContent label)
         {
-            UnityEngine.Object? stored = property.objectReferenceValue;
-            UnityEngine.Object? resolved = stored;
+            global::UnityEngine.Object? stored = property.objectReferenceValue;
+            global::UnityEngine.Object? resolved = stored;
             bool isAuto = false;
 
             // Preview runtime parent resolution without serializing the discovered handler into the field.
-            if (resolved == null && fieldInfo != null && property.serializedObject.targetObject is Component owner)
+            if (resolved == null && fieldInfo != null && property.serializedObject.targetObject is global::UnityEngine.Component owner)
             {
-                Component? found = owner.GetComponentInParent(fieldInfo.FieldType);
+                global::UnityEngine.Component? found = owner.GetComponentInParent(fieldInfo.FieldType);
                 if (found != null)
                 {
                     resolved = found;
@@ -33,14 +33,14 @@ namespace GS2Studio.Generated.Runtime
                 }
             }
 
-            GUIContent display = isAuto
-                ? new GUIContent(label.text + " (auto)", label.tooltip)
+            global::UnityEngine.GUIContent display = isAuto
+                ? new global::UnityEngine.GUIContent(label.text + " (auto)", label.tooltip)
                 : label;
-            System.Type fieldType = fieldInfo != null ? fieldInfo.FieldType : typeof(UnityEngine.Object);
+            global::System.Type fieldType = fieldInfo != null ? fieldInfo.FieldType : typeof(global::UnityEngine.Object);
 
-            using (new EditorGUI.DisabledScope(true))
+            using (new global::UnityEditor.EditorGUI.DisabledScope(true))
             {
-                EditorGUI.ObjectField(position, display, resolved, fieldType, true);
+                global::UnityEditor.EditorGUI.ObjectField(position, display, resolved, fieldType, true);
             }
         }
     }

@@ -15,7 +15,7 @@ using UnityEngine;
 namespace GS2Studio.Generated
 {
     public sealed class ResourcesOverlayLoader<TEntry> : IOverlayLoader<TEntry>
-        where TEntry : ScriptableObject
+        where TEntry : global::UnityEngine.ScriptableObject
     {
         private readonly string _typeName;
 
@@ -31,12 +31,12 @@ namespace GS2Studio.Generated
                 return null;
             }
             var safeInstanceId = OverlayInstanceIdNormalizer.ToSafeFileName(instanceId);
-            return Resources.Load<TEntry>($"Overlays/{_typeName}/{safeInstanceId}");
+            return global::UnityEngine.Resources.Load<TEntry>($"Overlays/{_typeName}/{safeInstanceId}");
         }
 
         public IReadOnlyList<TEntry> GetAll()
         {
-            return Resources.LoadAll<TEntry>($"Overlays/{_typeName}");
+            return global::UnityEngine.Resources.LoadAll<TEntry>($"Overlays/{_typeName}");
         }
     }
 }

@@ -10,10 +10,10 @@ using GS2Studio.Generated.EquipmentCategory;
 
 namespace GS2Studio.Generated.Equipment
 {
-    public class EquipmentOverlayEntry : ScriptableObject
+    public class EquipmentOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _category = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _category = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.CloudSaveData.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CloudSaveData/TemplateLabel/UpdatedAtLabel")]
-    public sealed class CloudSaveDataUpdatedAtLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CloudSaveData/TemplateLabel/UpdatedAtLabel")]
+    public sealed class CloudSaveDataUpdatedAtLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CloudSaveDataHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CloudSaveDataHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.CloudSaveData.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CloudSaveDataUpdatedAtLabel)} on '{name}': no CloudSaveDataHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.CloudSaveData.UI
         private void OnUpdated(CloudSaveData model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke($"{(model.UpdatedAt.HasValue ? model.UpdatedAt.Value.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) : string.Empty)}");
+            _onUpdate.Invoke($"{(model.UpdatedAt.HasValue ? model.UpdatedAt.Value.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture) : string.Empty)}");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.CloudSaveData.UI
             if (binder == null) return;
             if (binder.LoadedUserdataDatastoreDataObject) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CloudSaveDataUpdatedAtLabel)} on '{name}': this row's mount surface did not run UserdataDatastoreDataObject, which fills what this component reads (UpdatedAt); those readings render as their default, not as an absent value.", this);
         }
     }

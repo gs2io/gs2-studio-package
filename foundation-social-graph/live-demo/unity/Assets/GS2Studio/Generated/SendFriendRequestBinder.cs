@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Friend.Model;
-using Gs2Bind.Gs2Friend;
+using global::Gs2.Unity.Gs2Friend.Model;
+using global::Gs2Bind.Gs2Friend;
 
 namespace GS2Studio.Generated.SendFriendRequest
 {
@@ -28,14 +28,14 @@ namespace GS2Studio.Generated.SendFriendRequest
     public interface IActionableSendFriendRequestBinder : IReadOnlySendFriendRequestBinder
     {
         SendFriendRequestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task SendRequest(bool? withProfile = null, string? duplicationAvoider = null);
-        Task CancelRequest(string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task SendRequest(bool? withProfile = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task CancelRequest(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ISendFriendRequestBinder : IActionableSendFriendRequestBinder, IDisposable
+    public interface ISendFriendRequestBinder : IActionableSendFriendRequestBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -44,19 +44,19 @@ namespace GS2Studio.Generated.SendFriendRequest
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableSendFriendRequest _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableSendFriendRequest MutableModel => _model;
         /// <inheritdoc cref="SendFriendRequest.Id" />
         public SendFriendRequestId Id => _model.Id;
 
-        private protected ReadOnlySendFriendRequestBinder(MutableSendFriendRequest model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlySendFriendRequestBinder(MutableSendFriendRequest model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -89,7 +89,7 @@ namespace GS2Studio.Generated.SendFriendRequest
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -102,18 +102,18 @@ namespace GS2Studio.Generated.SendFriendRequest
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public SendFriendRequest Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public SendFriendRequest Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableSendFriendRequest? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableSendFriendRequest
@@ -130,7 +130,7 @@ namespace GS2Studio.Generated.SendFriendRequest
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -176,22 +176,22 @@ namespace GS2Studio.Generated.SendFriendRequest
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Friend.SendFriendRequestLoader __userdataFriendSendFriendRequestLoader;
+        private readonly global::Gs2Bind.Gs2Friend.SendFriendRequestLoader __userdataFriendSendFriendRequestLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal SendFriendRequestBinder(
             MutableSendFriendRequest model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__userdataFriendSendFriendRequest_1 = null
         ) : base(model, gs2, session)
         {
 
-            __userdataFriendSendFriendRequestLoader = new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", (string.IsNullOrEmpty(__sdk__userdataFriendSendFriendRequest_1) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataFriendSendFriendRequest_1!));
+            __userdataFriendSendFriendRequestLoader = new global::Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", (string.IsNullOrEmpty(__sdk__userdataFriendSendFriendRequest_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataFriendSendFriendRequest_1!));
         }
 
 
@@ -205,9 +205,9 @@ namespace GS2Studio.Generated.SendFriendRequest
 
         public static async Task<SendFriendRequestBinder> CreateAsync(
             SendFriendRequestId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataFriendSendFriendRequest_1 = null)
         {
             var model = CreateModel(id);
@@ -215,7 +215,7 @@ namespace GS2Studio.Generated.SendFriendRequest
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -228,7 +228,7 @@ namespace GS2Studio.Generated.SendFriendRequest
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__userdataFriendSendFriendRequestLoader.Subscribe(
@@ -236,12 +236,12 @@ namespace GS2Studio.Generated.SendFriendRequest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                         // CreateModel owns identity; applying SDK fields must not replace it.
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -257,7 +257,7 @@ namespace GS2Studio.Generated.SendFriendRequest
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(SendFriendRequestBinder));
             }
         }
 
@@ -269,7 +269,7 @@ namespace GS2Studio.Generated.SendFriendRequest
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(SendFriendRequestBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -290,20 +290,20 @@ namespace GS2Studio.Generated.SendFriendRequest
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task SendRequest(bool? withProfile = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task SendRequest(bool? withProfile = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).SendRequest(_gs2, _session, withProfile: withProfile, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).SendRequest(_gs2, _session, withProfile: withProfile, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task CancelRequest(string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task CancelRequest(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).DeleteRequest(_gs2, _session, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Friend.SendFriendRequestLoader("Friend", _model.Id).DeleteRequest(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 

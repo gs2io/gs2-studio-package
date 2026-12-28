@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Account.Model;
-using Gs2Bind.Gs2Account;
+using global::Gs2.Unity.Gs2Account.Model;
+using global::Gs2Bind.Gs2Account;
 
 namespace GS2Studio.Generated.TakeOverSetting
 {
@@ -21,9 +21,9 @@ namespace GS2Studio.Generated.TakeOverSetting
     {
         Task<ITakeOverSettingBinder> CreateAsync(
             TakeOverSettingId id, int type,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataAccountAccountTakeOverTypeModel_1 = null);
     }
 
@@ -33,9 +33,9 @@ namespace GS2Studio.Generated.TakeOverSetting
 
         public async Task<ITakeOverSettingBinder> CreateAsync(
             TakeOverSettingId id, int type,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataAccountAccountTakeOverTypeModel_1 = null)
         {
             return await TakeOverSettingBinder.CreateAsync(id, type, gs2, session, cancellationToken, __sdk__userdataAccountAccountTakeOverTypeModel_1);

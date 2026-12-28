@@ -13,14 +13,14 @@ namespace GS2Studio.Generated.AccountNamespaceSetting
         public string Value { get; }
 
         public AccountNamespaceSettingId(string value)
-        {            Value = value ?? throw new ArgumentNullException(nameof(value));        }        public bool Equals(AccountNamespaceSettingId other) => Value == other.Value;
+        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(AccountNamespaceSettingId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is AccountNamespaceSettingId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
 
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(AccountNamespaceSettingId other) =>
-            string.Compare(Value, other.Value, StringComparison.Ordinal);
+            string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
         public static implicit operator string(AccountNamespaceSettingId id) => id.Value;
         public static explicit operator AccountNamespaceSettingId(string value) => new AccountNamespaceSettingId(value);
 

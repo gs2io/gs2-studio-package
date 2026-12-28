@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Version.Model;
-using Gs2Bind.Gs2Version;
+using global::Gs2.Unity.Gs2Version.Model;
+using global::Gs2Bind.Gs2Version;
 
 namespace GS2Studio.Generated.AgreementVersion
 {
@@ -21,12 +21,12 @@ namespace GS2Studio.Generated.AgreementVersion
     {
         Task<IAgreementVersionBinder> CreateAsync(
             AgreementVersionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__versionVersionNamespaceVersionModel_1 = null,
             string? __sdk__userdataVersionVersionVersionModel_1 = null);
-        IAgreementVersionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IAgreementVersionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultAgreementVersionBinderFactory : IAgreementVersionBinderFactory
@@ -35,15 +35,15 @@ namespace GS2Studio.Generated.AgreementVersion
 
         public async Task<IAgreementVersionBinder> CreateAsync(
             AgreementVersionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__versionVersionNamespaceVersionModel_1 = null,
             string? __sdk__userdataVersionVersionVersionModel_1 = null)
         {
             return await AgreementVersionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__versionVersionNamespaceVersionModel_1, __sdk__userdataVersionVersionVersionModel_1);
         }
-        public IAgreementVersionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IAgreementVersionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new AgreementVersionBinderCollection(gs2, session);
         }

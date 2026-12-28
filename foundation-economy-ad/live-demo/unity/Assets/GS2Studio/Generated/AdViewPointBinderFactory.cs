@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2AdReward.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2AdReward;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2AdReward.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2AdReward;
+using global::Gs2Bind.Gs2Exchange;
 
 namespace GS2Studio.Generated.AdViewPoint
 {
@@ -24,9 +24,9 @@ namespace GS2Studio.Generated.AdViewPoint
     {
         Task<IAdViewPointBinder> CreateAsync(
             AdViewPointId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeAdWatchNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
@@ -39,9 +39,9 @@ namespace GS2Studio.Generated.AdViewPoint
 
         public async Task<IAdViewPointBinder> CreateAsync(
             AdViewPointId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeAdWatchNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,

@@ -25,12 +25,12 @@ namespace GS2Studio.Generated.Schedule
         /// <summary>
         /// Start time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z (e.g. 2026-11-30T15:00:00Z); offsets such as +09:00 are not accepted.
         /// </summary>
-        DateTime? StartAt { get; }
+        global::System.DateTime? StartAt { get; }
 
         /// <summary>
         /// End time for an absolute schedule, as a UTC ISO 8601 timestamp ending in Z; offsets such as +09:00 are not accepted. The period runs from the start time up to, not including, this instant (e.g. 2026-12-31T15:00:00Z to end at midnight on January 1 in Japan).
         /// </summary>
-        DateTime? EndAt { get; }
+        global::System.DateTime? EndAt { get; }
 
         /// <summary>
         /// Trigger used as the reference for a relative schedule.
@@ -45,12 +45,12 @@ namespace GS2Studio.Generated.Schedule
         /// <summary>
         /// When this player's relative schedule opened. Equals the reference trigger's fire time.
         /// </summary>
-        DateTime? RelativeStartAt { get; }
+        global::System.DateTime? RelativeStartAt { get; }
 
         /// <summary>
         /// When this player's relative schedule closes. Equals the reference trigger's expiration.
         /// </summary>
-        DateTime? RelativeEndAt { get; }
+        global::System.DateTime? RelativeEndAt { get; }
 
         /// <summary>
         /// Cadence used to repeat the schedule.
@@ -90,7 +90,7 @@ namespace GS2Studio.Generated.Schedule
         /// <summary>
         /// Reference time used to calculate a custom cycle.
         /// </summary>
-        DateTime? AnchorTimestamp { get; }
+        global::System.DateTime? AnchorTimestamp { get; }
 
         /// <summary>
         /// Number of active days in a custom cycle.
@@ -108,12 +108,12 @@ namespace GS2Studio.Generated.Schedule
     {
         new ScheduleId Id { get; set; }
         new string ScheduleType { get; set; }
-        new DateTime? StartAt { get; set; }
-        new DateTime? EndAt { get; set; }
+        new global::System.DateTime? StartAt { get; set; }
+        new global::System.DateTime? EndAt { get; set; }
         new string? Trigger { get; set; }
         new bool? TriggerFired { get; set; }
-        new DateTime? RelativeStartAt { get; set; }
-        new DateTime? RelativeEndAt { get; set; }
+        new global::System.DateTime? RelativeStartAt { get; set; }
+        new global::System.DateTime? RelativeEndAt { get; set; }
         new string RepeatType { get; set; }
         new int? BeginHour { get; set; }
         new int? EndHour { get; set; }
@@ -121,7 +121,7 @@ namespace GS2Studio.Generated.Schedule
         new string? EndDayOfWeek { get; set; }
         new int? BeginDayOfMonth { get; set; }
         new int? EndDayOfMonth { get; set; }
-        new DateTime? AnchorTimestamp { get; set; }
+        new global::System.DateTime? AnchorTimestamp { get; set; }
         new int? ActiveDays { get; set; }
         new int? InactiveDays { get; set; }
     }
@@ -132,17 +132,17 @@ namespace GS2Studio.Generated.Schedule
 
         public string ScheduleType { get; set; } = string.Empty;
 
-        public DateTime? StartAt { get; set; }
+        public global::System.DateTime? StartAt { get; set; }
 
-        public DateTime? EndAt { get; set; }
+        public global::System.DateTime? EndAt { get; set; }
 
         public string? Trigger { get; set; }
 
         public bool? TriggerFired { get; set; }
 
-        public DateTime? RelativeStartAt { get; set; }
+        public global::System.DateTime? RelativeStartAt { get; set; }
 
-        public DateTime? RelativeEndAt { get; set; }
+        public global::System.DateTime? RelativeEndAt { get; set; }
 
         public string RepeatType { get; set; } = string.Empty;
 
@@ -158,7 +158,7 @@ namespace GS2Studio.Generated.Schedule
 
         public int? EndDayOfMonth { get; set; }
 
-        public DateTime? AnchorTimestamp { get; set; }
+        public global::System.DateTime? AnchorTimestamp { get; set; }
 
         public int? ActiveDays { get; set; }
 

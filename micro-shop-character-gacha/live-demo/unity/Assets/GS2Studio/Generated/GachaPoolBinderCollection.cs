@@ -14,8 +14,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Lottery.Model;
-using Gs2Bind.Gs2Lottery;
+using global::Gs2.Unity.Gs2Lottery.Model;
+using global::Gs2Bind.Gs2Lottery;
 
 namespace GS2Studio.Generated.GachaPool
 {
@@ -25,14 +25,14 @@ namespace GS2Studio.Generated.GachaPool
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IGachaPoolBinderCollection : IReadOnlyGachaPoolBinderCollection, IDisposable
+    public interface IGachaPoolBinderCollection : IReadOnlyGachaPoolBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyGachaPoolBinder> Comparer { get; set; }
         event Action<IGachaPoolBinder> ItemAdded;
         event Action<IGachaPoolBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromLotteryCharacterGachaMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromLotteryCharacterGachaMasterData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromLotteryCharacterGachaMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromLotteryCharacterGachaMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.GachaPool
         public virtual IEnumerator<IActionableGachaPoolBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual GachaPoolBinderCollection? GetRootSource() => _rootSource;
 
@@ -100,13 +100,13 @@ namespace GS2Studio.Generated.GachaPool
 
     public sealed class GachaPoolBinderCollection : ReadOnlyGachaPoolBinderCollection, IGachaPoolBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<GachaPoolBinder> _binders = new List<GachaPoolBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GachaPoolBinder> _bindersByRowKey = new Dictionary<string, GachaPoolBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyGachaPoolBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyGachaPoolBinderCollection>>();
         private bool _disposed;
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.GachaPool
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyGachaPoolBinder> _configuredComparer = GachaPoolBinderComparer.Default;
         private IComparer<IReadOnlyGachaPoolBinder> _effectiveComparer =
@@ -136,7 +136,7 @@ namespace GS2Studio.Generated.GachaPool
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new GachaPoolBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -161,8 +161,8 @@ namespace GS2Studio.Generated.GachaPool
         public event Action<IGachaPoolBinder>? ItemRemoved;
 
         public GachaPoolBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -171,7 +171,7 @@ namespace GS2Studio.Generated.GachaPool
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -218,42 +218,42 @@ namespace GS2Studio.Generated.GachaPool
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GachaPoolBinderCollection> CreateFromLotteryCharacterGachaMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GachaPoolBinderCollection(gs2, session);
             await coll.MountFromLotteryCharacterGachaMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromLotteryCharacterGachaMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromLotteryCharacterGachaMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromLotteryCharacterGachaMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromLotteryCharacterGachaMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems");
             _pendingCollectionAxis = "ReconcileFromLotteryCharacterGachaMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
+                var arrayLoader = new global::Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
@@ -265,25 +265,25 @@ namespace GS2Studio.Generated.GachaPool
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromLotteryCharacterGachaMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromLotteryCharacterGachaMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromLotteryCharacterGachaMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromLotteryCharacterGachaMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
+            var arrayLoader = new global::Gs2Bind.Gs2Lottery.LotteryModelArrayLoader("CharacterGacha");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -293,11 +293,11 @@ namespace GS2Studio.Generated.GachaPool
                     var updateVersion = BeginAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems");
                     try
                     {
-                        await ReconcileFromLotteryCharacterGachaMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromLotteryCharacterGachaMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -311,16 +311,16 @@ namespace GS2Studio.Generated.GachaPool
             }
         }
 
-        private async Task ReconcileFromLotteryCharacterGachaMasterItems(IList<Gs2.Unity.Gs2Lottery.Model.EzLotteryModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromLotteryCharacterGachaMasterItems(IList<global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
             // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
-            items = items.Where(item => string.Equals(item.Metadata, "gachaPool", StringComparison.Ordinal)).ToList();
+            items = items.Where(item => string.Equals(item.Metadata, "gachaPool", global::System.StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractLotteryCharacterGachaMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -332,7 +332,7 @@ namespace GS2Studio.Generated.GachaPool
                 if (existing != null && EqualityComparer<GachaPoolId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyLotteryCharacterGachaMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromLotteryCharacterGachaMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -343,7 +343,7 @@ namespace GS2Studio.Generated.GachaPool
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GachaPoolId>.Default.Equals(raced.Id, nextId)) { ApplyLotteryCharacterGachaMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<GachaPoolId>.Default.Equals(raced.Id, nextId)) { ApplyLotteryCharacterGachaMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -351,18 +351,18 @@ namespace GS2Studio.Generated.GachaPool
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-character-gacha\",\"masterData\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\",\"lotteryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-character-gacha", "masterData", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "micro-shop-character-gacha", "mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W", "lottery", "LotteryModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromLotteryCharacterGachaMasterItems", updateVersion)) return;
@@ -374,7 +374,7 @@ namespace GS2Studio.Generated.GachaPool
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -394,18 +394,18 @@ namespace GS2Studio.Generated.GachaPool
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GachaPoolBinder?> BuildBinderFromLotteryCharacterGachaMasterItem(Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GachaPoolBinder?> BuildBinderFromLotteryCharacterGachaMasterItem(global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GachaPoolBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(GachaPoolId) : new GachaPoolId(item.Name)));
             ApplyLotteryCharacterGachaMasterItemTo(model, item);
@@ -414,25 +414,25 @@ namespace GS2Studio.Generated.GachaPool
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyLotteryCharacterGachaMasterItemTo(MutableGachaPool model, Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
+        private static void ApplyLotteryCharacterGachaMasterItemTo(MutableGachaPool model, global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private GachaPoolId ExtractLotteryCharacterGachaMasterIdentity(Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
+        private GachaPoolId ExtractLotteryCharacterGachaMasterIdentity(global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(GachaPoolId) : new GachaPoolId(item.Name));
         }
 
-        private string? ExtractLotteryCharacterGachaMasterRowKey(Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
+        private string? ExtractLotteryCharacterGachaMasterRowKey(global::Gs2.Unity.Gs2Lottery.Model.EzLotteryModel item)
         {
             var id = ExtractLotteryCharacterGachaMasterIdentity(item);
             if (EqualityComparer<GachaPoolId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"LotteryCharacterGacha\",\"micro-shop-character-gacha\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",null,null,\"micro-shop-character-gacha\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"LotteryCharacterGacha\",\"micro-shop-character-gacha\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",null,null,\"micro-shop-character-gacha\",\"mdr_0AWAEZ6Y0RBTBT0Q69VBKMCV8W\",\"lottery\",\"LotteryModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class GachaPoolBinderComparer : IComparer<IReadOnlyGachaPoolBinder>

@@ -14,8 +14,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Friend.Model;
-using Gs2Bind.Gs2Friend;
+using global::Gs2.Unity.Gs2Friend.Model;
+using global::Gs2Bind.Gs2Friend;
 
 namespace GS2Studio.Generated.ReferralFriend
 {
@@ -25,14 +25,14 @@ namespace GS2Studio.Generated.ReferralFriend
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IReferralFriendBinderCollection : IReadOnlyReferralFriendBinderCollection, IDisposable
+    public interface IReferralFriendBinderCollection : IReadOnlyReferralFriendBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyReferralFriendBinder> Comparer { get; set; }
         event Action<IReferralFriendBinder> ItemAdded;
         event Action<IReferralFriendBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromFriendReferralUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromFriendReferralUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromFriendReferralUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromFriendReferralUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.ReferralFriend
         public virtual IEnumerator<IActionableReferralFriendBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual ReferralFriendBinderCollection? GetRootSource() => _rootSource;
 
@@ -100,13 +100,13 @@ namespace GS2Studio.Generated.ReferralFriend
 
     public sealed class ReferralFriendBinderCollection : ReadOnlyReferralFriendBinderCollection, IReferralFriendBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<ReferralFriendBinder> _binders = new List<ReferralFriendBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, ReferralFriendBinder> _bindersByRowKey = new Dictionary<string, ReferralFriendBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyReferralFriendBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyReferralFriendBinderCollection>>();
         private bool _disposed;
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.ReferralFriend
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyReferralFriendBinder> _configuredComparer = ReferralFriendBinderComparer.Default;
         private IComparer<IReadOnlyReferralFriendBinder> _effectiveComparer =
@@ -136,7 +136,7 @@ namespace GS2Studio.Generated.ReferralFriend
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new ReferralFriendBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -161,8 +161,8 @@ namespace GS2Studio.Generated.ReferralFriend
         public event Action<IReferralFriendBinder>? ItemRemoved;
 
         public ReferralFriendBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -171,7 +171,7 @@ namespace GS2Studio.Generated.ReferralFriend
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Friend.FriendUserArrayLoader("Referral", withProfile: false).Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Friend.FriendUserArrayLoader("Referral", withProfile: false).Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -218,42 +218,42 @@ namespace GS2Studio.Generated.ReferralFriend
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<ReferralFriendBinderCollection> CreateFromFriendReferralUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new ReferralFriendBinderCollection(gs2, session);
             await coll.MountFromFriendReferralUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromFriendReferralUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromFriendReferralUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromFriendReferralUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromFriendReferralUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromFriendReferralUserItems");
             _pendingCollectionAxis = "ReconcileFromFriendReferralUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Friend.FriendUserArrayLoader("Referral", withProfile: false);
+                var arrayLoader = new global::Gs2Bind.Gs2Friend.FriendUserArrayLoader("Referral", withProfile: false);
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromFriendReferralUserItems", updateVersion)) return;
@@ -265,25 +265,25 @@ namespace GS2Studio.Generated.ReferralFriend
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromFriendReferralUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromFriendReferralUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromFriendReferralUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromFriendReferralUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Friend.FriendUserArrayLoader("Referral", withProfile: false);
+            var arrayLoader = new global::Gs2Bind.Gs2Friend.FriendUserArrayLoader("Referral", withProfile: false);
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -293,11 +293,11 @@ namespace GS2Studio.Generated.ReferralFriend
                     var updateVersion = BeginAxisUpdate("ReconcileFromFriendReferralUserItems");
                     try
                     {
-                        await ReconcileFromFriendReferralUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromFriendReferralUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -311,14 +311,14 @@ namespace GS2Studio.Generated.ReferralFriend
             }
         }
 
-        private async Task ReconcileFromFriendReferralUserItems(IList<Gs2.Unity.Gs2Friend.Model.EzFriendUser> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromFriendReferralUserItems(IList<global::Gs2.Unity.Gs2Friend.Model.EzFriendUser> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromFriendReferralUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractFriendReferralUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -330,7 +330,7 @@ namespace GS2Studio.Generated.ReferralFriend
                 if (existing != null && EqualityComparer<ReferralFriendId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyFriendReferralUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",\"friend\",\"FriendUser\",\"targetUserId\",\"string\"]"] = (object)item.UserId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id)) == 1);
+                    existing.RegisterOwnedScope("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",\"friend\",\"FriendUser\",\"targetUserId\",\"string\"]"] = (object)item.UserId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromFriendReferralUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -341,7 +341,7 @@ namespace GS2Studio.Generated.ReferralFriend
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<ReferralFriendId>.Default.Equals(raced.Id, nextId)) { ApplyFriendReferralUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",\"friend\",\"FriendUser\",\"targetUserId\",\"string\"]"] = (object)item.UserId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id)) == 1); }
+                        if (raced != null && EqualityComparer<ReferralFriendId>.Default.Equals(raced.Id, nextId)) { ApplyFriendReferralUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",\"friend\",\"FriendUser\",\"targetUserId\",\"string\"]"] = (object)item.UserId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -349,18 +349,18 @@ namespace GS2Studio.Generated.ReferralFriend
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",\"friend\",\"FriendUser\",\"targetUserId\",\"string\"]"] = (object)item.UserId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-social-referral\",\"userData\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",\"friend\",\"FriendUser\",\"targetUserId\",\"string\"]"] = (object)item.UserId! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-social-referral", "userData", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "micro-social-referral", "udr_65WMX9RTZ1A95S3NMSYV51D1Z1", "friend", "FriendUser", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromFriendReferralUserItems", updateVersion)) return;
@@ -372,7 +372,7 @@ namespace GS2Studio.Generated.ReferralFriend
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -392,18 +392,18 @@ namespace GS2Studio.Generated.ReferralFriend
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<ReferralFriendBinder?> BuildBinderFromFriendReferralUserItem(Gs2.Unity.Gs2Friend.Model.EzFriendUser item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<ReferralFriendBinder?> BuildBinderFromFriendReferralUserItem(global::Gs2.Unity.Gs2Friend.Model.EzFriendUser item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = ReferralFriendBinder.CreateModel((string.IsNullOrEmpty(item.UserId) ? default(ReferralFriendId) : new ReferralFriendId(item.UserId)));
             ApplyFriendReferralUserItemTo(model, item);
@@ -412,23 +412,23 @@ namespace GS2Studio.Generated.ReferralFriend
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyFriendReferralUserItemTo(MutableReferralFriend model, Gs2.Unity.Gs2Friend.Model.EzFriendUser item)
+        private static void ApplyFriendReferralUserItemTo(MutableReferralFriend model, global::Gs2.Unity.Gs2Friend.Model.EzFriendUser item)
         {
             ReferralFriendBinder.ApplyUserdataFriendFriendUser(model, item);
         }
 
-        private ReferralFriendId ExtractFriendReferralUserIdentity(Gs2.Unity.Gs2Friend.Model.EzFriendUser item)
+        private ReferralFriendId ExtractFriendReferralUserIdentity(global::Gs2.Unity.Gs2Friend.Model.EzFriendUser item)
         {
             return (string.IsNullOrEmpty(item.UserId) ? default(ReferralFriendId) : new ReferralFriendId(item.UserId));
         }
 
-        private string? ExtractFriendReferralUserRowKey(Gs2.Unity.Gs2Friend.Model.EzFriendUser item)
+        private string? ExtractFriendReferralUserRowKey(global::Gs2.Unity.Gs2Friend.Model.EzFriendUser item)
         {
             var id = ExtractFriendReferralUserIdentity(item);
             if (EqualityComparer<ReferralFriendId>.Default.Equals(id, default)) return null;
             var __key0 = item.UserId;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"FriendReferral\",null,null,\"micro-social-referral\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",null,null,\"friend\",\"FriendUser\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"FriendReferral\",null,null,\"micro-social-referral\",\"udr_65WMX9RTZ1A95S3NMSYV51D1Z1\",null,null,\"friend\",\"FriendUser\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class ReferralFriendBinderComparer : IComparer<IReadOnlyReferralFriendBinder>

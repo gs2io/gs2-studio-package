@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Inbox.Model;
-using Gs2Bind.Gs2Inbox;
+using global::Gs2.Unity.Gs2Inbox.Model;
+using global::Gs2Bind.Gs2Inbox;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Message
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Message
         MessageMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inbox.MessageLoader</c> load on <c>__userdataInboxMessageLoader</c> or its composition from a list item. False means this path does not supply <c>ExpiresAt</c>, <c>IsRead</c>, <c>Payload</c>, <c>ReceivedAt</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inbox.MessageLoader</c> load on <c>__userdataInboxMessageLoader</c> or its composition from a list item. False means this path does not supply <c>ExpiresAt</c>, <c>IsRead</c>, <c>Payload</c>, <c>ReceivedAt</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataInboxMessage { get; }
     }
@@ -50,13 +50,13 @@ namespace GS2Studio.Generated.Message
     public interface IActionableMessageBinder : IReadOnlyMessageBinder
     {
         MessageBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Read(string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Read(string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IMessageBinder : IActionableMessageBinder, IDisposable
+    public interface IMessageBinder : IActionableMessageBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -65,8 +65,8 @@ namespace GS2Studio.Generated.Message
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableMessage _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableMessage MutableModel => _model;
@@ -77,9 +77,9 @@ namespace GS2Studio.Generated.Message
         /// <inheritdoc cref="Message.IsRead" />
         public bool IsRead => _model.IsRead;
         /// <inheritdoc cref="Message.ReceivedAt" />
-        public DateTime ReceivedAt => _model.ReceivedAt;
+        public global::System.DateTime ReceivedAt => _model.ReceivedAt;
         /// <inheritdoc cref="Message.ExpiresAt" />
-        public DateTime? ExpiresAt => _model.ExpiresAt;
+        public global::System.DateTime? ExpiresAt => _model.ExpiresAt;
 
         /// <inheritdoc />
         public abstract MessageMountSurface MountSurface { get; }
@@ -88,11 +88,11 @@ namespace GS2Studio.Generated.Message
         public abstract bool LoadedUserdataInboxMessage { get; }
 
 
-        private protected ReadOnlyMessageBinder(MutableMessage model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyMessageBinder(MutableMessage model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -125,7 +125,7 @@ namespace GS2Studio.Generated.Message
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -138,18 +138,18 @@ namespace GS2Studio.Generated.Message
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Message Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Message Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableMessage? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableMessage
@@ -178,15 +178,15 @@ namespace GS2Studio.Generated.Message
                     set { __setIsRead = true; __valueIsRead = value; }
                 }
                 internal bool __setReceivedAt;
-                internal DateTime __valueReceivedAt = default!;
-                public DateTime ReceivedAt
+                internal global::System.DateTime __valueReceivedAt = default!;
+                public global::System.DateTime ReceivedAt
                 {
                     get => __setReceivedAt ? __valueReceivedAt : __scopeOwner.Value.ReceivedAt;
                     set { __setReceivedAt = true; __valueReceivedAt = value; }
                 }
                 internal bool __setExpiresAt;
-                internal DateTime? __valueExpiresAt = default!;
-                public DateTime? ExpiresAt
+                internal global::System.DateTime? __valueExpiresAt = default!;
+                public global::System.DateTime? ExpiresAt
                 {
                     get => __setExpiresAt ? __valueExpiresAt : __scopeOwner.Value.ExpiresAt;
                     set { __setExpiresAt = true; __valueExpiresAt = value; }
@@ -194,7 +194,7 @@ namespace GS2Studio.Generated.Message
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -244,35 +244,35 @@ namespace GS2Studio.Generated.Message
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Inbox.MessageLoader __userdataInboxMessageLoader;
+        private readonly global::Gs2Bind.Gs2Inbox.MessageLoader __userdataInboxMessageLoader;
 
         private readonly MessageMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInboxMessageLoader</c> reads.</summary>
-        private bool Runs__userdataInboxMessageLoader => _mountSurfaceValue is MessageMountSurface.Full;
+        private bool Runs__userdataInboxMessageLoader => _mountSurfaceValue is global::GS2Studio.Generated.Message.MessageMountSurface.Full;
 
         /// <inheritdoc />
         public override MessageMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInboxMessage => _mountSurfaceValue is MessageMountSurface.Full or MessageMountSurface.InboxInboxUser;
+        public override bool LoadedUserdataInboxMessage => _mountSurfaceValue is global::GS2Studio.Generated.Message.MessageMountSurface.Full or global::GS2Studio.Generated.Message.MessageMountSurface.InboxInboxUser;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal MessageBinder(
             MutableMessage model,
-            Gs2Domain gs2,
-            IGameSession session,
-            MessageMountSurface _mountSurface = MessageMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            MessageMountSurface _mountSurface = global::GS2Studio.Generated.Message.MessageMountSurface.Full,
             string? __sdk__userdataInboxMessage_1 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __userdataInboxMessageLoader = Runs__userdataInboxMessageLoader ? new Gs2Bind.Gs2Inbox.MessageLoader("Inbox", (string.IsNullOrEmpty(__sdk__userdataInboxMessage_1) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInboxMessage_1!)) : null!;
+            __userdataInboxMessageLoader = Runs__userdataInboxMessageLoader ? new global::Gs2Bind.Gs2Inbox.MessageLoader("Inbox", (string.IsNullOrEmpty(__sdk__userdataInboxMessage_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInboxMessage_1!)) : null!;
         }
 
 
@@ -286,9 +286,9 @@ namespace GS2Studio.Generated.Message
 
         public static async Task<MessageBinder> CreateAsync(
             MessageId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__userdataInboxMessage_1 = null)
         {
             var model = CreateModel(id);
@@ -296,7 +296,7 @@ namespace GS2Studio.Generated.Message
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -309,7 +309,7 @@ namespace GS2Studio.Generated.Message
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__userdataInboxMessageLoader)
@@ -319,9 +319,9 @@ namespace GS2Studio.Generated.Message
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInboxMessage(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -341,7 +341,7 @@ namespace GS2Studio.Generated.Message
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(MessageBinder));
             }
         }
 
@@ -353,7 +353,7 @@ namespace GS2Studio.Generated.Message
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(MessageBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -374,28 +374,28 @@ namespace GS2Studio.Generated.Message
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Read(string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Read(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Inbox.MessageLoader("Inbox", _model.Id).Read(_gs2, _session, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Inbox.MessageLoader("Inbox", _model.Id).Read(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInboxMessage(IMutableMessage model, Gs2.Unity.Gs2Inbox.Model.EzMessage? source)
+        public static void ApplyUserdataInboxMessage(IMutableMessage model, global::Gs2.Unity.Gs2Inbox.Model.EzMessage? source)
         {
             if (source != null)
             {
-                model.ExpiresAt = source.ExpiresAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.ExpiresAt).UtcDateTime;
+                model.ExpiresAt = source.ExpiresAt == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.ExpiresAt).UtcDateTime;
                 model.IsRead = source.IsRead;
                 model.Payload = source.Metadata;
                 // CreateModel owns identity; applying SDK fields must not replace it.
-                model.ReceivedAt = DateTimeOffset.FromUnixTimeMilliseconds(source.ReceivedAt).UtcDateTime;
+                model.ReceivedAt = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.ReceivedAt).UtcDateTime;
             }
             else
             {

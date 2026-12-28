@@ -13,14 +13,14 @@ namespace GS2Studio.Generated.MissionCollection
         public string Value { get; }
 
         public MissionCollectionId(string value)
-        {            Value = value ?? throw new ArgumentNullException(nameof(value));        }        public bool Equals(MissionCollectionId other) => Value == other.Value;
+        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(MissionCollectionId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is MissionCollectionId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
 
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(MissionCollectionId other) =>
-            string.Compare(Value, other.Value, StringComparison.Ordinal);
+            string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
         public static implicit operator string(MissionCollectionId id) => id.Value;
         public static explicit operator MissionCollectionId(string value) => new MissionCollectionId(value);
 

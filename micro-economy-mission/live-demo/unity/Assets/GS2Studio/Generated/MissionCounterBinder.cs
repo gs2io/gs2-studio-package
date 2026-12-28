@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Mission.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Mission;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Mission.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Mission;
 using GS2Studio.Generated.MissionCollection;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
@@ -55,27 +55,27 @@ namespace GS2Studio.Generated.MissionCounter
         MissionCounterMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>MissionMissionMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>MissionMissionUser: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeMissionAdvanceNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeMissionAdvanceNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>MissionMissionMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>MissionMissionUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeMissionAdvanceNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Mission.CounterLoader</c> load on <c>__userdataMissionMissionCounterModelLoader</c> or its composition from a list item. False means this path does not supply <c>TodayValue</c>, <c>WeeklyValue</c>, <c>MonthlyValue</c>, <c>TotalValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Mission.CounterLoader</c> load on <c>__userdataMissionMissionCounterModelLoader</c> or its composition from a list item. False means this path does not supply <c>TodayValue</c>, <c>WeeklyValue</c>, <c>MonthlyValue</c>, <c>TotalValue</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
         bool LoadedUserdataMissionMissionCounterModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Mission.CounterModelLoader</c> load on <c>__missionMissionNamespaceCounterModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Mission.CounterModelLoader</c> load on <c>__missionMissionNamespaceCounterModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
         bool LoadedMissionMissionNamespaceCounterModel { get; }
@@ -85,14 +85,14 @@ namespace GS2Studio.Generated.MissionCounter
     public interface IActionableMissionCounterBinder : IReadOnlyMissionCounterBinder
     {
         MissionCounterBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Advance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task<GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(MissionCollectionId missionCollection, CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task Advance(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task<global::GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(MissionCollectionId missionCollection, global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IMissionCounterBinder : IActionableMissionCounterBinder, IDisposable
+    public interface IMissionCounterBinder : IActionableMissionCounterBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -101,8 +101,8 @@ namespace GS2Studio.Generated.MissionCounter
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableMissionCounter _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableMissionCounter MutableModel => _model;
@@ -133,11 +133,11 @@ namespace GS2Studio.Generated.MissionCounter
         public abstract bool LoadedMissionMissionNamespaceCounterModel { get; }
 
 
-        private protected ReadOnlyMissionCounterBinder(MutableMissionCounter model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyMissionCounterBinder(MutableMissionCounter model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -170,7 +170,7 @@ namespace GS2Studio.Generated.MissionCounter
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -183,18 +183,18 @@ namespace GS2Studio.Generated.MissionCounter
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public MissionCounter Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public MissionCounter Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableMissionCounter? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableMissionCounter
@@ -239,7 +239,7 @@ namespace GS2Studio.Generated.MissionCounter
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -289,40 +289,40 @@ namespace GS2Studio.Generated.MissionCounter
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.Mission.MissionBinderCollection? _missionsRoot;
-        private Task<GS2Studio.Generated.Mission.MissionBinderCollection>? _missionsRootTask;
+        private global::GS2Studio.Generated.Mission.MissionBinderCollection? _missionsRoot;
+        private Task<global::GS2Studio.Generated.Mission.MissionBinderCollection>? _missionsRootTask;
         private MissionCollectionId _missionsRootScopeMissionCollection = default!;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeMissionAdvanceNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Mission.CounterModelLoader __missionMissionNamespaceCounterModelLoader;
-        private readonly Gs2Bind.Gs2Mission.CounterLoader __userdataMissionMissionCounterModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeMissionAdvanceNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Mission.CounterModelLoader __missionMissionNamespaceCounterModelLoader;
+        private readonly global::Gs2Bind.Gs2Mission.CounterLoader __userdataMissionMissionCounterModelLoader;
 
         private readonly MissionCounterMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>MissionMissionMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>MissionMissionUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.ExchangeMissionAdvanceMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.Full or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.ExchangeMissionAdvanceMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeMissionAdvanceNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>MissionMissionMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>MissionMissionUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeMissionAdvanceNamespaceRateModelLoader => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.ExchangeMissionAdvanceMaster;
+        private bool Runs__exchangeMissionAdvanceNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.Full or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.ExchangeMissionAdvanceMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataMissionMissionCounterModelLoader</c> reads.</summary>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.MissionMissionMaster;
+        private bool Runs__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.Full or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.MissionMissionMaster;
 
         /// <summary>On these paths the row comes from a copy of the master list <c>__userdataMissionMissionCounterModelLoader</c> belongs to, which can name a master GS2 no longer has; such a row loads as no row instead of stopping the list.</summary>
-        private bool LoadsOrNull__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is MissionCounterMountSurface.MissionMissionMaster;
+        private bool LoadsOrNull__userdataMissionMissionCounterModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.MissionMissionMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__missionMissionNamespaceCounterModelLoader</c> reads.</summary>
         /// <remarks>ExchangeMissionAdvanceMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__missionMissionNamespaceCounterModelLoader => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.MissionMissionMaster or MissionCounterMountSurface.MissionMissionUser;
+        private bool Runs__missionMissionNamespaceCounterModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.Full or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.MissionMissionMaster or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.MissionMissionUser;
 
         /// <inheritdoc />
         public override MissionCounterMountSurface MountSurface => _mountSurfaceValue;
@@ -334,7 +334,7 @@ namespace GS2Studio.Generated.MissionCounter
         public override bool LoadedExchangeMissionAdvanceNamespaceRateModel => Runs__exchangeMissionAdvanceNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataMissionMissionCounterModel => _mountSurfaceValue is MissionCounterMountSurface.Full or MissionCounterMountSurface.MissionMissionMaster or MissionCounterMountSurface.MissionMissionUser;
+        public override bool LoadedUserdataMissionMissionCounterModel => _mountSurfaceValue is global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.Full or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.MissionMissionMaster or global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.MissionMissionUser;
 
         /// <inheritdoc />
         public override bool LoadedMissionMissionNamespaceCounterModel => Runs__missionMissionNamespaceCounterModelLoader;
@@ -342,9 +342,9 @@ namespace GS2Studio.Generated.MissionCounter
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal MissionCounterBinder(
             MutableMissionCounter model,
-            Gs2Domain gs2,
-            IGameSession session,
-            MissionCounterMountSurface _mountSurface = MissionCounterMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            MissionCounterMountSurface _mountSurface = global::GS2Studio.Generated.MissionCounter.MissionCounterMountSurface.Full,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeMissionAdvanceNamespaceRateModel_1 = null,
             string? __sdk__missionMissionNamespaceCounterModel_1 = null,
@@ -353,10 +353,10 @@ namespace GS2Studio.Generated.MissionCounter
         {
 
             _mountSurfaceValue = _mountSurface;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("MissionAdvance", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeMissionAdvanceNamespaceRateModelLoader = Runs__exchangeMissionAdvanceNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", (string.IsNullOrEmpty(__sdk__exchangeMissionAdvanceNamespaceRateModel_1) ? _model.Id : __sdk__exchangeMissionAdvanceNamespaceRateModel_1!)) : null!;
-            __missionMissionNamespaceCounterModelLoader = Runs__missionMissionNamespaceCounterModelLoader ? new Gs2Bind.Gs2Mission.CounterModelLoader("Mission", (string.IsNullOrEmpty(__sdk__missionMissionNamespaceCounterModel_1) ? _model.Id : __sdk__missionMissionNamespaceCounterModel_1!)) : null!;
-            __userdataMissionMissionCounterModelLoader = Runs__userdataMissionMissionCounterModelLoader ? new Gs2Bind.Gs2Mission.CounterLoader("Mission", (string.IsNullOrEmpty(__sdk__userdataMissionMissionCounterModel_1) ? _model.Id : __sdk__userdataMissionMissionCounterModel_1!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("MissionAdvance", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __exchangeMissionAdvanceNamespaceRateModelLoader = Runs__exchangeMissionAdvanceNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", (string.IsNullOrEmpty(__sdk__exchangeMissionAdvanceNamespaceRateModel_1) ? _model.Id : __sdk__exchangeMissionAdvanceNamespaceRateModel_1!)) : null!;
+            __missionMissionNamespaceCounterModelLoader = Runs__missionMissionNamespaceCounterModelLoader ? new global::Gs2Bind.Gs2Mission.CounterModelLoader("Mission", (string.IsNullOrEmpty(__sdk__missionMissionNamespaceCounterModel_1) ? _model.Id : __sdk__missionMissionNamespaceCounterModel_1!)) : null!;
+            __userdataMissionMissionCounterModelLoader = Runs__userdataMissionMissionCounterModelLoader ? new global::Gs2Bind.Gs2Mission.CounterLoader("Mission", (string.IsNullOrEmpty(__sdk__userdataMissionMissionCounterModel_1) ? _model.Id : __sdk__userdataMissionMissionCounterModel_1!)) : null!;
         }
 
 
@@ -370,9 +370,9 @@ namespace GS2Studio.Generated.MissionCounter
 
         public static async Task<MissionCounterBinder> CreateAsync(
             MissionCounterId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeMissionAdvanceNamespaceRateModel_1 = null,
             string? __sdk__missionMissionNamespaceCounterModel_1 = null,
@@ -383,7 +383,7 @@ namespace GS2Studio.Generated.MissionCounter
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -415,7 +415,7 @@ namespace GS2Studio.Generated.MissionCounter
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__transactionAcquireActionLoader)
@@ -425,12 +425,12 @@ namespace GS2Studio.Generated.MissionCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value != null) RestoreId(_model, value.Action, value.Request);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -442,11 +442,11 @@ namespace GS2Studio.Generated.MissionCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -458,11 +458,11 @@ namespace GS2Studio.Generated.MissionCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -474,9 +474,9 @@ namespace GS2Studio.Generated.MissionCounter
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataMissionMissionCounterModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -508,7 +508,7 @@ namespace GS2Studio.Generated.MissionCounter
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(MissionCounterBinder));
             }
         }
 
@@ -520,7 +520,7 @@ namespace GS2Studio.Generated.MissionCounter
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(MissionCounterBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -542,19 +542,19 @@ namespace GS2Studio.Generated.MissionCounter
             _unsubscribers.Clear();
             _missionsRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Advance(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Advance(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(MissionCollectionId missionCollection, CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.Mission.IReadOnlyMissionBinderCollection> GetMissions(MissionCollectionId missionCollection, global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureMissionsRootAsync(missionCollection, cancellationToken);
@@ -563,7 +563,7 @@ namespace GS2Studio.Generated.MissionCounter
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.Mission.MissionBinderCollection> EnsureMissionsRootAsync(MissionCollectionId missionCollection, CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.Mission.MissionBinderCollection> EnsureMissionsRootAsync(MissionCollectionId missionCollection, global::System.Threading.CancellationToken cancellationToken)
         {
             if (_missionsRootTask == null)
             {
@@ -572,11 +572,11 @@ namespace GS2Studio.Generated.MissionCounter
             }
             else if (!EqualityComparer<MissionCollectionId>.Default.Equals(_missionsRootScopeMissionCollection, missionCollection))
             {
-                throw new InvalidOperationException(
-                    "GS2Studio.Generated.Mission.MissionBinderCollection was already initialized with a different scope; cannot re-fetch the same child type under a new scope.");
+                throw new global::System.InvalidOperationException(
+                    "global::GS2Studio.Generated.Mission.MissionBinderCollection was already initialized with a different scope; cannot re-fetch the same child type under a new scope.");
             }
             var task = _missionsRootTask;
-            GS2Studio.Generated.Mission.MissionBinderCollection root;
+            global::GS2Studio.Generated.Mission.MissionBinderCollection root;
             try
             {
                 root = await task;
@@ -592,9 +592,9 @@ namespace GS2Studio.Generated.MissionCounter
             return _missionsRoot;
         }
 
-        private async Task<GS2Studio.Generated.Mission.MissionBinderCollection> BuildMissionsRootAsync(MissionCollectionId missionCollection, CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.Mission.MissionBinderCollection> BuildMissionsRootAsync(MissionCollectionId missionCollection, global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.Mission.MissionBinderCollection.CreateFromMissionMissionMasterDataAsync(_gs2, _session, missionCollection, cancellationToken);
+            var root = await global::GS2Studio.Generated.Mission.MissionBinderCollection.CreateFromMissionMissionMasterDataAsync(_gs2, _session, missionCollection, cancellationToken);
             try { root.SubscribeFromMissionMissionMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -603,7 +603,7 @@ namespace GS2Studio.Generated.MissionCounter
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataMissionMissionCounterModel(IMutableMissionCounter model, Gs2.Unity.Gs2Mission.Model.EzCounter? source)
+        public static void ApplyUserdataMissionMissionCounterModel(IMutableMissionCounter model, global::Gs2.Unity.Gs2Mission.Model.EzCounter? source)
         {
             if (source != null)
             {
@@ -671,7 +671,7 @@ namespace GS2Studio.Generated.MissionCounter
         public static bool RestoreId(IMutableMissionCounter model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Mission:IncreaseCounterByUserId")
             {
                 var __value = ReadRequestValue(request, new string[] { "counterName" });
@@ -684,9 +684,9 @@ namespace GS2Studio.Generated.MissionCounter
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

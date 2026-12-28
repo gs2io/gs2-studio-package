@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Equipment
         /// <summary>
         /// Bonus effects rolled onto this equipment instance.
         /// </summary>
-        IReadOnlyList<GS2Studio.Generated.EquipmentEnchantment.EquipmentEnchantment>? Enchantments { get; }
+        IReadOnlyList<global::GS2Studio.Generated.EquipmentEnchantment.EquipmentEnchantment>? Enchantments { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -53,7 +53,7 @@ namespace GS2Studio.Generated.Equipment
         new int SortValue { get; set; }
         new string PropertyId { get; set; }
         new EquipmentEnchantId? Enchant { get; set; }
-        new IReadOnlyList<GS2Studio.Generated.EquipmentEnchantment.EquipmentEnchantment>? Enchantments { get; set; }
+        new IReadOnlyList<global::GS2Studio.Generated.EquipmentEnchantment.EquipmentEnchantment>? Enchantments { get; set; }
     }
 
     internal sealed class MutableEquipment : IMutableEquipment
@@ -68,6 +68,6 @@ namespace GS2Studio.Generated.Equipment
 
         public EquipmentEnchantId? Enchant { get; set; }
 
-        public IReadOnlyList<GS2Studio.Generated.EquipmentEnchantment.EquipmentEnchantment>? Enchantments { get; set; }
+        public IReadOnlyList<global::GS2Studio.Generated.EquipmentEnchantment.EquipmentEnchantment>? Enchantments { get; set; }
     }
 }

@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Ranking2.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Gs2Ranking2.Model;
+using global::Gs2Bind.Gs2Ranking2;
 
 namespace GS2Studio.Generated.Ranking
 {
@@ -22,13 +22,13 @@ namespace GS2Studio.Generated.Ranking
     {
         Task<IRankingBinder> CreateAsync(
             RankingId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             long? season = null,
             string? __sdk__ranking2RankingNamespaceGlobalRankingModel_1 = null,
             string? __sdk__userdataRanking2RankingGlobalRankingModel_1 = null);
-        IRankingBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string? rankingName, long? season);
+        IRankingBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string? rankingName, long? season);
     }
 
     public sealed class DefaultRankingBinderFactory : IRankingBinderFactory
@@ -37,16 +37,16 @@ namespace GS2Studio.Generated.Ranking
 
         public async Task<IRankingBinder> CreateAsync(
             RankingId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             long? season = null,
             string? __sdk__ranking2RankingNamespaceGlobalRankingModel_1 = null,
             string? __sdk__userdataRanking2RankingGlobalRankingModel_1 = null)
         {
             return await RankingBinder.CreateAsync(id, gs2, session, cancellationToken, season, __sdk__ranking2RankingNamespaceGlobalRankingModel_1, __sdk__userdataRanking2RankingGlobalRankingModel_1);
         }
-        public IRankingBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string? rankingName, long? season)
+        public IRankingBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string? rankingName, long? season)
         {
             return new RankingBinderCollection(gs2, session, rankingName, season);
         }

@@ -20,10 +20,10 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
     {
         Task<IEquipmentEnchantSlotChanceBinder> CreateAsync(
             EquipmentEnchantSlotChanceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
-        IEquipmentEnchantSlotChanceBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        IEquipmentEnchantSlotChanceBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultEquipmentEnchantSlotChanceBinderFactory : IEquipmentEnchantSlotChanceBinderFactory
@@ -32,13 +32,13 @@ namespace GS2Studio.Generated.EquipmentEnchantSlotChance
 
         public async Task<IEquipmentEnchantSlotChanceBinder> CreateAsync(
             EquipmentEnchantSlotChanceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await EquipmentEnchantSlotChanceBinder.CreateAsync(id, gs2, session, cancellationToken);
         }
-        public IEquipmentEnchantSlotChanceBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IEquipmentEnchantSlotChanceBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new EquipmentEnchantSlotChanceBinderCollection(gs2, session);
         }

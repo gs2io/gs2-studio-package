@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Lottery.Model;
-using Gs2Bind.Gs2Lottery;
+using global::Gs2.Unity.Gs2Lottery.Model;
+using global::Gs2Bind.Gs2Lottery;
 using GS2Studio.Generated.GachaPoolRarityRate;
 using GS2Studio.Generated.GachaRarity;
 
@@ -23,11 +23,11 @@ namespace GS2Studio.Generated.GachaPool
     {
         Task<IGachaPoolBinder> CreateAsync(
             GachaPoolId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null);
-        IGachaPoolBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IGachaPoolBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultGachaPoolBinderFactory : IGachaPoolBinderFactory
@@ -36,14 +36,14 @@ namespace GS2Studio.Generated.GachaPool
 
         public async Task<IGachaPoolBinder> CreateAsync(
             GachaPoolId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null)
         {
             return await GachaPoolBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__lotteryCharacterGachaNamespaceLotteryModel_1);
         }
-        public IGachaPoolBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IGachaPoolBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new GachaPoolBinderCollection(gs2, session);
         }

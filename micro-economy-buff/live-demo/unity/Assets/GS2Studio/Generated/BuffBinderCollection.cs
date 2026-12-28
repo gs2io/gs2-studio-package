@@ -15,8 +15,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Buff.Model;
-using Gs2Bind.Gs2Buff;
+using global::Gs2.Unity.Gs2Buff.Model;
+using global::Gs2Bind.Gs2Buff;
 
 namespace GS2Studio.Generated.Buff
 {
@@ -27,14 +27,14 @@ namespace GS2Studio.Generated.Buff
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IBuffBinderCollection : IReadOnlyBuffBinderCollection, IDisposable
+    public interface IBuffBinderCollection : IReadOnlyBuffBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyBuffBinder> Comparer { get; set; }
         event Action<IBuffBinder> ItemAdded;
         event Action<IBuffBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromBuffBuffMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromBuffBuffMasterData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromBuffBuffMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromBuffBuffMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -73,7 +73,7 @@ namespace GS2Studio.Generated.Buff
         public virtual IEnumerator<IActionableBuffBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual BuffBinderCollection? GetRootSource() => _rootSource;
 
@@ -120,13 +120,13 @@ namespace GS2Studio.Generated.Buff
 
     public sealed class BuffBinderCollection : ReadOnlyBuffBinderCollection, IBuffBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<BuffBinder> _binders = new List<BuffBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, BuffBinder> _bindersByRowKey = new Dictionary<string, BuffBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyBuffBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyBuffBinderCollection>>();
         private bool _disposed;
@@ -144,7 +144,7 @@ namespace GS2Studio.Generated.Buff
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyBuffBinder> _configuredComparer = BuffBinderComparer.Default;
         private IComparer<IReadOnlyBuffBinder> _effectiveComparer =
@@ -156,7 +156,7 @@ namespace GS2Studio.Generated.Buff
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new BuffBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -181,8 +181,8 @@ namespace GS2Studio.Generated.Buff
         public event Action<IBuffBinder>? ItemRemoved;
 
         public BuffBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -191,7 +191,7 @@ namespace GS2Studio.Generated.Buff
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Buff.BuffEntryModelArrayLoader("Buff").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Buff.BuffEntryModelArrayLoader("Buff").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -238,42 +238,42 @@ namespace GS2Studio.Generated.Buff
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<BuffBinderCollection> CreateFromBuffBuffMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new BuffBinderCollection(gs2, session);
             await coll.MountFromBuffBuffMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromBuffBuffMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromBuffBuffMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromBuffBuffMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromBuffBuffMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromBuffBuffMasterItems");
             _pendingCollectionAxis = "ReconcileFromBuffBuffMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Buff.BuffEntryModelArrayLoader("Buff");
+                var arrayLoader = new global::Gs2Bind.Gs2Buff.BuffEntryModelArrayLoader("Buff");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromBuffBuffMasterItems", updateVersion)) return;
@@ -285,25 +285,25 @@ namespace GS2Studio.Generated.Buff
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromBuffBuffMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromBuffBuffMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromBuffBuffMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromBuffBuffMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Buff.BuffEntryModelArrayLoader("Buff");
+            var arrayLoader = new global::Gs2Bind.Gs2Buff.BuffEntryModelArrayLoader("Buff");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -313,11 +313,11 @@ namespace GS2Studio.Generated.Buff
                     var updateVersion = BeginAxisUpdate("ReconcileFromBuffBuffMasterItems");
                     try
                     {
-                        await ReconcileFromBuffBuffMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromBuffBuffMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -331,14 +331,14 @@ namespace GS2Studio.Generated.Buff
             }
         }
 
-        private async Task ReconcileFromBuffBuffMasterItems(IList<Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromBuffBuffMasterItems(IList<global::Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromBuffBuffMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractBuffBuffMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -350,7 +350,7 @@ namespace GS2Studio.Generated.Buff
                 if (existing != null && EqualityComparer<BuffId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyBuffBuffMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-buff\",\"masterData\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\",\"buffEntryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-buff\",\"masterData\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\",\"buffEntryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromBuffBuffMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -361,7 +361,7 @@ namespace GS2Studio.Generated.Buff
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<BuffId>.Default.Equals(raced.Id, nextId)) { ApplyBuffBuffMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-buff\",\"masterData\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\",\"buffEntryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<BuffId>.Default.Equals(raced.Id, nextId)) { ApplyBuffBuffMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-buff\",\"masterData\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\",\"buffEntryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -369,18 +369,18 @@ namespace GS2Studio.Generated.Buff
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-buff\",\"masterData\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\",\"buffEntryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-buff\",\"masterData\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\",\"buffEntryName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-buff", "masterData", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "micro-economy-buff", "mdr_403PNWNXHGAHNVCTWXXVQPXKY1", "buff", "BuffEntryModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromBuffBuffMasterItems", updateVersion)) return;
@@ -392,7 +392,7 @@ namespace GS2Studio.Generated.Buff
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -412,18 +412,18 @@ namespace GS2Studio.Generated.Buff
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<BuffBinder?> BuildBinderFromBuffBuffMasterItem(Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<BuffBinder?> BuildBinderFromBuffBuffMasterItem(global::Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = BuffBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(BuffId) : new BuffId(item.Name)));
             ApplyBuffBuffMasterItemTo(model, item);
@@ -432,25 +432,25 @@ namespace GS2Studio.Generated.Buff
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyBuffBuffMasterItemTo(MutableBuff model, Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item)
+        private static void ApplyBuffBuffMasterItemTo(MutableBuff model, global::Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private BuffId ExtractBuffBuffMasterIdentity(Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item)
+        private BuffId ExtractBuffBuffMasterIdentity(global::Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(BuffId) : new BuffId(item.Name));
         }
 
-        private string? ExtractBuffBuffMasterRowKey(Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item)
+        private string? ExtractBuffBuffMasterRowKey(global::Gs2.Unity.Gs2Buff.Model.EzBuffEntryModel item)
         {
             var id = ExtractBuffBuffMasterIdentity(item);
             if (EqualityComparer<BuffId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"BuffBuff\",\"micro-economy-buff\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",null,null,\"micro-economy-buff\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"BuffBuff\",\"micro-economy-buff\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",null,null,\"micro-economy-buff\",\"mdr_403PNWNXHGAHNVCTWXXVQPXKY1\",\"buff\",\"BuffEntryModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class BuffBinderComparer : IComparer<IReadOnlyBuffBinder>

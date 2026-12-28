@@ -30,12 +30,12 @@ namespace GS2Studio.Generated.Message
         /// <summary>
         /// Time when the message was received.
         /// </summary>
-        DateTime ReceivedAt { get; }
+        global::System.DateTime ReceivedAt { get; }
 
         /// <summary>
         /// Time until which the message remains available.
         /// </summary>
-        DateTime? ExpiresAt { get; }
+        global::System.DateTime? ExpiresAt { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -44,8 +44,8 @@ namespace GS2Studio.Generated.Message
         new MessageId Id { get; set; }
         new string Payload { get; set; }
         new bool IsRead { get; set; }
-        new DateTime ReceivedAt { get; set; }
-        new DateTime? ExpiresAt { get; set; }
+        new global::System.DateTime ReceivedAt { get; set; }
+        new global::System.DateTime? ExpiresAt { get; set; }
     }
 
     internal sealed class MutableMessage : IMutableMessage
@@ -56,8 +56,8 @@ namespace GS2Studio.Generated.Message
 
         public bool IsRead { get; set; }
 
-        public DateTime ReceivedAt { get; set; }
+        public global::System.DateTime ReceivedAt { get; set; }
 
-        public DateTime? ExpiresAt { get; set; }
+        public global::System.DateTime? ExpiresAt { get; set; }
     }
 }

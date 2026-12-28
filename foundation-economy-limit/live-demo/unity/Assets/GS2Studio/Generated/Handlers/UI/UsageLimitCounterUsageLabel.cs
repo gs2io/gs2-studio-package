@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/UsageLimitCounter/TemplateLabel/UsageLabel")]
-    public sealed class UsageLimitCounterUsageLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/UsageLimitCounter/TemplateLabel/UsageLabel")]
+    public sealed class UsageLimitCounterUsageLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private UsageLimitCounterHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private UsageLimitCounterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(UsageLimitCounterUsageLabel)} on '{name}': no UsageLimitCounterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
             if (binder == null) return;
             if (binder.LoadedUserdataLimitLimitLimitModel && binder.LoadedTransactionConsumeAction2 && binder.LoadedTransactionConsumeAction3) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(UsageLimitCounterUsageLabel)} on '{name}': this row's mount surface did not run TransactionConsumeAction2, TransactionConsumeAction3, UserdataLimitLimitLimitModel, which fills what this component reads (Count, FreeMax, AdMax); those readings render as their default, not as an absent value.", this);
         }
     }

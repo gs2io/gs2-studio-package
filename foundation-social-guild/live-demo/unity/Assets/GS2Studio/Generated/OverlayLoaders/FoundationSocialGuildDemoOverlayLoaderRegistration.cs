@@ -18,9 +18,9 @@ namespace GS2Studio.Generated
     {
         private static bool _registered;
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        [global::UnityEngine.RuntimeInitializeOnLoadMethod(global::UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
 #if UNITY_EDITOR
-        [InitializeOnLoadMethod]
+        [global::UnityEditor.InitializeOnLoadMethod]
 #endif
         internal static void Register()
         {

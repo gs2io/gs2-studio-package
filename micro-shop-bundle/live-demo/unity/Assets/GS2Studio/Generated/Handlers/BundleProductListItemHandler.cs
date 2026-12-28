@@ -10,20 +10,20 @@ using System;
 using UnityEngine;
 using GS2Studio.Generated.Schedule;
 using GS2Studio.Generated.StoreProduct;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Showcase;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.BundleProduct
 {
-    [AddComponentMenu("GS2 Studio/DomainType/BundleProduct/BundleProduct List Item Handler")]
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/BundleProduct/BundleProduct List Item Handler")]
     public sealed class BundleProductListItemHandler : BundleProductHandlerBase
     {
-        [SerializeField] private int _index;
+        [global::UnityEngine.SerializeField] private int _index;
         // Empty fixed slots hide descendant content so their handler host stays active. Instantiated items can be removed by the owning list.
-        [Tooltip("Fixed-slot wiring: required strict descendant GameObject toggled for empty-state. List-instantiated items may leave this unassigned.")]
-        [SerializeField] private GameObject? _content;
+        [global::UnityEngine.Tooltip("Fixed-slot wiring: required strict descendant GameObject toggled for empty-state. List-instantiated items may leave this unassigned.")]
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject? _content;
 
         private IBundleProductBinderListSource? _list;
         // The parent list owns subscription and disposal; a slot must not take over the binder lifecycle.
@@ -39,7 +39,7 @@ namespace GS2Studio.Generated.BundleProduct
         /// <summary>Explicit attachment permits list-instantiated items without the fixed-slot empty-state target.</summary>
         public void AttachTo(IBundleProductBinderListSource list, int index)
         {
-            if (list == null) throw new ArgumentNullException(nameof(list));
+            if (list == null) throw new global::System.ArgumentNullException(nameof(list));
             if (!ReferenceEquals(_list, list))
             {
                 Detach();
@@ -70,14 +70,14 @@ namespace GS2Studio.Generated.BundleProduct
                 || ReferenceEquals(_content, gameObject)
                 || !_content.transform.IsChildOf(transform))
             {
-                RaiseFailed(new InvalidOperationException(
+                RaiseFailed(new global::System.InvalidOperationException(
                     "_content must be assigned to a descendant GameObject of this handler (never self or an ancestor)."));
                 return;
             }
             var list = GetComponentInParent<IBundleProductBinderListSource>();
             if (list == null)
             {
-                RaiseFailed(new InvalidOperationException(
+                RaiseFailed(new global::System.InvalidOperationException(
                     "No ancestor IBundleProductBinderListSource found in the parent chain."));
                 SetContentVisible(false);
                 return;

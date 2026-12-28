@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Formation.Model;
-using Gs2Bind.Gs2Formation;
+using global::Gs2.Unity.Gs2Formation.Model;
+using global::Gs2Bind.Gs2Formation;
 
 namespace GS2Studio.Generated.CharacterFormationForm
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.CharacterFormationForm
     {
         Task<ICharacterFormationFormBinder> CreateAsync(
             CharacterFormationFormId id, int index,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataFormationForm_2 = null);
-        ICharacterFormationFormBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string moldModelName);
+        ICharacterFormationFormBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string moldModelName);
     }
 
     public sealed class DefaultCharacterFormationFormBinderFactory : ICharacterFormationFormBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.CharacterFormationForm
 
         public async Task<ICharacterFormationFormBinder> CreateAsync(
             CharacterFormationFormId id, int index,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataFormationForm_2 = null)
         {
             return await CharacterFormationFormBinder.CreateAsync(id, index, gs2, session, cancellationToken, __sdk__userdataFormationForm_2);
         }
-        public ICharacterFormationFormBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string moldModelName)
+        public ICharacterFormationFormBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string moldModelName)
         {
             return new CharacterFormationFormBinderCollection(gs2, session, moldModelName);
         }

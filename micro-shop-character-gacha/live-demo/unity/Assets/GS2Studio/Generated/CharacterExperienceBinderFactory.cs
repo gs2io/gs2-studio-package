@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Experience.Model;
-using Gs2Bind.Gs2Experience;
+using global::Gs2.Unity.Gs2Experience.Model;
+using global::Gs2Bind.Gs2Experience;
 
 namespace GS2Studio.Generated.CharacterExperience
 {
@@ -21,9 +21,9 @@ namespace GS2Studio.Generated.CharacterExperience
     {
         Task<ICharacterExperienceBinder> CreateAsync(
             CharacterExperienceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__experienceCharacterExperienceNamespaceExperienceModel_1 = null);
     }
 
@@ -33,9 +33,9 @@ namespace GS2Studio.Generated.CharacterExperience
 
         public async Task<ICharacterExperienceBinder> CreateAsync(
             CharacterExperienceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__experienceCharacterExperienceNamespaceExperienceModel_1 = null)
         {
             return await CharacterExperienceBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__experienceCharacterExperienceNamespaceExperienceModel_1);

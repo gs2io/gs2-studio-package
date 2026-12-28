@@ -21,9 +21,9 @@ namespace GS2Studio.Generated.CharacterRate
     {
         Task<ICharacterRateBinder> CreateAsync(
             GachaRarityId rarity, CharacterId character,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     public sealed class DefaultCharacterRateBinderFactory : ICharacterRateBinderFactory
@@ -32,9 +32,9 @@ namespace GS2Studio.Generated.CharacterRate
 
         public async Task<ICharacterRateBinder> CreateAsync(
             GachaRarityId rarity, CharacterId character,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await CharacterRateBinder.CreateAsync(rarity, character, gs2, session, cancellationToken);
         }

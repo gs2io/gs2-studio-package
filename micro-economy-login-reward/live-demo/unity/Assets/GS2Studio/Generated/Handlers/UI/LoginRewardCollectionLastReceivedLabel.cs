@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/LoginRewardCollection/TemplateLabel/LastReceivedLabel")]
-    public sealed class LoginRewardCollectionLastReceivedLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/LoginRewardCollection/TemplateLabel/LastReceivedLabel")]
+    public sealed class LoginRewardCollectionLastReceivedLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private LoginRewardCollectionHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private LoginRewardCollectionHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(LoginRewardCollectionLastReceivedLabel)} on '{name}': no LoginRewardCollectionHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
         private void OnUpdated(LoginRewardCollection model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke($"Last received: {(model.LastReceivedAt.HasValue ? model.LastReceivedAt.Value.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture) : string.Empty)} (UTC)");
+            _onUpdate.Invoke($"Last received: {(model.LastReceivedAt.HasValue ? model.LastReceivedAt.Value.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture) : string.Empty)} (UTC)");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.LoginRewardCollection.UI
             if (binder == null) return;
             if (binder.LoadedUserdataLoginRewardLoginRewardBonusModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(LoginRewardCollectionLastReceivedLabel)} on '{name}': this row's mount surface did not run UserdataLoginRewardLoginRewardBonusModel, which fills what this component reads (LastReceivedAt); those readings render as their default, not as an absent value.", this);
         }
     }

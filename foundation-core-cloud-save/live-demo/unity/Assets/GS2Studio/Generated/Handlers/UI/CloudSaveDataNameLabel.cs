@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.CloudSaveData.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CloudSaveData/TemplateLabel/NameLabel")]
-    public sealed class CloudSaveDataNameLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CloudSaveData/TemplateLabel/NameLabel")]
+    public sealed class CloudSaveDataNameLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CloudSaveDataHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CloudSaveDataHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.CloudSaveData.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CloudSaveDataNameLabel)} on '{name}': no CloudSaveDataHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

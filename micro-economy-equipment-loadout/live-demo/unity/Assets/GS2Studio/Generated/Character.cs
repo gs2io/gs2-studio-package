@@ -50,7 +50,7 @@ namespace GS2Studio.Generated.Character
         /// <summary>
         /// Equipment assigned to each slot on the character.
         /// </summary>
-        IReadOnlyList<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots { get; }
+        IReadOnlyList<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -63,7 +63,7 @@ namespace GS2Studio.Generated.Character
         new long LevelCap { get; set; }
         new long Experience { get; set; }
         new long NextLevelExperience { get; set; }
-        new IReadOnlyList<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots { get; set; }
+        new IReadOnlyList<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots { get; set; }
     }
 
     internal sealed class MutableCharacter : IMutableCharacter
@@ -82,6 +82,6 @@ namespace GS2Studio.Generated.Character
 
         public long NextLevelExperience { get; set; }
 
-        public IReadOnlyList<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots { get; set; }
+        public IReadOnlyList<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots { get; set; }
     }
 }

@@ -15,11 +15,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.UsageLimit;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Limit;
 
 namespace GS2Studio.Generated.UsageLimitCounter
 {
@@ -30,20 +30,20 @@ namespace GS2Studio.Generated.UsageLimitCounter
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IUsageLimitCounterBinderCollection : IReadOnlyUsageLimitCounterBinderCollection, IDisposable
+    public interface IUsageLimitCounterBinderCollection : IReadOnlyUsageLimitCounterBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyUsageLimitCounterBinder> Comparer { get; set; }
         event Action<IUsageLimitCounterBinder> ItemAdded;
         event Action<IUsageLimitCounterBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromExchangeLimitResetMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeLimitResetMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeLimitFreeUseMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeLimitFreeUseMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeLimitAdUseMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeLimitAdUseMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromLimitLimitUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromLimitLimitUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeLimitResetMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeLimitResetMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeLimitFreeUseMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeLimitFreeUseMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeLimitAdUseMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeLimitAdUseMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromLimitLimitUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromLimitLimitUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -82,7 +82,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public virtual IEnumerator<IActionableUsageLimitCounterBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual UsageLimitCounterBinderCollection? GetRootSource() => _rootSource;
 
@@ -129,13 +129,13 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
     public sealed class UsageLimitCounterBinderCollection : ReadOnlyUsageLimitCounterBinderCollection, IUsageLimitCounterBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
         private readonly string _limit;
         private readonly List<UsageLimitCounterBinder> _binders = new List<UsageLimitCounterBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, UsageLimitCounterBinder> _bindersByRowKey = new Dictionary<string, UsageLimitCounterBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyUsageLimitCounterBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyUsageLimitCounterBinderCollection>>();
         private bool _disposed;
@@ -153,7 +153,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyUsageLimitCounterBinder> _configuredComparer = UsageLimitCounterBinderComparer.Default;
         private IComparer<IReadOnlyUsageLimitCounterBinder> _effectiveComparer =
@@ -165,7 +165,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new UsageLimitCounterBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -190,8 +190,8 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public event Action<IUsageLimitCounterBinder>? ItemRemoved;
 
         public UsageLimitCounterBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string limit)
         {
             _gs2 = gs2;
@@ -202,10 +202,10 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitReset").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitFreeUse").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitAdUse").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Limit.CounterArrayLoader("Limit").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitReset").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitFreeUse").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitAdUse").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Limit.CounterArrayLoader("Limit").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -252,43 +252,43 @@ namespace GS2Studio.Generated.UsageLimitCounter
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitResetMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string limit,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
             await coll.MountFromExchangeLimitResetMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeLimitResetMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeLimitResetMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeLimitResetMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeLimitResetMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLimitResetMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeLimitResetMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitReset");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitReset");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitResetMasterItems", updateVersion)) return;
@@ -300,25 +300,25 @@ namespace GS2Studio.Generated.UsageLimitCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeLimitResetMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeLimitResetMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeLimitResetMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeLimitResetMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitReset");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitReset");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -328,11 +328,11 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLimitResetMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeLimitResetMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeLimitResetMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -346,14 +346,14 @@ namespace GS2Studio.Generated.UsageLimitCounter
             }
         }
 
-        private async Task ReconcileFromExchangeLimitResetMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeLimitResetMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitResetMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeLimitResetMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -365,7 +365,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 if (existing != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeLimitResetMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeLimitResetMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -376,7 +376,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLimitResetMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLimitResetMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -384,18 +384,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_2B66P1TX2CA2EV81HAS32228JF", "foundation-economy-limit-demo", "mdr_2B66P1TX2CA2EV81HAS32228JF", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitResetMasterItems", updateVersion)) return;
@@ -407,7 +407,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -427,18 +427,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitResetMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitResetMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
             ApplyExchangeLimitResetMasterItemTo(model, item);
@@ -447,52 +447,52 @@ namespace GS2Studio.Generated.UsageLimitCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeLimitResetMasterItemTo(MutableUsageLimitCounter model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeLimitResetMasterItemTo(MutableUsageLimitCounter model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private UsageLimitCounterId ExtractExchangeLimitResetMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private UsageLimitCounterId ExtractExchangeLimitResetMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name));
         }
 
-        private string? ExtractExchangeLimitResetMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeLimitResetMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeLimitResetMasterIdentity(item);
             if (EqualityComparer<UsageLimitCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeLimitReset\",\"foundation-economy-limit-demo\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",null,null,\"foundation-economy-limit-demo\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeLimitReset\",\"foundation-economy-limit-demo\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",null,null,\"foundation-economy-limit-demo\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitFreeUseMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string limit,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
             await coll.MountFromExchangeLimitFreeUseMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeLimitFreeUseMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeLimitFreeUseMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeLimitFreeUseMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeLimitFreeUseMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLimitFreeUseMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeLimitFreeUseMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitFreeUse");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitFreeUse");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitFreeUseMasterItems", updateVersion)) return;
@@ -504,25 +504,25 @@ namespace GS2Studio.Generated.UsageLimitCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeLimitFreeUseMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeLimitFreeUseMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeLimitFreeUseMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeLimitFreeUseMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitFreeUse");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitFreeUse");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -532,11 +532,11 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLimitFreeUseMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeLimitFreeUseMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeLimitFreeUseMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -550,14 +550,14 @@ namespace GS2Studio.Generated.UsageLimitCounter
             }
         }
 
-        private async Task ReconcileFromExchangeLimitFreeUseMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeLimitFreeUseMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitFreeUseMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeLimitFreeUseMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -569,7 +569,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 if (existing != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeLimitFreeUseMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeLimitFreeUseMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -580,7 +580,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLimitFreeUseMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLimitFreeUseMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -588,18 +588,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_3QQV27BR5AA419F2032R6T95RZ", "foundation-economy-limit-demo", "mdr_3QQV27BR5AA419F2032R6T95RZ", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitFreeUseMasterItems", updateVersion)) return;
@@ -611,7 +611,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -631,18 +631,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitFreeUseMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitFreeUseMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
             ApplyExchangeLimitFreeUseMasterItemTo(model, item);
@@ -651,52 +651,52 @@ namespace GS2Studio.Generated.UsageLimitCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeLimitFreeUseMasterItemTo(MutableUsageLimitCounter model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeLimitFreeUseMasterItemTo(MutableUsageLimitCounter model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private UsageLimitCounterId ExtractExchangeLimitFreeUseMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private UsageLimitCounterId ExtractExchangeLimitFreeUseMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name));
         }
 
-        private string? ExtractExchangeLimitFreeUseMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeLimitFreeUseMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeLimitFreeUseMasterIdentity(item);
             if (EqualityComparer<UsageLimitCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeLimitFreeUse\",\"foundation-economy-limit-demo\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",null,null,\"foundation-economy-limit-demo\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeLimitFreeUse\",\"foundation-economy-limit-demo\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",null,null,\"foundation-economy-limit-demo\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitAdUseMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string limit,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
             await coll.MountFromExchangeLimitAdUseMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeLimitAdUseMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeLimitAdUseMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeLimitAdUseMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeLimitAdUseMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLimitAdUseMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeLimitAdUseMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitAdUse");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitAdUse");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitAdUseMasterItems", updateVersion)) return;
@@ -708,25 +708,25 @@ namespace GS2Studio.Generated.UsageLimitCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeLimitAdUseMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeLimitAdUseMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeLimitAdUseMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeLimitAdUseMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitAdUse");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("LimitAdUse");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -736,11 +736,11 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeLimitAdUseMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeLimitAdUseMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeLimitAdUseMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -754,14 +754,14 @@ namespace GS2Studio.Generated.UsageLimitCounter
             }
         }
 
-        private async Task ReconcileFromExchangeLimitAdUseMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeLimitAdUseMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitAdUseMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeLimitAdUseMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -773,7 +773,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 if (existing != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeLimitAdUseMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeLimitAdUseMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -784,7 +784,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLimitAdUseMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeLimitAdUseMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -792,18 +792,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit-demo\",\"masterData\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit-demo", "masterData", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "foundation-economy-limit-demo", "mdr_6TC5FMVGD2AE0BT03QA7GCXZS0", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeLimitAdUseMasterItems", updateVersion)) return;
@@ -815,7 +815,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -835,18 +835,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitAdUseMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitAdUseMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
             ApplyExchangeLimitAdUseMasterItemTo(model, item);
@@ -855,52 +855,52 @@ namespace GS2Studio.Generated.UsageLimitCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeLimitAdUseMasterItemTo(MutableUsageLimitCounter model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeLimitAdUseMasterItemTo(MutableUsageLimitCounter model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private UsageLimitCounterId ExtractExchangeLimitAdUseMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private UsageLimitCounterId ExtractExchangeLimitAdUseMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name));
         }
 
-        private string? ExtractExchangeLimitAdUseMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeLimitAdUseMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeLimitAdUseMasterIdentity(item);
             if (EqualityComparer<UsageLimitCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeLimitAdUse\",\"foundation-economy-limit-demo\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",null,null,\"foundation-economy-limit-demo\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeLimitAdUse\",\"foundation-economy-limit-demo\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",null,null,\"foundation-economy-limit-demo\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromLimitLimitUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string limit,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
             await coll.MountFromLimitLimitUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromLimitLimitUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromLimitLimitUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromLimitLimitUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromLimitLimitUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromLimitLimitUserItems");
             _pendingCollectionAxis = "ReconcileFromLimitLimitUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Limit.CounterArrayLoader("Limit");
+                var arrayLoader = new global::Gs2Bind.Gs2Limit.CounterArrayLoader("Limit");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromLimitLimitUserItems", updateVersion)) return;
@@ -912,25 +912,25 @@ namespace GS2Studio.Generated.UsageLimitCounter
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromLimitLimitUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromLimitLimitUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromLimitLimitUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromLimitLimitUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Limit.CounterArrayLoader("Limit");
+            var arrayLoader = new global::Gs2Bind.Gs2Limit.CounterArrayLoader("Limit");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -940,11 +940,11 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     var updateVersion = BeginAxisUpdate("ReconcileFromLimitLimitUserItems");
                     try
                     {
-                        await ReconcileFromLimitLimitUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromLimitLimitUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -958,14 +958,14 @@ namespace GS2Studio.Generated.UsageLimitCounter
             }
         }
 
-        private async Task ReconcileFromLimitLimitUserItems(IList<Gs2.Unity.Gs2Limit.Model.EzCounter> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromLimitLimitUserItems(IList<global::Gs2.Unity.Gs2Limit.Model.EzCounter> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromLimitLimitUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractLimitLimitUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -977,7 +977,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 if (existing != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyLimitLimitUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"limitName\",\"string\"]"] = (object)item.LimitName!, ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"limitName\",\"string\"]"] = (object)item.LimitName!, ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromLimitLimitUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -988,7 +988,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyLimitLimitUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"limitName\",\"string\"]"] = (object)item.LimitName!, ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id)) == 1); }
+                        if (raced != null && EqualityComparer<UsageLimitCounterId>.Default.Equals(raced.Id, nextId)) { ApplyLimitLimitUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"limitName\",\"string\"]"] = (object)item.LimitName!, ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -996,18 +996,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"limitName\",\"string\"]"] = (object)item.LimitName!, ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"limitName\",\"string\"]"] = (object)item.LimitName!, ["[\"foundation-economy-limit\",\"userData\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",\"limit\",\"Counter\",\"counterName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-limit", "userData", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "foundation-economy-limit", "udr_6QV98XRJE8B8R8TDT3FYN967PS", "limit", "Counter", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromLimitLimitUserItems", updateVersion)) return;
@@ -1019,7 +1019,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -1039,18 +1039,18 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<UsageLimitCounterBinder?> BuildBinderFromLimitLimitUserItem(Gs2.Unity.Gs2Limit.Model.EzCounter item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<UsageLimitCounterBinder?> BuildBinderFromLimitLimitUserItem(global::Gs2.Unity.Gs2Limit.Model.EzCounter item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
             ApplyLimitLimitUserItemTo(model, item);
@@ -1059,25 +1059,25 @@ namespace GS2Studio.Generated.UsageLimitCounter
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyLimitLimitUserItemTo(MutableUsageLimitCounter model, Gs2.Unity.Gs2Limit.Model.EzCounter item)
+        private static void ApplyLimitLimitUserItemTo(MutableUsageLimitCounter model, global::Gs2.Unity.Gs2Limit.Model.EzCounter item)
         {
             _ = item;
             _ = model;
         }
 
-        private UsageLimitCounterId ExtractLimitLimitUserIdentity(Gs2.Unity.Gs2Limit.Model.EzCounter item)
+        private UsageLimitCounterId ExtractLimitLimitUserIdentity(global::Gs2.Unity.Gs2Limit.Model.EzCounter item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name));
         }
 
-        private string? ExtractLimitLimitUserRowKey(Gs2.Unity.Gs2Limit.Model.EzCounter item)
+        private string? ExtractLimitLimitUserRowKey(global::Gs2.Unity.Gs2Limit.Model.EzCounter item)
         {
             var id = ExtractLimitLimitUserIdentity(item);
             if (EqualityComparer<UsageLimitCounterId>.Default.Equals(id, default)) return null;
             var __key0 = item.LimitName;
             var __key1 = item.Name;
             if (string.IsNullOrEmpty(__key0) || string.IsNullOrEmpty(__key1)) return null;
-            return string.Concat("[\"user\",\"LimitLimit\",null,null,\"foundation-economy-limit\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",null,null,\"limit\",\"Counter\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
+            return string.Concat("[\"user\",\"LimitLimit\",null,null,\"foundation-economy-limit\",\"udr_6QV98XRJE8B8R8TDT3FYN967PS\",null,null,\"limit\",\"Counter\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
         }
 
         internal sealed class UsageLimitCounterBinderComparer : IComparer<IReadOnlyUsageLimitCounterBinder>

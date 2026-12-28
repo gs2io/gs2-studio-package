@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Money2.Model;
-using Gs2Bind.Gs2Money2;
+using global::Gs2.Unity.Gs2Money2.Model;
+using global::Gs2Bind.Gs2Money2;
 
 namespace GS2Studio.Generated.Wallet
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.Wallet
     {
         Task<IWalletBinder> CreateAsync(
             WalletId id, int slot,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataMoney2Wallet_1 = null);
-        IWalletBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IWalletBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultWalletBinderFactory : IWalletBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.Wallet
 
         public async Task<IWalletBinder> CreateAsync(
             WalletId id, int slot,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataMoney2Wallet_1 = null)
         {
             return await WalletBinder.CreateAsync(id, slot, gs2, session, cancellationToken, __sdk__userdataMoney2Wallet_1);
         }
-        public IWalletBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IWalletBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new WalletBinderCollection(gs2, session);
         }

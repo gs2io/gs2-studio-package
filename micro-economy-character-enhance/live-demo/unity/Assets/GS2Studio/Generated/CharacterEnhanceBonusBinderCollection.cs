@@ -25,13 +25,13 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface ICharacterEnhanceBonusBinderCollection : IReadOnlyCharacterEnhanceBonusBinderCollection, IDisposable
+    public interface ICharacterEnhanceBonusBinderCollection : IReadOnlyCharacterEnhanceBonusBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyCharacterEnhanceBonusBinder> Comparer { get; set; }
         event Action<ICharacterEnhanceBonusBinder> ItemAdded;
         event Action<ICharacterEnhanceBonusBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromOverlayAsync(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task MountFromOverlayAsync(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -70,7 +70,7 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
         public virtual IEnumerator<IActionableCharacterEnhanceBonusBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual CharacterEnhanceBonusBinderCollection? GetRootSource() => _rootSource;
 
@@ -117,17 +117,17 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
 
     public sealed class CharacterEnhanceBonusBinderCollection : ReadOnlyCharacterEnhanceBonusBinderCollection, ICharacterEnhanceBonusBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<CharacterEnhanceBonusBinder> _binders = new List<CharacterEnhanceBonusBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterEnhanceBonusBinder> _bindersByRowKey = new Dictionary<string, CharacterEnhanceBonusBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyCharacterEnhanceBonusBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyCharacterEnhanceBonusBinderCollection>>();
         private bool _disposed;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyCharacterEnhanceBonusBinder> _configuredComparer = CharacterEnhanceBonusBinderComparer.Default;
         private IComparer<IReadOnlyCharacterEnhanceBonusBinder> _effectiveComparer =
@@ -139,7 +139,7 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new CharacterEnhanceBonusBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -164,8 +164,8 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
         public event Action<ICharacterEnhanceBonusBinder>? ItemRemoved;
 
         public CharacterEnhanceBonusBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -221,29 +221,29 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterEnhanceBonusBinderCollection> CreateFromOverlayAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new CharacterEnhanceBonusBinderCollection(gs2, session);
             await coll.MountFromOverlayAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromOverlayAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromOverlayAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -289,7 +289,7 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var staleRowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(staleRowKey, out var binder)) continue;
@@ -309,11 +309,11 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }

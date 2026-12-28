@@ -18,16 +18,16 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/UsageLimitCounter/Value/NextResetInValue")]
-    public sealed class UsageLimitCounterNextResetInValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/UsageLimitCounter/Value/NextResetInValue")]
+    public sealed class UsageLimitCounterNextResetInValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private UsageLimitCounterHandlerBase? _handler;
-        [SerializeField] private UnityEvent<DateTime> _onUpdate = new UnityEvent<DateTime>();
-        [SerializeField] private UnityEvent<DateTime> _onSelect = new UnityEvent<DateTime>();
+        [global::UnityEngine.SerializeField] private UsageLimitCounterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onUpdate = new UnityEvent<global::System.DateTime>();
+        [global::UnityEngine.SerializeField] private UnityEvent<global::System.DateTime> _onSelect = new UnityEvent<global::System.DateTime>();
 
-        public UnityEvent<DateTime> OnUpdate => _onUpdate;
-        public UnityEvent<DateTime> OnSelect => _onSelect;
+        public UnityEvent<global::System.DateTime> OnUpdate => _onUpdate;
+        public UnityEvent<global::System.DateTime> OnSelect => _onSelect;
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataLimitLimitLimitModel" };
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(UsageLimitCounterNextResetInValue)} on '{name}': no UsageLimitCounterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -85,12 +85,12 @@ namespace GS2Studio.Generated.UsageLimitCounter.UI
             if (binder == null) return;
             if (binder.LoadedUserdataLimitLimitLimitModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(UsageLimitCounterNextResetInValue)} on '{name}': this row's mount surface did not run UserdataLimitLimitLimitModel, which fills what this component reads (NextResetAt); those readings render as their default, not as an absent value.", this);
         }
 
         /// <summary>Selection consumers own persistence; publishing a choice does not mutate the displayed model.</summary>
-        public void Select(DateTime value)
+        public void Select(global::System.DateTime value)
         {
             _onSelect.Invoke(value);
         }

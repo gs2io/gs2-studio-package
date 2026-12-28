@@ -15,11 +15,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.EquipmentCategory;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 
 namespace GS2Studio.Generated.Equipment
 {
@@ -30,18 +30,18 @@ namespace GS2Studio.Generated.Equipment
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IEquipmentBinderCollection : IReadOnlyEquipmentBinderCollection, IDisposable
+    public interface IEquipmentBinderCollection : IReadOnlyEquipmentBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyEquipmentBinder> Comparer { get; set; }
         event Action<IEquipmentBinder> ItemAdded;
         event Action<IEquipmentBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromInventoryEquipmentMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromInventoryEquipmentMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeEquipmentDiscardMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeEquipmentDiscardMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromInventoryEquipmentUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromInventoryEquipmentUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromInventoryEquipmentMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromInventoryEquipmentMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeEquipmentDiscardMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeEquipmentDiscardMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromInventoryEquipmentUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromInventoryEquipmentUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -80,7 +80,7 @@ namespace GS2Studio.Generated.Equipment
         public virtual IEnumerator<IActionableEquipmentBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual EquipmentBinderCollection? GetRootSource() => _rootSource;
 
@@ -127,13 +127,13 @@ namespace GS2Studio.Generated.Equipment
 
     public sealed class EquipmentBinderCollection : ReadOnlyEquipmentBinderCollection, IEquipmentBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<EquipmentBinder> _binders = new List<EquipmentBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EquipmentBinder> _bindersByRowKey = new Dictionary<string, EquipmentBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyEquipmentBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyEquipmentBinderCollection>>();
         private bool _disposed;
@@ -151,7 +151,7 @@ namespace GS2Studio.Generated.Equipment
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyEquipmentBinder> _configuredComparer = EquipmentBinderComparer.Default;
         private IComparer<IReadOnlyEquipmentBinder> _effectiveComparer =
@@ -163,7 +163,7 @@ namespace GS2Studio.Generated.Equipment
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new EquipmentBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -188,8 +188,8 @@ namespace GS2Studio.Generated.Equipment
         public event Action<IEquipmentBinder>? ItemRemoved;
 
         public EquipmentBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -198,9 +198,9 @@ namespace GS2Studio.Generated.Equipment
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Inventory.ItemModelArrayLoader("Equipment", "Equipment").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EquipmentDiscard").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Inventory.ItemSetArrayLoader("Equipment", "Equipment").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Inventory.ItemModelArrayLoader("Equipment", "Equipment").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EquipmentDiscard").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Inventory.ItemSetArrayLoader("Equipment", "Equipment").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -247,42 +247,42 @@ namespace GS2Studio.Generated.Equipment
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromInventoryEquipmentMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EquipmentBinderCollection(gs2, session);
             await coll.MountFromInventoryEquipmentMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromInventoryEquipmentMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromInventoryEquipmentMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromInventoryEquipmentMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromInventoryEquipmentMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromInventoryEquipmentMasterItems");
             _pendingCollectionAxis = "ReconcileFromInventoryEquipmentMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Inventory.ItemModelArrayLoader("Equipment", "Equipment");
+                var arrayLoader = new global::Gs2Bind.Gs2Inventory.ItemModelArrayLoader("Equipment", "Equipment");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromInventoryEquipmentMasterItems", updateVersion)) return;
@@ -294,25 +294,25 @@ namespace GS2Studio.Generated.Equipment
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromInventoryEquipmentMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromInventoryEquipmentMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromInventoryEquipmentMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromInventoryEquipmentMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Inventory.ItemModelArrayLoader("Equipment", "Equipment");
+            var arrayLoader = new global::Gs2Bind.Gs2Inventory.ItemModelArrayLoader("Equipment", "Equipment");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -322,11 +322,11 @@ namespace GS2Studio.Generated.Equipment
                     var updateVersion = BeginAxisUpdate("ReconcileFromInventoryEquipmentMasterItems");
                     try
                     {
-                        await ReconcileFromInventoryEquipmentMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromInventoryEquipmentMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -340,14 +340,14 @@ namespace GS2Studio.Generated.Equipment
             }
         }
 
-        private async Task ReconcileFromInventoryEquipmentMasterItems(IList<Gs2.Unity.Gs2Inventory.Model.EzItemModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromInventoryEquipmentMasterItems(IList<global::Gs2.Unity.Gs2Inventory.Model.EzItemModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryEquipmentMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractInventoryEquipmentMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -359,7 +359,7 @@ namespace GS2Studio.Generated.Equipment
                 if (existing != null && EqualityComparer<EquipmentId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyInventoryEquipmentMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"masterData\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"masterData\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromInventoryEquipmentMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -370,7 +370,7 @@ namespace GS2Studio.Generated.Equipment
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EquipmentId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryEquipmentMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"masterData\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<EquipmentId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryEquipmentMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"masterData\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -378,18 +378,18 @@ namespace GS2Studio.Generated.Equipment
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"masterData\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"masterData\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\",\"itemName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "masterData", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "foundation-economy-equipment", "mdr_74CE4M8X7P8HTVNAF9MV0BHSG7", "inventory", "ItemModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryEquipmentMasterItems", updateVersion)) return;
@@ -401,7 +401,7 @@ namespace GS2Studio.Generated.Equipment
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -421,18 +421,18 @@ namespace GS2Studio.Generated.Equipment
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EquipmentBinder?> BuildBinderFromInventoryEquipmentMasterItem(Gs2.Unity.Gs2Inventory.Model.EzItemModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EquipmentBinder?> BuildBinderFromInventoryEquipmentMasterItem(global::Gs2.Unity.Gs2Inventory.Model.EzItemModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EquipmentBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EquipmentId) : new EquipmentId(item.Name)), string.Empty);
             ApplyInventoryEquipmentMasterItemTo(model, item);
@@ -441,51 +441,51 @@ namespace GS2Studio.Generated.Equipment
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyInventoryEquipmentMasterItemTo(MutableEquipment model, Gs2.Unity.Gs2Inventory.Model.EzItemModel item)
+        private static void ApplyInventoryEquipmentMasterItemTo(MutableEquipment model, global::Gs2.Unity.Gs2Inventory.Model.EzItemModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private EquipmentId ExtractInventoryEquipmentMasterIdentity(Gs2.Unity.Gs2Inventory.Model.EzItemModel item)
+        private EquipmentId ExtractInventoryEquipmentMasterIdentity(global::Gs2.Unity.Gs2Inventory.Model.EzItemModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(EquipmentId) : new EquipmentId(item.Name));
         }
 
-        private string? ExtractInventoryEquipmentMasterRowKey(Gs2.Unity.Gs2Inventory.Model.EzItemModel item)
+        private string? ExtractInventoryEquipmentMasterRowKey(global::Gs2.Unity.Gs2Inventory.Model.EzItemModel item)
         {
             var id = ExtractInventoryEquipmentMasterIdentity(item);
             if (EqualityComparer<EquipmentId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"InventoryEquipment\",\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",null,null,\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"InventoryEquipment\",\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",null,null,\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromExchangeEquipmentDiscardMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EquipmentBinderCollection(gs2, session);
             await coll.MountFromExchangeEquipmentDiscardMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeEquipmentDiscardMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeEquipmentDiscardMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeEquipmentDiscardMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeEquipmentDiscardMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEquipmentDiscardMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeEquipmentDiscardMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EquipmentDiscard");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EquipmentDiscard");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeEquipmentDiscardMasterItems", updateVersion)) return;
@@ -497,25 +497,25 @@ namespace GS2Studio.Generated.Equipment
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeEquipmentDiscardMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeEquipmentDiscardMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeEquipmentDiscardMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeEquipmentDiscardMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EquipmentDiscard");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EquipmentDiscard");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -525,11 +525,11 @@ namespace GS2Studio.Generated.Equipment
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEquipmentDiscardMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeEquipmentDiscardMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeEquipmentDiscardMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -543,14 +543,14 @@ namespace GS2Studio.Generated.Equipment
             }
         }
 
-        private async Task ReconcileFromExchangeEquipmentDiscardMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeEquipmentDiscardMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeEquipmentDiscardMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeEquipmentDiscardMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -562,7 +562,7 @@ namespace GS2Studio.Generated.Equipment
                 if (existing != null && EqualityComparer<EquipmentId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeEquipmentDiscardMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment-demo\",\"masterData\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment-demo\",\"masterData\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeEquipmentDiscardMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -573,7 +573,7 @@ namespace GS2Studio.Generated.Equipment
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EquipmentId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEquipmentDiscardMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment-demo\",\"masterData\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<EquipmentId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEquipmentDiscardMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment-demo\",\"masterData\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -581,18 +581,18 @@ namespace GS2Studio.Generated.Equipment
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment-demo\",\"masterData\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment-demo\",\"masterData\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment-demo", "masterData", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "foundation-economy-equipment-demo", "mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeEquipmentDiscardMasterItems", updateVersion)) return;
@@ -604,7 +604,7 @@ namespace GS2Studio.Generated.Equipment
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -624,18 +624,18 @@ namespace GS2Studio.Generated.Equipment
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EquipmentBinder?> BuildBinderFromExchangeEquipmentDiscardMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EquipmentBinder?> BuildBinderFromExchangeEquipmentDiscardMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EquipmentBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EquipmentId) : new EquipmentId(item.Name)), string.Empty);
             ApplyExchangeEquipmentDiscardMasterItemTo(model, item);
@@ -644,51 +644,51 @@ namespace GS2Studio.Generated.Equipment
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeEquipmentDiscardMasterItemTo(MutableEquipment model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeEquipmentDiscardMasterItemTo(MutableEquipment model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private EquipmentId ExtractExchangeEquipmentDiscardMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private EquipmentId ExtractExchangeEquipmentDiscardMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(EquipmentId) : new EquipmentId(item.Name));
         }
 
-        private string? ExtractExchangeEquipmentDiscardMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeEquipmentDiscardMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeEquipmentDiscardMasterIdentity(item);
             if (EqualityComparer<EquipmentId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeEquipmentDiscard\",\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",null,null,\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeEquipmentDiscard\",\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",null,null,\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromInventoryEquipmentUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EquipmentBinderCollection(gs2, session);
             await coll.MountFromInventoryEquipmentUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromInventoryEquipmentUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromInventoryEquipmentUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromInventoryEquipmentUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromInventoryEquipmentUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromInventoryEquipmentUserItems");
             _pendingCollectionAxis = "ReconcileFromInventoryEquipmentUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Inventory.ItemSetArrayLoader("Equipment", "Equipment");
+                var arrayLoader = new global::Gs2Bind.Gs2Inventory.ItemSetArrayLoader("Equipment", "Equipment");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromInventoryEquipmentUserItems", updateVersion)) return;
@@ -700,25 +700,25 @@ namespace GS2Studio.Generated.Equipment
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromInventoryEquipmentUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromInventoryEquipmentUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromInventoryEquipmentUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromInventoryEquipmentUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Inventory.ItemSetArrayLoader("Equipment", "Equipment");
+            var arrayLoader = new global::Gs2Bind.Gs2Inventory.ItemSetArrayLoader("Equipment", "Equipment");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -728,11 +728,11 @@ namespace GS2Studio.Generated.Equipment
                     var updateVersion = BeginAxisUpdate("ReconcileFromInventoryEquipmentUserItems");
                     try
                     {
-                        await ReconcileFromInventoryEquipmentUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromInventoryEquipmentUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -746,14 +746,14 @@ namespace GS2Studio.Generated.Equipment
             }
         }
 
-        private async Task ReconcileFromInventoryEquipmentUserItems(IList<Gs2.Unity.Gs2Inventory.Model.EzItemSet> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromInventoryEquipmentUserItems(IList<global::Gs2.Unity.Gs2Inventory.Model.EzItemSet> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryEquipmentUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractInventoryEquipmentUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -765,7 +765,7 @@ namespace GS2Studio.Generated.Equipment
                 if (existing != null && EqualityComparer<EquipmentId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyInventoryEquipmentUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemName\",\"string\"]"] = (object)item.ItemName!, ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemSetName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemName\",\"string\"]"] = (object)item.ItemName!, ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemSetName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromInventoryEquipmentUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -776,7 +776,7 @@ namespace GS2Studio.Generated.Equipment
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EquipmentId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryEquipmentUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemName\",\"string\"]"] = (object)item.ItemName!, ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemSetName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id)) == 1); }
+                        if (raced != null && EqualityComparer<EquipmentId>.Default.Equals(raced.Id, nextId)) { ApplyInventoryEquipmentUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemName\",\"string\"]"] = (object)item.ItemName!, ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemSetName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -784,18 +784,18 @@ namespace GS2Studio.Generated.Equipment
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemName\",\"string\"]"] = (object)item.ItemName!, ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemSetName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemName\",\"string\"]"] = (object)item.ItemName!, ["[\"foundation-economy-equipment\",\"userData\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",\"inventory\",\"ItemSet\",\"itemSetName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-equipment", "userData", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "foundation-economy-equipment", "udr_6RWZH5HSNCACRV1YWW9AG4J6A4", "inventory", "ItemSet", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromInventoryEquipmentUserItems", updateVersion)) return;
@@ -807,7 +807,7 @@ namespace GS2Studio.Generated.Equipment
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -827,18 +827,18 @@ namespace GS2Studio.Generated.Equipment
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EquipmentBinder?> BuildBinderFromInventoryEquipmentUserItem(Gs2.Unity.Gs2Inventory.Model.EzItemSet item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EquipmentBinder?> BuildBinderFromInventoryEquipmentUserItem(global::Gs2.Unity.Gs2Inventory.Model.EzItemSet item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EquipmentBinder.CreateModel((string.IsNullOrEmpty(item.ItemName) ? default(EquipmentId) : new EquipmentId(item.ItemName)), item.Name);
             ApplyInventoryEquipmentUserItemTo(model, item);
@@ -847,24 +847,24 @@ namespace GS2Studio.Generated.Equipment
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyInventoryEquipmentUserItemTo(MutableEquipment model, Gs2.Unity.Gs2Inventory.Model.EzItemSet item)
+        private static void ApplyInventoryEquipmentUserItemTo(MutableEquipment model, global::Gs2.Unity.Gs2Inventory.Model.EzItemSet item)
         {
             EquipmentBinder.ApplyUserdataInventoryEquipmentItemModel(model, item);
         }
 
-        private EquipmentId ExtractInventoryEquipmentUserIdentity(Gs2.Unity.Gs2Inventory.Model.EzItemSet item)
+        private EquipmentId ExtractInventoryEquipmentUserIdentity(global::Gs2.Unity.Gs2Inventory.Model.EzItemSet item)
         {
             return (string.IsNullOrEmpty(item.ItemName) ? default(EquipmentId) : new EquipmentId(item.ItemName));
         }
 
-        private string? ExtractInventoryEquipmentUserRowKey(Gs2.Unity.Gs2Inventory.Model.EzItemSet item)
+        private string? ExtractInventoryEquipmentUserRowKey(global::Gs2.Unity.Gs2Inventory.Model.EzItemSet item)
         {
             var id = ExtractInventoryEquipmentUserIdentity(item);
             if (EqualityComparer<EquipmentId>.Default.Equals(id, default)) return null;
             var __key0 = item.ItemName;
             var __key1 = item.Name;
             if (string.IsNullOrEmpty(__key0) || string.IsNullOrEmpty(__key1)) return null;
-            return string.Concat("[\"user\",\"InventoryEquipment\",null,null,\"foundation-economy-equipment\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",null,null,\"inventory\",\"ItemSet\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
+            return string.Concat("[\"user\",\"InventoryEquipment\",null,null,\"foundation-economy-equipment\",\"udr_6RWZH5HSNCACRV1YWW9AG4J6A4\",null,null,\"inventory\",\"ItemSet\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
         }
 
         internal sealed class EquipmentBinderComparer : IComparer<IReadOnlyEquipmentBinder>

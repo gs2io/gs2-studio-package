@@ -20,10 +20,10 @@ namespace GS2Studio.Generated.GuildRole
     {
         Task<IGuildRoleBinder> CreateAsync(
             GuildRoleId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
-        IGuildRoleBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        IGuildRoleBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultGuildRoleBinderFactory : IGuildRoleBinderFactory
@@ -32,13 +32,13 @@ namespace GS2Studio.Generated.GuildRole
 
         public async Task<IGuildRoleBinder> CreateAsync(
             GuildRoleId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await GuildRoleBinder.CreateAsync(id, gs2, session, cancellationToken);
         }
-        public IGuildRoleBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IGuildRoleBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new GuildRoleBinderCollection(gs2, session);
         }

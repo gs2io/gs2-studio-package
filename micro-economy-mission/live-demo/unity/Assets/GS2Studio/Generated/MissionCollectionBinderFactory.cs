@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Mission.Model;
-using Gs2Bind.Gs2Mission;
+using global::Gs2.Unity.Gs2Mission.Model;
+using global::Gs2Bind.Gs2Mission;
 
 namespace GS2Studio.Generated.MissionCollection
 {
@@ -22,12 +22,12 @@ namespace GS2Studio.Generated.MissionCollection
     {
         Task<IMissionCollectionBinder> CreateAsync(
             MissionCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null,
             string? __sdk__userdataMissionMissionMissionGroupModel_1 = null);
-        IMissionCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IMissionCollectionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultMissionCollectionBinderFactory : IMissionCollectionBinderFactory
@@ -36,15 +36,15 @@ namespace GS2Studio.Generated.MissionCollection
 
         public async Task<IMissionCollectionBinder> CreateAsync(
             MissionCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__missionMissionNamespaceMissionGroupModel_1 = null,
             string? __sdk__userdataMissionMissionMissionGroupModel_1 = null)
         {
             return await MissionCollectionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__missionMissionNamespaceMissionGroupModel_1, __sdk__userdataMissionMissionMissionGroupModel_1);
         }
-        public IMissionCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IMissionCollectionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new MissionCollectionBinderCollection(gs2, session);
         }

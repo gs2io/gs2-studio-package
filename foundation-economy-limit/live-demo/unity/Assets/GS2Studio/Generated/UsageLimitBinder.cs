@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Limit;
 
 namespace GS2Studio.Generated.UsageLimit
 {
@@ -28,13 +28,13 @@ namespace GS2Studio.Generated.UsageLimit
     public interface IActionableUsageLimitBinder : IReadOnlyUsageLimitBinder
     {
         UsageLimitBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task<GS2Studio.Generated.UsageLimitCounter.IReadOnlyUsageLimitCounterBinderCollection> GetUsageLimitCounters(CancellationToken cancellationToken = default);
+        Task<global::GS2Studio.Generated.UsageLimitCounter.IReadOnlyUsageLimitCounterBinderCollection> GetUsageLimitCounters(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IUsageLimitBinder : IActionableUsageLimitBinder, IDisposable
+    public interface IUsageLimitBinder : IActionableUsageLimitBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -43,8 +43,8 @@ namespace GS2Studio.Generated.UsageLimit
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableUsageLimit _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableUsageLimit MutableModel => _model;
@@ -61,13 +61,13 @@ namespace GS2Studio.Generated.UsageLimit
         /// <inheritdoc cref="UsageLimit.Days" />
         public int? Days => _model.Days;
         /// <inheritdoc cref="UsageLimit.AnchorTimestamp" />
-        public DateTime? AnchorTimestamp => _model.AnchorTimestamp;
+        public global::System.DateTime? AnchorTimestamp => _model.AnchorTimestamp;
 
-        private protected ReadOnlyUsageLimitBinder(MutableUsageLimit model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyUsageLimitBinder(MutableUsageLimit model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -100,7 +100,7 @@ namespace GS2Studio.Generated.UsageLimit
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -113,18 +113,18 @@ namespace GS2Studio.Generated.UsageLimit
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public UsageLimit Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public UsageLimit Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableUsageLimit? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableUsageLimit
@@ -174,8 +174,8 @@ namespace GS2Studio.Generated.UsageLimit
                     set { __setDays = true; __valueDays = value; }
                 }
                 internal bool __setAnchorTimestamp;
-                internal DateTime? __valueAnchorTimestamp = default!;
-                public DateTime? AnchorTimestamp
+                internal global::System.DateTime? __valueAnchorTimestamp = default!;
+                public global::System.DateTime? AnchorTimestamp
                 {
                     get => __setAnchorTimestamp ? __valueAnchorTimestamp : __scopeOwner.Value.AnchorTimestamp;
                     set { __setAnchorTimestamp = true; __valueAnchorTimestamp = value; }
@@ -183,7 +183,7 @@ namespace GS2Studio.Generated.UsageLimit
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -235,24 +235,24 @@ namespace GS2Studio.Generated.UsageLimit
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection? _usageLimitCountersRoot;
-        private Task<GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection>? _usageLimitCountersRootTask;
+        private global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection? _usageLimitCountersRoot;
+        private Task<global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection>? _usageLimitCountersRootTask;
 
-        private readonly Gs2Bind.Gs2Limit.LimitModelLoader __limitLimitNamespaceLimitModelLoader;
+        private readonly global::Gs2Bind.Gs2Limit.LimitModelLoader __limitLimitNamespaceLimitModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal UsageLimitBinder(
             MutableUsageLimit model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__limitLimitNamespaceLimitModel_1 = null
         ) : base(model, gs2, session)
         {
 
-            __limitLimitNamespaceLimitModelLoader = new Gs2Bind.Gs2Limit.LimitModelLoader("Limit", (string.IsNullOrEmpty(__sdk__limitLimitNamespaceLimitModel_1) ? _model.Id : __sdk__limitLimitNamespaceLimitModel_1!));
+            __limitLimitNamespaceLimitModelLoader = new global::Gs2Bind.Gs2Limit.LimitModelLoader("Limit", (string.IsNullOrEmpty(__sdk__limitLimitNamespaceLimitModel_1) ? _model.Id : __sdk__limitLimitNamespaceLimitModel_1!));
         }
 
 
@@ -266,9 +266,9 @@ namespace GS2Studio.Generated.UsageLimit
 
         public static async Task<UsageLimitBinder> CreateAsync(
             UsageLimitId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__limitLimitNamespaceLimitModel_1 = null)
         {
             var model = CreateModel(id);
@@ -276,7 +276,7 @@ namespace GS2Studio.Generated.UsageLimit
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -286,7 +286,7 @@ namespace GS2Studio.Generated.UsageLimit
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__limitLimitNamespaceLimitModelLoader.Subscribe(
@@ -294,9 +294,9 @@ namespace GS2Studio.Generated.UsageLimit
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyLimitLimitNamespaceLimitModel(_model, value);
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -312,7 +312,7 @@ namespace GS2Studio.Generated.UsageLimit
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(UsageLimitBinder));
             }
         }
 
@@ -324,7 +324,7 @@ namespace GS2Studio.Generated.UsageLimit
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(UsageLimitBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -346,11 +346,11 @@ namespace GS2Studio.Generated.UsageLimit
             _unsubscribers.Clear();
             _usageLimitCountersRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.UsageLimitCounter.IReadOnlyUsageLimitCounterBinderCollection> GetUsageLimitCounters(CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.UsageLimitCounter.IReadOnlyUsageLimitCounterBinderCollection> GetUsageLimitCounters(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureUsageLimitCountersRootAsync(cancellationToken);
@@ -359,14 +359,14 @@ namespace GS2Studio.Generated.UsageLimit
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection> EnsureUsageLimitCountersRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection> EnsureUsageLimitCountersRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
             if (_usageLimitCountersRootTask == null)
             {
                 _usageLimitCountersRootTask = BuildUsageLimitCountersRootAsync(cancellationToken);
             }
             var task = _usageLimitCountersRootTask;
-            GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection root;
+            global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection root;
             try
             {
                 root = await task;
@@ -382,9 +382,9 @@ namespace GS2Studio.Generated.UsageLimit
             return _usageLimitCountersRoot;
         }
 
-        private async Task<GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection> BuildUsageLimitCountersRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection> BuildUsageLimitCountersRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection.CreateFromExchangeLimitResetMasterDataAsync(_gs2, _session, _model.Id, cancellationToken);
+            var root = await global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterBinderCollection.CreateFromExchangeLimitResetMasterDataAsync(_gs2, _session, _model.Id, cancellationToken);
             try { root.SubscribeFromExchangeLimitResetMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -393,11 +393,11 @@ namespace GS2Studio.Generated.UsageLimit
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyLimitLimitNamespaceLimitModel(IMutableUsageLimit model, Gs2.Unity.Gs2Limit.Model.EzLimitModel? source)
+        public static void ApplyLimitLimitNamespaceLimitModel(IMutableUsageLimit model, global::Gs2.Unity.Gs2Limit.Model.EzLimitModel? source)
         {
             if (source != null)
             {
-                model.AnchorTimestamp = source.AnchorTimestamp == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.AnchorTimestamp).UtcDateTime;
+                model.AnchorTimestamp = source.AnchorTimestamp == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.AnchorTimestamp).UtcDateTime;
                 model.Days = source.Days;
                 model.ResetDayOfMonth = source.ResetDayOfMonth;
                 model.ResetDayOfWeek = source.ResetDayOfWeek;

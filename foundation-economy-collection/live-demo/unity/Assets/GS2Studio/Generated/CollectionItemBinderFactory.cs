@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Inventory;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.CollectionItem
@@ -25,9 +25,9 @@ namespace GS2Studio.Generated.CollectionItem
     {
         Task<ICollectionItemBinder> CreateAsync(
             CollectionItemId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
             string? __sdk__exchangeCollectionUpgradeNamespaceRateModel_1 = null,
@@ -46,7 +46,7 @@ namespace GS2Studio.Generated.CollectionItem
             string? __sdk__userdataInventoryCollectionStarSimpleItemModel_2 = null,
             string? __sdk__userdataInventoryCollectionSimpleItemModel_2 = null,
             string? __sdk__userdataInventoryCollectionItemModel_2 = null);
-        ICollectionItemBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ICollectionItemBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCollectionItemBinderFactory : ICollectionItemBinderFactory
@@ -55,9 +55,9 @@ namespace GS2Studio.Generated.CollectionItem
 
         public async Task<ICollectionItemBinder> CreateAsync(
             CollectionItemId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionVerifyAction_1 = null,
             string? __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2 = null,
             string? __sdk__exchangeCollectionUpgradeNamespaceRateModel_1 = null,
@@ -79,7 +79,7 @@ namespace GS2Studio.Generated.CollectionItem
         {
             return await CollectionItemBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__transactionVerifyAction_1, __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2, __sdk__exchangeCollectionUpgradeNamespaceRateModel_1, __sdk__transactionAcquireAction_1, __sdk__transactionAcquireAction2_1, __sdk__exchangeCollectionStartOverNamespaceRateModel_1, __sdk__exchangeCollectionGetOneNamespaceRateModel_1, __sdk__transactionConsumeAction_1, __sdk__transactionConsumeAction2_1, __sdk__transactionAcquireAction3_1, __sdk__transactionAcquireAction4_1, __sdk__transactionAcquireAction5_1, __sdk__exchangeCollectionGetThreeNamespaceRateModel_1, __sdk__inventoryCollectionNamespaceSimpleInventoryModelSimpleItemModel_2, __sdk__inventoryCollectionNamespaceInventoryModelItemModel_2, __sdk__userdataInventoryCollectionStarSimpleItemModel_2, __sdk__userdataInventoryCollectionSimpleItemModel_2, __sdk__userdataInventoryCollectionItemModel_2);
         }
-        public ICollectionItemBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICollectionItemBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CollectionItemBinderCollection(gs2, session);
         }

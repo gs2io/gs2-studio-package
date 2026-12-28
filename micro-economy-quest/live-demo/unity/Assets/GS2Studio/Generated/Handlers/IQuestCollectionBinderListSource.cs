@@ -8,8 +8,8 @@
 using System;
 using System.Collections.Generic;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.QuestCollection
@@ -20,6 +20,6 @@ namespace GS2Studio.Generated.QuestCollection
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableQuestCollectionBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

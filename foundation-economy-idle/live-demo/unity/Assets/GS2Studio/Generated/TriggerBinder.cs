@@ -14,11 +14,11 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Schedule;
 using Gs2.Util.LitJson;
 using GS2Studio.Generated.Runtime;
 
@@ -54,35 +54,35 @@ namespace GS2Studio.Generated.Trigger
         TriggerMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeTriggerClearMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeTriggerExtendNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeTriggerExtendNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeTriggerClearMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeTriggerExtendNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Schedule.TriggerLoader</c> load on <c>__userdataScheduleTriggerLoader</c> or its composition from a list item. False means this path does not supply <c>ExpiresAt</c>, <c>TriggeredAt</c>, <c>Triggered</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Schedule.TriggerLoader</c> load on <c>__userdataScheduleTriggerLoader</c> or its composition from a list item. False means this path does not supply <c>ExpiresAt</c>, <c>TriggeredAt</c>, <c>Triggered</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeTriggerClearMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeTriggerExtendMaster: does not supply SDK backing key name.</remarks>
         bool LoadedUserdataScheduleTrigger { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeTriggerClearNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeTriggerClearNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeTriggerExtendMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeTriggerClearNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader</c> load on <c>__transactionConsumeActionLoader</c>. False means this path does not supply <c>Id</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeTriggerExtendMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
@@ -93,15 +93,15 @@ namespace GS2Studio.Generated.Trigger
     public interface IActionableTriggerBinder : IReadOnlyTriggerBinder
     {
         TriggerBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Extend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task Clear(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
-        Task<GS2Studio.Generated.TriggerPull.IReadOnlyTriggerPullBinderCollection> GetTriggerPulls(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task Extend(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Clear(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        Task<global::GS2Studio.Generated.TriggerPull.IReadOnlyTriggerPullBinderCollection> GetTriggerPulls(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ITriggerBinder : IActionableTriggerBinder, IDisposable
+    public interface ITriggerBinder : IActionableTriggerBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -110,8 +110,8 @@ namespace GS2Studio.Generated.Trigger
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableTrigger _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableTrigger MutableModel => _model;
@@ -120,9 +120,9 @@ namespace GS2Studio.Generated.Trigger
         /// <inheritdoc cref="Trigger.Triggered" />
         public bool Triggered => _model.Triggered;
         /// <inheritdoc cref="Trigger.TriggeredAt" />
-        public DateTime TriggeredAt => _model.TriggeredAt;
+        public global::System.DateTime TriggeredAt => _model.TriggeredAt;
         /// <inheritdoc cref="Trigger.ExpiresAt" />
-        public DateTime ExpiresAt => _model.ExpiresAt;
+        public global::System.DateTime ExpiresAt => _model.ExpiresAt;
 
         /// <inheritdoc />
         public abstract TriggerMountSurface MountSurface { get; }
@@ -143,11 +143,11 @@ namespace GS2Studio.Generated.Trigger
         public abstract bool LoadedTransactionConsumeAction { get; }
 
 
-        private protected ReadOnlyTriggerBinder(MutableTrigger model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyTriggerBinder(MutableTrigger model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -180,7 +180,7 @@ namespace GS2Studio.Generated.Trigger
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -193,18 +193,18 @@ namespace GS2Studio.Generated.Trigger
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Trigger Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Trigger Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableTrigger? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableTrigger
@@ -226,15 +226,15 @@ namespace GS2Studio.Generated.Trigger
                     set { __setTriggered = true; __valueTriggered = value; }
                 }
                 internal bool __setTriggeredAt;
-                internal DateTime __valueTriggeredAt = default!;
-                public DateTime TriggeredAt
+                internal global::System.DateTime __valueTriggeredAt = default!;
+                public global::System.DateTime TriggeredAt
                 {
                     get => __setTriggeredAt ? __valueTriggeredAt : __scopeOwner.Value.TriggeredAt;
                     set { __setTriggeredAt = true; __valueTriggeredAt = value; }
                 }
                 internal bool __setExpiresAt;
-                internal DateTime __valueExpiresAt = default!;
-                public DateTime ExpiresAt
+                internal global::System.DateTime __valueExpiresAt = default!;
+                public global::System.DateTime ExpiresAt
                 {
                     get => __setExpiresAt ? __valueExpiresAt : __scopeOwner.Value.ExpiresAt;
                     set { __setExpiresAt = true; __valueExpiresAt = value; }
@@ -242,7 +242,7 @@ namespace GS2Studio.Generated.Trigger
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -291,44 +291,44 @@ namespace GS2Studio.Generated.Trigger
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection? _triggerPullsRoot;
-        private Task<GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection>? _triggerPullsRootTask;
+        private global::GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection? _triggerPullsRoot;
+        private Task<global::GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection>? _triggerPullsRootTask;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeTriggerClearNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeTriggerExtendNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeTriggerClearNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeTriggerExtendNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
 
         private readonly TriggerMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>ExchangeTriggerClearMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is TriggerMountSurface.Full or TriggerMountSurface.ExchangeTriggerExtendMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full or global::GS2Studio.Generated.Trigger.TriggerMountSurface.ExchangeTriggerExtendMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeTriggerExtendNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeTriggerClearMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeTriggerExtendNamespaceRateModelLoader => _mountSurfaceValue is TriggerMountSurface.Full or TriggerMountSurface.ExchangeTriggerExtendMaster;
+        private bool Runs__exchangeTriggerExtendNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full or global::GS2Studio.Generated.Trigger.TriggerMountSurface.ExchangeTriggerExtendMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataScheduleTriggerLoader</c> reads.</summary>
         /// <remarks>ExchangeTriggerClearMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ExchangeTriggerExtendMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__userdataScheduleTriggerLoader => _mountSurfaceValue is TriggerMountSurface.Full;
+        private bool Runs__userdataScheduleTriggerLoader => _mountSurfaceValue is global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeTriggerClearNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>ExchangeTriggerExtendMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeTriggerClearNamespaceRateModelLoader => _mountSurfaceValue is TriggerMountSurface.Full or TriggerMountSurface.ExchangeTriggerClearMaster;
+        private bool Runs__exchangeTriggerClearNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full or global::GS2Studio.Generated.Trigger.TriggerMountSurface.ExchangeTriggerClearMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionConsumeActionLoader</c> reads.</summary>
         /// <remarks>ExchangeTriggerExtendMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>ScheduleScheduleUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is TriggerMountSurface.Full or TriggerMountSurface.ExchangeTriggerClearMaster;
+        private bool Runs__transactionConsumeActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full or global::GS2Studio.Generated.Trigger.TriggerMountSurface.ExchangeTriggerClearMaster;
 
         /// <inheritdoc />
         public override TriggerMountSurface MountSurface => _mountSurfaceValue;
@@ -340,7 +340,7 @@ namespace GS2Studio.Generated.Trigger
         public override bool LoadedExchangeTriggerExtendNamespaceRateModel => Runs__exchangeTriggerExtendNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataScheduleTrigger => _mountSurfaceValue is TriggerMountSurface.Full or TriggerMountSurface.ScheduleScheduleUser;
+        public override bool LoadedUserdataScheduleTrigger => _mountSurfaceValue is global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full or global::GS2Studio.Generated.Trigger.TriggerMountSurface.ScheduleScheduleUser;
 
         /// <inheritdoc />
         public override bool LoadedExchangeTriggerClearNamespaceRateModel => Runs__exchangeTriggerClearNamespaceRateModelLoader;
@@ -351,9 +351,9 @@ namespace GS2Studio.Generated.Trigger
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal TriggerBinder(
             MutableTrigger model,
-            Gs2Domain gs2,
-            IGameSession session,
-            TriggerMountSurface _mountSurface = TriggerMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            TriggerMountSurface _mountSurface = global::GS2Studio.Generated.Trigger.TriggerMountSurface.Full,
             string? __sdk__exchangeTriggerClearNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
@@ -363,11 +363,11 @@ namespace GS2Studio.Generated.Trigger
         {
 
             _mountSurfaceValue = _mountSurface;
-            __exchangeTriggerClearNamespaceRateModelLoader = Runs__exchangeTriggerClearNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerClear", (string.IsNullOrEmpty(__sdk__exchangeTriggerClearNamespaceRateModel_1) ? _model.Id : __sdk__exchangeTriggerClearNamespaceRateModel_1!)) : null!;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("TriggerExtend", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("TriggerClear", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
-            __exchangeTriggerExtendNamespaceRateModelLoader = Runs__exchangeTriggerExtendNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerExtend", (string.IsNullOrEmpty(__sdk__exchangeTriggerExtendNamespaceRateModel_1) ? _model.Id : __sdk__exchangeTriggerExtendNamespaceRateModel_1!)) : null!;
-            __userdataScheduleTriggerLoader = Runs__userdataScheduleTriggerLoader ? new Gs2Bind.Gs2Schedule.TriggerLoader("Schedule", (string.IsNullOrEmpty(__sdk__userdataScheduleTrigger_1) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataScheduleTrigger_1!)) : null!;
+            __exchangeTriggerClearNamespaceRateModelLoader = Runs__exchangeTriggerClearNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("TriggerClear", (string.IsNullOrEmpty(__sdk__exchangeTriggerClearNamespaceRateModel_1) ? _model.Id : __sdk__exchangeTriggerClearNamespaceRateModel_1!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("TriggerExtend", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("TriggerClear", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
+            __exchangeTriggerExtendNamespaceRateModelLoader = Runs__exchangeTriggerExtendNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("TriggerExtend", (string.IsNullOrEmpty(__sdk__exchangeTriggerExtendNamespaceRateModel_1) ? _model.Id : __sdk__exchangeTriggerExtendNamespaceRateModel_1!)) : null!;
+            __userdataScheduleTriggerLoader = Runs__userdataScheduleTriggerLoader ? new global::Gs2Bind.Gs2Schedule.TriggerLoader("Schedule", (string.IsNullOrEmpty(__sdk__userdataScheduleTrigger_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataScheduleTrigger_1!)) : null!;
         }
 
 
@@ -381,9 +381,9 @@ namespace GS2Studio.Generated.Trigger
 
         public static async Task<TriggerBinder> CreateAsync(
             TriggerId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeTriggerClearNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
@@ -395,7 +395,7 @@ namespace GS2Studio.Generated.Trigger
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -437,7 +437,7 @@ namespace GS2Studio.Generated.Trigger
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__exchangeTriggerClearNamespaceRateModelLoader)
@@ -447,11 +447,11 @@ namespace GS2Studio.Generated.Trigger
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -463,13 +463,13 @@ namespace GS2Studio.Generated.Trigger
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionAcquireActionCache = null; else _RestoreId__transactionAcquireActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -481,13 +481,13 @@ namespace GS2Studio.Generated.Trigger
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
                         if (value == null) _RestoreId__transactionConsumeActionCache = null; else _RestoreId__transactionConsumeActionCache = (value.Action, value.Request);
                         RestoreIdFromSources();
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -499,11 +499,11 @@ namespace GS2Studio.Generated.Trigger
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -515,9 +515,9 @@ namespace GS2Studio.Generated.Trigger
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataScheduleTrigger(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -553,7 +553,7 @@ namespace GS2Studio.Generated.Trigger
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(TriggerBinder));
             }
         }
 
@@ -565,7 +565,7 @@ namespace GS2Studio.Generated.Trigger
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(TriggerBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -587,25 +587,25 @@ namespace GS2Studio.Generated.Trigger
             _unsubscribers.Clear();
             _triggerPullsRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Extend(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Extend(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerExtend", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("TriggerExtend", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
 
-        public async Task Clear(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Clear(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("TriggerClear", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("TriggerClear", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.TriggerPull.IReadOnlyTriggerPullBinderCollection> GetTriggerPulls(CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.TriggerPull.IReadOnlyTriggerPullBinderCollection> GetTriggerPulls(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureTriggerPullsRootAsync(cancellationToken);
@@ -614,14 +614,14 @@ namespace GS2Studio.Generated.Trigger
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection> EnsureTriggerPullsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection> EnsureTriggerPullsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
             if (_triggerPullsRootTask == null)
             {
                 _triggerPullsRootTask = BuildTriggerPullsRootAsync(cancellationToken);
             }
             var task = _triggerPullsRootTask;
-            GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection root;
+            global::GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection root;
             try
             {
                 root = await task;
@@ -637,9 +637,9 @@ namespace GS2Studio.Generated.Trigger
             return _triggerPullsRoot;
         }
 
-        private async Task<GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection> BuildTriggerPullsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection> BuildTriggerPullsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection.CreateFromExchangeTriggerPullMasterDataAsync(_gs2, _session, cancellationToken);
+            var root = await global::GS2Studio.Generated.TriggerPull.TriggerPullBinderCollection.CreateFromExchangeTriggerPullMasterDataAsync(_gs2, _session, cancellationToken);
             try { root.SubscribeFromExchangeTriggerPullMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -648,14 +648,14 @@ namespace GS2Studio.Generated.Trigger
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataScheduleTrigger(IMutableTrigger model, Gs2.Unity.Gs2Schedule.Model.EzTrigger? source)
+        public static void ApplyUserdataScheduleTrigger(IMutableTrigger model, global::Gs2.Unity.Gs2Schedule.Model.EzTrigger? source)
         {
             model.Triggered = source != null;
             if (source != null)
             {
-                model.ExpiresAt = DateTimeOffset.FromUnixTimeMilliseconds(source.ExpiresAt).UtcDateTime;
+                model.ExpiresAt = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.ExpiresAt).UtcDateTime;
                 // CreateModel owns identity; applying SDK fields must not replace it.
-                model.TriggeredAt = DateTimeOffset.FromUnixTimeMilliseconds(source.TriggeredAt).UtcDateTime;
+                model.TriggeredAt = global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.TriggeredAt).UtcDateTime;
             }
             else
             {
@@ -672,7 +672,7 @@ namespace GS2Studio.Generated.Trigger
         public static bool RestoreId(IMutableTrigger model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Schedule:ExtendTriggerByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Schedule")
             {
                 var __value = ReadRequestValue(request, new string[] { "triggerName" });
@@ -701,9 +701,9 @@ namespace GS2Studio.Generated.Trigger
             if (!__matched && _RestoreId__transactionConsumeActionCache.HasValue && RestoreId(_model, _RestoreId__transactionConsumeActionCache.Value.Action, _RestoreId__transactionConsumeActionCache.Value.Request)) __matched = true;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

@@ -15,8 +15,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 
 namespace GS2Studio.Generated.QuestCollection
 {
@@ -27,16 +27,16 @@ namespace GS2Studio.Generated.QuestCollection
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IQuestCollectionBinderCollection : IReadOnlyQuestCollectionBinderCollection, IDisposable
+    public interface IQuestCollectionBinderCollection : IReadOnlyQuestCollectionBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyQuestCollectionBinder> Comparer { get; set; }
         event Action<IQuestCollectionBinder> ItemAdded;
         event Action<IQuestCollectionBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromQuestQuestMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromQuestQuestMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromQuestQuestUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromQuestQuestUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromQuestQuestMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromQuestQuestMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromQuestQuestUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromQuestQuestUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -75,7 +75,7 @@ namespace GS2Studio.Generated.QuestCollection
         public virtual IEnumerator<IActionableQuestCollectionBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual QuestCollectionBinderCollection? GetRootSource() => _rootSource;
 
@@ -122,13 +122,13 @@ namespace GS2Studio.Generated.QuestCollection
 
     public sealed class QuestCollectionBinderCollection : ReadOnlyQuestCollectionBinderCollection, IQuestCollectionBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<QuestCollectionBinder> _binders = new List<QuestCollectionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, QuestCollectionBinder> _bindersByRowKey = new Dictionary<string, QuestCollectionBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyQuestCollectionBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyQuestCollectionBinderCollection>>();
         private bool _disposed;
@@ -146,7 +146,7 @@ namespace GS2Studio.Generated.QuestCollection
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyQuestCollectionBinder> _configuredComparer = QuestCollectionBinderComparer.Default;
         private IComparer<IReadOnlyQuestCollectionBinder> _effectiveComparer =
@@ -158,7 +158,7 @@ namespace GS2Studio.Generated.QuestCollection
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new QuestCollectionBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -183,8 +183,8 @@ namespace GS2Studio.Generated.QuestCollection
         public event Action<IQuestCollectionBinder>? ItemRemoved;
 
         public QuestCollectionBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -193,8 +193,8 @@ namespace GS2Studio.Generated.QuestCollection
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Quest.QuestGroupModelArrayLoader("Quest").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Quest.CompletedQuestListArrayLoader("Quest").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Quest.QuestGroupModelArrayLoader("Quest").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Quest.CompletedQuestListArrayLoader("Quest").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -241,42 +241,42 @@ namespace GS2Studio.Generated.QuestCollection
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<QuestCollectionBinderCollection> CreateFromQuestQuestMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new QuestCollectionBinderCollection(gs2, session);
             await coll.MountFromQuestQuestMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromQuestQuestMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromQuestQuestMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromQuestQuestMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromQuestQuestMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromQuestQuestMasterItems");
             _pendingCollectionAxis = "ReconcileFromQuestQuestMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Quest.QuestGroupModelArrayLoader("Quest");
+                var arrayLoader = new global::Gs2Bind.Gs2Quest.QuestGroupModelArrayLoader("Quest");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromQuestQuestMasterItems", updateVersion)) return;
@@ -288,25 +288,25 @@ namespace GS2Studio.Generated.QuestCollection
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromQuestQuestMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromQuestQuestMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromQuestQuestMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromQuestQuestMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Quest.QuestGroupModelArrayLoader("Quest");
+            var arrayLoader = new global::Gs2Bind.Gs2Quest.QuestGroupModelArrayLoader("Quest");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -316,11 +316,11 @@ namespace GS2Studio.Generated.QuestCollection
                     var updateVersion = BeginAxisUpdate("ReconcileFromQuestQuestMasterItems");
                     try
                     {
-                        await ReconcileFromQuestQuestMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromQuestQuestMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -334,14 +334,14 @@ namespace GS2Studio.Generated.QuestCollection
             }
         }
 
-        private async Task ReconcileFromQuestQuestMasterItems(IList<Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromQuestQuestMasterItems(IList<global::Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromQuestQuestMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractQuestQuestMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -353,7 +353,7 @@ namespace GS2Studio.Generated.QuestCollection
                 if (existing != null && EqualityComparer<QuestCollectionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyQuestQuestMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"masterData\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\",\"questGroupName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"masterData\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\",\"questGroupName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromQuestQuestMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -364,7 +364,7 @@ namespace GS2Studio.Generated.QuestCollection
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<QuestCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyQuestQuestMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"masterData\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\",\"questGroupName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<QuestCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyQuestQuestMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"masterData\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\",\"questGroupName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -372,18 +372,18 @@ namespace GS2Studio.Generated.QuestCollection
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"masterData\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\",\"questGroupName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"masterData\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\",\"questGroupName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "masterData", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "micro-economy-quest", "mdr_51ABASNT7P8KMR2GCA3GN5685F", "quest", "QuestGroupModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromQuestQuestMasterItems", updateVersion)) return;
@@ -395,7 +395,7 @@ namespace GS2Studio.Generated.QuestCollection
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -415,18 +415,18 @@ namespace GS2Studio.Generated.QuestCollection
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<QuestCollectionBinder?> BuildBinderFromQuestQuestMasterItem(Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<QuestCollectionBinder?> BuildBinderFromQuestQuestMasterItem(global::Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = QuestCollectionBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(QuestCollectionId) : new QuestCollectionId(item.Name)));
             ApplyQuestQuestMasterItemTo(model, item);
@@ -435,51 +435,51 @@ namespace GS2Studio.Generated.QuestCollection
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyQuestQuestMasterItemTo(MutableQuestCollection model, Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item)
+        private static void ApplyQuestQuestMasterItemTo(MutableQuestCollection model, global::Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private QuestCollectionId ExtractQuestQuestMasterIdentity(Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item)
+        private QuestCollectionId ExtractQuestQuestMasterIdentity(global::Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(QuestCollectionId) : new QuestCollectionId(item.Name));
         }
 
-        private string? ExtractQuestQuestMasterRowKey(Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item)
+        private string? ExtractQuestQuestMasterRowKey(global::Gs2.Unity.Gs2Quest.Model.EzQuestGroupModel item)
         {
             var id = ExtractQuestQuestMasterIdentity(item);
             if (EqualityComparer<QuestCollectionId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"QuestQuest\",\"micro-economy-quest\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",null,null,\"micro-economy-quest\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"QuestQuest\",\"micro-economy-quest\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",null,null,\"micro-economy-quest\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<QuestCollectionBinderCollection> CreateFromQuestQuestUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new QuestCollectionBinderCollection(gs2, session);
             await coll.MountFromQuestQuestUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromQuestQuestUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromQuestQuestUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromQuestQuestUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromQuestQuestUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromQuestQuestUserItems");
             _pendingCollectionAxis = "ReconcileFromQuestQuestUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Quest.CompletedQuestListArrayLoader("Quest");
+                var arrayLoader = new global::Gs2Bind.Gs2Quest.CompletedQuestListArrayLoader("Quest");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromQuestQuestUserItems", updateVersion)) return;
@@ -491,25 +491,25 @@ namespace GS2Studio.Generated.QuestCollection
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromQuestQuestUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromQuestQuestUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromQuestQuestUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromQuestQuestUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Quest.CompletedQuestListArrayLoader("Quest");
+            var arrayLoader = new global::Gs2Bind.Gs2Quest.CompletedQuestListArrayLoader("Quest");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -519,11 +519,11 @@ namespace GS2Studio.Generated.QuestCollection
                     var updateVersion = BeginAxisUpdate("ReconcileFromQuestQuestUserItems");
                     try
                     {
-                        await ReconcileFromQuestQuestUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromQuestQuestUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -537,14 +537,14 @@ namespace GS2Studio.Generated.QuestCollection
             }
         }
 
-        private async Task ReconcileFromQuestQuestUserItems(IList<Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromQuestQuestUserItems(IList<global::Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromQuestQuestUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractQuestQuestUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -556,7 +556,7 @@ namespace GS2Studio.Generated.QuestCollection
                 if (existing != null && EqualityComparer<QuestCollectionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyQuestQuestUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"userData\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",\"quest\",\"CompletedQuestList\",\"questGroupName\",\"string\"]"] = (object)item.QuestGroupName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id)) == 1);
+                    existing.RegisterOwnedScope("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"userData\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",\"quest\",\"CompletedQuestList\",\"questGroupName\",\"string\"]"] = (object)item.QuestGroupName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromQuestQuestUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -567,7 +567,7 @@ namespace GS2Studio.Generated.QuestCollection
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<QuestCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyQuestQuestUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"userData\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",\"quest\",\"CompletedQuestList\",\"questGroupName\",\"string\"]"] = (object)item.QuestGroupName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id)) == 1); }
+                        if (raced != null && EqualityComparer<QuestCollectionId>.Default.Equals(raced.Id, nextId)) { ApplyQuestQuestUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"userData\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",\"quest\",\"CompletedQuestList\",\"questGroupName\",\"string\"]"] = (object)item.QuestGroupName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -575,18 +575,18 @@ namespace GS2Studio.Generated.QuestCollection
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"userData\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",\"quest\",\"CompletedQuestList\",\"questGroupName\",\"string\"]"] = (object)item.QuestGroupName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-economy-quest\",\"userData\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",\"quest\",\"CompletedQuestList\",\"questGroupName\",\"string\"]"] = (object)item.QuestGroupName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-economy-quest", "userData", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "micro-economy-quest", "udr_4WA8P7P2679A4AQVAPWQHKN6VN", "quest", "CompletedQuestList", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromQuestQuestUserItems", updateVersion)) return;
@@ -598,7 +598,7 @@ namespace GS2Studio.Generated.QuestCollection
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -618,18 +618,18 @@ namespace GS2Studio.Generated.QuestCollection
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<QuestCollectionBinder?> BuildBinderFromQuestQuestUserItem(Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<QuestCollectionBinder?> BuildBinderFromQuestQuestUserItem(global::Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = QuestCollectionBinder.CreateModel((string.IsNullOrEmpty(item.QuestGroupName) ? default(QuestCollectionId) : new QuestCollectionId(item.QuestGroupName)));
             ApplyQuestQuestUserItemTo(model, item);
@@ -638,24 +638,24 @@ namespace GS2Studio.Generated.QuestCollection
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyQuestQuestUserItemTo(MutableQuestCollection model, Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item)
+        private static void ApplyQuestQuestUserItemTo(MutableQuestCollection model, global::Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item)
         {
             _ = item;
             _ = model;
         }
 
-        private QuestCollectionId ExtractQuestQuestUserIdentity(Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item)
+        private QuestCollectionId ExtractQuestQuestUserIdentity(global::Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item)
         {
             return (string.IsNullOrEmpty(item.QuestGroupName) ? default(QuestCollectionId) : new QuestCollectionId(item.QuestGroupName));
         }
 
-        private string? ExtractQuestQuestUserRowKey(Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item)
+        private string? ExtractQuestQuestUserRowKey(global::Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList item)
         {
             var id = ExtractQuestQuestUserIdentity(item);
             if (EqualityComparer<QuestCollectionId>.Default.Equals(id, default)) return null;
             var __key0 = item.QuestGroupName;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"QuestQuest\",null,null,\"micro-economy-quest\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",null,null,\"quest\",\"CompletedQuestList\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"QuestQuest\",null,null,\"micro-economy-quest\",\"udr_4WA8P7P2679A4AQVAPWQHKN6VN\",null,null,\"quest\",\"CompletedQuestList\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class QuestCollectionBinderComparer : IComparer<IReadOnlyQuestCollectionBinder>

@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.LoginRewardCollection;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2LoginReward.Model;
-using Gs2Bind.Gs2LoginReward;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2LoginReward.Model;
+using global::Gs2Bind.Gs2LoginReward;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.LoginReward
@@ -24,11 +24,11 @@ namespace GS2Studio.Generated.LoginReward
     {
         Task<ILoginRewardBinder> CreateAsync(
             LoginRewardId id, int rewardIndex, LoginRewardCollectionId loginRewardCollection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null);
-        ILoginRewardBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string loginRewardCollection);
+        ILoginRewardBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string loginRewardCollection);
     }
 
     public sealed class DefaultLoginRewardBinderFactory : ILoginRewardBinderFactory
@@ -37,14 +37,14 @@ namespace GS2Studio.Generated.LoginReward
 
         public async Task<ILoginRewardBinder> CreateAsync(
             LoginRewardId id, int rewardIndex, LoginRewardCollectionId loginRewardCollection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null)
         {
             return await LoginRewardBinder.CreateAsync(id, rewardIndex, loginRewardCollection, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1);
         }
-        public ILoginRewardBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string loginRewardCollection)
+        public ILoginRewardBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string loginRewardCollection)
         {
             return new LoginRewardBinderCollection(gs2, session, loginRewardCollection);
         }

@@ -45,7 +45,7 @@ namespace GS2Studio.Generated.UsageLimit
         /// <summary>
         /// Reference time used to calculate a days-based reset cadence.
         /// </summary>
-        DateTime? AnchorTimestamp { get; }
+        global::System.DateTime? AnchorTimestamp { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -57,7 +57,7 @@ namespace GS2Studio.Generated.UsageLimit
         new int? ResetDayOfMonth { get; set; }
         new int? ResetHour { get; set; }
         new int? Days { get; set; }
-        new DateTime? AnchorTimestamp { get; set; }
+        new global::System.DateTime? AnchorTimestamp { get; set; }
     }
 
     internal sealed class MutableUsageLimit : IMutableUsageLimit
@@ -74,6 +74,6 @@ namespace GS2Studio.Generated.UsageLimit
 
         public int? Days { get; set; }
 
-        public DateTime? AnchorTimestamp { get; set; }
+        public global::System.DateTime? AnchorTimestamp { get; set; }
     }
 }

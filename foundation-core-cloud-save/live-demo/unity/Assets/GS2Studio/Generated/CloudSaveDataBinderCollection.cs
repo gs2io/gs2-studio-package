@@ -14,8 +14,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Datastore.Model;
-using Gs2Bind.Gs2Datastore;
+using global::Gs2.Unity.Gs2Datastore.Model;
+using global::Gs2Bind.Gs2Datastore;
 
 namespace GS2Studio.Generated.CloudSaveData
 {
@@ -25,14 +25,14 @@ namespace GS2Studio.Generated.CloudSaveData
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface ICloudSaveDataBinderCollection : IReadOnlyCloudSaveDataBinderCollection, IDisposable
+    public interface ICloudSaveDataBinderCollection : IReadOnlyCloudSaveDataBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyCloudSaveDataBinder> Comparer { get; set; }
         event Action<ICloudSaveDataBinder> ItemAdded;
         event Action<ICloudSaveDataBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromDatastoreCloudSaveUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromDatastoreCloudSaveUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromDatastoreCloudSaveUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromDatastoreCloudSaveUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.CloudSaveData
         public virtual IEnumerator<IActionableCloudSaveDataBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual CloudSaveDataBinderCollection? GetRootSource() => _rootSource;
 
@@ -100,13 +100,13 @@ namespace GS2Studio.Generated.CloudSaveData
 
     public sealed class CloudSaveDataBinderCollection : ReadOnlyCloudSaveDataBinderCollection, ICloudSaveDataBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<CloudSaveDataBinder> _binders = new List<CloudSaveDataBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CloudSaveDataBinder> _bindersByRowKey = new Dictionary<string, CloudSaveDataBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyCloudSaveDataBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyCloudSaveDataBinderCollection>>();
         private bool _disposed;
@@ -124,7 +124,7 @@ namespace GS2Studio.Generated.CloudSaveData
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyCloudSaveDataBinder> _configuredComparer = CloudSaveDataBinderComparer.Default;
         private IComparer<IReadOnlyCloudSaveDataBinder> _effectiveComparer =
@@ -136,7 +136,7 @@ namespace GS2Studio.Generated.CloudSaveData
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new CloudSaveDataBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -161,8 +161,8 @@ namespace GS2Studio.Generated.CloudSaveData
         public event Action<ICloudSaveDataBinder>? ItemRemoved;
 
         public CloudSaveDataBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -171,7 +171,7 @@ namespace GS2Studio.Generated.CloudSaveData
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Datastore.DataObjectArrayLoader("CloudSave").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Datastore.DataObjectArrayLoader("CloudSave").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -218,42 +218,42 @@ namespace GS2Studio.Generated.CloudSaveData
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CloudSaveDataBinderCollection> CreateFromDatastoreCloudSaveUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new CloudSaveDataBinderCollection(gs2, session);
             await coll.MountFromDatastoreCloudSaveUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromDatastoreCloudSaveUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromDatastoreCloudSaveUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromDatastoreCloudSaveUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromDatastoreCloudSaveUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromDatastoreCloudSaveUserItems");
             _pendingCollectionAxis = "ReconcileFromDatastoreCloudSaveUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Datastore.DataObjectArrayLoader("CloudSave");
+                var arrayLoader = new global::Gs2Bind.Gs2Datastore.DataObjectArrayLoader("CloudSave");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromDatastoreCloudSaveUserItems", updateVersion)) return;
@@ -265,25 +265,25 @@ namespace GS2Studio.Generated.CloudSaveData
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromDatastoreCloudSaveUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromDatastoreCloudSaveUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromDatastoreCloudSaveUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromDatastoreCloudSaveUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Datastore.DataObjectArrayLoader("CloudSave");
+            var arrayLoader = new global::Gs2Bind.Gs2Datastore.DataObjectArrayLoader("CloudSave");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -293,11 +293,11 @@ namespace GS2Studio.Generated.CloudSaveData
                     var updateVersion = BeginAxisUpdate("ReconcileFromDatastoreCloudSaveUserItems");
                     try
                     {
-                        await ReconcileFromDatastoreCloudSaveUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromDatastoreCloudSaveUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -311,14 +311,14 @@ namespace GS2Studio.Generated.CloudSaveData
             }
         }
 
-        private async Task ReconcileFromDatastoreCloudSaveUserItems(IList<Gs2.Unity.Gs2Datastore.Model.EzDataObject> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromDatastoreCloudSaveUserItems(IList<global::Gs2.Unity.Gs2Datastore.Model.EzDataObject> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromDatastoreCloudSaveUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractDatastoreCloudSaveUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -330,7 +330,7 @@ namespace GS2Studio.Generated.CloudSaveData
                 if (existing != null && EqualityComparer<CloudSaveDataId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyDatastoreCloudSaveUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-core-cloud-save\",\"userData\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",\"datastore\",\"DataObject\",\"dataObjectName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-core-cloud-save\",\"userData\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",\"datastore\",\"DataObject\",\"dataObjectName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromDatastoreCloudSaveUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -341,7 +341,7 @@ namespace GS2Studio.Generated.CloudSaveData
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<CloudSaveDataId>.Default.Equals(raced.Id, nextId)) { ApplyDatastoreCloudSaveUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-core-cloud-save\",\"userData\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",\"datastore\",\"DataObject\",\"dataObjectName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id)) == 1); }
+                        if (raced != null && EqualityComparer<CloudSaveDataId>.Default.Equals(raced.Id, nextId)) { ApplyDatastoreCloudSaveUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-core-cloud-save\",\"userData\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",\"datastore\",\"DataObject\",\"dataObjectName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -349,18 +349,18 @@ namespace GS2Studio.Generated.CloudSaveData
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-core-cloud-save\",\"userData\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",\"datastore\",\"DataObject\",\"dataObjectName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-core-cloud-save\",\"userData\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",\"datastore\",\"DataObject\",\"dataObjectName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-core-cloud-save", "userData", "udr_7P251C7SCZA2GVG221YK69KGDQ", "foundation-core-cloud-save", "udr_7P251C7SCZA2GVG221YK69KGDQ", "datastore", "DataObject", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromDatastoreCloudSaveUserItems", updateVersion)) return;
@@ -372,7 +372,7 @@ namespace GS2Studio.Generated.CloudSaveData
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -392,18 +392,18 @@ namespace GS2Studio.Generated.CloudSaveData
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<CloudSaveDataBinder?> BuildBinderFromDatastoreCloudSaveUserItem(Gs2.Unity.Gs2Datastore.Model.EzDataObject item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<CloudSaveDataBinder?> BuildBinderFromDatastoreCloudSaveUserItem(global::Gs2.Unity.Gs2Datastore.Model.EzDataObject item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = CloudSaveDataBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(CloudSaveDataId) : new CloudSaveDataId(item.Name)));
             ApplyDatastoreCloudSaveUserItemTo(model, item);
@@ -412,23 +412,23 @@ namespace GS2Studio.Generated.CloudSaveData
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyDatastoreCloudSaveUserItemTo(MutableCloudSaveData model, Gs2.Unity.Gs2Datastore.Model.EzDataObject item)
+        private static void ApplyDatastoreCloudSaveUserItemTo(MutableCloudSaveData model, global::Gs2.Unity.Gs2Datastore.Model.EzDataObject item)
         {
             CloudSaveDataBinder.ApplyUserdataDatastoreDataObject(model, item);
         }
 
-        private CloudSaveDataId ExtractDatastoreCloudSaveUserIdentity(Gs2.Unity.Gs2Datastore.Model.EzDataObject item)
+        private CloudSaveDataId ExtractDatastoreCloudSaveUserIdentity(global::Gs2.Unity.Gs2Datastore.Model.EzDataObject item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(CloudSaveDataId) : new CloudSaveDataId(item.Name));
         }
 
-        private string? ExtractDatastoreCloudSaveUserRowKey(Gs2.Unity.Gs2Datastore.Model.EzDataObject item)
+        private string? ExtractDatastoreCloudSaveUserRowKey(global::Gs2.Unity.Gs2Datastore.Model.EzDataObject item)
         {
             var id = ExtractDatastoreCloudSaveUserIdentity(item);
             if (EqualityComparer<CloudSaveDataId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"DatastoreCloudSave\",null,null,\"foundation-core-cloud-save\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",null,null,\"datastore\",\"DataObject\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"DatastoreCloudSave\",null,null,\"foundation-core-cloud-save\",\"udr_7P251C7SCZA2GVG221YK69KGDQ\",null,null,\"datastore\",\"DataObject\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class CloudSaveDataBinderComparer : IComparer<IReadOnlyCloudSaveDataBinder>

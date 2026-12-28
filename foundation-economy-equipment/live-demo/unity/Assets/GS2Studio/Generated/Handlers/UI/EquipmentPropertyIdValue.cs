@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.Equipment.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Equipment/Value/PropertyIdValue")]
-    public sealed class EquipmentPropertyIdValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Equipment/Value/PropertyIdValue")]
+    public sealed class EquipmentPropertyIdValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EquipmentHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
-        [SerializeField] private UnityEvent<string> _onSelect = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private EquipmentHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onSelect = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
         public UnityEvent<string> OnSelect => _onSelect;
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.Equipment.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EquipmentPropertyIdValue)} on '{name}': no EquipmentHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -85,7 +85,7 @@ namespace GS2Studio.Generated.Equipment.UI
             if (binder == null) return;
             if (binder.LoadedUserdataInventoryEquipmentItemModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(EquipmentPropertyIdValue)} on '{name}': this row's mount surface did not run UserdataInventoryEquipmentItemModel, which fills what this component reads (PropertyId); those readings render as their default, not as an absent value.", this);
         }
 

@@ -15,8 +15,8 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Ranking2.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Gs2Ranking2.Model;
+using global::Gs2Bind.Gs2Ranking2;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.GuildRanking
@@ -47,14 +47,14 @@ namespace GS2Studio.Generated.GuildRanking
         GuildRankingMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader</c> load on <c>__userdataRanking2GuildRankingClusterRankingModelLoader</c> or its composition from a list item. False means this path does not supply <c>Score</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader</c> load on <c>__userdataRanking2GuildRankingClusterRankingModelLoader</c> or its composition from a list item. False means this path does not supply <c>Score</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>Ranking2GuildRankingMaster: passes no clusterName constructor argument.</remarks>
         /// <remarks>Runs only when clusterName and season are supplied.</remarks>
         bool LoadedUserdataRanking2GuildRankingClusterRankingModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader</c> load on <c>__ranking2GuildRankingNamespaceClusterRankingModelLoader</c>. False means this path does not supply <c>MaximumValue</c>, <c>MinimumValue</c>, <c>OrderDirection</c>, <c>Sum</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader</c> load on <c>__ranking2GuildRankingNamespaceClusterRankingModelLoader</c>. False means this path does not supply <c>MaximumValue</c>, <c>MinimumValue</c>, <c>OrderDirection</c>, <c>Sum</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>Ranking2GuildRankingUser: does not supply SDK backing key name.</remarks>
         bool LoadedRanking2GuildRankingNamespaceClusterRankingModel { get; }
@@ -67,9 +67,9 @@ namespace GS2Studio.Generated.GuildRanking
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IGuildRankingBinder : IActionableGuildRankingBinder, IDisposable
+    public interface IGuildRankingBinder : IActionableGuildRankingBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -78,8 +78,8 @@ namespace GS2Studio.Generated.GuildRanking
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableGuildRanking _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableGuildRanking MutableModel => _model;
@@ -108,11 +108,11 @@ namespace GS2Studio.Generated.GuildRanking
         public abstract bool LoadedRanking2GuildRankingNamespaceClusterRankingModel { get; }
 
 
-        private protected ReadOnlyGuildRankingBinder(MutableGuildRanking model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyGuildRankingBinder(MutableGuildRanking model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -145,7 +145,7 @@ namespace GS2Studio.Generated.GuildRanking
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -158,18 +158,18 @@ namespace GS2Studio.Generated.GuildRanking
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public GuildRanking Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public GuildRanking Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableGuildRanking? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableGuildRanking
@@ -228,7 +228,7 @@ namespace GS2Studio.Generated.GuildRanking
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -280,12 +280,12 @@ namespace GS2Studio.Generated.GuildRanking
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader __ranking2GuildRankingNamespaceClusterRankingModelLoader;
-        private readonly Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader __userdataRanking2GuildRankingClusterRankingModelLoader;
+        private readonly global::Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader __ranking2GuildRankingNamespaceClusterRankingModelLoader;
+        private readonly global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader __userdataRanking2GuildRankingClusterRankingModelLoader;
 
         private readonly GuildRankingMountSurface _mountSurfaceValue;
         private readonly string? _clusterNameKey;
@@ -294,17 +294,17 @@ namespace GS2Studio.Generated.GuildRanking
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataRanking2GuildRankingClusterRankingModelLoader</c> reads.</summary>
         /// <remarks>Ranking2GuildRankingMaster: passes no clusterName constructor argument.</remarks>
         /// <remarks>Runs only when clusterName and season are supplied.</remarks>
-        private bool Runs__userdataRanking2GuildRankingClusterRankingModelLoader => (_mountSurfaceValue is GuildRankingMountSurface.Full) && !string.IsNullOrEmpty(_clusterNameKey) && _seasonKey.HasValue;
+        private bool Runs__userdataRanking2GuildRankingClusterRankingModelLoader => (_mountSurfaceValue is global::GS2Studio.Generated.GuildRanking.GuildRankingMountSurface.Full) && !string.IsNullOrEmpty(_clusterNameKey) && _seasonKey.HasValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__ranking2GuildRankingNamespaceClusterRankingModelLoader</c> reads.</summary>
         /// <remarks>Ranking2GuildRankingUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader => _mountSurfaceValue is GuildRankingMountSurface.Full or GuildRankingMountSurface.Ranking2GuildRankingMaster;
+        private bool Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.GuildRanking.GuildRankingMountSurface.Full or global::GS2Studio.Generated.GuildRanking.GuildRankingMountSurface.Ranking2GuildRankingMaster;
 
         /// <inheritdoc />
         public override GuildRankingMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataRanking2GuildRankingClusterRankingModel => (_mountSurfaceValue is GuildRankingMountSurface.Full) && !string.IsNullOrEmpty(_clusterNameKey) && _seasonKey.HasValue || _mountSurfaceValue is GuildRankingMountSurface.Ranking2GuildRankingUser;
+        public override bool LoadedUserdataRanking2GuildRankingClusterRankingModel => (_mountSurfaceValue is global::GS2Studio.Generated.GuildRanking.GuildRankingMountSurface.Full) && !string.IsNullOrEmpty(_clusterNameKey) && _seasonKey.HasValue || _mountSurfaceValue is global::GS2Studio.Generated.GuildRanking.GuildRankingMountSurface.Ranking2GuildRankingUser;
 
         /// <inheritdoc />
         public override bool LoadedRanking2GuildRankingNamespaceClusterRankingModel => Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader;
@@ -312,11 +312,11 @@ namespace GS2Studio.Generated.GuildRanking
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal GuildRankingBinder(
             MutableGuildRanking model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? clusterName = null,
             long? season = null,
-            GuildRankingMountSurface _mountSurface = GuildRankingMountSurface.Full,
+            GuildRankingMountSurface _mountSurface = global::GS2Studio.Generated.GuildRanking.GuildRankingMountSurface.Full,
             string? __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1 = null,
             string? __sdk__userdataRanking2GuildRankingClusterRankingModel_1 = null
         ) : base(model, gs2, session)
@@ -325,8 +325,8 @@ namespace GS2Studio.Generated.GuildRanking
             _mountSurfaceValue = _mountSurface;
             _clusterNameKey = clusterName;
             _seasonKey = season;
-            __ranking2GuildRankingNamespaceClusterRankingModelLoader = Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader ? new Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__ranking2GuildRankingNamespaceClusterRankingModel_1) ? _model.Id : __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1!)) : null!;
-            __userdataRanking2GuildRankingClusterRankingModelLoader = Runs__userdataRanking2GuildRankingClusterRankingModelLoader ? new Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__userdataRanking2GuildRankingClusterRankingModel_1) ? _model.Id : __sdk__userdataRanking2GuildRankingClusterRankingModel_1!), clusterName!, season!.Value) : null!;
+            __ranking2GuildRankingNamespaceClusterRankingModelLoader = Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader ? new global::Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__ranking2GuildRankingNamespaceClusterRankingModel_1) ? _model.Id : __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1!)) : null!;
+            __userdataRanking2GuildRankingClusterRankingModelLoader = Runs__userdataRanking2GuildRankingClusterRankingModelLoader ? new global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__userdataRanking2GuildRankingClusterRankingModel_1) ? _model.Id : __sdk__userdataRanking2GuildRankingClusterRankingModel_1!), clusterName!, season!.Value) : null!;
         }
 
 
@@ -340,9 +340,9 @@ namespace GS2Studio.Generated.GuildRanking
 
         public static async Task<GuildRankingBinder> CreateAsync(
             GuildRankingId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? clusterName = null,
             long? season = null,
             string? __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1 = null,
@@ -353,7 +353,7 @@ namespace GS2Studio.Generated.GuildRanking
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -369,11 +369,11 @@ namespace GS2Studio.Generated.GuildRanking
             {
                 ApplyUserdataRanking2GuildRankingClusterRankingModel(_model, _userdataRanking2GuildRankingClusterRankingModel);
             }
-            GuildRankingOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.GuildRanking.GuildRankingOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader)
@@ -383,10 +383,10 @@ namespace GS2Studio.Generated.GuildRanking
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyRanking2GuildRankingNamespaceClusterRankingModel(_model, value);
-                        GuildRankingOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                        return Task.CompletedTask;
+                        global::GS2Studio.Generated.GuildRanking.GuildRankingOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -398,9 +398,9 @@ namespace GS2Studio.Generated.GuildRanking
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataRanking2GuildRankingClusterRankingModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -424,7 +424,7 @@ namespace GS2Studio.Generated.GuildRanking
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(GuildRankingBinder));
             }
         }
 
@@ -436,7 +436,7 @@ namespace GS2Studio.Generated.GuildRanking
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(GuildRankingBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -457,12 +457,12 @@ namespace GS2Studio.Generated.GuildRanking
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyRanking2GuildRankingNamespaceClusterRankingModel(IMutableGuildRanking model, Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel? source)
+        public static void ApplyRanking2GuildRankingNamespaceClusterRankingModel(IMutableGuildRanking model, global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel? source)
         {
             if (source != null)
             {
@@ -481,7 +481,7 @@ namespace GS2Studio.Generated.GuildRanking
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataRanking2GuildRankingClusterRankingModel(IMutableGuildRanking model, Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore? source)
+        public static void ApplyUserdataRanking2GuildRankingClusterRankingModel(IMutableGuildRanking model, global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore? source)
         {
             if (source != null)
             {

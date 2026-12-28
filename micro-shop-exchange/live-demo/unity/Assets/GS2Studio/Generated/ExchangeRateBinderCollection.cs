@@ -15,9 +15,9 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Item;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 
 namespace GS2Studio.Generated.ExchangeRate
 {
@@ -29,14 +29,14 @@ namespace GS2Studio.Generated.ExchangeRate
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IExchangeRateBinderCollection : IReadOnlyExchangeRateBinderCollection, IDisposable
+    public interface IExchangeRateBinderCollection : IReadOnlyExchangeRateBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyExchangeRateBinder> Comparer { get; set; }
         event Action<IExchangeRateBinder> ItemAdded;
         event Action<IExchangeRateBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromExchangeExchangeMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeExchangeMasterData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeExchangeMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeExchangeMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -75,7 +75,7 @@ namespace GS2Studio.Generated.ExchangeRate
         public virtual IEnumerator<IActionableExchangeRateBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual ExchangeRateBinderCollection? GetRootSource() => _rootSource;
 
@@ -138,13 +138,13 @@ namespace GS2Studio.Generated.ExchangeRate
 
     public sealed class ExchangeRateBinderCollection : ReadOnlyExchangeRateBinderCollection, IExchangeRateBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<ExchangeRateBinder> _binders = new List<ExchangeRateBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, ExchangeRateBinder> _bindersByRowKey = new Dictionary<string, ExchangeRateBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyExchangeRateBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyExchangeRateBinderCollection>>();
         private bool _disposed;
@@ -162,7 +162,7 @@ namespace GS2Studio.Generated.ExchangeRate
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyExchangeRateBinder> _configuredComparer = ExchangeRateBinderComparer.Default;
         private IComparer<IReadOnlyExchangeRateBinder> _effectiveComparer =
@@ -174,7 +174,7 @@ namespace GS2Studio.Generated.ExchangeRate
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new ExchangeRateBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -199,8 +199,8 @@ namespace GS2Studio.Generated.ExchangeRate
         public event Action<IExchangeRateBinder>? ItemRemoved;
 
         public ExchangeRateBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -209,7 +209,7 @@ namespace GS2Studio.Generated.ExchangeRate
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("Exchange").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("Exchange").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -256,42 +256,42 @@ namespace GS2Studio.Generated.ExchangeRate
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<ExchangeRateBinderCollection> CreateFromExchangeExchangeMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new ExchangeRateBinderCollection(gs2, session);
             await coll.MountFromExchangeExchangeMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeExchangeMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeExchangeMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeExchangeMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeExchangeMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeExchangeMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeExchangeMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("Exchange");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("Exchange");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeExchangeMasterItems", updateVersion)) return;
@@ -303,25 +303,25 @@ namespace GS2Studio.Generated.ExchangeRate
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeExchangeMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeExchangeMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeExchangeMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeExchangeMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("Exchange");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("Exchange");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -331,11 +331,11 @@ namespace GS2Studio.Generated.ExchangeRate
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeExchangeMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeExchangeMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeExchangeMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -349,14 +349,14 @@ namespace GS2Studio.Generated.ExchangeRate
             }
         }
 
-        private async Task ReconcileFromExchangeExchangeMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeExchangeMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeExchangeMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeExchangeMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -368,7 +368,7 @@ namespace GS2Studio.Generated.ExchangeRate
                 if (existing != null && EqualityComparer<ExchangeRateId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeExchangeMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-exchange\",\"masterData\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-exchange\",\"masterData\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeExchangeMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -379,7 +379,7 @@ namespace GS2Studio.Generated.ExchangeRate
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<ExchangeRateId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeExchangeMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-exchange\",\"masterData\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<ExchangeRateId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeExchangeMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-exchange\",\"masterData\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -387,18 +387,18 @@ namespace GS2Studio.Generated.ExchangeRate
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-exchange\",\"masterData\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-shop-exchange\",\"masterData\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-shop-exchange", "masterData", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "micro-shop-exchange", "mdr_7RNSJ7KQWKA87VBW24XVHDH8JF", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeExchangeMasterItems", updateVersion)) return;
@@ -410,7 +410,7 @@ namespace GS2Studio.Generated.ExchangeRate
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -430,18 +430,18 @@ namespace GS2Studio.Generated.ExchangeRate
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<ExchangeRateBinder?> BuildBinderFromExchangeExchangeMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<ExchangeRateBinder?> BuildBinderFromExchangeExchangeMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = ExchangeRateBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(ExchangeRateId) : new ExchangeRateId(item.Name)));
             ApplyExchangeExchangeMasterItemTo(model, item);
@@ -450,25 +450,25 @@ namespace GS2Studio.Generated.ExchangeRate
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeExchangeMasterItemTo(MutableExchangeRate model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeExchangeMasterItemTo(MutableExchangeRate model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private ExchangeRateId ExtractExchangeExchangeMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private ExchangeRateId ExtractExchangeExchangeMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(ExchangeRateId) : new ExchangeRateId(item.Name));
         }
 
-        private string? ExtractExchangeExchangeMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeExchangeMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeExchangeMasterIdentity(item);
             if (EqualityComparer<ExchangeRateId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeExchange\",\"micro-shop-exchange\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",null,null,\"micro-shop-exchange\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeExchange\",\"micro-shop-exchange\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",null,null,\"micro-shop-exchange\",\"mdr_7RNSJ7KQWKA87VBW24XVHDH8JF\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class ExchangeRateBinderComparer : IComparer<IReadOnlyExchangeRateBinder>

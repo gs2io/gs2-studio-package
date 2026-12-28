@@ -11,24 +11,24 @@ using GS2Studio.Generated.StoreProduct;
 
 namespace GS2Studio.Generated.BundleProduct
 {
-    public class BundleProductOverlayEntry : ScriptableObject
+    public class BundleProductOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _storeProduct = default!;
-        [SerializeField] private bool _hasSchedule;
-        [SerializeField] private string _schedule = default!;
-        [SerializeField] private string _contents = default!;
-        [SerializeField] private string _terms = default!;
-        [SerializeField] private bool _hasPotions;
-        [SerializeField] private int _potions = default!;
-        [SerializeField] private bool _hasEthers;
-        [SerializeField] private int _ethers = default!;
-        [SerializeField] private bool _hasElixirs;
-        [SerializeField] private int _elixirs = default!;
-        [SerializeField] private bool _hasCoins;
-        [SerializeField] private int _coins = default!;
-        [SerializeField] private bool _hasMaxPurchases;
-        [SerializeField] private int _maxPurchases = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _storeProduct = default!;
+        [global::UnityEngine.SerializeField] private bool _hasSchedule;
+        [global::UnityEngine.SerializeField] private string _schedule = default!;
+        [global::UnityEngine.SerializeField] private string _contents = default!;
+        [global::UnityEngine.SerializeField] private string _terms = default!;
+        [global::UnityEngine.SerializeField] private bool _hasPotions;
+        [global::UnityEngine.SerializeField] private int _potions = default!;
+        [global::UnityEngine.SerializeField] private bool _hasEthers;
+        [global::UnityEngine.SerializeField] private int _ethers = default!;
+        [global::UnityEngine.SerializeField] private bool _hasElixirs;
+        [global::UnityEngine.SerializeField] private int _elixirs = default!;
+        [global::UnityEngine.SerializeField] private bool _hasCoins;
+        [global::UnityEngine.SerializeField] private int _coins = default!;
+        [global::UnityEngine.SerializeField] private bool _hasMaxPurchases;
+        [global::UnityEngine.SerializeField] private int _maxPurchases = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

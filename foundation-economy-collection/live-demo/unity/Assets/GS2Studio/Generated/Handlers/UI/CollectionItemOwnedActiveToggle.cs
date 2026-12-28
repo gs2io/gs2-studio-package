@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.CollectionItem.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CollectionItem/ActiveToggle/OwnedActiveToggle")]
-    public sealed class CollectionItemOwnedActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CollectionItem/ActiveToggle/OwnedActiveToggle")]
+    public sealed class CollectionItemOwnedActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CollectionItemHandlerBase? _handler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private CollectionItemHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataInventoryCollectionItemModel" };
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.CollectionItem.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CollectionItemOwnedActiveToggle)} on '{name}': no CollectionItemHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.CollectionItem.UI
         private void OnUpdated(CollectionItem model)
         {
             WarnUnloadedLoadersOnce();
-            bool result = ((model.Owned.HasValue ? (long?)System.Convert.ToInt64(model.Owned, System.Globalization.CultureInfo.InvariantCulture) : null) > System.Convert.ToInt64(0L, System.Globalization.CultureInfo.InvariantCulture));
+            bool result = ((model.Owned.HasValue ? (long?)global::System.Convert.ToInt64(model.Owned, global::System.Globalization.CultureInfo.InvariantCulture) : null) > global::System.Convert.ToInt64(0L, global::System.Globalization.CultureInfo.InvariantCulture));
             ApplyActiveState(_activeWhenTrue, result);
             ApplyActiveState(_activeWhenFalse, !result);
         }
@@ -84,16 +84,16 @@ namespace GS2Studio.Generated.CollectionItem.UI
             if (binder == null) return;
             if (binder.LoadedUserdataInventoryCollectionItemModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CollectionItemOwnedActiveToggle)} on '{name}': this row's mount surface did not run UserdataInventoryCollectionItemModel, which fills what this component reads (Owned); those readings render as their default, not as an absent value.", this);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }

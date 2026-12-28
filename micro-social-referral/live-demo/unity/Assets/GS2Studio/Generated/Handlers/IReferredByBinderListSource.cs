@@ -7,8 +7,8 @@
 
 using System;
 using System.Collections.Generic;
-using Gs2.Unity.Gs2Experience.Model;
-using Gs2Bind.Gs2Experience;
+using global::Gs2.Unity.Gs2Experience.Model;
+using global::Gs2Bind.Gs2Experience;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.ReferredBy
@@ -19,6 +19,6 @@ namespace GS2Studio.Generated.ReferredBy
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableReferredByBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

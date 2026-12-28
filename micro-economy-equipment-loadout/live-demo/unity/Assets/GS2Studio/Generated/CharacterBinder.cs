@@ -14,15 +14,15 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Experience.Model;
-using Gs2.Unity.Gs2Formation.Model;
-using Gs2.Unity.Gs2Inventory.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Experience;
-using Gs2Bind.Gs2Formation;
-using Gs2Bind.Gs2Inventory;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Experience.Model;
+using global::Gs2.Unity.Gs2Formation.Model;
+using global::Gs2.Unity.Gs2Inventory.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Experience;
+using global::Gs2Bind.Gs2Formation;
+using global::Gs2Bind.Gs2Inventory;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Character
@@ -57,42 +57,42 @@ namespace GS2Studio.Generated.Character
         CharacterMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader</c> load on <c>__transactionAcquireActionLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
         bool LoadedTransactionAcquireAction { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCharacterTrainNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Exchange.RateModelLoader</c> load on <c>__exchangeCharacterTrainNamespaceRateModelLoader</c>. False means this path does not supply the readings it fills through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
         bool LoadedExchangeCharacterTrainNamespaceRateModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryCharacterItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.ItemSetLoader</c> load on <c>__userdataInventoryCharacterItemModelLoader</c> or its composition from a list item. False means this path does not supply <c>PropertyId</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterMaster: passes no itemSetName constructor argument.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: passes no itemSetName constructor argument.</remarks>
         bool LoadedUserdataInventoryCharacterItemModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Formation.PropertyFormLoader</c> load on <c>__userdataFormationCharacterEquipmentPropertyFormModelLoader</c>. False means this path does not supply <c>PropertyId</c>, <c>EquipmentSlots</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Formation.PropertyFormLoader</c> load on <c>__userdataFormationCharacterEquipmentPropertyFormModelLoader</c>. False means this path does not supply <c>PropertyId</c>, <c>EquipmentSlots</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
         bool LoadedUserdataFormationCharacterEquipmentPropertyFormModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Experience.StatusLoader</c> load on <c>__userdataExperienceCharacterExperienceExperienceModelLoader</c>. False means this path does not supply <c>Experience</c>, <c>NextLevelExperience</c>, <c>LevelCap</c>, <c>Level</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Experience.StatusLoader</c> load on <c>__userdataExperienceCharacterExperienceExperienceModelLoader</c>. False means this path does not supply <c>Experience</c>, <c>NextLevelExperience</c>, <c>LevelCap</c>, <c>Level</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
         bool LoadedUserdataExperienceCharacterExperienceExperienceModel { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Inventory.ItemModelLoader</c> load on <c>__inventoryCharacterNamespaceInventoryModelItemModelLoader</c>. False means this path does not supply <c>Sort</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Inventory.ItemModelLoader</c> load on <c>__inventoryCharacterNamespaceInventoryModelItemModelLoader</c>. False means this path does not supply <c>Sort</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ExchangeCharacterTrainMaster: does not supply SDK backing key name.</remarks>
         bool LoadedInventoryCharacterNamespaceInventoryModelItemModel { get; }
@@ -102,14 +102,14 @@ namespace GS2Studio.Generated.Character
     public interface IActionableCharacterBinder : IReadOnlyCharacterBinder
     {
         CharacterBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Train(string? duplicationAvoider = null);
-        Task<GS2Studio.Generated.CharacterRecruit.IReadOnlyCharacterRecruitBinderCollection> GetCharacterRecruits(CancellationToken cancellationToken = default);
+        global::System.Threading.Tasks.Task Train(string? duplicationAvoider = null);
+        Task<global::GS2Studio.Generated.CharacterRecruit.IReadOnlyCharacterRecruitBinderCollection> GetCharacterRecruits(global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ICharacterBinder : IActionableCharacterBinder, IDisposable
+    public interface ICharacterBinder : IActionableCharacterBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -118,8 +118,8 @@ namespace GS2Studio.Generated.Character
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableCharacter _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableCharacter MutableModel => _model;
@@ -138,7 +138,7 @@ namespace GS2Studio.Generated.Character
         /// <inheritdoc cref="Character.NextLevelExperience" />
         public long NextLevelExperience => _model.NextLevelExperience;
         /// <inheritdoc cref="Character.EquipmentSlots" />
-        public IReadOnlyList<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots => _model.EquipmentSlots;
+        public IReadOnlyList<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots => _model.EquipmentSlots;
 
         /// <inheritdoc />
         public abstract CharacterMountSurface MountSurface { get; }
@@ -162,11 +162,11 @@ namespace GS2Studio.Generated.Character
         public abstract bool LoadedInventoryCharacterNamespaceInventoryModelItemModel { get; }
 
 
-        private protected ReadOnlyCharacterBinder(MutableCharacter model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyCharacterBinder(MutableCharacter model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -199,7 +199,7 @@ namespace GS2Studio.Generated.Character
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -212,18 +212,18 @@ namespace GS2Studio.Generated.Character
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Character Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Character Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableCharacter? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableCharacter
@@ -280,8 +280,8 @@ namespace GS2Studio.Generated.Character
                     set { __setNextLevelExperience = true; __valueNextLevelExperience = value; }
                 }
                 internal bool __setEquipmentSlots;
-                internal IReadOnlyList<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? __valueEquipmentSlots = default!;
-                public IReadOnlyList<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots
+                internal IReadOnlyList<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? __valueEquipmentSlots = default!;
+                public IReadOnlyList<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>? EquipmentSlots
                 {
                     get => __setEquipmentSlots ? __valueEquipmentSlots : __scopeOwner.Value.EquipmentSlots;
                     set { __setEquipmentSlots = true; __valueEquipmentSlots = value; }
@@ -289,7 +289,7 @@ namespace GS2Studio.Generated.Character
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -342,49 +342,49 @@ namespace GS2Studio.Generated.Character
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection? _characterRecruitsRoot;
-        private Task<GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection>? _characterRecruitsRootTask;
+        private global::GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection? _characterRecruitsRoot;
+        private Task<global::GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection>? _characterRecruitsRootTask;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCharacterTrainNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryCharacterNamespaceInventoryModelItemModelLoader;
-        private readonly Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryCharacterItemModelLoader;
-        private readonly Gs2Bind.Gs2Formation.PropertyFormLoader __userdataFormationCharacterEquipmentPropertyFormModelLoader;
-        private readonly Gs2Bind.Gs2Experience.StatusLoader __userdataExperienceCharacterExperienceExperienceModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeCharacterTrainNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.ItemModelLoader __inventoryCharacterNamespaceInventoryModelItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Inventory.ItemSetLoader __userdataInventoryCharacterItemModelLoader;
+        private readonly global::Gs2Bind.Gs2Formation.PropertyFormLoader __userdataFormationCharacterEquipmentPropertyFormModelLoader;
+        private readonly global::Gs2Bind.Gs2Experience.StatusLoader __userdataExperienceCharacterExperienceExperienceModelLoader;
 
         private readonly CharacterMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__transactionAcquireActionLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.ExchangeCharacterTrainMaster;
+        private bool Runs__transactionAcquireActionLoader => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full or global::GS2Studio.Generated.Character.CharacterMountSurface.ExchangeCharacterTrainMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__exchangeCharacterTrainNamespaceRateModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: does not supply SDK backing key name.</remarks>
         /// <remarks>InventoryCharacterUser: does not supply SDK backing key name.</remarks>
-        private bool Runs__exchangeCharacterTrainNamespaceRateModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.ExchangeCharacterTrainMaster;
+        private bool Runs__exchangeCharacterTrainNamespaceRateModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full or global::GS2Studio.Generated.Character.CharacterMountSurface.ExchangeCharacterTrainMaster;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataInventoryCharacterItemModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: passes no itemSetName constructor argument.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: passes no itemSetName constructor argument.</remarks>
-        private bool Runs__userdataInventoryCharacterItemModelLoader => _mountSurfaceValue is CharacterMountSurface.Full;
+        private bool Runs__userdataInventoryCharacterItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataFormationCharacterEquipmentPropertyFormModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
-        private bool Runs__userdataFormationCharacterEquipmentPropertyFormModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterUser;
+        private bool Runs__userdataFormationCharacterEquipmentPropertyFormModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full or global::GS2Studio.Generated.Character.CharacterMountSurface.InventoryCharacterUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataExperienceCharacterExperienceExperienceModelLoader</c> reads.</summary>
         /// <remarks>InventoryCharacterMaster: no per-row value for _model.PropertyId.</remarks>
         /// <remarks>ExchangeCharacterTrainMaster: no per-row value for _model.PropertyId.</remarks>
-        private bool Runs__userdataExperienceCharacterExperienceExperienceModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterUser;
+        private bool Runs__userdataExperienceCharacterExperienceExperienceModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full or global::GS2Studio.Generated.Character.CharacterMountSurface.InventoryCharacterUser;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__inventoryCharacterNamespaceInventoryModelItemModelLoader</c> reads.</summary>
         /// <remarks>ExchangeCharacterTrainMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterMaster or CharacterMountSurface.InventoryCharacterUser;
+        private bool Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full or global::GS2Studio.Generated.Character.CharacterMountSurface.InventoryCharacterMaster or global::GS2Studio.Generated.Character.CharacterMountSurface.InventoryCharacterUser;
 
         /// <inheritdoc />
         public override CharacterMountSurface MountSurface => _mountSurfaceValue;
@@ -396,7 +396,7 @@ namespace GS2Studio.Generated.Character
         public override bool LoadedExchangeCharacterTrainNamespaceRateModel => Runs__exchangeCharacterTrainNamespaceRateModelLoader;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataInventoryCharacterItemModel => _mountSurfaceValue is CharacterMountSurface.Full or CharacterMountSurface.InventoryCharacterUser;
+        public override bool LoadedUserdataInventoryCharacterItemModel => _mountSurfaceValue is global::GS2Studio.Generated.Character.CharacterMountSurface.Full or global::GS2Studio.Generated.Character.CharacterMountSurface.InventoryCharacterUser;
 
         /// <inheritdoc />
         public override bool LoadedUserdataFormationCharacterEquipmentPropertyFormModel => Runs__userdataFormationCharacterEquipmentPropertyFormModelLoader;
@@ -410,10 +410,10 @@ namespace GS2Studio.Generated.Character
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal CharacterBinder(
             MutableCharacter model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? itemSetName = null,
-            CharacterMountSurface _mountSurface = CharacterMountSurface.Full,
+            CharacterMountSurface _mountSurface = global::GS2Studio.Generated.Character.CharacterMountSurface.Full,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterTrainNamespaceRateModel_1 = null,
             string? __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2 = null,
@@ -427,12 +427,12 @@ namespace GS2Studio.Generated.Character
         {
 
             _mountSurfaceValue = _mountSurface;
-            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterTrain", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
-            __exchangeCharacterTrainNamespaceRateModelLoader = Runs__exchangeCharacterTrainNamespaceRateModelLoader ? new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", (string.IsNullOrEmpty(__sdk__exchangeCharacterTrainNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterTrainNamespaceRateModel_1!)) : null!;
-            __inventoryCharacterNamespaceInventoryModelItemModelLoader = Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemModelLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__inventoryCharacterNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2!)) : null!;
-            __userdataInventoryCharacterItemModelLoader = Runs__userdataInventoryCharacterItemModelLoader ? new Gs2Bind.Gs2Inventory.ItemSetLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_2) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_3) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_3!)) : null!;
-            __userdataFormationCharacterEquipmentPropertyFormModelLoader = Runs__userdataFormationCharacterEquipmentPropertyFormModelLoader ? new Gs2Bind.Gs2Formation.PropertyFormLoader("CharacterEquipment", (string.IsNullOrEmpty(__sdk__userdataFormationCharacterEquipmentPropertyFormModel_1) ? "CharacterEquipment" : __sdk__userdataFormationCharacterEquipmentPropertyFormModel_1!), (string.IsNullOrEmpty(__sdk__userdataFormationCharacterEquipmentPropertyFormModel_2) ? (_model.PropertyId ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataFormationCharacterEquipmentPropertyFormModel_2!)) : null!;
-            __userdataExperienceCharacterExperienceExperienceModelLoader = Runs__userdataExperienceCharacterExperienceExperienceModelLoader ? new Gs2Bind.Gs2Experience.StatusLoader("CharacterExperience", (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_1) ? "Experience" : __sdk__userdataExperienceCharacterExperienceExperienceModel_1!), (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_2) ? ((string.IsNullOrEmpty(_model.PropertyId) ? null : _model.PropertyId + ":level") ?? throw new InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataExperienceCharacterExperienceExperienceModel_2!)) : null!;
+            __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterTrain", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
+            __exchangeCharacterTrainNamespaceRateModelLoader = Runs__exchangeCharacterTrainNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", (string.IsNullOrEmpty(__sdk__exchangeCharacterTrainNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterTrainNamespaceRateModel_1!)) : null!;
+            __inventoryCharacterNamespaceInventoryModelItemModelLoader = Runs__inventoryCharacterNamespaceInventoryModelItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemModelLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__inventoryCharacterNamespaceInventoryModelItemModel_2) ? _model.Id : __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2!)) : null!;
+            __userdataInventoryCharacterItemModelLoader = Runs__userdataInventoryCharacterItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemSetLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_2) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_3) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_3!)) : null!;
+            __userdataFormationCharacterEquipmentPropertyFormModelLoader = Runs__userdataFormationCharacterEquipmentPropertyFormModelLoader ? new global::Gs2Bind.Gs2Formation.PropertyFormLoader("CharacterEquipment", (string.IsNullOrEmpty(__sdk__userdataFormationCharacterEquipmentPropertyFormModel_1) ? "CharacterEquipment" : __sdk__userdataFormationCharacterEquipmentPropertyFormModel_1!), (string.IsNullOrEmpty(__sdk__userdataFormationCharacterEquipmentPropertyFormModel_2) ? (_model.PropertyId ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataFormationCharacterEquipmentPropertyFormModel_2!)) : null!;
+            __userdataExperienceCharacterExperienceExperienceModelLoader = Runs__userdataExperienceCharacterExperienceExperienceModelLoader ? new global::Gs2Bind.Gs2Experience.StatusLoader("CharacterExperience", (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_1) ? "Experience" : __sdk__userdataExperienceCharacterExperienceExperienceModel_1!), (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_2) ? ((string.IsNullOrEmpty(_model.PropertyId) ? null : _model.PropertyId + ":level") ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataExperienceCharacterExperienceExperienceModel_2!)) : null!;
         }
 
 
@@ -447,9 +447,9 @@ namespace GS2Studio.Generated.Character
 
         public static async Task<CharacterBinder> CreateAsync(
             CharacterId id, string propertyId,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeCharacterTrainNamespaceRateModel_1 = null,
             string? __sdk__inventoryCharacterNamespaceInventoryModelItemModel_2 = null,
@@ -465,7 +465,7 @@ namespace GS2Studio.Generated.Character
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -505,14 +505,14 @@ namespace GS2Studio.Generated.Character
             }
             if (Runs__userdataFormationCharacterEquipmentPropertyFormModelLoader)
             {
-                var __equipmentSlotsItems = new List<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>();
+                var __equipmentSlotsItems = new List<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>();
                 if (_userdataFormationCharacterEquipmentPropertyFormModel?.Slots != null)
                 {
                     foreach (var __element in _userdataFormationCharacterEquipmentPropertyFormModel.Slots)
                     {
                         if (__element == null) continue;
-                        var row = new GS2Studio.Generated.EquipmentSlotAssignment.MutableEquipmentSlotAssignment();
-                        row.Id = string.IsNullOrEmpty(__element.Name) ? default(GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId) : new GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId(__element.Name);
+                        var row = new global::GS2Studio.Generated.EquipmentSlotAssignment.MutableEquipmentSlotAssignment();
+                        row.Id = string.IsNullOrEmpty(__element.Name) ? default(global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId) : new global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId(__element.Name);
                         row.Equipment = __element.PropertyId;
                         __equipmentSlotsItems.Add(row);
                     }
@@ -522,7 +522,7 @@ namespace GS2Studio.Generated.Character
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__transactionAcquireActionLoader)
@@ -532,11 +532,11 @@ namespace GS2Studio.Generated.Character
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -548,11 +548,11 @@ namespace GS2Studio.Generated.Character
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         if (value != null)
                         {
                         }
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -564,9 +564,9 @@ namespace GS2Studio.Generated.Character
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyInventoryCharacterNamespaceInventoryModelItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -578,9 +578,9 @@ namespace GS2Studio.Generated.Character
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataInventoryCharacterItemModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -592,22 +592,22 @@ namespace GS2Studio.Generated.Character
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataFormationCharacterEquipmentPropertyFormModel(_model, value);
-                        var __equipmentSlotsItems = new List<GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>();
+                        var __equipmentSlotsItems = new List<global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignment>();
                         if (value?.Slots != null)
                         {
                             foreach (var __element in value.Slots)
                             {
                                 if (__element == null) continue;
-                                var row = new GS2Studio.Generated.EquipmentSlotAssignment.MutableEquipmentSlotAssignment();
-                                row.Id = string.IsNullOrEmpty(__element.Name) ? default(GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId) : new GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId(__element.Name);
+                                var row = new global::GS2Studio.Generated.EquipmentSlotAssignment.MutableEquipmentSlotAssignment();
+                                row.Id = string.IsNullOrEmpty(__element.Name) ? default(global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId) : new global::GS2Studio.Generated.EquipmentSlotAssignment.EquipmentSlotAssignmentId(__element.Name);
                                 row.Equipment = __element.PropertyId;
                                 __equipmentSlotsItems.Add(row);
                             }
                         }
                         _model.EquipmentSlots = __equipmentSlotsItems;
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -619,9 +619,9 @@ namespace GS2Studio.Generated.Character
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataExperienceCharacterExperienceExperienceModel(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -661,7 +661,7 @@ namespace GS2Studio.Generated.Character
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(CharacterBinder));
             }
         }
 
@@ -673,7 +673,7 @@ namespace GS2Studio.Generated.Character
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(CharacterBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -695,19 +695,19 @@ namespace GS2Studio.Generated.Character
             _unsubscribers.Clear();
             _characterRecruitsRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Train(string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Train(string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", _model.Id).Exchange(_gs2, _session, count: 1, config: new Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", _model.Id).Exchange(_gs2, _session, count: 1, config: new global::Gs2.Unity.Gs2Exchange.Model.EzConfig[] { new global::Gs2.Unity.Gs2Exchange.Model.EzConfig { Key = "propertyId", Value = _model.PropertyId } }, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.CharacterRecruit.IReadOnlyCharacterRecruitBinderCollection> GetCharacterRecruits(CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.CharacterRecruit.IReadOnlyCharacterRecruitBinderCollection> GetCharacterRecruits(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureCharacterRecruitsRootAsync(cancellationToken);
@@ -716,14 +716,14 @@ namespace GS2Studio.Generated.Character
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection> EnsureCharacterRecruitsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection> EnsureCharacterRecruitsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
             if (_characterRecruitsRootTask == null)
             {
                 _characterRecruitsRootTask = BuildCharacterRecruitsRootAsync(cancellationToken);
             }
             var task = _characterRecruitsRootTask;
-            GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection root;
+            global::GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection root;
             try
             {
                 root = await task;
@@ -739,9 +739,9 @@ namespace GS2Studio.Generated.Character
             return _characterRecruitsRoot;
         }
 
-        private async Task<GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection> BuildCharacterRecruitsRootAsync(CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection> BuildCharacterRecruitsRootAsync(global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection.CreateFromExchangeCharacterRecruitMasterDataAsync(_gs2, _session, cancellationToken);
+            var root = await global::GS2Studio.Generated.CharacterRecruit.CharacterRecruitBinderCollection.CreateFromExchangeCharacterRecruitMasterDataAsync(_gs2, _session, cancellationToken);
             try { root.SubscribeFromExchangeCharacterRecruitMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -750,7 +750,7 @@ namespace GS2Studio.Generated.Character
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyInventoryCharacterNamespaceInventoryModelItemModel(IMutableCharacter model, Gs2.Unity.Gs2Inventory.Model.EzItemModel? source)
+        public static void ApplyInventoryCharacterNamespaceInventoryModelItemModel(IMutableCharacter model, global::Gs2.Unity.Gs2Inventory.Model.EzItemModel? source)
         {
             if (source != null)
             {
@@ -763,7 +763,7 @@ namespace GS2Studio.Generated.Character
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataInventoryCharacterItemModel(IMutableCharacter model, Gs2.Unity.Gs2Inventory.Model.EzItemSet? source)
+        public static void ApplyUserdataInventoryCharacterItemModel(IMutableCharacter model, global::Gs2.Unity.Gs2Inventory.Model.EzItemSet? source)
         {
             if (source != null)
             {
@@ -776,7 +776,7 @@ namespace GS2Studio.Generated.Character
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataFormationCharacterEquipmentPropertyFormModel(IMutableCharacter model, Gs2.Unity.Gs2Formation.Model.EzPropertyForm? source)
+        public static void ApplyUserdataFormationCharacterEquipmentPropertyFormModel(IMutableCharacter model, global::Gs2.Unity.Gs2Formation.Model.EzPropertyForm? source)
         {
             if (source != null)
             {
@@ -785,7 +785,7 @@ namespace GS2Studio.Generated.Character
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataExperienceCharacterExperienceExperienceModel(IMutableCharacter model, Gs2.Unity.Gs2Experience.Model.EzStatus? source)
+        public static void ApplyUserdataExperienceCharacterExperienceExperienceModel(IMutableCharacter model, global::Gs2.Unity.Gs2Experience.Model.EzStatus? source)
         {
             if (source != null)
             {

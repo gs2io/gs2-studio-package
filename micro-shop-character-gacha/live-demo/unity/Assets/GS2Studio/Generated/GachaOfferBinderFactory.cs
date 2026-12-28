@@ -14,9 +14,9 @@ using Gs2.Unity.Util;
 using GS2Studio.Generated.Gacha;
 using GS2Studio.Generated.GachaPool;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Showcase.Model;
-using Gs2Bind.Gs2Showcase;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Showcase.Model;
+using global::Gs2Bind.Gs2Showcase;
 
 namespace GS2Studio.Generated.GachaOffer
 {
@@ -25,11 +25,11 @@ namespace GS2Studio.Generated.GachaOffer
     {
         Task<IGachaOfferBinder> CreateAsync(
             GachaOfferId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null);
-        IGachaOfferBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IGachaOfferBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultGachaOfferBinderFactory : IGachaOfferBinderFactory
@@ -38,14 +38,14 @@ namespace GS2Studio.Generated.GachaOffer
 
         public async Task<IGachaOfferBinder> CreateAsync(
             GachaOfferId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null)
         {
             return await GachaOfferBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2);
         }
-        public IGachaOfferBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IGachaOfferBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new GachaOfferBinderCollection(gs2, session);
         }

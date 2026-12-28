@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CharacterEnhanceMaterial/Value/CountValue")]
-    public sealed class CharacterEnhanceMaterialCountValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CharacterEnhanceMaterial/Value/CountValue")]
+    public sealed class CharacterEnhanceMaterialCountValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterEnhanceMaterialHandlerBase? _handler;
-        [SerializeField] private UnityEvent<long> _onUpdate = new UnityEvent<long>();
-        [SerializeField] private UnityEvent<long> _onSelect = new UnityEvent<long>();
+        [global::UnityEngine.SerializeField] private CharacterEnhanceMaterialHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<long> _onUpdate = new UnityEvent<long>();
+        [global::UnityEngine.SerializeField] private UnityEvent<long> _onSelect = new UnityEvent<long>();
 
         public UnityEvent<long> OnUpdate => _onUpdate;
         public UnityEvent<long> OnSelect => _onSelect;
@@ -44,7 +44,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterEnhanceMaterialCountValue)} on '{name}': no CharacterEnhanceMaterialHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -85,7 +85,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial.UI
             if (binder == null) return;
             if (binder.LoadedUserdataInventoryCharacterEnhanceMaterialSimpleItemModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CharacterEnhanceMaterialCountValue)} on '{name}': this row's mount surface did not run UserdataInventoryCharacterEnhanceMaterialSimpleItemModel, which fills what this component reads (Count); those readings render as their default, not as an absent value.", this);
         }
 

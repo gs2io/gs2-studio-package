@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Account.Model;
-using Gs2Bind.Gs2Account;
+using global::Gs2.Unity.Gs2Account.Model;
+using global::Gs2Bind.Gs2Account;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.TransferCode
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.TransferCode
         TransferCodeMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Account.TakeOverLoader</c> load on <c>__userdataAccountTakeOverLoader</c> or its composition from a list item. False means this path does not supply <c>UserIdentifier</c>, <c>Registered</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Account.TakeOverLoader</c> load on <c>__userdataAccountTakeOverLoader</c> or its composition from a list item. False means this path does not supply <c>UserIdentifier</c>, <c>Registered</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         bool LoadedUserdataAccountTakeOver { get; }
     }
@@ -53,9 +53,9 @@ namespace GS2Studio.Generated.TransferCode
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface ITransferCodeBinder : IActionableTransferCodeBinder, IDisposable
+    public interface ITransferCodeBinder : IActionableTransferCodeBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -64,8 +64,8 @@ namespace GS2Studio.Generated.TransferCode
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableTransferCode _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableTransferCode MutableModel => _model;
@@ -83,11 +83,11 @@ namespace GS2Studio.Generated.TransferCode
         public abstract bool LoadedUserdataAccountTakeOver { get; }
 
 
-        private protected ReadOnlyTransferCodeBinder(MutableTransferCode model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyTransferCodeBinder(MutableTransferCode model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -120,7 +120,7 @@ namespace GS2Studio.Generated.TransferCode
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -133,18 +133,18 @@ namespace GS2Studio.Generated.TransferCode
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public TransferCode Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public TransferCode Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableTransferCode? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableTransferCode
@@ -175,7 +175,7 @@ namespace GS2Studio.Generated.TransferCode
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -223,36 +223,36 @@ namespace GS2Studio.Generated.TransferCode
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Account.TakeOverLoader __userdataAccountTakeOverLoader;
+        private readonly global::Gs2Bind.Gs2Account.TakeOverLoader __userdataAccountTakeOverLoader;
 
         private readonly TransferCodeMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataAccountTakeOverLoader</c> reads.</summary>
-        private bool Runs__userdataAccountTakeOverLoader => _mountSurfaceValue is TransferCodeMountSurface.Full;
+        private bool Runs__userdataAccountTakeOverLoader => _mountSurfaceValue is global::GS2Studio.Generated.TransferCode.TransferCodeMountSurface.Full;
 
         /// <inheritdoc />
         public override TransferCodeMountSurface MountSurface => _mountSurfaceValue;
 
         /// <inheritdoc />
-        public override bool LoadedUserdataAccountTakeOver => _mountSurfaceValue is TransferCodeMountSurface.Full or TransferCodeMountSurface.AccountAccountUser;
+        public override bool LoadedUserdataAccountTakeOver => _mountSurfaceValue is global::GS2Studio.Generated.TransferCode.TransferCodeMountSurface.Full or global::GS2Studio.Generated.TransferCode.TransferCodeMountSurface.AccountAccountUser;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal TransferCodeBinder(
             MutableTransferCode model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             int type,
-            TransferCodeMountSurface _mountSurface = TransferCodeMountSurface.Full,
+            TransferCodeMountSurface _mountSurface = global::GS2Studio.Generated.TransferCode.TransferCodeMountSurface.Full,
             int? __sdk__userdataAccountTakeOver_1 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __userdataAccountTakeOverLoader = Runs__userdataAccountTakeOverLoader ? new Gs2Bind.Gs2Account.TakeOverLoader("Account", (__sdk__userdataAccountTakeOver_1 ?? type)) : null!;
+            __userdataAccountTakeOverLoader = Runs__userdataAccountTakeOverLoader ? new global::Gs2Bind.Gs2Account.TakeOverLoader("Account", (__sdk__userdataAccountTakeOver_1 ?? type)) : null!;
         }
 
 
@@ -266,9 +266,9 @@ namespace GS2Studio.Generated.TransferCode
 
         public static async Task<TransferCodeBinder> CreateAsync(
             TransferCodeId id, int type,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             int? __sdk__userdataAccountTakeOver_1 = null)
         {
             var model = CreateModel(id);
@@ -276,7 +276,7 @@ namespace GS2Studio.Generated.TransferCode
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -289,7 +289,7 @@ namespace GS2Studio.Generated.TransferCode
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             if (Runs__userdataAccountTakeOverLoader)
@@ -299,9 +299,9 @@ namespace GS2Studio.Generated.TransferCode
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataAccountTakeOver(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -321,7 +321,7 @@ namespace GS2Studio.Generated.TransferCode
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(TransferCodeBinder));
             }
         }
 
@@ -333,7 +333,7 @@ namespace GS2Studio.Generated.TransferCode
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(TransferCodeBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -354,12 +354,12 @@ namespace GS2Studio.Generated.TransferCode
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataAccountTakeOver(IMutableTransferCode model, Gs2.Unity.Gs2Account.Model.EzTakeOver? source)
+        public static void ApplyUserdataAccountTakeOver(IMutableTransferCode model, global::Gs2.Unity.Gs2Account.Model.EzTakeOver? source)
         {
             model.Registered = source != null;
             if (source != null)

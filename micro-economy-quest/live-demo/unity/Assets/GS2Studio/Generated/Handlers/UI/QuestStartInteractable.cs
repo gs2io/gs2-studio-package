@@ -20,22 +20,22 @@ namespace GS2Studio.Generated.Quest.UI
     /// <summary>
     /// Separate target groups allow inverse conditions without changing GameObject lifetime or handler subscriptions.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Quest/Interactable/StartInteractable")]
-    public sealed class QuestStartInteractable : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Quest/Interactable/StartInteractable")]
+    public sealed class QuestStartInteractable : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private QuestHandlerBase? _handler;
-        [SerializeField] private Selectable[] _interactableWhenTrue = System.Array.Empty<Selectable>();
-        [SerializeField] private Selectable[] _interactableWhenFalse = System.Array.Empty<Selectable>();
+        [global::UnityEngine.SerializeField] private QuestHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Selectable[] _interactableWhenTrue = global::System.Array.Empty<global::UnityEngine.UI.Selectable>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Selectable[] _interactableWhenFalse = global::System.Array.Empty<global::UnityEngine.UI.Selectable>();
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
         // A keyed type can have one Handler per row on a page; every one above this component, nearest first.
-        private EnergyHandlerBase[] _energyRowHandlers = System.Array.Empty<EnergyHandlerBase>();
+        private EnergyHandlerBase[] _energyRowHandlers = global::System.Array.Empty<EnergyHandlerBase>();
         private bool _energyRowHandlersSubscribed;
         private bool _warnedMissingEnergyRowHandlers;
         // A keyed type can have one Handler per row on a page; every one above this component, nearest first.
-        private ProgressHandlerBase[] _progressRowHandlers = System.Array.Empty<ProgressHandlerBase>();
+        private ProgressHandlerBase[] _progressRowHandlers = global::System.Array.Empty<ProgressHandlerBase>();
         private bool _progressRowHandlersSubscribed;
         private bool _warnedMissingProgressRowHandlers;
 
@@ -47,7 +47,7 @@ namespace GS2Studio.Generated.Quest.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(QuestStartInteractable)} on '{name}': no QuestHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -63,7 +63,7 @@ namespace GS2Studio.Generated.Quest.UI
                 if (_energyRowHandlers.Length == 0 && !_warnedMissingEnergyRowHandlers)
                 {
                     _warnedMissingEnergyRowHandlers = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(QuestStartInteractable)} on '{name}': no EnergyHandlerBase in the parent chain; " +
                         "place one for each row it reads on an ancestor of this component (typically the page root). " +
                         "Its condition stays unknown until then.", this);
@@ -77,7 +77,7 @@ namespace GS2Studio.Generated.Quest.UI
                 if (_progressRowHandlers.Length == 0 && !_warnedMissingProgressRowHandlers)
                 {
                     _warnedMissingProgressRowHandlers = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(QuestStartInteractable)} on '{name}': no ProgressHandlerBase in the parent chain; " +
                         "place one for each row it reads on an ancestor of this component (typically the page root). " +
                         "Its condition stays unknown until then.", this);
@@ -102,7 +102,7 @@ namespace GS2Studio.Generated.Quest.UI
                     if (rowHandler != null) rowHandler.Updated -= OnEnergyRowUpdated;
                 }
                 // The parent chain can change while disabled; resolve it again on the next enable.
-                _energyRowHandlers = System.Array.Empty<EnergyHandlerBase>();
+                _energyRowHandlers = global::System.Array.Empty<EnergyHandlerBase>();
                 _energyRowHandlersSubscribed = false;
             }
             if (_progressRowHandlersSubscribed)
@@ -112,7 +112,7 @@ namespace GS2Studio.Generated.Quest.UI
                     if (rowHandler != null) rowHandler.Updated -= OnProgressRowUpdated;
                 }
                 // The parent chain can change while disabled; resolve it again on the next enable.
-                _progressRowHandlers = System.Array.Empty<ProgressHandlerBase>();
+                _progressRowHandlers = global::System.Array.Empty<ProgressHandlerBase>();
                 _progressRowHandlersSubscribed = false;
             }
         }
@@ -131,19 +131,19 @@ namespace GS2Studio.Generated.Quest.UI
                 ApplyInteractableState(_interactableWhenFalse, false);
                 return;
             }
-            bool result = ((System.Convert.ToInt64(__energyStaminaCurrentValue, System.Globalization.CultureInfo.InvariantCulture) >= System.Convert.ToInt64(model.StaminaCost, System.Globalization.CultureInfo.InvariantCulture)) && !(((object?)__progressProgressInProgress) switch { null => false, bool __b => __b, string __s => !string.IsNullOrEmpty(__s), int __i => __i != 0, long __l => __l != 0L, float __f => __f != 0f, double __d => __d != 0d, _ => true }));
+            bool result = ((global::System.Convert.ToInt64(__energyStaminaCurrentValue, global::System.Globalization.CultureInfo.InvariantCulture) >= global::System.Convert.ToInt64(model.StaminaCost, global::System.Globalization.CultureInfo.InvariantCulture)) && !(((object?)__progressProgressInProgress) switch { null => false, bool __b => __b, string __s => !string.IsNullOrEmpty(__s), int __i => __i != 0, long __l => __l != 0L, float __f => __f != 0f, double __d => __d != 0d, _ => true }));
             ApplyInteractableState(_interactableWhenTrue, result);
             ApplyInteractableState(_interactableWhenFalse, !result);
         }
 
         // Any of these rows can change independently, but applying them still requires the current primary model.
-        private void OnEnergyRowUpdated(GS2Studio.Generated.Energy.Energy rowModel)
+        private void OnEnergyRowUpdated(global::GS2Studio.Generated.Energy.Energy rowModel)
         {
             if (_handler?.Model != null) OnUpdated(_handler.Model);
         }
 
         /// <summary>The nearest Handler above this component whose model is the row; null while none holds it.</summary>
-        private GS2Studio.Generated.Energy.Energy? FindEnergyRow(string id, out bool allLoaded)
+        private global::GS2Studio.Generated.Energy.Energy? FindEnergyRow(string id, out bool allLoaded)
         {
             allLoaded = _energyRowHandlers.Length > 0;
             foreach (var rowHandler in _energyRowHandlers)
@@ -154,19 +154,19 @@ namespace GS2Studio.Generated.Quest.UI
                     allLoaded = false;
                     continue;
                 }
-                if (string.Equals(((object?)model.Id)?.ToString(), id, StringComparison.Ordinal)) return model;
+                if (string.Equals(((object?)model.Id)?.ToString(), id, global::System.StringComparison.Ordinal)) return model;
             }
             return null;
         }
 
         // Any of these rows can change independently, but applying them still requires the current primary model.
-        private void OnProgressRowUpdated(GS2Studio.Generated.Progress.Progress rowModel)
+        private void OnProgressRowUpdated(global::GS2Studio.Generated.Progress.Progress rowModel)
         {
             if (_handler?.Model != null) OnUpdated(_handler.Model);
         }
 
         /// <summary>The nearest Handler above this component whose model is the row; null while none holds it.</summary>
-        private GS2Studio.Generated.Progress.Progress? FindProgressRow(string id, out bool allLoaded)
+        private global::GS2Studio.Generated.Progress.Progress? FindProgressRow(string id, out bool allLoaded)
         {
             allLoaded = _progressRowHandlers.Length > 0;
             foreach (var rowHandler in _progressRowHandlers)
@@ -177,17 +177,17 @@ namespace GS2Studio.Generated.Quest.UI
                     allLoaded = false;
                     continue;
                 }
-                if (string.Equals(((object?)model.Id)?.ToString(), id, StringComparison.Ordinal)) return model;
+                if (string.Equals(((object?)model.Id)?.ToString(), id, global::System.StringComparison.Ordinal)) return model;
             }
             return null;
         }
 
-        private static void ApplyInteractableState(Selectable[]? targets, bool interactable)
+        private static void ApplyInteractableState(global::UnityEngine.UI.Selectable[]? targets, bool interactable)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                Selectable? entry = targets[i];
+                global::UnityEngine.UI.Selectable? entry = targets[i];
                 if (entry != null) entry.interactable = interactable;
             }
         }
@@ -205,7 +205,7 @@ namespace GS2Studio.Generated.Quest.UI
                 if (allLoaded && !_warnedEnergyStaminaRow)
                 {
                     _warnedEnergyStaminaRow = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(QuestStartInteractable)} on '{name}': no EnergyHandlerBase above it holds Energy 'stamina'; the condition stays unknown until one does.", this);
                 }
                 return false;
@@ -227,7 +227,7 @@ namespace GS2Studio.Generated.Quest.UI
                 if (allLoaded && !_warnedProgressProgressRow)
                 {
                     _warnedProgressProgressRow = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(QuestStartInteractable)} on '{name}': no ProgressHandlerBase above it holds Progress 'progress'; the condition stays unknown until one does.", this);
                 }
                 return false;

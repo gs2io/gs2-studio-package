@@ -15,7 +15,7 @@ using UnityEngine;
 namespace GS2Studio.Generated
 {
     public sealed class PreloadedOverlayLoader<TEntry> : IOverlayLoader<TEntry>
-        where TEntry : ScriptableObject
+        where TEntry : global::UnityEngine.ScriptableObject
     {
         private readonly Dictionary<string, TEntry> _entriesById = new Dictionary<string, TEntry>();
         private readonly List<TEntry> _entries = new List<TEntry>();

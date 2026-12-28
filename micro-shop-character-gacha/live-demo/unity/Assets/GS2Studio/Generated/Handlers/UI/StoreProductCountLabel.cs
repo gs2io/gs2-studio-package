@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.StoreProduct.UI
     /// <summary>
     /// UnityEvent output keeps the text-rendering target under the consuming project's control.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/StoreProduct/Label/CountLabel")]
-    public sealed class StoreProductCountLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/StoreProduct/Label/CountLabel")]
+    public sealed class StoreProductCountLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private StoreProductHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private StoreProductHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.StoreProduct.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(StoreProductCountLabel)} on '{name}': no StoreProductHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -67,7 +67,7 @@ namespace GS2Studio.Generated.StoreProduct.UI
 
         private void OnUpdated(StoreProduct model)
         {
-            _onUpdate.Invoke(System.Convert.ToString(model.Count) ?? "");
+            _onUpdate.Invoke(global::System.Convert.ToString(model.Count) ?? "");
         }
     }
 }

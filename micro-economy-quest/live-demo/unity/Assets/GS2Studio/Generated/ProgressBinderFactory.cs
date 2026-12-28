@@ -13,8 +13,8 @@ using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Quest;
 using GS2Studio.Generated.QuestCollection;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 
 namespace GS2Studio.Generated.Progress
 {
@@ -23,9 +23,9 @@ namespace GS2Studio.Generated.Progress
     {
         Task<IProgressBinder> CreateAsync(
             ProgressId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     public sealed class DefaultProgressBinderFactory : IProgressBinderFactory
@@ -34,9 +34,9 @@ namespace GS2Studio.Generated.Progress
 
         public async Task<IProgressBinder> CreateAsync(
             ProgressId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await ProgressBinder.CreateAsync(id, gs2, session, cancellationToken);
         }

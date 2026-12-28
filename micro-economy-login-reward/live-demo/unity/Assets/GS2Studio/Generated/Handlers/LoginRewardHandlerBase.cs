@@ -9,15 +9,15 @@ using System;
 
 using UnityEngine;
 using GS2Studio.Generated.LoginRewardCollection;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2LoginReward.Model;
-using Gs2Bind.Gs2LoginReward;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2LoginReward.Model;
+using global::Gs2Bind.Gs2LoginReward;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.LoginReward
 {
     /// <summary>Shared events and read access let UI consumers use the same type for standalone and list-slot handlers.</summary>
-    public abstract class LoginRewardHandlerBase : MonoBehaviour
+    public abstract class LoginRewardHandlerBase : global::UnityEngine.MonoBehaviour
     {
         /// <summary>The owning handler or list manages the binder lifecycle; consumers receive a non-owning actionable view.</summary>
         public abstract IActionableLoginRewardBinder? Binder { get; }
@@ -30,11 +30,11 @@ namespace GS2Studio.Generated.LoginReward
 
         public event Action<IActionableLoginRewardBinder>? Bound;
 
-        public event Action<Exception>? Failed;
+        public event Action<global::System.Exception>? Failed;
 
         // C# events can only be raised by their declaring type; derived handlers need these helpers.
         protected void RaiseUpdated(LoginReward model) => Updated?.Invoke(model);
         protected void RaiseBound(IActionableLoginRewardBinder binder) => Bound?.Invoke(binder);
-        protected void RaiseFailed(Exception ex) => Failed?.Invoke(ex);
+        protected void RaiseFailed(global::System.Exception ex) => Failed?.Invoke(ex);
     }
 }

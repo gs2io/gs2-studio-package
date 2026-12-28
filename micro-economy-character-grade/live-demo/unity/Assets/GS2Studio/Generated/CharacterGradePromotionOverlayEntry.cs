@@ -9,10 +9,10 @@ using UnityEngine;
 
 namespace GS2Studio.Generated.CharacterGradePromotion
 {
-    public class CharacterGradePromotionOverlayEntry : ScriptableObject
+    public class CharacterGradePromotionOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private long _fromGrade = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private long _fromGrade = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

@@ -9,9 +9,9 @@ using System;
 using System.Collections.Generic;
 using GS2Studio.Generated.MissionCollection;
 using GS2Studio.Generated.MissionCounter;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Mission.Model;
-using Gs2Bind.Gs2Mission;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Mission.Model;
+using global::Gs2Bind.Gs2Mission;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Mission
@@ -22,6 +22,6 @@ namespace GS2Studio.Generated.Mission
         /// <summary>Model.Id need not be unique, so consumers use a non-owning index view.</summary>
         IReadOnlyList<IActionableMissionBinder> Binders { get; }
 
-        event Action? ListChanged;
+        event global::System.Action? ListChanged;
     }
 }

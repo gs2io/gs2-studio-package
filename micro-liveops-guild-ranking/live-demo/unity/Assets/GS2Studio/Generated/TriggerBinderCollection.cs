@@ -14,11 +14,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Schedule;
 
 namespace GS2Studio.Generated.Trigger
 {
@@ -28,18 +28,18 @@ namespace GS2Studio.Generated.Trigger
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface ITriggerBinderCollection : IReadOnlyTriggerBinderCollection, IDisposable
+    public interface ITriggerBinderCollection : IReadOnlyTriggerBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyTriggerBinder> Comparer { get; set; }
         event Action<ITriggerBinder> ItemAdded;
         event Action<ITriggerBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromExchangeTriggerClearMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeTriggerClearMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeTriggerExtendMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeTriggerExtendMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromScheduleScheduleUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromScheduleScheduleUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeTriggerClearMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeTriggerClearMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeTriggerExtendMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeTriggerExtendMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromScheduleScheduleUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromScheduleScheduleUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -78,7 +78,7 @@ namespace GS2Studio.Generated.Trigger
         public virtual IEnumerator<IActionableTriggerBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual TriggerBinderCollection? GetRootSource() => _rootSource;
 
@@ -107,13 +107,13 @@ namespace GS2Studio.Generated.Trigger
 
     public sealed class TriggerBinderCollection : ReadOnlyTriggerBinderCollection, ITriggerBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<TriggerBinder> _binders = new List<TriggerBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, TriggerBinder> _bindersByRowKey = new Dictionary<string, TriggerBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyTriggerBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyTriggerBinderCollection>>();
         private bool _disposed;
@@ -131,7 +131,7 @@ namespace GS2Studio.Generated.Trigger
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyTriggerBinder> _configuredComparer = TriggerBinderComparer.Default;
         private IComparer<IReadOnlyTriggerBinder> _effectiveComparer =
@@ -143,7 +143,7 @@ namespace GS2Studio.Generated.Trigger
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new TriggerBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -168,8 +168,8 @@ namespace GS2Studio.Generated.Trigger
         public event Action<ITriggerBinder>? ItemRemoved;
 
         public TriggerBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -178,9 +178,9 @@ namespace GS2Studio.Generated.Trigger
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerClear").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerExtend").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Schedule.TriggerArrayLoader("Schedule").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerClear").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerExtend").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Schedule.TriggerArrayLoader("Schedule").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -227,42 +227,42 @@ namespace GS2Studio.Generated.Trigger
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<TriggerBinderCollection> CreateFromExchangeTriggerClearMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new TriggerBinderCollection(gs2, session);
             await coll.MountFromExchangeTriggerClearMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeTriggerClearMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeTriggerClearMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeTriggerClearMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeTriggerClearMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeTriggerClearMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeTriggerClearMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerClear");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerClear");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeTriggerClearMasterItems", updateVersion)) return;
@@ -274,25 +274,25 @@ namespace GS2Studio.Generated.Trigger
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeTriggerClearMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeTriggerClearMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeTriggerClearMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeTriggerClearMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerClear");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerClear");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -302,11 +302,11 @@ namespace GS2Studio.Generated.Trigger
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeTriggerClearMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeTriggerClearMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeTriggerClearMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -320,14 +320,14 @@ namespace GS2Studio.Generated.Trigger
             }
         }
 
-        private async Task ReconcileFromExchangeTriggerClearMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeTriggerClearMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeTriggerClearMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeTriggerClearMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -339,7 +339,7 @@ namespace GS2Studio.Generated.Trigger
                 if (existing != null && EqualityComparer<TriggerId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeTriggerClearMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeTriggerClearMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -350,7 +350,7 @@ namespace GS2Studio.Generated.Trigger
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<TriggerId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeTriggerClearMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<TriggerId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeTriggerClearMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -358,18 +358,18 @@ namespace GS2Studio.Generated.Trigger
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "foundation-economy-schedule-demo", "mdr_0EW19XBQ94A2PB07R85WZ9TE2H", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeTriggerClearMasterItems", updateVersion)) return;
@@ -381,7 +381,7 @@ namespace GS2Studio.Generated.Trigger
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -401,18 +401,18 @@ namespace GS2Studio.Generated.Trigger
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<TriggerBinder?> BuildBinderFromExchangeTriggerClearMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<TriggerBinder?> BuildBinderFromExchangeTriggerClearMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = TriggerBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(TriggerId) : new TriggerId(item.Name)));
             ApplyExchangeTriggerClearMasterItemTo(model, item);
@@ -421,51 +421,51 @@ namespace GS2Studio.Generated.Trigger
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeTriggerClearMasterItemTo(MutableTrigger model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeTriggerClearMasterItemTo(MutableTrigger model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private TriggerId ExtractExchangeTriggerClearMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private TriggerId ExtractExchangeTriggerClearMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(TriggerId) : new TriggerId(item.Name));
         }
 
-        private string? ExtractExchangeTriggerClearMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeTriggerClearMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeTriggerClearMasterIdentity(item);
             if (EqualityComparer<TriggerId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeTriggerClear\",\"foundation-economy-schedule-demo\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",null,null,\"foundation-economy-schedule-demo\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeTriggerClear\",\"foundation-economy-schedule-demo\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",null,null,\"foundation-economy-schedule-demo\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<TriggerBinderCollection> CreateFromExchangeTriggerExtendMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new TriggerBinderCollection(gs2, session);
             await coll.MountFromExchangeTriggerExtendMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeTriggerExtendMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeTriggerExtendMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeTriggerExtendMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeTriggerExtendMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeTriggerExtendMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeTriggerExtendMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerExtend");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerExtend");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeTriggerExtendMasterItems", updateVersion)) return;
@@ -477,25 +477,25 @@ namespace GS2Studio.Generated.Trigger
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeTriggerExtendMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeTriggerExtendMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeTriggerExtendMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeTriggerExtendMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerExtend");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("TriggerExtend");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -505,11 +505,11 @@ namespace GS2Studio.Generated.Trigger
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeTriggerExtendMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeTriggerExtendMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeTriggerExtendMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -523,14 +523,14 @@ namespace GS2Studio.Generated.Trigger
             }
         }
 
-        private async Task ReconcileFromExchangeTriggerExtendMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeTriggerExtendMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeTriggerExtendMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeTriggerExtendMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -542,7 +542,7 @@ namespace GS2Studio.Generated.Trigger
                 if (existing != null && EqualityComparer<TriggerId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeTriggerExtendMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeTriggerExtendMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -553,7 +553,7 @@ namespace GS2Studio.Generated.Trigger
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<TriggerId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeTriggerExtendMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<TriggerId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeTriggerExtendMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -561,18 +561,18 @@ namespace GS2Studio.Generated.Trigger
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule-demo\",\"masterData\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule-demo", "masterData", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "foundation-economy-schedule-demo", "mdr_43ANN972MFBQHAXGP4CHFKDN2K", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeTriggerExtendMasterItems", updateVersion)) return;
@@ -584,7 +584,7 @@ namespace GS2Studio.Generated.Trigger
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -604,18 +604,18 @@ namespace GS2Studio.Generated.Trigger
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<TriggerBinder?> BuildBinderFromExchangeTriggerExtendMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<TriggerBinder?> BuildBinderFromExchangeTriggerExtendMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = TriggerBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(TriggerId) : new TriggerId(item.Name)));
             ApplyExchangeTriggerExtendMasterItemTo(model, item);
@@ -624,51 +624,51 @@ namespace GS2Studio.Generated.Trigger
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeTriggerExtendMasterItemTo(MutableTrigger model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeTriggerExtendMasterItemTo(MutableTrigger model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private TriggerId ExtractExchangeTriggerExtendMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private TriggerId ExtractExchangeTriggerExtendMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(TriggerId) : new TriggerId(item.Name));
         }
 
-        private string? ExtractExchangeTriggerExtendMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeTriggerExtendMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeTriggerExtendMasterIdentity(item);
             if (EqualityComparer<TriggerId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeTriggerExtend\",\"foundation-economy-schedule-demo\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",null,null,\"foundation-economy-schedule-demo\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeTriggerExtend\",\"foundation-economy-schedule-demo\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",null,null,\"foundation-economy-schedule-demo\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<TriggerBinderCollection> CreateFromScheduleScheduleUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new TriggerBinderCollection(gs2, session);
             await coll.MountFromScheduleScheduleUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromScheduleScheduleUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromScheduleScheduleUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromScheduleScheduleUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromScheduleScheduleUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromScheduleScheduleUserItems");
             _pendingCollectionAxis = "ReconcileFromScheduleScheduleUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Schedule.TriggerArrayLoader("Schedule");
+                var arrayLoader = new global::Gs2Bind.Gs2Schedule.TriggerArrayLoader("Schedule");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromScheduleScheduleUserItems", updateVersion)) return;
@@ -680,25 +680,25 @@ namespace GS2Studio.Generated.Trigger
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromScheduleScheduleUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromScheduleScheduleUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromScheduleScheduleUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromScheduleScheduleUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Schedule.TriggerArrayLoader("Schedule");
+            var arrayLoader = new global::Gs2Bind.Gs2Schedule.TriggerArrayLoader("Schedule");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -708,11 +708,11 @@ namespace GS2Studio.Generated.Trigger
                     var updateVersion = BeginAxisUpdate("ReconcileFromScheduleScheduleUserItems");
                     try
                     {
-                        await ReconcileFromScheduleScheduleUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromScheduleScheduleUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -726,14 +726,14 @@ namespace GS2Studio.Generated.Trigger
             }
         }
 
-        private async Task ReconcileFromScheduleScheduleUserItems(IList<Gs2.Unity.Gs2Schedule.Model.EzTrigger> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromScheduleScheduleUserItems(IList<global::Gs2.Unity.Gs2Schedule.Model.EzTrigger> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromScheduleScheduleUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractScheduleScheduleUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -745,7 +745,7 @@ namespace GS2Studio.Generated.Trigger
                 if (existing != null && EqualityComparer<TriggerId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyScheduleScheduleUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule\",\"userData\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",\"schedule\",\"Trigger\",\"triggerName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule\",\"userData\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",\"schedule\",\"Trigger\",\"triggerName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromScheduleScheduleUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -756,7 +756,7 @@ namespace GS2Studio.Generated.Trigger
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<TriggerId>.Default.Equals(raced.Id, nextId)) { ApplyScheduleScheduleUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule\",\"userData\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",\"schedule\",\"Trigger\",\"triggerName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id)) == 1); }
+                        if (raced != null && EqualityComparer<TriggerId>.Default.Equals(raced.Id, nextId)) { ApplyScheduleScheduleUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule\",\"userData\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",\"schedule\",\"Trigger\",\"triggerName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -764,18 +764,18 @@ namespace GS2Studio.Generated.Trigger
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule\",\"userData\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",\"schedule\",\"Trigger\",\"triggerName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-schedule\",\"userData\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",\"schedule\",\"Trigger\",\"triggerName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-schedule", "userData", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "foundation-economy-schedule", "udr_0BRD4DM0YFABGS80VXGWB73KQP", "schedule", "Trigger", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromScheduleScheduleUserItems", updateVersion)) return;
@@ -787,7 +787,7 @@ namespace GS2Studio.Generated.Trigger
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -807,18 +807,18 @@ namespace GS2Studio.Generated.Trigger
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<TriggerBinder?> BuildBinderFromScheduleScheduleUserItem(Gs2.Unity.Gs2Schedule.Model.EzTrigger item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<TriggerBinder?> BuildBinderFromScheduleScheduleUserItem(global::Gs2.Unity.Gs2Schedule.Model.EzTrigger item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = TriggerBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(TriggerId) : new TriggerId(item.Name)));
             ApplyScheduleScheduleUserItemTo(model, item);
@@ -827,23 +827,23 @@ namespace GS2Studio.Generated.Trigger
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyScheduleScheduleUserItemTo(MutableTrigger model, Gs2.Unity.Gs2Schedule.Model.EzTrigger item)
+        private static void ApplyScheduleScheduleUserItemTo(MutableTrigger model, global::Gs2.Unity.Gs2Schedule.Model.EzTrigger item)
         {
             TriggerBinder.ApplyUserdataScheduleTrigger(model, item);
         }
 
-        private TriggerId ExtractScheduleScheduleUserIdentity(Gs2.Unity.Gs2Schedule.Model.EzTrigger item)
+        private TriggerId ExtractScheduleScheduleUserIdentity(global::Gs2.Unity.Gs2Schedule.Model.EzTrigger item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(TriggerId) : new TriggerId(item.Name));
         }
 
-        private string? ExtractScheduleScheduleUserRowKey(Gs2.Unity.Gs2Schedule.Model.EzTrigger item)
+        private string? ExtractScheduleScheduleUserRowKey(global::Gs2.Unity.Gs2Schedule.Model.EzTrigger item)
         {
             var id = ExtractScheduleScheduleUserIdentity(item);
             if (EqualityComparer<TriggerId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"ScheduleSchedule\",null,null,\"foundation-economy-schedule\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",null,null,\"schedule\",\"Trigger\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"ScheduleSchedule\",null,null,\"foundation-economy-schedule\",\"udr_0BRD4DM0YFABGS80VXGWB73KQP\",null,null,\"schedule\",\"Trigger\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class TriggerBinderComparer : IComparer<IReadOnlyTriggerBinder>

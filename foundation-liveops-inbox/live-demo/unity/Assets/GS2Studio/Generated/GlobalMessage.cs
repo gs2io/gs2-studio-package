@@ -25,12 +25,12 @@ namespace GS2Studio.Generated.GlobalMessage
         /// <summary>
         /// Time when the message becomes available.
         /// </summary>
-        DateTime Begin { get; }
+        global::System.DateTime Begin { get; }
 
         /// <summary>
         /// Time when the message stops being available.
         /// </summary>
-        DateTime End { get; }
+        global::System.DateTime End { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -38,8 +38,8 @@ namespace GS2Studio.Generated.GlobalMessage
     {
         new GlobalMessageId Id { get; set; }
         new string Payload { get; set; }
-        new DateTime Begin { get; set; }
-        new DateTime End { get; set; }
+        new global::System.DateTime Begin { get; set; }
+        new global::System.DateTime End { get; set; }
     }
 
     internal sealed class MutableGlobalMessage : IMutableGlobalMessage
@@ -48,8 +48,8 @@ namespace GS2Studio.Generated.GlobalMessage
 
         public string Payload { get; set; } = string.Empty;
 
-        public DateTime Begin { get; set; }
+        public global::System.DateTime Begin { get; set; }
 
-        public DateTime End { get; set; }
+        public global::System.DateTime End { get; set; }
     }
 }

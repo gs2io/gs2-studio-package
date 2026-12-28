@@ -12,17 +12,17 @@ using GS2Studio.Generated.Schedule;
 
 namespace GS2Studio.Generated.GachaOffer
 {
-    public class GachaOfferOverlayEntry : ScriptableObject
+    public class GachaOfferOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _gacha = default!;
-        [SerializeField] private int _drawCount = default!;
-        [SerializeField] private bool _hasGuaranteedPool;
-        [SerializeField] private string _guaranteedPool = default!;
-        [SerializeField] private bool _hasGuaranteedCount;
-        [SerializeField] private int _guaranteedCount = default!;
-        [SerializeField] private bool _hasSchedule;
-        [SerializeField] private string _schedule = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _gacha = default!;
+        [global::UnityEngine.SerializeField] private int _drawCount = default!;
+        [global::UnityEngine.SerializeField] private bool _hasGuaranteedPool;
+        [global::UnityEngine.SerializeField] private string _guaranteedPool = default!;
+        [global::UnityEngine.SerializeField] private bool _hasGuaranteedCount;
+        [global::UnityEngine.SerializeField] private int _guaranteedCount = default!;
+        [global::UnityEngine.SerializeField] private bool _hasSchedule;
+        [global::UnityEngine.SerializeField] private string _schedule = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

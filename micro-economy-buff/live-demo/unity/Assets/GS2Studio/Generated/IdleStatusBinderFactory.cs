@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Idle.Model;
-using Gs2Bind.Gs2Idle;
+using global::Gs2.Unity.Gs2Idle.Model;
+using global::Gs2Bind.Gs2Idle;
 
 namespace GS2Studio.Generated.IdleStatus
 {
@@ -22,9 +22,9 @@ namespace GS2Studio.Generated.IdleStatus
     {
         Task<IIdleStatusBinder> CreateAsync(
             IdleStatusId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__idleIdleNamespaceCategoryModel_1 = null,
             string? __sdk__userdataIdleIdleCategoryModel_1 = null);
     }
@@ -35,9 +35,9 @@ namespace GS2Studio.Generated.IdleStatus
 
         public async Task<IIdleStatusBinder> CreateAsync(
             IdleStatusId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__idleIdleNamespaceCategoryModel_1 = null,
             string? __sdk__userdataIdleIdleCategoryModel_1 = null)
         {

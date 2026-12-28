@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.CharacterFormation.UI
     /// <summary>
     /// Separate target groups allow inverse conditions without changing GameObject lifetime or handler subscriptions.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CharacterFormation/Interactable/ExpandInteractable")]
-    public sealed class CharacterFormationExpandInteractable : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CharacterFormation/Interactable/ExpandInteractable")]
+    public sealed class CharacterFormationExpandInteractable : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterFormationHandlerBase? _handler;
-        [SerializeField] private Selectable[] _interactableWhenTrue = System.Array.Empty<Selectable>();
-        [SerializeField] private Selectable[] _interactableWhenFalse = System.Array.Empty<Selectable>();
+        [global::UnityEngine.SerializeField] private CharacterFormationHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Selectable[] _interactableWhenTrue = global::System.Array.Empty<global::UnityEngine.UI.Selectable>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.UI.Selectable[] _interactableWhenFalse = global::System.Array.Empty<global::UnityEngine.UI.Selectable>();
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -37,7 +37,7 @@ namespace GS2Studio.Generated.CharacterFormation.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterFormationExpandInteractable)} on '{name}': no CharacterFormationHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -66,17 +66,17 @@ namespace GS2Studio.Generated.CharacterFormation.UI
 
         private void OnUpdated(CharacterFormation model)
         {
-            bool result = (System.Convert.ToInt64(model.CurrentSaveArea, System.Globalization.CultureInfo.InvariantCulture) < System.Convert.ToInt64(model.MaximumSaveArea, System.Globalization.CultureInfo.InvariantCulture));
+            bool result = (global::System.Convert.ToInt64(model.CurrentSaveArea, global::System.Globalization.CultureInfo.InvariantCulture) < global::System.Convert.ToInt64(model.MaximumSaveArea, global::System.Globalization.CultureInfo.InvariantCulture));
             ApplyInteractableState(_interactableWhenTrue, result);
             ApplyInteractableState(_interactableWhenFalse, !result);
         }
 
-        private static void ApplyInteractableState(Selectable[]? targets, bool interactable)
+        private static void ApplyInteractableState(global::UnityEngine.UI.Selectable[]? targets, bool interactable)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                Selectable? entry = targets[i];
+                global::UnityEngine.UI.Selectable? entry = targets[i];
                 if (entry != null) entry.interactable = interactable;
             }
         }

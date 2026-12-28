@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Schedule;
 
 namespace GS2Studio.Generated.Schedule
 {
@@ -21,12 +21,12 @@ namespace GS2Studio.Generated.Schedule
     {
         Task<IScheduleBinder> CreateAsync(
             ScheduleId id, string trigger,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__scheduleScheduleNamespaceEvent_1 = null,
             string? __sdk__userdataScheduleTrigger_1 = null);
-        IScheduleBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IScheduleBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultScheduleBinderFactory : IScheduleBinderFactory
@@ -35,15 +35,15 @@ namespace GS2Studio.Generated.Schedule
 
         public async Task<IScheduleBinder> CreateAsync(
             ScheduleId id, string trigger,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__scheduleScheduleNamespaceEvent_1 = null,
             string? __sdk__userdataScheduleTrigger_1 = null)
         {
             return await ScheduleBinder.CreateAsync(id, trigger, gs2, session, cancellationToken, __sdk__scheduleScheduleNamespaceEvent_1, __sdk__userdataScheduleTrigger_1);
         }
-        public IScheduleBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IScheduleBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new ScheduleBinderCollection(gs2, session);
         }

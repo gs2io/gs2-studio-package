@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.StoreProductPrices.UI
     /// <summary>
     /// Native typed events leave formatting and persistence to consumers of the read and selection channels.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/StoreProductPrices/Value/PriceValue")]
-    public sealed class StoreProductPricesPriceValue : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/StoreProductPrices/Value/PriceValue")]
+    public sealed class StoreProductPricesPriceValue : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private StoreProductPricesHandlerBase? _handler;
-        [SerializeField] private UnityEvent<double> _onUpdate = new UnityEvent<double>();
-        [SerializeField] private UnityEvent<double> _onSelect = new UnityEvent<double>();
+        [global::UnityEngine.SerializeField] private StoreProductPricesHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<double> _onUpdate = new UnityEvent<double>();
+        [global::UnityEngine.SerializeField] private UnityEvent<double> _onSelect = new UnityEvent<double>();
 
         public UnityEvent<double> OnUpdate => _onUpdate;
         public UnityEvent<double> OnSelect => _onSelect;
@@ -40,7 +40,7 @@ namespace GS2Studio.Generated.StoreProductPrices.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(StoreProductPricesPriceValue)} on '{name}': no StoreProductPricesHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

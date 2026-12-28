@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.UsageLimit;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Limit.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Limit;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Limit.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Limit;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.UsageLimitCounter
@@ -26,9 +26,9 @@ namespace GS2Studio.Generated.UsageLimitCounter
     {
         Task<IUsageLimitCounterBinder> CreateAsync(
             UsageLimitCounterId id, UsageLimitId limit,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeLimitResetNamespaceRateModel_1 = null,
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             string? __sdk__transactionConsumeAction3_1 = null,
             string? __sdk__userdataLimitLimitLimitModel_1 = null,
             string? __sdk__userdataLimitLimitLimitModel_2 = null);
-        IUsageLimitCounterBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string limit);
+        IUsageLimitCounterBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string limit);
     }
 
     public sealed class DefaultUsageLimitCounterBinderFactory : IUsageLimitCounterBinderFactory
@@ -50,9 +50,9 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         public async Task<IUsageLimitCounterBinder> CreateAsync(
             UsageLimitCounterId id, UsageLimitId limit,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeLimitResetNamespaceRateModel_1 = null,
@@ -68,7 +68,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         {
             return await UsageLimitCounterBinder.CreateAsync(id, limit, gs2, session, cancellationToken, __sdk__transactionAcquireAction_1, __sdk__transactionConsumeAction_1, __sdk__exchangeLimitResetNamespaceRateModel_1, __sdk__transactionAcquireAction2_1, __sdk__exchangeLimitFreeUseNamespaceRateModel_1, __sdk__transactionAcquireAction3_1, __sdk__transactionAcquireAction4_1, __sdk__transactionConsumeAction2_1, __sdk__exchangeLimitAdUseNamespaceRateModel_1, __sdk__transactionConsumeAction3_1, __sdk__userdataLimitLimitLimitModel_1, __sdk__userdataLimitLimitLimitModel_2);
         }
-        public IUsageLimitCounterBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string limit)
+        public IUsageLimitCounterBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string limit)
         {
             return new UsageLimitCounterBinderCollection(gs2, session, limit);
         }

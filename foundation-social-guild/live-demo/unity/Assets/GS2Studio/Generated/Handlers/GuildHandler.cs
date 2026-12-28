@@ -15,17 +15,17 @@ using UnityEngine;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.GuildRole;
-using Gs2.Unity.Gs2Guild.Model;
-using Gs2Bind.Gs2Guild;
+using global::Gs2.Unity.Gs2Guild.Model;
+using global::Gs2Bind.Gs2Guild;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Guild
 {
-    [AddComponentMenu("GS2 Studio/DomainType/Guild/Guild Handler")]
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Guild/Guild Handler")]
     public sealed class GuildHandler : GuildHandlerBase
     {
-        [SerializeField] private string? _id;
-        [SerializeField] private string? _joinedGuildName;
+        [global::UnityEngine.SerializeField] private string? _id;
+        [global::UnityEngine.SerializeField] private string? _joinedGuildName;
         private string? _sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName;
         private Gs2HolderRuntimeContextProvider? _runtime;
 
@@ -96,7 +96,7 @@ namespace GS2Studio.Generated.Guild
         }
 
         /// <inheritdoc cref="Reload"/>
-        public async Task ReloadAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task ReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             if (_isDestroyed) return;
             // Advance before validation so even an unusable new target supersedes an older in-flight reload.
@@ -107,15 +107,15 @@ namespace GS2Studio.Generated.Guild
                 if (generation != _bindingIntentGeneration) return;
                 var provider = ResolveRuntimeProvider();
                 if (provider == null)
-                    throw new InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
+                    throw new global::System.InvalidOperationException("Runtime provider is not assigned and no Gs2HolderRuntimeContextProvider found in the active scene.");
                 if (!provider.TryGet(out var gs2, out var session) || gs2 == null || session == null)
-                    throw new InvalidOperationException("GS2 runtime context is not available.");
+                    throw new global::System.InvalidOperationException("GS2 runtime context is not available.");
                 if (string.IsNullOrEmpty(_id))
-                    throw new InvalidOperationException("Identity key '_id' is not set.");
+                    throw new global::System.InvalidOperationException("Identity key '_id' is not set.");
                 if (string.IsNullOrEmpty(_joinedGuildName))
-                    throw new InvalidOperationException("Identity key '_joinedGuildName' is not set.");
+                    throw new global::System.InvalidOperationException("Identity key '_joinedGuildName' is not set.");
                 if (string.IsNullOrEmpty(_sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName))
-                    throw new InvalidOperationException("SDK backing key 'sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName' is not set.");
+                    throw new global::System.InvalidOperationException("SDK backing key 'sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName' is not set.");
                 var binder = await ResolveBinderFactory().CreateAsync(new GuildId(_id), _joinedGuildName, gs2, session, cancellationToken, __sdk__userdataGuildGuildGuildModel_1: _sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName);
                 // A stale factory result still needs disposal even though it must never become the active binder.
                 if (generation != _bindingIntentGeneration)
@@ -126,12 +126,12 @@ namespace GS2Studio.Generated.Guild
                 _ownsBinder = true;
                 Attach(binder, subscribe: true, generation);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Cancellation must reach the awaiting caller without being reported as a binding failure.
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
                 // Superseded reloads must not raise Failed for the current target; their awaiting callers still receive the exception.
                 if (generation == _bindingIntentGeneration) RaiseFailed(ex);
@@ -143,20 +143,20 @@ namespace GS2Studio.Generated.Guild
         /// Log failures instead of letting exceptions escape Unity lifecycle async-void entry points.
         /// Cancellation still propagates to their cancellation handler.
         /// </summary>
-        public async Task<bool> TryReloadAsync(CancellationToken cancellationToken = default)
+        public async Task<bool> TryReloadAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
                 await ReloadAsync(cancellationToken);
                 return true;
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 throw;
             }
-            catch (Exception ex)
+            catch (global::System.Exception ex)
             {
-                Debug.LogException(ex, this);
+                global::UnityEngine.Debug.LogException(ex, this);
                 return false;
             }
         }
@@ -193,7 +193,7 @@ namespace GS2Studio.Generated.Guild
                 // ready for a while, say once which keys are still unset. A row handed over through Bind needs no keys.
                 float? missingSdkKeyWarningAt = null;
                 var warnedMissingSdkKeys = false;
-                await UniTask.WaitUntil(() =>
+                await global::Cysharp.Threading.Tasks.UniTask.WaitUntil(() =>
                 {
                     if (IsReadyForReload()) return true;
                     if (warnedMissingSdkKeys) return false;
@@ -202,7 +202,7 @@ namespace GS2Studio.Generated.Guild
                         missingSdkKeyWarningAt = null;
                         return false;
                     }
-                    var now = UnityEngine.Time.realtimeSinceStartup;
+                    var now = global::UnityEngine.Time.realtimeSinceStartup;
                     missingSdkKeyWarningAt ??= now + MissingSdkKeyWarningDelaySeconds;
                     if (now >= missingSdkKeyWarningAt) warnedMissingSdkKeys = WarnMissingSdkKeys();
                     return false;
@@ -210,7 +210,7 @@ namespace GS2Studio.Generated.Guild
                 if (_binder != null) return;
                 await TryReloadAsync(cancellationToken);
             }
-            catch (OperationCanceledException)
+            catch (global::System.OperationCanceledException)
             {
                 // Destruction while waiting for runtime readiness is an expected shutdown path.
             }
@@ -225,7 +225,7 @@ namespace GS2Studio.Generated.Guild
             if (string.IsNullOrEmpty(_sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName))
                 missing += (missing.Length == 0 ? "" : ", ") + "sdk_foundation_x2d_social_x2d_guild_userData_udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ_guild_JoinedGuild_guildModelName (the guildModelName of the GS2 guild JoinedGuild)";
             if (missing.Length == 0) return false;
-            Debug.LogWarning($"GuildHandler has had its runtime context and Inspector values for {MissingSdkKeyWarningDelaySeconds} seconds, but still lacks SDK keys they cannot supply: {missing}. Call SetSdkKeys(...) on it from your own script with these GS2 key values; it loads as soon as every key is set.", this);
+            global::UnityEngine.Debug.LogWarning($"GuildHandler has had its runtime context and Inspector values for {MissingSdkKeyWarningDelaySeconds} seconds, but still lacks SDK keys they cannot supply: {missing}. Call SetSdkKeys(...) on it from your own script with these GS2 key values; it loads as soon as every key is set.", this);
             return true;
         }
 

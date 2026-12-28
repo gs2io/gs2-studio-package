@@ -10,12 +10,12 @@ using GS2Studio.Generated.EquipmentEnchant;
 
 namespace GS2Studio.Generated.EquipmentEnchantSlotChance
 {
-    public class EquipmentEnchantSlotChanceOverlayEntry : ScriptableObject
+    public class EquipmentEnchantSlotChanceOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _enchant = default!;
-        [SerializeField] private int _count = default!;
-        [SerializeField] private int _weight = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _enchant = default!;
+        [global::UnityEngine.SerializeField] private int _count = default!;
+        [global::UnityEngine.SerializeField] private int _weight = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

@@ -14,9 +14,9 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Referral
@@ -30,13 +30,13 @@ namespace GS2Studio.Generated.Referral
     public interface IActionableReferralBinder : IReadOnlyReferralBinder
     {
         ReferralBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Enter(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Enter(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IReferralBinder : IActionableReferralBinder, IDisposable
+    public interface IReferralBinder : IActionableReferralBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -45,8 +45,8 @@ namespace GS2Studio.Generated.Referral
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableReferral _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableReferral MutableModel => _model;
@@ -65,11 +65,11 @@ namespace GS2Studio.Generated.Referral
         /// <inheritdoc cref="Referral.ReferrerCoins" />
         public int ReferrerCoins => _model.ReferrerCoins;
 
-        private protected ReadOnlyReferralBinder(MutableReferral model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyReferralBinder(MutableReferral model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -102,7 +102,7 @@ namespace GS2Studio.Generated.Referral
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -115,18 +115,18 @@ namespace GS2Studio.Generated.Referral
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Referral Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Referral Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableReferral? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableReferral
@@ -185,7 +185,7 @@ namespace GS2Studio.Generated.Referral
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -237,26 +237,26 @@ namespace GS2Studio.Generated.Referral
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeReferralRewardNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeReferralNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeReferralRewardNamespaceRateModel2Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader __transactionAcquireAction4Loader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader __transactionAcquireAction5Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeReferralRewardNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeReferralNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireAction3Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader __transactionConsumeAction2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeReferralRewardNamespaceRateModel2Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader __transactionAcquireAction4Loader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader __transactionAcquireAction5Loader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal ReferralBinder(
             MutableReferral model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__exchangeReferralRewardNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
@@ -270,16 +270,16 @@ namespace GS2Studio.Generated.Referral
         ) : base(model, gs2, session)
         {
 
-            __exchangeReferralRewardNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__exchangeReferralRewardNamespaceRateModel_1) ? "referee" : __sdk__exchangeReferralRewardNamespaceRateModel_1!));
-            __transactionConsumeActionLoader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? "referrer" : __sdk__transactionConsumeAction_1!), 0);
-            __transactionAcquireActionLoader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? "referee" : __sdk__transactionAcquireAction_1!), 0);
-            __exchangeReferralNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("Referral", (string.IsNullOrEmpty(__sdk__exchangeReferralNamespaceRateModel_1) ? "enter" : __sdk__exchangeReferralNamespaceRateModel_1!));
-            __transactionAcquireAction2Loader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? "referrer" : __sdk__transactionAcquireAction2_1!), 0);
-            __transactionAcquireAction3Loader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("Referral", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? "enter" : __sdk__transactionAcquireAction3_1!), 0);
-            __transactionConsumeAction2Loader = new Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? "referee" : __sdk__transactionConsumeAction2_1!), 0);
-            __exchangeReferralRewardNamespaceRateModel2Loader = new Gs2Bind.Gs2Exchange.RateModelLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__exchangeReferralRewardNamespaceRateModel2_1) ? "referrer" : __sdk__exchangeReferralRewardNamespaceRateModel2_1!));
-            __transactionAcquireAction4Loader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? "referrer" : __sdk__transactionAcquireAction4_1!));
-            __transactionAcquireAction5Loader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction5_1) ? "referee" : __sdk__transactionAcquireAction5_1!));
+            __exchangeReferralRewardNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__exchangeReferralRewardNamespaceRateModel_1) ? "referee" : __sdk__exchangeReferralRewardNamespaceRateModel_1!));
+            __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? "referrer" : __sdk__transactionConsumeAction_1!), 0);
+            __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? "referee" : __sdk__transactionAcquireAction_1!), 0);
+            __exchangeReferralNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("Referral", (string.IsNullOrEmpty(__sdk__exchangeReferralNamespaceRateModel_1) ? "enter" : __sdk__exchangeReferralNamespaceRateModel_1!));
+            __transactionAcquireAction2Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? "referrer" : __sdk__transactionAcquireAction2_1!), 0);
+            __transactionAcquireAction3Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("Referral", (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_1) ? "enter" : __sdk__transactionAcquireAction3_1!), 0);
+            __transactionConsumeAction2Loader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? "referee" : __sdk__transactionConsumeAction2_1!), 0);
+            __exchangeReferralRewardNamespaceRateModel2Loader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__exchangeReferralRewardNamespaceRateModel2_1) ? "referrer" : __sdk__exchangeReferralRewardNamespaceRateModel2_1!));
+            __transactionAcquireAction4Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? "referrer" : __sdk__transactionAcquireAction4_1!));
+            __transactionAcquireAction5Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction5_1) ? "referee" : __sdk__transactionAcquireAction5_1!));
         }
 
 
@@ -293,9 +293,9 @@ namespace GS2Studio.Generated.Referral
 
         public static async Task<ReferralBinder> CreateAsync(
             ReferralId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeReferralRewardNamespaceRateModel_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
@@ -312,7 +312,7 @@ namespace GS2Studio.Generated.Referral
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -392,7 +392,7 @@ namespace GS2Studio.Generated.Referral
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__exchangeReferralRewardNamespaceRateModelLoader.Subscribe(
@@ -400,11 +400,11 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -413,11 +413,11 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -426,7 +426,7 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -434,7 +434,7 @@ namespace GS2Studio.Generated.Referral
                     if (value != null) RestoreRefereeMessage(_model, value.Action, value.Request);
                     if (value == null) _RestoreRewardExpireDays__transactionAcquireActionCache = null; else _RestoreRewardExpireDays__transactionAcquireActionCache = (value.Action, value.Request);
                     RestoreRewardExpireDaysFromSources();
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -443,11 +443,11 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -456,7 +456,7 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -464,7 +464,7 @@ namespace GS2Studio.Generated.Referral
                     RestoreRewardExpireDaysFromSources();
                     _model.ReferrerMessage = string.Empty;
                     if (value != null) RestoreReferrerMessage(_model, value.Action, value.Request);
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -473,11 +473,11 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -486,11 +486,11 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -499,11 +499,11 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -512,7 +512,7 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -524,7 +524,7 @@ namespace GS2Studio.Generated.Referral
                             if (__action != null && RestoreReferrerCoins(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -533,7 +533,7 @@ namespace GS2Studio.Generated.Referral
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -545,7 +545,7 @@ namespace GS2Studio.Generated.Referral
                             if (__action != null && RestoreRefereeCoins(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -570,7 +570,7 @@ namespace GS2Studio.Generated.Referral
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(ReferralBinder));
             }
         }
 
@@ -582,7 +582,7 @@ namespace GS2Studio.Generated.Referral
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(ReferralBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -603,14 +603,14 @@ namespace GS2Studio.Generated.Referral
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Enter(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Enter(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("Referral", "enter").Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("Referral", "enter").Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
@@ -618,7 +618,7 @@ namespace GS2Studio.Generated.Referral
         public static bool RestoreRefereeMessage(IMutableReferral model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inbox:SendMessageByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Inbox")
             {
                 var __value = ReadRequestValue(request, new string[] { "metadata" });
@@ -636,13 +636,13 @@ namespace GS2Studio.Generated.Referral
         public static bool RestoreRewardExpireDays(IMutableReferral model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inbox:SendMessageByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Inbox")
             {
                 var __value = ReadRequestValue(request, new string[] { "expiresTimeSpan", "days" });
                 if (__value != null)
                 {
-                    model.RewardExpireDays = (int)Convert.ChangeType(__value, typeof(int));
+                    model.RewardExpireDays = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
@@ -660,7 +660,7 @@ namespace GS2Studio.Generated.Referral
         public static bool RestoreReferrerMessage(IMutableReferral model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inbox:SendMessageByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Inbox")
             {
                 var __value = ReadRequestValue(request, new string[] { "metadata" });
@@ -676,13 +676,13 @@ namespace GS2Studio.Generated.Referral
         public static bool RestoreReferrerCoins(IMutableReferral model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Money2:DepositByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency" && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "price" }) == (0L).ToString() && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "currency" }) == "")
             {
                 var __value = ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "count" });
                 if (__value != null)
                 {
-                    model.ReferrerCoins = (int)Convert.ChangeType(__value, typeof(int));
+                    model.ReferrerCoins = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
@@ -692,22 +692,22 @@ namespace GS2Studio.Generated.Referral
         public static bool RestoreRefereeCoins(IMutableReferral model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Money2:DepositByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency" && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "price" }) == (0L).ToString() && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "currency" }) == "")
             {
                 var __value = ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "count" });
                 if (__value != null)
                 {
-                    model.RefereeCoins = (int)Convert.ChangeType(__value, typeof(int));
+                    model.RefereeCoins = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

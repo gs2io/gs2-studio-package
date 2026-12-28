@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Enhance.Model;
-using Gs2Bind.Gs2Enhance;
+using global::Gs2.Unity.Gs2Enhance.Model;
+using global::Gs2Bind.Gs2Enhance;
 
 namespace GS2Studio.Generated.CharacterEnhance
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.CharacterEnhance
     {
         Task<ICharacterEnhanceBinder> CreateAsync(
             CharacterEnhanceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__enhanceCharacterEnhanceNamespaceRateModel_1 = null);
-        ICharacterEnhanceBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ICharacterEnhanceBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCharacterEnhanceBinderFactory : ICharacterEnhanceBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.CharacterEnhance
 
         public async Task<ICharacterEnhanceBinder> CreateAsync(
             CharacterEnhanceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__enhanceCharacterEnhanceNamespaceRateModel_1 = null)
         {
             return await CharacterEnhanceBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__enhanceCharacterEnhanceNamespaceRateModel_1);
         }
-        public ICharacterEnhanceBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICharacterEnhanceBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CharacterEnhanceBinderCollection(gs2, session);
         }

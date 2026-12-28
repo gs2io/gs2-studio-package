@@ -13,6 +13,6 @@ namespace GS2Studio.Generated.Runtime
     /// <summary>Allows handlers to receive a runtime without depending on Unity holder components.</summary>
     public interface IGs2RuntimeContextProvider
     {
-        bool TryGet(out Gs2Domain? gs2, out IGameSession? session);
+        bool TryGet(out global::Gs2.Unity.Core.Gs2Domain? gs2, out global::Gs2.Unity.Util.IGameSession? session);
     }
 }

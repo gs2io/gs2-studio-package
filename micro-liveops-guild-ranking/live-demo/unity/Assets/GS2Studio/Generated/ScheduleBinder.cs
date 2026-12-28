@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Schedule;
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.Schedule
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Schedule
         ScheduleMountSurface MountSurface { get; }
 
         /// <summary>
-        /// This construction path permits the <c>Gs2Bind.Gs2Schedule.TriggerLoader</c> load on <c>__userdataScheduleTriggerLoader</c>. False means this path does not supply <c>RelativeEndAt</c>, <c>RelativeStartAt</c>, <c>TriggerFired</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
+        /// This construction path permits the <c>global::Gs2Bind.Gs2Schedule.TriggerLoader</c> load on <c>__userdataScheduleTriggerLoader</c>. False means this path does not supply <c>RelativeEndAt</c>, <c>RelativeStartAt</c>, <c>TriggerFired</c> through this load; a default value alone cannot distinguish that from absent data. This flag describes eligibility, not load completion.
         /// </summary>
         /// <remarks>ScheduleScheduleMaster: does not supply SDK backing key name.</remarks>
         bool LoadedUserdataScheduleTrigger { get; }
@@ -52,13 +52,13 @@ namespace GS2Studio.Generated.Schedule
     public interface IActionableScheduleBinder : IReadOnlyScheduleBinder
     {
         ScheduleBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task<GS2Studio.Generated.GuildRanking.IReadOnlyGuildRankingBinderCollection> GetGuildRankings(string rankingName, string clusterName, long season, CancellationToken cancellationToken = default);
+        Task<global::GS2Studio.Generated.GuildRanking.IReadOnlyGuildRankingBinderCollection> GetGuildRankings(string rankingName, string clusterName, long season, global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IScheduleBinder : IActionableScheduleBinder, IDisposable
+    public interface IScheduleBinder : IActionableScheduleBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -67,8 +67,8 @@ namespace GS2Studio.Generated.Schedule
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableSchedule _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableSchedule MutableModel => _model;
@@ -77,17 +77,17 @@ namespace GS2Studio.Generated.Schedule
         /// <inheritdoc cref="Schedule.ScheduleType" />
         public string ScheduleType => _model.ScheduleType;
         /// <inheritdoc cref="Schedule.StartAt" />
-        public DateTime? StartAt => _model.StartAt;
+        public global::System.DateTime? StartAt => _model.StartAt;
         /// <inheritdoc cref="Schedule.EndAt" />
-        public DateTime? EndAt => _model.EndAt;
+        public global::System.DateTime? EndAt => _model.EndAt;
         /// <inheritdoc cref="Schedule.Trigger" />
         public string? Trigger => _model.Trigger;
         /// <inheritdoc cref="Schedule.TriggerFired" />
         public bool? TriggerFired => _model.TriggerFired;
         /// <inheritdoc cref="Schedule.RelativeStartAt" />
-        public DateTime? RelativeStartAt => _model.RelativeStartAt;
+        public global::System.DateTime? RelativeStartAt => _model.RelativeStartAt;
         /// <inheritdoc cref="Schedule.RelativeEndAt" />
-        public DateTime? RelativeEndAt => _model.RelativeEndAt;
+        public global::System.DateTime? RelativeEndAt => _model.RelativeEndAt;
         /// <inheritdoc cref="Schedule.RepeatType" />
         public string RepeatType => _model.RepeatType;
         /// <inheritdoc cref="Schedule.BeginHour" />
@@ -103,7 +103,7 @@ namespace GS2Studio.Generated.Schedule
         /// <inheritdoc cref="Schedule.EndDayOfMonth" />
         public int? EndDayOfMonth => _model.EndDayOfMonth;
         /// <inheritdoc cref="Schedule.AnchorTimestamp" />
-        public DateTime? AnchorTimestamp => _model.AnchorTimestamp;
+        public global::System.DateTime? AnchorTimestamp => _model.AnchorTimestamp;
         /// <inheritdoc cref="Schedule.ActiveDays" />
         public int? ActiveDays => _model.ActiveDays;
         /// <inheritdoc cref="Schedule.InactiveDays" />
@@ -116,11 +116,11 @@ namespace GS2Studio.Generated.Schedule
         public abstract bool LoadedUserdataScheduleTrigger { get; }
 
 
-        private protected ReadOnlyScheduleBinder(MutableSchedule model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyScheduleBinder(MutableSchedule model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -153,7 +153,7 @@ namespace GS2Studio.Generated.Schedule
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -166,18 +166,18 @@ namespace GS2Studio.Generated.Schedule
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Schedule Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Schedule Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableSchedule? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableSchedule
@@ -199,15 +199,15 @@ namespace GS2Studio.Generated.Schedule
                     set { __setScheduleType = true; __valueScheduleType = value; }
                 }
                 internal bool __setStartAt;
-                internal DateTime? __valueStartAt = default!;
-                public DateTime? StartAt
+                internal global::System.DateTime? __valueStartAt = default!;
+                public global::System.DateTime? StartAt
                 {
                     get => __setStartAt ? __valueStartAt : __scopeOwner.Value.StartAt;
                     set { __setStartAt = true; __valueStartAt = value; }
                 }
                 internal bool __setEndAt;
-                internal DateTime? __valueEndAt = default!;
-                public DateTime? EndAt
+                internal global::System.DateTime? __valueEndAt = default!;
+                public global::System.DateTime? EndAt
                 {
                     get => __setEndAt ? __valueEndAt : __scopeOwner.Value.EndAt;
                     set { __setEndAt = true; __valueEndAt = value; }
@@ -227,15 +227,15 @@ namespace GS2Studio.Generated.Schedule
                     set { __setTriggerFired = true; __valueTriggerFired = value; }
                 }
                 internal bool __setRelativeStartAt;
-                internal DateTime? __valueRelativeStartAt = default!;
-                public DateTime? RelativeStartAt
+                internal global::System.DateTime? __valueRelativeStartAt = default!;
+                public global::System.DateTime? RelativeStartAt
                 {
                     get => __setRelativeStartAt ? __valueRelativeStartAt : __scopeOwner.Value.RelativeStartAt;
                     set { __setRelativeStartAt = true; __valueRelativeStartAt = value; }
                 }
                 internal bool __setRelativeEndAt;
-                internal DateTime? __valueRelativeEndAt = default!;
-                public DateTime? RelativeEndAt
+                internal global::System.DateTime? __valueRelativeEndAt = default!;
+                public global::System.DateTime? RelativeEndAt
                 {
                     get => __setRelativeEndAt ? __valueRelativeEndAt : __scopeOwner.Value.RelativeEndAt;
                     set { __setRelativeEndAt = true; __valueRelativeEndAt = value; }
@@ -290,8 +290,8 @@ namespace GS2Studio.Generated.Schedule
                     set { __setEndDayOfMonth = true; __valueEndDayOfMonth = value; }
                 }
                 internal bool __setAnchorTimestamp;
-                internal DateTime? __valueAnchorTimestamp = default!;
-                public DateTime? AnchorTimestamp
+                internal global::System.DateTime? __valueAnchorTimestamp = default!;
+                public global::System.DateTime? AnchorTimestamp
                 {
                     get => __setAnchorTimestamp ? __valueAnchorTimestamp : __scopeOwner.Value.AnchorTimestamp;
                     set { __setAnchorTimestamp = true; __valueAnchorTimestamp = value; }
@@ -313,7 +313,7 @@ namespace GS2Studio.Generated.Schedule
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -376,23 +376,23 @@ namespace GS2Studio.Generated.Schedule
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
-        private GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection? _guildRankingsRoot;
-        private Task<GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection>? _guildRankingsRootTask;
+        private global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection? _guildRankingsRoot;
+        private Task<global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection>? _guildRankingsRootTask;
         private string _guildRankingsRootScopeRankingName = default!;
         private string _guildRankingsRootScopeClusterName = default!;
         private long _guildRankingsRootScopeSeason = default!;
 
-        private readonly Gs2Bind.Gs2Schedule.EventLoader __scheduleScheduleNamespaceEventLoader;
-        private readonly Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
+        private readonly global::Gs2Bind.Gs2Schedule.EventLoader __scheduleScheduleNamespaceEventLoader;
+        private readonly global::Gs2Bind.Gs2Schedule.TriggerLoader __userdataScheduleTriggerLoader;
 
         private readonly ScheduleMountSurface _mountSurfaceValue;
 
         /// <summary>Avoid loading unless this path supplies every key <c>__userdataScheduleTriggerLoader</c> reads.</summary>
         /// <remarks>ScheduleScheduleMaster: does not supply SDK backing key name.</remarks>
-        private bool Runs__userdataScheduleTriggerLoader => _mountSurfaceValue is ScheduleMountSurface.Full;
+        private bool Runs__userdataScheduleTriggerLoader => _mountSurfaceValue is global::GS2Studio.Generated.Schedule.ScheduleMountSurface.Full;
 
         /// <inheritdoc />
         public override ScheduleMountSurface MountSurface => _mountSurfaceValue;
@@ -403,17 +403,17 @@ namespace GS2Studio.Generated.Schedule
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal ScheduleBinder(
             MutableSchedule model,
-            Gs2Domain gs2,
-            IGameSession session,
-            ScheduleMountSurface _mountSurface = ScheduleMountSurface.Full,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            ScheduleMountSurface _mountSurface = global::GS2Studio.Generated.Schedule.ScheduleMountSurface.Full,
             string? __sdk__scheduleScheduleNamespaceEvent_1 = null,
             string? __sdk__userdataScheduleTrigger_1 = null
         ) : base(model, gs2, session)
         {
 
             _mountSurfaceValue = _mountSurface;
-            __scheduleScheduleNamespaceEventLoader = new Gs2Bind.Gs2Schedule.EventLoader("Schedule", (string.IsNullOrEmpty(__sdk__scheduleScheduleNamespaceEvent_1) ? _model.Id : __sdk__scheduleScheduleNamespaceEvent_1!));
-            __userdataScheduleTriggerLoader = Runs__userdataScheduleTriggerLoader ? new Gs2Bind.Gs2Schedule.TriggerLoader("Schedule", (string.IsNullOrEmpty(__sdk__userdataScheduleTrigger_1) ? throw new InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataScheduleTrigger_1!)) : null!;
+            __scheduleScheduleNamespaceEventLoader = new global::Gs2Bind.Gs2Schedule.EventLoader("Schedule", (string.IsNullOrEmpty(__sdk__scheduleScheduleNamespaceEvent_1) ? _model.Id : __sdk__scheduleScheduleNamespaceEvent_1!));
+            __userdataScheduleTriggerLoader = Runs__userdataScheduleTriggerLoader ? new global::Gs2Bind.Gs2Schedule.TriggerLoader("Schedule", (string.IsNullOrEmpty(__sdk__userdataScheduleTrigger_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataScheduleTrigger_1!)) : null!;
         }
 
 
@@ -428,9 +428,9 @@ namespace GS2Studio.Generated.Schedule
 
         public static async Task<ScheduleBinder> CreateAsync(
             ScheduleId id, string trigger,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__scheduleScheduleNamespaceEvent_1 = null,
             string? __sdk__userdataScheduleTrigger_1 = null)
         {
@@ -439,7 +439,7 @@ namespace GS2Studio.Generated.Schedule
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -452,11 +452,11 @@ namespace GS2Studio.Generated.Schedule
             {
                 ApplyUserdataScheduleTrigger(_model, _userdataScheduleTrigger);
             }
-            ScheduleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.Schedule.ScheduleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__scheduleScheduleNamespaceEventLoader.Subscribe(
@@ -464,10 +464,10 @@ namespace GS2Studio.Generated.Schedule
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyScheduleScheduleNamespaceEvent(_model, value);
-                    ScheduleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.Schedule.ScheduleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -478,9 +478,9 @@ namespace GS2Studio.Generated.Schedule
                     _session,
                     (_, _, value) =>
                     {
-                        if (_disposed) return Task.CompletedTask;
+                        if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                         ApplyUserdataScheduleTrigger(_model, value);
-                        return Task.CompletedTask;
+                        return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
                 ));
@@ -501,7 +501,7 @@ namespace GS2Studio.Generated.Schedule
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(ScheduleBinder));
             }
         }
 
@@ -513,7 +513,7 @@ namespace GS2Studio.Generated.Schedule
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(ScheduleBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -535,11 +535,11 @@ namespace GS2Studio.Generated.Schedule
             _unsubscribers.Clear();
             _guildRankingsRoot?.Dispose();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Reference navigation
-        public async Task<GS2Studio.Generated.GuildRanking.IReadOnlyGuildRankingBinderCollection> GetGuildRankings(string rankingName, string clusterName, long season, CancellationToken cancellationToken = default)
+        public async Task<global::GS2Studio.Generated.GuildRanking.IReadOnlyGuildRankingBinderCollection> GetGuildRankings(string rankingName, string clusterName, long season, global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             var root = await EnsureGuildRankingsRootAsync(rankingName, clusterName, season, cancellationToken);
@@ -548,7 +548,7 @@ namespace GS2Studio.Generated.Schedule
         #endregion
 
         #region Reference navigation roots
-        private async Task<GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection> EnsureGuildRankingsRootAsync(string rankingName, string clusterName, long season, CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection> EnsureGuildRankingsRootAsync(string rankingName, string clusterName, long season, global::System.Threading.CancellationToken cancellationToken)
         {
             if (_guildRankingsRootTask == null)
             {
@@ -559,11 +559,11 @@ namespace GS2Studio.Generated.Schedule
             }
             else if (!EqualityComparer<string>.Default.Equals(_guildRankingsRootScopeRankingName, rankingName) || !EqualityComparer<string>.Default.Equals(_guildRankingsRootScopeClusterName, clusterName) || !EqualityComparer<long>.Default.Equals(_guildRankingsRootScopeSeason, season))
             {
-                throw new InvalidOperationException(
-                    "GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection was already initialized with a different scope; cannot re-fetch the same child type under a new scope.");
+                throw new global::System.InvalidOperationException(
+                    "global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection was already initialized with a different scope; cannot re-fetch the same child type under a new scope.");
             }
             var task = _guildRankingsRootTask;
-            GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection root;
+            global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection root;
             try
             {
                 root = await task;
@@ -579,9 +579,9 @@ namespace GS2Studio.Generated.Schedule
             return _guildRankingsRoot;
         }
 
-        private async Task<GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection> BuildGuildRankingsRootAsync(string rankingName, string clusterName, long season, CancellationToken cancellationToken)
+        private async Task<global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection> BuildGuildRankingsRootAsync(string rankingName, string clusterName, long season, global::System.Threading.CancellationToken cancellationToken)
         {
-            var root = await GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection.CreateFromRanking2GuildRankingMasterDataAsync(_gs2, _session, rankingName, clusterName, season, cancellationToken);
+            var root = await global::GS2Studio.Generated.GuildRanking.GuildRankingBinderCollection.CreateFromRanking2GuildRankingMasterDataAsync(_gs2, _session, rankingName, clusterName, season, cancellationToken);
             try { root.SubscribeFromRanking2GuildRankingMasterData(); }
             catch { root.Dispose(); throw; }
             return root;
@@ -590,12 +590,12 @@ namespace GS2Studio.Generated.Schedule
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyScheduleScheduleNamespaceEvent(IMutableSchedule model, Gs2.Unity.Gs2Schedule.Model.EzEvent? source)
+        public static void ApplyScheduleScheduleNamespaceEvent(IMutableSchedule model, global::Gs2.Unity.Gs2Schedule.Model.EzEvent? source)
         {
             if (source != null)
             {
-                model.StartAt = source.AbsoluteBegin == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteBegin).UtcDateTime;
-                model.EndAt = source.AbsoluteEnd == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteEnd).UtcDateTime;
+                model.StartAt = source.AbsoluteBegin == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteBegin).UtcDateTime;
+                model.EndAt = source.AbsoluteEnd == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.AbsoluteEnd).UtcDateTime;
                 model.Trigger = source.RelativeTriggerName;
                 model.BeginDayOfMonth = source.RepeatBeginDayOfMonth;
                 model.BeginDayOfWeek = source.RepeatBeginDayOfWeek;
@@ -623,13 +623,13 @@ namespace GS2Studio.Generated.Schedule
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyUserdataScheduleTrigger(IMutableSchedule model, Gs2.Unity.Gs2Schedule.Model.EzTrigger? source)
+        public static void ApplyUserdataScheduleTrigger(IMutableSchedule model, global::Gs2.Unity.Gs2Schedule.Model.EzTrigger? source)
         {
             model.TriggerFired = source != null;
             if (source != null)
             {
-                model.RelativeEndAt = source.ExpiresAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.ExpiresAt).UtcDateTime;
-                model.RelativeStartAt = source.TriggeredAt == 0 ? null : DateTimeOffset.FromUnixTimeMilliseconds(source.TriggeredAt).UtcDateTime;
+                model.RelativeEndAt = source.ExpiresAt == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.ExpiresAt).UtcDateTime;
+                model.RelativeStartAt = source.TriggeredAt == 0 ? null : global::System.DateTimeOffset.FromUnixTimeMilliseconds(source.TriggeredAt).UtcDateTime;
             }
             else
             {

@@ -55,7 +55,7 @@ namespace GS2Studio.Generated.Character
         /// <summary>
         /// Time when this character was first acquired.
         /// </summary>
-        DateTime AcquiredAt { get; }
+        global::System.DateTime AcquiredAt { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -69,7 +69,7 @@ namespace GS2Studio.Generated.Character
         new long Experience { get; set; }
         new long NextLevelExperience { get; set; }
         new bool Acquired { get; set; }
-        new DateTime AcquiredAt { get; set; }
+        new global::System.DateTime AcquiredAt { get; set; }
     }
 
     internal sealed class MutableCharacter : IMutableCharacter
@@ -90,6 +90,6 @@ namespace GS2Studio.Generated.Character
 
         public bool Acquired { get; set; }
 
-        public DateTime AcquiredAt { get; set; }
+        public global::System.DateTime AcquiredAt { get; set; }
     }
 }

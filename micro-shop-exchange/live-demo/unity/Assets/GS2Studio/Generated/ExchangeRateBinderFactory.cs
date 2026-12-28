@@ -12,9 +12,9 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Item;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 
 namespace GS2Studio.Generated.ExchangeRate
 {
@@ -23,14 +23,14 @@ namespace GS2Studio.Generated.ExchangeRate
     {
         Task<IExchangeRateBinder> CreateAsync(
             ExchangeRateId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeExchangeNamespaceRateModel_1 = null,
             string? __sdk__transactionVerifyAction_1 = null);
-        IExchangeRateBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IExchangeRateBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultExchangeRateBinderFactory : IExchangeRateBinderFactory
@@ -39,9 +39,9 @@ namespace GS2Studio.Generated.ExchangeRate
 
         public async Task<IExchangeRateBinder> CreateAsync(
             ExchangeRateId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__exchangeExchangeNamespaceRateModel_1 = null,
@@ -49,7 +49,7 @@ namespace GS2Studio.Generated.ExchangeRate
         {
             return await ExchangeRateBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__transactionConsumeAction_1, __sdk__transactionAcquireAction_1, __sdk__exchangeExchangeNamespaceRateModel_1, __sdk__transactionVerifyAction_1);
         }
-        public IExchangeRateBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IExchangeRateBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new ExchangeRateBinderCollection(gs2, session);
         }

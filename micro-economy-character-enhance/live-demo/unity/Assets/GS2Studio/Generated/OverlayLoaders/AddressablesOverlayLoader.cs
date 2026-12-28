@@ -22,7 +22,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 namespace GS2Studio.Generated
 {
     public sealed class AddressablesOverlayLoader<TEntry> : IOverlayLoader<TEntry>
-        where TEntry : ScriptableObject
+        where TEntry : global::UnityEngine.ScriptableObject
     {
         private readonly string _typeName;
         private readonly Dictionary<string, AsyncOperationHandle<TEntry>> _handles =
@@ -51,7 +51,7 @@ namespace GS2Studio.Generated
             }
 
             var safeInstanceId = OverlayInstanceIdNormalizer.ToSafeFileName(instanceId);
-            var handle = Addressables.LoadAssetAsync<TEntry>($"Overlays/{_typeName}/{safeInstanceId}");
+            var handle = global::UnityEngine.AddressableAssets.Addressables.LoadAssetAsync<TEntry>($"Overlays/{_typeName}/{safeInstanceId}");
             _handles[instanceId] = handle;
             return handle.WaitForCompletion();
         }
@@ -62,7 +62,7 @@ namespace GS2Studio.Generated
             {
                 if (handle.IsValid())
                 {
-                    Addressables.Release(handle);
+                    global::UnityEngine.AddressableAssets.Addressables.Release(handle);
                 }
                 _handles.Remove(instanceId);
             }
@@ -74,7 +74,7 @@ namespace GS2Studio.Generated
             {
                 if (kv.Value.IsValid())
                 {
-                    Addressables.Release(kv.Value);
+                    global::UnityEngine.AddressableAssets.Addressables.Release(kv.Value);
                 }
             }
             _handles.Clear();
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated
         /// <summary>Always empty: addresses cannot be enumerated. To list rows, load the entries of every type first (for example by an Addressables label) and pass them together to OverlayLoaders.Preload, whose Apply leaves a type it gets no entries for empty.</summary>
         public IReadOnlyList<TEntry> GetAll()
         {
-            return Array.Empty<TEntry>();
+            return global::System.Array.Empty<TEntry>();
         }
     }
 }

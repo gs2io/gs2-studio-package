@@ -11,9 +11,9 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2SerialKey.Model;
-using Gs2Bind.Gs2SerialKey;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2SerialKey.Model;
+using global::Gs2Bind.Gs2SerialKey;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.SerialCodeCampaign
@@ -23,9 +23,9 @@ namespace GS2Studio.Generated.SerialCodeCampaign
     {
         Task<ISerialCodeCampaignBinder> CreateAsync(
             SerialCodeCampaignId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__serialKeySerialCodeNamespaceCampaignModel_1 = null);
     }
@@ -36,9 +36,9 @@ namespace GS2Studio.Generated.SerialCodeCampaign
 
         public async Task<ISerialCodeCampaignBinder> CreateAsync(
             SerialCodeCampaignId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__serialKeySerialCodeNamespaceCampaignModel_1 = null)
         {

@@ -15,9 +15,9 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Equipment;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2Bind.Gs2Exchange;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2Bind.Gs2Exchange;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.EquipmentCatalog
@@ -31,13 +31,13 @@ namespace GS2Studio.Generated.EquipmentCatalog
     public interface IActionableEquipmentCatalogBinder : IReadOnlyEquipmentCatalogBinder
     {
         EquipmentCatalogBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Take(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Take(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IEquipmentCatalogBinder : IActionableEquipmentCatalogBinder, IDisposable
+    public interface IEquipmentCatalogBinder : IActionableEquipmentCatalogBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -46,8 +46,8 @@ namespace GS2Studio.Generated.EquipmentCatalog
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableEquipmentCatalog _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableEquipmentCatalog MutableModel => _model;
@@ -56,11 +56,11 @@ namespace GS2Studio.Generated.EquipmentCatalog
         /// <inheritdoc cref="EquipmentCatalog.Equipment" />
         public EquipmentId Equipment => _model.Equipment;
 
-        private protected ReadOnlyEquipmentCatalogBinder(MutableEquipmentCatalog model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyEquipmentCatalogBinder(MutableEquipmentCatalog model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -93,7 +93,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -106,18 +106,18 @@ namespace GS2Studio.Generated.EquipmentCatalog
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public EquipmentCatalog Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public EquipmentCatalog Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableEquipmentCatalog? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableEquipmentCatalog
@@ -141,7 +141,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -188,25 +188,25 @@ namespace GS2Studio.Generated.EquipmentCatalog
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEquipmentTakeNamespaceRateModelLoader;
-        private readonly Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelLoader __exchangeEquipmentTakeNamespaceRateModelLoader;
+        private readonly global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader __transactionAcquireActionLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EquipmentCatalogBinder(
             MutableEquipmentCatalog model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__exchangeEquipmentTakeNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null
         ) : base(model, gs2, session)
         {
 
-            __exchangeEquipmentTakeNamespaceRateModelLoader = new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentTake", (string.IsNullOrEmpty(__sdk__exchangeEquipmentTakeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentTakeNamespaceRateModel_1!));
-            __transactionAcquireActionLoader = new Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EquipmentTake", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
+            __exchangeEquipmentTakeNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentTake", (string.IsNullOrEmpty(__sdk__exchangeEquipmentTakeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentTakeNamespaceRateModel_1!));
+            __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EquipmentTake", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
         }
 
 
@@ -220,9 +220,9 @@ namespace GS2Studio.Generated.EquipmentCatalog
 
         public static async Task<EquipmentCatalogBinder> CreateAsync(
             EquipmentCatalogId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeEquipmentTakeNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null)
         {
@@ -231,7 +231,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -250,7 +250,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__exchangeEquipmentTakeNamespaceRateModelLoader.Subscribe(
@@ -258,11 +258,11 @@ namespace GS2Studio.Generated.EquipmentCatalog
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -271,13 +271,13 @@ namespace GS2Studio.Generated.EquipmentCatalog
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
                     _model.Equipment = new EquipmentId(string.Empty);
                     if (value != null) RestoreEquipment(_model, value.Action, value.Request);
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -294,7 +294,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(EquipmentCatalogBinder));
             }
         }
 
@@ -306,7 +306,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(EquipmentCatalogBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -327,14 +327,14 @@ namespace GS2Studio.Generated.EquipmentCatalog
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Take(Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Take(global::Gs2.Unity.Gs2Exchange.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentTake", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentTake", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
@@ -342,7 +342,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
         public static bool RestoreEquipment(IMutableEquipmentCatalog model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Inventory:AcquireItemSetByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Equipment" && ReadRequestValue(request, new string[] { "inventoryName" }) == "Equipment" && ReadRequestValue(request, new string[] { "acquireCount" }) == (1L).ToString())
             {
                 var __value = ReadRequestValue(request, new string[] { "itemName" });
@@ -355,9 +355,9 @@ namespace GS2Studio.Generated.EquipmentCatalog
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

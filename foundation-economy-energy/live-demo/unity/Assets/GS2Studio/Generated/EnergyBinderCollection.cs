@@ -14,11 +14,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Stamina.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Stamina;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Stamina.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Stamina;
 
 namespace GS2Studio.Generated.Energy
 {
@@ -28,20 +28,20 @@ namespace GS2Studio.Generated.Energy
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IEnergyBinderCollection : IReadOnlyEnergyBinderCollection, IDisposable
+    public interface IEnergyBinderCollection : IReadOnlyEnergyBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyEnergyBinder> Comparer { get; set; }
         event Action<IEnergyBinder> ItemAdded;
         event Action<IEnergyBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromStaminaEnergyMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromStaminaEnergyMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeEnergyRecoverMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeEnergyRecoverMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromExchangeEnergyConsumeMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromExchangeEnergyConsumeMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromStaminaEnergyUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromStaminaEnergyUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromStaminaEnergyMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromStaminaEnergyMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeEnergyRecoverMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeEnergyRecoverMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromExchangeEnergyConsumeMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromExchangeEnergyConsumeMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromStaminaEnergyUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromStaminaEnergyUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -80,7 +80,7 @@ namespace GS2Studio.Generated.Energy
         public virtual IEnumerator<IActionableEnergyBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual EnergyBinderCollection? GetRootSource() => _rootSource;
 
@@ -109,13 +109,13 @@ namespace GS2Studio.Generated.Energy
 
     public sealed class EnergyBinderCollection : ReadOnlyEnergyBinderCollection, IEnergyBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<EnergyBinder> _binders = new List<EnergyBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EnergyBinder> _bindersByRowKey = new Dictionary<string, EnergyBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyEnergyBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyEnergyBinderCollection>>();
         private bool _disposed;
@@ -133,7 +133,7 @@ namespace GS2Studio.Generated.Energy
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyEnergyBinder> _configuredComparer = EnergyBinderComparer.Default;
         private IComparer<IReadOnlyEnergyBinder> _effectiveComparer =
@@ -145,7 +145,7 @@ namespace GS2Studio.Generated.Energy
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new EnergyBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -170,8 +170,8 @@ namespace GS2Studio.Generated.Energy
         public event Action<IEnergyBinder>? ItemRemoved;
 
         public EnergyBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -180,10 +180,10 @@ namespace GS2Studio.Generated.Energy
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Stamina.StaminaModelArrayLoader("Energy").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyRecover").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyConsume").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Stamina.StaminaArrayLoader("Energy").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Stamina.StaminaModelArrayLoader("Energy").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyRecover").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyConsume").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Stamina.StaminaArrayLoader("Energy").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -230,42 +230,42 @@ namespace GS2Studio.Generated.Energy
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromStaminaEnergyMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EnergyBinderCollection(gs2, session);
             await coll.MountFromStaminaEnergyMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromStaminaEnergyMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromStaminaEnergyMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromStaminaEnergyMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromStaminaEnergyMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromStaminaEnergyMasterItems");
             _pendingCollectionAxis = "ReconcileFromStaminaEnergyMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Stamina.StaminaModelArrayLoader("Energy");
+                var arrayLoader = new global::Gs2Bind.Gs2Stamina.StaminaModelArrayLoader("Energy");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromStaminaEnergyMasterItems", updateVersion)) return;
@@ -277,25 +277,25 @@ namespace GS2Studio.Generated.Energy
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromStaminaEnergyMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromStaminaEnergyMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromStaminaEnergyMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromStaminaEnergyMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Stamina.StaminaModelArrayLoader("Energy");
+            var arrayLoader = new global::Gs2Bind.Gs2Stamina.StaminaModelArrayLoader("Energy");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -305,11 +305,11 @@ namespace GS2Studio.Generated.Energy
                     var updateVersion = BeginAxisUpdate("ReconcileFromStaminaEnergyMasterItems");
                     try
                     {
-                        await ReconcileFromStaminaEnergyMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromStaminaEnergyMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -323,14 +323,14 @@ namespace GS2Studio.Generated.Energy
             }
         }
 
-        private async Task ReconcileFromStaminaEnergyMasterItems(IList<Gs2.Unity.Gs2Stamina.Model.EzStaminaModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromStaminaEnergyMasterItems(IList<global::Gs2.Unity.Gs2Stamina.Model.EzStaminaModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromStaminaEnergyMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractStaminaEnergyMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -342,7 +342,7 @@ namespace GS2Studio.Generated.Energy
                 if (existing != null && EqualityComparer<EnergyId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyStaminaEnergyMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"masterData\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\",\"staminaName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"masterData\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\",\"staminaName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromStaminaEnergyMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -353,7 +353,7 @@ namespace GS2Studio.Generated.Energy
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyStaminaEnergyMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"masterData\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\",\"staminaName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyStaminaEnergyMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"masterData\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\",\"staminaName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -361,18 +361,18 @@ namespace GS2Studio.Generated.Energy
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"masterData\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\",\"staminaName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"masterData\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\",\"staminaName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "masterData", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "foundation-economy-energy", "mdr_50W1CZCFK9821RVN6VZJ8P3JZ5", "stamina", "StaminaModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromStaminaEnergyMasterItems", updateVersion)) return;
@@ -384,7 +384,7 @@ namespace GS2Studio.Generated.Energy
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -404,18 +404,18 @@ namespace GS2Studio.Generated.Energy
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EnergyBinder?> BuildBinderFromStaminaEnergyMasterItem(Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EnergyBinder?> BuildBinderFromStaminaEnergyMasterItem(global::Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EnergyBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EnergyId) : new EnergyId(item.Name)));
             ApplyStaminaEnergyMasterItemTo(model, item);
@@ -424,51 +424,51 @@ namespace GS2Studio.Generated.Energy
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyStaminaEnergyMasterItemTo(MutableEnergy model, Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item)
+        private static void ApplyStaminaEnergyMasterItemTo(MutableEnergy model, global::Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private EnergyId ExtractStaminaEnergyMasterIdentity(Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item)
+        private EnergyId ExtractStaminaEnergyMasterIdentity(global::Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(EnergyId) : new EnergyId(item.Name));
         }
 
-        private string? ExtractStaminaEnergyMasterRowKey(Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item)
+        private string? ExtractStaminaEnergyMasterRowKey(global::Gs2.Unity.Gs2Stamina.Model.EzStaminaModel item)
         {
             var id = ExtractStaminaEnergyMasterIdentity(item);
             if (EqualityComparer<EnergyId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"StaminaEnergy\",\"foundation-economy-energy\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",null,null,\"foundation-economy-energy\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"StaminaEnergy\",\"foundation-economy-energy\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",null,null,\"foundation-economy-energy\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromExchangeEnergyRecoverMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EnergyBinderCollection(gs2, session);
             await coll.MountFromExchangeEnergyRecoverMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeEnergyRecoverMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeEnergyRecoverMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeEnergyRecoverMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeEnergyRecoverMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEnergyRecoverMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeEnergyRecoverMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyRecover");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyRecover");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyRecoverMasterItems", updateVersion)) return;
@@ -480,25 +480,25 @@ namespace GS2Studio.Generated.Energy
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeEnergyRecoverMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeEnergyRecoverMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeEnergyRecoverMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeEnergyRecoverMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyRecover");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyRecover");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -508,11 +508,11 @@ namespace GS2Studio.Generated.Energy
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEnergyRecoverMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeEnergyRecoverMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeEnergyRecoverMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -526,14 +526,14 @@ namespace GS2Studio.Generated.Energy
             }
         }
 
-        private async Task ReconcileFromExchangeEnergyRecoverMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeEnergyRecoverMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyRecoverMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeEnergyRecoverMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -545,7 +545,7 @@ namespace GS2Studio.Generated.Energy
                 if (existing != null && EqualityComparer<EnergyId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeEnergyRecoverMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeEnergyRecoverMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -556,7 +556,7 @@ namespace GS2Studio.Generated.Energy
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEnergyRecoverMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEnergyRecoverMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -564,18 +564,18 @@ namespace GS2Studio.Generated.Energy
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "foundation-economy-energy-demo", "mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyRecoverMasterItems", updateVersion)) return;
@@ -587,7 +587,7 @@ namespace GS2Studio.Generated.Energy
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -607,18 +607,18 @@ namespace GS2Studio.Generated.Energy
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EnergyBinder?> BuildBinderFromExchangeEnergyRecoverMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EnergyBinder?> BuildBinderFromExchangeEnergyRecoverMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EnergyBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EnergyId) : new EnergyId(item.Name)));
             ApplyExchangeEnergyRecoverMasterItemTo(model, item);
@@ -627,51 +627,51 @@ namespace GS2Studio.Generated.Energy
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeEnergyRecoverMasterItemTo(MutableEnergy model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeEnergyRecoverMasterItemTo(MutableEnergy model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private EnergyId ExtractExchangeEnergyRecoverMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private EnergyId ExtractExchangeEnergyRecoverMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(EnergyId) : new EnergyId(item.Name));
         }
 
-        private string? ExtractExchangeEnergyRecoverMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeEnergyRecoverMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeEnergyRecoverMasterIdentity(item);
             if (EqualityComparer<EnergyId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeEnergyRecover\",\"foundation-economy-energy-demo\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",null,null,\"foundation-economy-energy-demo\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeEnergyRecover\",\"foundation-economy-energy-demo\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",null,null,\"foundation-economy-energy-demo\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromExchangeEnergyConsumeMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EnergyBinderCollection(gs2, session);
             await coll.MountFromExchangeEnergyConsumeMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromExchangeEnergyConsumeMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromExchangeEnergyConsumeMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromExchangeEnergyConsumeMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromExchangeEnergyConsumeMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEnergyConsumeMasterItems");
             _pendingCollectionAxis = "ReconcileFromExchangeEnergyConsumeMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyConsume");
+                var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyConsume");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyConsumeMasterItems", updateVersion)) return;
@@ -683,25 +683,25 @@ namespace GS2Studio.Generated.Energy
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromExchangeEnergyConsumeMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromExchangeEnergyConsumeMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromExchangeEnergyConsumeMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromExchangeEnergyConsumeMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyConsume");
+            var arrayLoader = new global::Gs2Bind.Gs2Exchange.RateModelArrayLoader("EnergyConsume");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -711,11 +711,11 @@ namespace GS2Studio.Generated.Energy
                     var updateVersion = BeginAxisUpdate("ReconcileFromExchangeEnergyConsumeMasterItems");
                     try
                     {
-                        await ReconcileFromExchangeEnergyConsumeMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromExchangeEnergyConsumeMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -729,14 +729,14 @@ namespace GS2Studio.Generated.Energy
             }
         }
 
-        private async Task ReconcileFromExchangeEnergyConsumeMasterItems(IList<Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromExchangeEnergyConsumeMasterItems(IList<global::Gs2.Unity.Gs2Exchange.Model.EzRateModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyConsumeMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractExchangeEnergyConsumeMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -748,7 +748,7 @@ namespace GS2Studio.Generated.Energy
                 if (existing != null && EqualityComparer<EnergyId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyExchangeEnergyConsumeMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromExchangeEnergyConsumeMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -759,7 +759,7 @@ namespace GS2Studio.Generated.Energy
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEnergyConsumeMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyExchangeEnergyConsumeMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -767,18 +767,18 @@ namespace GS2Studio.Generated.Energy
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy-demo\",\"masterData\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\",\"rateName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy-demo", "masterData", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "foundation-economy-energy-demo", "mdr_57KN8WGDJJBYHAZR30EV6G0H9R", "exchange", "RateModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromExchangeEnergyConsumeMasterItems", updateVersion)) return;
@@ -790,7 +790,7 @@ namespace GS2Studio.Generated.Energy
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -810,18 +810,18 @@ namespace GS2Studio.Generated.Energy
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EnergyBinder?> BuildBinderFromExchangeEnergyConsumeMasterItem(Gs2.Unity.Gs2Exchange.Model.EzRateModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EnergyBinder?> BuildBinderFromExchangeEnergyConsumeMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EnergyBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(EnergyId) : new EnergyId(item.Name)));
             ApplyExchangeEnergyConsumeMasterItemTo(model, item);
@@ -830,51 +830,51 @@ namespace GS2Studio.Generated.Energy
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyExchangeEnergyConsumeMasterItemTo(MutableEnergy model, Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private static void ApplyExchangeEnergyConsumeMasterItemTo(MutableEnergy model, global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private EnergyId ExtractExchangeEnergyConsumeMasterIdentity(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private EnergyId ExtractExchangeEnergyConsumeMasterIdentity(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(EnergyId) : new EnergyId(item.Name));
         }
 
-        private string? ExtractExchangeEnergyConsumeMasterRowKey(Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
+        private string? ExtractExchangeEnergyConsumeMasterRowKey(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item)
         {
             var id = ExtractExchangeEnergyConsumeMasterIdentity(item);
             if (EqualityComparer<EnergyId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"ExchangeEnergyConsume\",\"foundation-economy-energy-demo\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",null,null,\"foundation-economy-energy-demo\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"ExchangeEnergyConsume\",\"foundation-economy-energy-demo\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",null,null,\"foundation-economy-energy-demo\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromStaminaEnergyUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new EnergyBinderCollection(gs2, session);
             await coll.MountFromStaminaEnergyUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromStaminaEnergyUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromStaminaEnergyUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromStaminaEnergyUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromStaminaEnergyUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromStaminaEnergyUserItems");
             _pendingCollectionAxis = "ReconcileFromStaminaEnergyUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Stamina.StaminaArrayLoader("Energy");
+                var arrayLoader = new global::Gs2Bind.Gs2Stamina.StaminaArrayLoader("Energy");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromStaminaEnergyUserItems", updateVersion)) return;
@@ -886,25 +886,25 @@ namespace GS2Studio.Generated.Energy
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromStaminaEnergyUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromStaminaEnergyUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromStaminaEnergyUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromStaminaEnergyUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Stamina.StaminaArrayLoader("Energy");
+            var arrayLoader = new global::Gs2Bind.Gs2Stamina.StaminaArrayLoader("Energy");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -914,11 +914,11 @@ namespace GS2Studio.Generated.Energy
                     var updateVersion = BeginAxisUpdate("ReconcileFromStaminaEnergyUserItems");
                     try
                     {
-                        await ReconcileFromStaminaEnergyUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromStaminaEnergyUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -932,14 +932,14 @@ namespace GS2Studio.Generated.Energy
             }
         }
 
-        private async Task ReconcileFromStaminaEnergyUserItems(IList<Gs2.Unity.Gs2Stamina.Model.EzStamina> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromStaminaEnergyUserItems(IList<global::Gs2.Unity.Gs2Stamina.Model.EzStamina> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromStaminaEnergyUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractStaminaEnergyUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -951,7 +951,7 @@ namespace GS2Studio.Generated.Energy
                 if (existing != null && EqualityComparer<EnergyId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyStaminaEnergyUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"userData\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",\"stamina\",\"Stamina\",\"staminaName\",\"string\"]"] = (object)item.StaminaName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"userData\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",\"stamina\",\"Stamina\",\"staminaName\",\"string\"]"] = (object)item.StaminaName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromStaminaEnergyUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -962,7 +962,7 @@ namespace GS2Studio.Generated.Energy
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyStaminaEnergyUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"userData\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",\"stamina\",\"Stamina\",\"staminaName\",\"string\"]"] = (object)item.StaminaName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id)) == 1); }
+                        if (raced != null && EqualityComparer<EnergyId>.Default.Equals(raced.Id, nextId)) { ApplyStaminaEnergyUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"userData\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",\"stamina\",\"Stamina\",\"staminaName\",\"string\"]"] = (object)item.StaminaName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -970,18 +970,18 @@ namespace GS2Studio.Generated.Energy
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"userData\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",\"stamina\",\"Stamina\",\"staminaName\",\"string\"]"] = (object)item.StaminaName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-economy-energy\",\"userData\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",\"stamina\",\"Stamina\",\"staminaName\",\"string\"]"] = (object)item.StaminaName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-economy-energy", "userData", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "foundation-economy-energy", "udr_1WAY8NTNY59DPT2MB7G0VGD7TT", "stamina", "Stamina", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromStaminaEnergyUserItems", updateVersion)) return;
@@ -993,7 +993,7 @@ namespace GS2Studio.Generated.Energy
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -1013,18 +1013,18 @@ namespace GS2Studio.Generated.Energy
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<EnergyBinder?> BuildBinderFromStaminaEnergyUserItem(Gs2.Unity.Gs2Stamina.Model.EzStamina item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<EnergyBinder?> BuildBinderFromStaminaEnergyUserItem(global::Gs2.Unity.Gs2Stamina.Model.EzStamina item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = EnergyBinder.CreateModel((string.IsNullOrEmpty(item.StaminaName) ? default(EnergyId) : new EnergyId(item.StaminaName)));
             ApplyStaminaEnergyUserItemTo(model, item);
@@ -1033,23 +1033,23 @@ namespace GS2Studio.Generated.Energy
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyStaminaEnergyUserItemTo(MutableEnergy model, Gs2.Unity.Gs2Stamina.Model.EzStamina item)
+        private static void ApplyStaminaEnergyUserItemTo(MutableEnergy model, global::Gs2.Unity.Gs2Stamina.Model.EzStamina item)
         {
             EnergyBinder.ApplyUserdataStaminaEnergyStaminaModel(model, item);
         }
 
-        private EnergyId ExtractStaminaEnergyUserIdentity(Gs2.Unity.Gs2Stamina.Model.EzStamina item)
+        private EnergyId ExtractStaminaEnergyUserIdentity(global::Gs2.Unity.Gs2Stamina.Model.EzStamina item)
         {
             return (string.IsNullOrEmpty(item.StaminaName) ? default(EnergyId) : new EnergyId(item.StaminaName));
         }
 
-        private string? ExtractStaminaEnergyUserRowKey(Gs2.Unity.Gs2Stamina.Model.EzStamina item)
+        private string? ExtractStaminaEnergyUserRowKey(global::Gs2.Unity.Gs2Stamina.Model.EzStamina item)
         {
             var id = ExtractStaminaEnergyUserIdentity(item);
             if (EqualityComparer<EnergyId>.Default.Equals(id, default)) return null;
             var __key0 = item.StaminaName;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"StaminaEnergy\",null,null,\"foundation-economy-energy\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",null,null,\"stamina\",\"Stamina\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"StaminaEnergy\",null,null,\"foundation-economy-energy\",\"udr_1WAY8NTNY59DPT2MB7G0VGD7TT\",null,null,\"stamina\",\"Stamina\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class EnergyBinderComparer : IComparer<IReadOnlyEnergyBinder>

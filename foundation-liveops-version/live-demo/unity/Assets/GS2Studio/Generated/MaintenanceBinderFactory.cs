@@ -20,9 +20,9 @@ namespace GS2Studio.Generated.Maintenance
     {
         Task<IMaintenanceBinder> CreateAsync(
             MaintenanceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     public sealed class DefaultMaintenanceBinderFactory : IMaintenanceBinderFactory
@@ -31,9 +31,9 @@ namespace GS2Studio.Generated.Maintenance
 
         public async Task<IMaintenanceBinder> CreateAsync(
             MaintenanceId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await MaintenanceBinder.CreateAsync(id, gs2, session, cancellationToken);
         }

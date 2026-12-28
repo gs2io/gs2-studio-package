@@ -14,8 +14,8 @@ using Cysharp.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Version.Model;
-using Gs2Bind.Gs2Version;
+using global::Gs2.Unity.Gs2Version.Model;
+using global::Gs2Bind.Gs2Version;
 
 namespace GS2Studio.Generated.EmbeddedVersion
 {
@@ -31,9 +31,9 @@ namespace GS2Studio.Generated.EmbeddedVersion
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IEmbeddedVersionBinder : IActionableEmbeddedVersionBinder, IDisposable
+    public interface IEmbeddedVersionBinder : IActionableEmbeddedVersionBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -42,8 +42,8 @@ namespace GS2Studio.Generated.EmbeddedVersion
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableEmbeddedVersion _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableEmbeddedVersion MutableModel => _model;
@@ -66,11 +66,11 @@ namespace GS2Studio.Generated.EmbeddedVersion
         /// <inheritdoc cref="EmbeddedVersion.SignatureKeyId" />
         public string? SignatureKeyId => _model.SignatureKeyId;
 
-        private protected ReadOnlyEmbeddedVersionBinder(MutableEmbeddedVersion model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyEmbeddedVersionBinder(MutableEmbeddedVersion model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -103,7 +103,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -116,18 +116,18 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public EmbeddedVersion Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public EmbeddedVersion Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableEmbeddedVersion? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableEmbeddedVersion
@@ -200,7 +200,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -254,22 +254,22 @@ namespace GS2Studio.Generated.EmbeddedVersion
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Version.VersionModelLoader __versionVersionNamespaceVersionModelLoader;
+        private readonly global::Gs2Bind.Gs2Version.VersionModelLoader __versionVersionNamespaceVersionModelLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal EmbeddedVersionBinder(
             MutableEmbeddedVersion model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__versionVersionNamespaceVersionModel_1 = null
         ) : base(model, gs2, session)
         {
 
-            __versionVersionNamespaceVersionModelLoader = new Gs2Bind.Gs2Version.VersionModelLoader("Version", (string.IsNullOrEmpty(__sdk__versionVersionNamespaceVersionModel_1) ? _model.Id : __sdk__versionVersionNamespaceVersionModel_1!));
+            __versionVersionNamespaceVersionModelLoader = new global::Gs2Bind.Gs2Version.VersionModelLoader("Version", (string.IsNullOrEmpty(__sdk__versionVersionNamespaceVersionModel_1) ? _model.Id : __sdk__versionVersionNamespaceVersionModel_1!));
         }
 
 
@@ -283,9 +283,9 @@ namespace GS2Studio.Generated.EmbeddedVersion
 
         public static async Task<EmbeddedVersionBinder> CreateAsync(
             EmbeddedVersionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__versionVersionNamespaceVersionModel_1 = null)
         {
             var model = CreateModel(id);
@@ -293,7 +293,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -303,7 +303,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__versionVersionNamespaceVersionModelLoader.Subscribe(
@@ -311,9 +311,9 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyVersionVersionNamespaceVersionModel(_model, value);
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -329,7 +329,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(EmbeddedVersionBinder));
             }
         }
 
@@ -341,7 +341,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(EmbeddedVersionBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -362,12 +362,12 @@ namespace GS2Studio.Generated.EmbeddedVersion
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyVersionVersionNamespaceVersionModel(IMutableEmbeddedVersion model, Gs2.Unity.Gs2Version.Model.EzVersionModel? source)
+        public static void ApplyVersionVersionNamespaceVersionModel(IMutableEmbeddedVersion model, global::Gs2.Unity.Gs2Version.Model.EzVersionModel? source)
         {
             if (source != null)
             {

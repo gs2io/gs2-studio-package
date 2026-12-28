@@ -15,8 +15,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.GuildRole;
-using Gs2.Unity.Gs2Guild.Model;
-using Gs2Bind.Gs2Guild;
+using global::Gs2.Unity.Gs2Guild.Model;
+using global::Gs2Bind.Gs2Guild;
 
 namespace GS2Studio.Generated.Guild
 {
@@ -28,16 +28,16 @@ namespace GS2Studio.Generated.Guild
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IGuildBinderCollection : IReadOnlyGuildBinderCollection, IDisposable
+    public interface IGuildBinderCollection : IReadOnlyGuildBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyGuildBinder> Comparer { get; set; }
         event Action<IGuildBinder> ItemAdded;
         event Action<IGuildBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromGuildGuildMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromGuildGuildMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromGuildGuildUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromGuildGuildUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromGuildGuildMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromGuildGuildMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromGuildGuildUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromGuildGuildUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -76,7 +76,7 @@ namespace GS2Studio.Generated.Guild
         public virtual IEnumerator<IActionableGuildBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual GuildBinderCollection? GetRootSource() => _rootSource;
 
@@ -139,13 +139,13 @@ namespace GS2Studio.Generated.Guild
 
     public sealed class GuildBinderCollection : ReadOnlyGuildBinderCollection, IGuildBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<GuildBinder> _binders = new List<GuildBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GuildBinder> _bindersByRowKey = new Dictionary<string, GuildBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyGuildBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyGuildBinderCollection>>();
         private bool _disposed;
@@ -163,7 +163,7 @@ namespace GS2Studio.Generated.Guild
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyGuildBinder> _configuredComparer = GuildBinderComparer.Default;
         private IComparer<IReadOnlyGuildBinder> _effectiveComparer =
@@ -175,7 +175,7 @@ namespace GS2Studio.Generated.Guild
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new GuildBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -200,8 +200,8 @@ namespace GS2Studio.Generated.Guild
         public event Action<IGuildBinder>? ItemRemoved;
 
         public GuildBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -210,8 +210,8 @@ namespace GS2Studio.Generated.Guild
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Guild.GuildModelArrayLoader("Guild").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Guild.JoinedGuildArrayLoader("Guild").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Guild.GuildModelArrayLoader("Guild").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Guild.JoinedGuildArrayLoader("Guild").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -258,42 +258,42 @@ namespace GS2Studio.Generated.Guild
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GuildBinderCollection> CreateFromGuildGuildMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GuildBinderCollection(gs2, session);
             await coll.MountFromGuildGuildMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromGuildGuildMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromGuildGuildMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromGuildGuildMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromGuildGuildMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromGuildGuildMasterItems");
             _pendingCollectionAxis = "ReconcileFromGuildGuildMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Guild.GuildModelArrayLoader("Guild");
+                var arrayLoader = new global::Gs2Bind.Gs2Guild.GuildModelArrayLoader("Guild");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromGuildGuildMasterItems", updateVersion)) return;
@@ -305,25 +305,25 @@ namespace GS2Studio.Generated.Guild
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromGuildGuildMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromGuildGuildMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromGuildGuildMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromGuildGuildMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Guild.GuildModelArrayLoader("Guild");
+            var arrayLoader = new global::Gs2Bind.Gs2Guild.GuildModelArrayLoader("Guild");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -333,11 +333,11 @@ namespace GS2Studio.Generated.Guild
                     var updateVersion = BeginAxisUpdate("ReconcileFromGuildGuildMasterItems");
                     try
                     {
-                        await ReconcileFromGuildGuildMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromGuildGuildMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -351,14 +351,14 @@ namespace GS2Studio.Generated.Guild
             }
         }
 
-        private async Task ReconcileFromGuildGuildMasterItems(IList<Gs2.Unity.Gs2Guild.Model.EzGuildModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromGuildGuildMasterItems(IList<global::Gs2.Unity.Gs2Guild.Model.EzGuildModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromGuildGuildMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractGuildGuildMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -370,7 +370,7 @@ namespace GS2Studio.Generated.Guild
                 if (existing != null && EqualityComparer<GuildId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyGuildGuildMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"masterData\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\",\"guildModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"masterData\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\",\"guildModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromGuildGuildMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -381,7 +381,7 @@ namespace GS2Studio.Generated.Guild
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GuildId>.Default.Equals(raced.Id, nextId)) { ApplyGuildGuildMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"masterData\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\",\"guildModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<GuildId>.Default.Equals(raced.Id, nextId)) { ApplyGuildGuildMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"masterData\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\",\"guildModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -389,18 +389,18 @@ namespace GS2Studio.Generated.Guild
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"masterData\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\",\"guildModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"masterData\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\",\"guildModelName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "masterData", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "foundation-social-guild", "mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9", "guild", "GuildModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromGuildGuildMasterItems", updateVersion)) return;
@@ -412,7 +412,7 @@ namespace GS2Studio.Generated.Guild
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -432,18 +432,18 @@ namespace GS2Studio.Generated.Guild
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GuildBinder?> BuildBinderFromGuildGuildMasterItem(Gs2.Unity.Gs2Guild.Model.EzGuildModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GuildBinder?> BuildBinderFromGuildGuildMasterItem(global::Gs2.Unity.Gs2Guild.Model.EzGuildModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GuildBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(GuildId) : new GuildId(item.Name)), string.Empty);
             ApplyGuildGuildMasterItemTo(model, item);
@@ -452,51 +452,51 @@ namespace GS2Studio.Generated.Guild
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyGuildGuildMasterItemTo(MutableGuild model, Gs2.Unity.Gs2Guild.Model.EzGuildModel item)
+        private static void ApplyGuildGuildMasterItemTo(MutableGuild model, global::Gs2.Unity.Gs2Guild.Model.EzGuildModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private GuildId ExtractGuildGuildMasterIdentity(Gs2.Unity.Gs2Guild.Model.EzGuildModel item)
+        private GuildId ExtractGuildGuildMasterIdentity(global::Gs2.Unity.Gs2Guild.Model.EzGuildModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(GuildId) : new GuildId(item.Name));
         }
 
-        private string? ExtractGuildGuildMasterRowKey(Gs2.Unity.Gs2Guild.Model.EzGuildModel item)
+        private string? ExtractGuildGuildMasterRowKey(global::Gs2.Unity.Gs2Guild.Model.EzGuildModel item)
         {
             var id = ExtractGuildGuildMasterIdentity(item);
             if (EqualityComparer<GuildId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"GuildGuild\",\"foundation-social-guild\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",null,null,\"foundation-social-guild\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"GuildGuild\",\"foundation-social-guild\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",null,null,\"foundation-social-guild\",\"mdr_3Z6R23PDPVAEDBGKEQPQ1S60B9\",\"guild\",\"GuildModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GuildBinderCollection> CreateFromGuildGuildUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GuildBinderCollection(gs2, session);
             await coll.MountFromGuildGuildUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromGuildGuildUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromGuildGuildUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromGuildGuildUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromGuildGuildUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromGuildGuildUserItems");
             _pendingCollectionAxis = "ReconcileFromGuildGuildUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Guild.JoinedGuildArrayLoader("Guild");
+                var arrayLoader = new global::Gs2Bind.Gs2Guild.JoinedGuildArrayLoader("Guild");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromGuildGuildUserItems", updateVersion)) return;
@@ -508,25 +508,25 @@ namespace GS2Studio.Generated.Guild
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromGuildGuildUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromGuildGuildUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromGuildGuildUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromGuildGuildUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Guild.JoinedGuildArrayLoader("Guild");
+            var arrayLoader = new global::Gs2Bind.Gs2Guild.JoinedGuildArrayLoader("Guild");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -536,11 +536,11 @@ namespace GS2Studio.Generated.Guild
                     var updateVersion = BeginAxisUpdate("ReconcileFromGuildGuildUserItems");
                     try
                     {
-                        await ReconcileFromGuildGuildUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromGuildGuildUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -554,14 +554,14 @@ namespace GS2Studio.Generated.Guild
             }
         }
 
-        private async Task ReconcileFromGuildGuildUserItems(IList<Gs2.Unity.Gs2Guild.Model.EzJoinedGuild> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromGuildGuildUserItems(IList<global::Gs2.Unity.Gs2Guild.Model.EzJoinedGuild> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromGuildGuildUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractGuildGuildUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -573,7 +573,7 @@ namespace GS2Studio.Generated.Guild
                 if (existing != null && EqualityComparer<GuildId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyGuildGuildUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildModelName\",\"string\"]"] = (object)item.GuildModelName!, ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildName\",\"string\"]"] = (object)item.GuildName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildModelName\",\"string\"]"] = (object)item.GuildModelName!, ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildName\",\"string\"]"] = (object)item.GuildName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromGuildGuildUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -584,7 +584,7 @@ namespace GS2Studio.Generated.Guild
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GuildId>.Default.Equals(raced.Id, nextId)) { ApplyGuildGuildUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildModelName\",\"string\"]"] = (object)item.GuildModelName!, ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildName\",\"string\"]"] = (object)item.GuildName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id)) == 1); }
+                        if (raced != null && EqualityComparer<GuildId>.Default.Equals(raced.Id, nextId)) { ApplyGuildGuildUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildModelName\",\"string\"]"] = (object)item.GuildModelName!, ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildName\",\"string\"]"] = (object)item.GuildName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -592,18 +592,18 @@ namespace GS2Studio.Generated.Guild
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildModelName\",\"string\"]"] = (object)item.GuildModelName!, ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildName\",\"string\"]"] = (object)item.GuildName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildModelName\",\"string\"]"] = (object)item.GuildModelName!, ["[\"foundation-social-guild\",\"userData\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",\"guild\",\"JoinedGuild\",\"guildName\",\"string\"]"] = (object)item.GuildName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-social-guild", "userData", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "foundation-social-guild", "udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ", "guild", "JoinedGuild", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromGuildGuildUserItems", updateVersion)) return;
@@ -615,7 +615,7 @@ namespace GS2Studio.Generated.Guild
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -635,18 +635,18 @@ namespace GS2Studio.Generated.Guild
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GuildBinder?> BuildBinderFromGuildGuildUserItem(Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GuildBinder?> BuildBinderFromGuildGuildUserItem(global::Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GuildBinder.CreateModel((string.IsNullOrEmpty(item.GuildModelName) ? default(GuildId) : new GuildId(item.GuildModelName)), item.GuildName);
             ApplyGuildGuildUserItemTo(model, item);
@@ -655,24 +655,24 @@ namespace GS2Studio.Generated.Guild
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyGuildGuildUserItemTo(MutableGuild model, Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item)
+        private static void ApplyGuildGuildUserItemTo(MutableGuild model, global::Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item)
         {
             GuildBinder.ApplyUserdataGuildGuildGuildModel(model, item);
         }
 
-        private GuildId ExtractGuildGuildUserIdentity(Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item)
+        private GuildId ExtractGuildGuildUserIdentity(global::Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item)
         {
             return (string.IsNullOrEmpty(item.GuildModelName) ? default(GuildId) : new GuildId(item.GuildModelName));
         }
 
-        private string? ExtractGuildGuildUserRowKey(Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item)
+        private string? ExtractGuildGuildUserRowKey(global::Gs2.Unity.Gs2Guild.Model.EzJoinedGuild item)
         {
             var id = ExtractGuildGuildUserIdentity(item);
             if (EqualityComparer<GuildId>.Default.Equals(id, default)) return null;
             var __key0 = item.GuildModelName;
             var __key1 = item.GuildName;
             if (string.IsNullOrEmpty(__key0) || string.IsNullOrEmpty(__key1)) return null;
-            return string.Concat("[\"user\",\"GuildGuild\",null,null,\"foundation-social-guild\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",null,null,\"guild\",\"JoinedGuild\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
+            return string.Concat("[\"user\",\"GuildGuild\",null,null,\"foundation-social-guild\",\"udr_1PHY4ZVE32AG6A9KTCK0AQZFSZ\",null,null,\"guild\",\"JoinedGuild\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0, __key1.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key1);
         }
 
         internal sealed class GuildBinderComparer : IComparer<IReadOnlyGuildBinder>

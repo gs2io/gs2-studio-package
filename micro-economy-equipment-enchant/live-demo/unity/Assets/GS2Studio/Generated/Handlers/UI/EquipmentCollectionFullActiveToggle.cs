@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.EquipmentCollection.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/EquipmentCollection/ActiveToggle/FullActiveToggle")]
-    public sealed class EquipmentCollectionFullActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/EquipmentCollection/ActiveToggle/FullActiveToggle")]
+    public sealed class EquipmentCollectionFullActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EquipmentCollectionHandlerBase? _handler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private EquipmentCollectionHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         private bool _subscribed;
         private bool _warnedMissingHandler;
@@ -37,7 +37,7 @@ namespace GS2Studio.Generated.EquipmentCollection.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EquipmentCollectionFullActiveToggle)} on '{name}': no EquipmentCollectionHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -66,17 +66,17 @@ namespace GS2Studio.Generated.EquipmentCollection.UI
 
         private void OnUpdated(EquipmentCollection model)
         {
-            bool result = (System.Convert.ToInt64(model.CurrentCapacityUsage, System.Globalization.CultureInfo.InvariantCulture) >= System.Convert.ToInt64(model.CurrentMaximumCapacity, System.Globalization.CultureInfo.InvariantCulture));
+            bool result = (global::System.Convert.ToInt64(model.CurrentCapacityUsage, global::System.Globalization.CultureInfo.InvariantCulture) >= global::System.Convert.ToInt64(model.CurrentMaximumCapacity, global::System.Globalization.CultureInfo.InvariantCulture));
             ApplyActiveState(_activeWhenTrue, result);
             ApplyActiveState(_activeWhenFalse, !result);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }

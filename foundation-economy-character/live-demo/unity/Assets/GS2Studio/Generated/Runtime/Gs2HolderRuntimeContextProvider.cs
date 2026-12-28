@@ -13,16 +13,16 @@ using Gs2.Unity.Util;
 namespace GS2Studio.Generated.Runtime
 {
     /// <summary>Parent lookup lets existing holder hierarchies supply the runtime without explicit wiring.</summary>
-    [AddComponentMenu("GS2 Studio/Runtime/Gs2HolderRuntimeContextProvider")]
-    public sealed class Gs2HolderRuntimeContextProvider : MonoBehaviour, IGs2RuntimeContextProvider
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/Runtime/Gs2HolderRuntimeContextProvider")]
+    public sealed class Gs2HolderRuntimeContextProvider : global::UnityEngine.MonoBehaviour, IGs2RuntimeContextProvider
     {
-        [SerializeField] private Gs2ClientHolder? _clientHolder;
-        [SerializeField] private Gs2GameSessionHolder? _sessionHolder;
+        [global::UnityEngine.SerializeField] private global::Gs2.Unity.Util.Gs2ClientHolder? _clientHolder;
+        [global::UnityEngine.SerializeField] private global::Gs2.Unity.Util.Gs2GameSessionHolder? _sessionHolder;
 
-        public bool TryGet(out Gs2Domain? gs2, out IGameSession? session)
+        public bool TryGet(out global::Gs2.Unity.Core.Gs2Domain? gs2, out global::Gs2.Unity.Util.IGameSession? session)
         {
-            if (_clientHolder == null) _clientHolder = GetComponentInParent<Gs2ClientHolder>();
-            if (_sessionHolder == null) _sessionHolder = GetComponentInParent<Gs2GameSessionHolder>();
+            if (_clientHolder == null) _clientHolder = GetComponentInParent<global::Gs2.Unity.Util.Gs2ClientHolder>();
+            if (_sessionHolder == null) _sessionHolder = GetComponentInParent<global::Gs2.Unity.Util.Gs2GameSessionHolder>();
             // Handlers poll TryGet during Start; non-null SDK objects alone do not mean access-token setup has finished.
             gs2 = _clientHolder != null && _clientHolder.Initialized ? _clientHolder.Gs2 : null;
             session = _sessionHolder != null && _sessionHolder.Initialized ? _sessionHolder.GameSession : null;

@@ -15,9 +15,9 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.QuestCollection;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Quest
@@ -31,13 +31,13 @@ namespace GS2Studio.Generated.Quest
     public interface IActionableQuestBinder : IReadOnlyQuestBinder
     {
         QuestBinder.OwnedScopeHandle? GetOwnedScopeHandle(string packageId, string resourceKind, string resourceId);
-        Task Start(Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
+        global::System.Threading.Tasks.Task Start(global::Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null);
     }
 
     /// <summary>Factories return this owning contract so callers can manage subscription and disposal.</summary>
-    public interface IQuestBinder : IActionableQuestBinder, IDisposable
+    public interface IQuestBinder : IActionableQuestBinder, global::System.IDisposable
     {
-        void Subscribe(Action? onChange = null);
+        void Subscribe(global::System.Action? onChange = null);
         void Invalidate();
     }
 
@@ -46,8 +46,8 @@ namespace GS2Studio.Generated.Quest
     {
         // The mutable model is internal, so private protected keeps its field within the same assembly.
         private protected readonly MutableQuest _model;
-        protected readonly Gs2Domain _gs2;
-        protected readonly IGameSession _session;
+        protected readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        protected readonly global::Gs2.Unity.Util.IGameSession _session;
 
         /// <summary>Collection reconciliation needs mutation access while public model consumers remain read-only.</summary>
         internal MutableQuest MutableModel => _model;
@@ -68,11 +68,11 @@ namespace GS2Studio.Generated.Quest
         /// <inheritdoc cref="Quest.FirstClearReward" />
         public int FirstClearReward => _model.FirstClearReward;
 
-        private protected ReadOnlyQuestBinder(MutableQuest model, Gs2Domain gs2, IGameSession session)
+        private protected ReadOnlyQuestBinder(MutableQuest model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
-            _model = model ?? throw new ArgumentNullException(nameof(model));
-            _gs2 = gs2 ?? throw new ArgumentNullException(nameof(gs2));
-            _session = session ?? throw new ArgumentNullException(nameof(session));
+            _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
+            _gs2 = gs2 ?? throw new global::System.ArgumentNullException(nameof(gs2));
+            _session = session ?? throw new global::System.ArgumentNullException(nameof(session));
         }
 
         /// <summary>Delegate disposed checks to the owner so read-only callers cannot navigate after disposal.</summary>
@@ -105,7 +105,7 @@ namespace GS2Studio.Generated.Quest
                 _aliases = aliases;
                 _authoredIdentity = authoredIdentity;
                 _sdkKeys = sdkKeys;
-                _aliasIdentity = Convert.ToString(owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
+                _aliasIdentity = global::System.Convert.ToString(owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
                 _owner = owner;
                 PackageId = packageId;
                 ResourceKind = resourceKind;
@@ -118,18 +118,18 @@ namespace GS2Studio.Generated.Quest
                 _isCurrent = isCurrent;
                 _matchesReference = matchesReference;
             }
-            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture); }
+            internal void UpdateValues(string[] aliases, string? authoredIdentity, Dictionary<string, object> sdkKeys) { _aliases = aliases; _authoredIdentity = authoredIdentity; _sdkKeys = sdkKeys; _aliasIdentity = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture); }
             internal object? ReadSdkKey(string name) => IsCurrent && _sdkKeys.TryGetValue(name, out var value) ? value : null;
             internal string? ReadAuthoredIdentity() => IsCurrent ? _authoredIdentity : null;
             internal bool IncludesReference(string id)
             {
-                var current = Convert.ToString(_owner.Id.Value, System.Globalization.CultureInfo.InvariantCulture);
-                return string.Equals(current, id, StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, StringComparison.Ordinal) && _aliases.Contains(id, StringComparer.Ordinal));
+                var current = global::System.Convert.ToString(_owner.Id.Value, global::System.Globalization.CultureInfo.InvariantCulture);
+                return string.Equals(current, id, global::System.StringComparison.Ordinal) || (string.Equals(current, _aliasIdentity, global::System.StringComparison.Ordinal) && _aliases.Contains(id, global::System.StringComparer.Ordinal));
             }
             public bool IsCurrent => !_owner._disposed && _isCurrent();
             public bool MatchesReference(string id) => IsCurrent && _matchesReference(id);
             public bool MatchesOwner(object identity) => IsCurrent && ReferenceEquals(_owner._model, identity);
-            public Quest Value => IsCurrent ? _owner : throw new InvalidOperationException("The owning row is unavailable.");
+            public Quest Value => IsCurrent ? _owner : throw new global::System.InvalidOperationException("The owning row is unavailable.");
             internal MutableQuest? BorrowSameRow() => IsCurrent ? _owner._model : null;
             /// <summary>Stage only fields written by the child; this never exposes the owned mutable model.</summary>
             public sealed class Changes : IMutableQuest
@@ -195,7 +195,7 @@ namespace GS2Studio.Generated.Quest
             }
             public Changes CreateChanges()
             {
-                if (!IsCurrent) throw new InvalidOperationException("The owning row is unavailable.");
+                if (!IsCurrent) throw new global::System.InvalidOperationException("The owning row is unavailable.");
                 return new Changes(this);
             }
             public bool TryCommit(Changes changes)
@@ -248,22 +248,22 @@ namespace GS2Studio.Generated.Quest
             return selected;
         }
 
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         private bool _disposed;
         internal bool _mounted;
 
-        private readonly Gs2Bind.Gs2Quest.QuestModelLoader __questQuestQuestModelLoader;
-        private readonly Gs2Bind.Gs2Quest.QuestModelContentsAcquireActionArrayLoader __transactionAcquireActionLoader;
-        private readonly Gs2Bind.Gs2Quest.QuestModelConsumeActionArrayLoader __transactionConsumeActionLoader;
-        private readonly Gs2Bind.Gs2Quest.QuestModelFailedAcquireActionArrayLoader __transactionAcquireAction2Loader;
-        private readonly Gs2Bind.Gs2Quest.QuestModelFirstCompleteAcquireActionArrayLoader __transactionAcquireAction3Loader;
-        private readonly Gs2Bind.Gs2Quest.CompletedQuestListLoader __membershipQuestCompletedQuestListLoader;
+        private readonly global::Gs2Bind.Gs2Quest.QuestModelLoader __questQuestQuestModelLoader;
+        private readonly global::Gs2Bind.Gs2Quest.QuestModelContentsAcquireActionArrayLoader __transactionAcquireActionLoader;
+        private readonly global::Gs2Bind.Gs2Quest.QuestModelConsumeActionArrayLoader __transactionConsumeActionLoader;
+        private readonly global::Gs2Bind.Gs2Quest.QuestModelFailedAcquireActionArrayLoader __transactionAcquireAction2Loader;
+        private readonly global::Gs2Bind.Gs2Quest.QuestModelFirstCompleteAcquireActionArrayLoader __transactionAcquireAction3Loader;
+        private readonly global::Gs2Bind.Gs2Quest.CompletedQuestListLoader __membershipQuestCompletedQuestListLoader;
 
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal QuestBinder(
             MutableQuest model,
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? __sdk__questQuestQuestModel_2 = null,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__transactionConsumeAction_2 = null,
@@ -273,12 +273,12 @@ namespace GS2Studio.Generated.Quest
         ) : base(model, gs2, session)
         {
 
-            __questQuestQuestModelLoader = new Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__questQuestQuestModel_2) ? _model.Id : __sdk__questQuestQuestModel_2!));
-            __transactionAcquireActionLoader = new Gs2Bind.Gs2Quest.QuestModelContentsAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction_2) ? _model.Id : __sdk__transactionAcquireAction_2!), 0);
-            __transactionConsumeActionLoader = new Gs2Bind.Gs2Quest.QuestModelConsumeActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionConsumeAction_2) ? _model.Id : __sdk__transactionConsumeAction_2!));
-            __transactionAcquireAction2Loader = new Gs2Bind.Gs2Quest.QuestModelFailedAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_2) ? _model.Id : __sdk__transactionAcquireAction2_2!));
-            __transactionAcquireAction3Loader = new Gs2Bind.Gs2Quest.QuestModelFirstCompleteAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_2) ? _model.Id : __sdk__transactionAcquireAction3_2!));
-            __membershipQuestCompletedQuestListLoader = new Gs2Bind.Gs2Quest.CompletedQuestListLoader("Quest", (string.IsNullOrEmpty(__sdk__membershipQuestCompletedQuestList_1) ? _model.Collection : __sdk__membershipQuestCompletedQuestList_1!));
+            __questQuestQuestModelLoader = new global::Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__questQuestQuestModel_2) ? _model.Id : __sdk__questQuestQuestModel_2!));
+            __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Quest.QuestModelContentsAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction_2) ? _model.Id : __sdk__transactionAcquireAction_2!), 0);
+            __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Quest.QuestModelConsumeActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionConsumeAction_2) ? _model.Id : __sdk__transactionConsumeAction_2!));
+            __transactionAcquireAction2Loader = new global::Gs2Bind.Gs2Quest.QuestModelFailedAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_2) ? _model.Id : __sdk__transactionAcquireAction2_2!));
+            __transactionAcquireAction3Loader = new global::Gs2Bind.Gs2Quest.QuestModelFirstCompleteAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_2) ? _model.Id : __sdk__transactionAcquireAction3_2!));
+            __membershipQuestCompletedQuestListLoader = new global::Gs2Bind.Gs2Quest.CompletedQuestListLoader("Quest", (string.IsNullOrEmpty(__sdk__membershipQuestCompletedQuestList_1) ? _model.Collection : __sdk__membershipQuestCompletedQuestList_1!));
         }
 
 
@@ -293,9 +293,9 @@ namespace GS2Studio.Generated.Quest
 
         public static async Task<QuestBinder> CreateAsync(
             QuestId id, QuestCollectionId collection,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__questQuestQuestModel_2 = null,
             string? __sdk__transactionAcquireAction_2 = null,
             string? __sdk__transactionConsumeAction_2 = null,
@@ -308,7 +308,7 @@ namespace GS2Studio.Generated.Quest
             await binder.MountAsync(cancellationToken);
             return binder;
         }
-        public async Task MountAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
@@ -338,7 +338,7 @@ namespace GS2Studio.Generated.Quest
             var _membershipQuestCompletedQuestList = await __membershipQuestCompletedQuestListLoader.LoadOrNull(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyMembershipQuestCompletedQuestList(_model, _membershipQuestCompletedQuestList);
-            QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
             _model.Reward = default;
             if (_transactionAcquireAction != null)
             {
@@ -366,7 +366,7 @@ namespace GS2Studio.Generated.Quest
             _mounted = true;
         }
 
-        public void Subscribe(Action? onChange = null)
+        public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
             _unsubscribers.Add(__questQuestQuestModelLoader.Subscribe(
@@ -374,10 +374,10 @@ namespace GS2Studio.Generated.Quest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyQuestQuestQuestModel(_model, value);
-                    QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -386,7 +386,7 @@ namespace GS2Studio.Generated.Quest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -398,8 +398,8 @@ namespace GS2Studio.Generated.Quest
                             if (__action != null && RestoreReward(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -408,7 +408,7 @@ namespace GS2Studio.Generated.Quest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -420,8 +420,8 @@ namespace GS2Studio.Generated.Quest
                             if (__action != null && RestoreStaminaCost(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -430,12 +430,12 @@ namespace GS2Studio.Generated.Quest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
-                    QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -444,7 +444,7 @@ namespace GS2Studio.Generated.Quest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     if (value != null)
                     {
                     }
@@ -456,8 +456,8 @@ namespace GS2Studio.Generated.Quest
                             if (__action != null && RestoreFirstClearReward(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
-                    return Task.CompletedTask;
+                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -466,9 +466,9 @@ namespace GS2Studio.Generated.Quest
                 _session,
                 (_, _, value) =>
                 {
-                    if (_disposed) return Task.CompletedTask;
+                    if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyMembershipQuestCompletedQuestList(_model, value);
-                    return Task.CompletedTask;
+                    return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
             ));
@@ -489,7 +489,7 @@ namespace GS2Studio.Generated.Quest
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(nameof(QuestBinder));
             }
         }
 
@@ -501,7 +501,7 @@ namespace GS2Studio.Generated.Quest
             ThrowIfDisposed();
             if (!_mounted)
             {
-                throw new InvalidOperationException(
+                throw new global::System.InvalidOperationException(
                     $"{nameof(QuestBinder)} is not mounted. Use CreateAsync or one of the list factories.");
             }
         }
@@ -522,20 +522,20 @@ namespace GS2Studio.Generated.Quest
 
             _unsubscribers.Clear();
 
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         #region Delegated actions
-        public async Task Start(Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
+        public async global::System.Threading.Tasks.Task Start(global::Gs2.Unity.Gs2Quest.Model.EzConfig[]? config = null, string? duplicationAvoider = null)
         {
             EnsureActionContext();
-            await new Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, _model.Id).Start(_gs2, _session, force: false, config: config, duplicationAvoider: duplicationAvoider);
+            await new global::Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, _model.Id).Start(_gs2, _session, force: false, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
 
         #region Model composition
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyQuestQuestQuestModel(IMutableQuest model, Gs2.Unity.Gs2Quest.Model.EzQuestModel? source)
+        public static void ApplyQuestQuestQuestModel(IMutableQuest model, global::Gs2.Unity.Gs2Quest.Model.EzQuestModel? source)
         {
             if (source != null)
             {
@@ -548,7 +548,7 @@ namespace GS2Studio.Generated.Quest
         }
 
         /// <summary>Mount, subscriptions and external stubs share this mapping so null-source resets stay consistent.</summary>
-        public static void ApplyMembershipQuestCompletedQuestList(IMutableQuest model, Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList? source)
+        public static void ApplyMembershipQuestCompletedQuestList(IMutableQuest model, global::Gs2.Unity.Gs2Quest.Model.EzCompletedQuestList? source)
         {
             if (source != null)
             {
@@ -561,7 +561,7 @@ namespace GS2Studio.Generated.Quest
         }
 
         /// <summary>Collection construction, reconciliation and external stubs share the same master-item mapping.</summary>
-        public static void ApplyQuestQuestMasterItem(IMutableQuest model, Gs2.Unity.Gs2Quest.Model.EzQuestModel item)
+        public static void ApplyQuestQuestMasterItem(IMutableQuest model, global::Gs2.Unity.Gs2Quest.Model.EzQuestModel item)
         {
             model.PremiseQuests = item.PremiseQuestNames == null ? null : item.PremiseQuestNames;
         }
@@ -572,13 +572,13 @@ namespace GS2Studio.Generated.Quest
         public static bool RestoreReward(IMutableQuest model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Money2:DepositByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency" && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "price" }) == (0L).ToString() && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "currency" }) == "")
             {
                 var __value = ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "count" });
                 if (__value != null)
                 {
-                    model.Reward = (int)Convert.ChangeType(__value, typeof(int));
+                    model.Reward = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
@@ -588,13 +588,13 @@ namespace GS2Studio.Generated.Quest
         public static bool RestoreStaminaCost(IMutableQuest model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Stamina:ConsumeStaminaByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Energy")
             {
                 var __value = ReadRequestValue(request, new string[] { "consumeValue" });
                 if (__value != null)
                 {
-                    model.StaminaCost = (int)Convert.ChangeType(__value, typeof(int));
+                    model.StaminaCost = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
@@ -604,22 +604,22 @@ namespace GS2Studio.Generated.Quest
         public static bool RestoreFirstClearReward(IMutableQuest model, string actionName, string requestJson)
         {
             if (requestJson == null) return false;
-            var request = JsonMapper.ToObject(requestJson);
+            var request = global::Gs2.Util.LitJson.JsonMapper.ToObject(requestJson);
             if (actionName == "Gs2Money2:DepositByUserId" && ReadRequestValue(request, new string[] { "namespaceName" }) == "Currency" && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "price" }) == (0L).ToString() && ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "currency" }) == "")
             {
                 var __value = ReadRequestValue(request, new string[] { "depositTransactions", "[0]", "count" });
                 if (__value != null)
                 {
-                    model.FirstClearReward = (int)Convert.ChangeType(__value, typeof(int));
+                    model.FirstClearReward = (int)(global::System.Convert.ChangeType(__value, typeof(int)));
                     return true;
                 }
             }
             return false;
         }
 
-        private static string? ReadRequestValue(JsonData request, string[] segments)
+        private static string? ReadRequestValue(global::Gs2.Util.LitJson.JsonData request, string[] segments)
         {
-            JsonData current = request;
+            global::Gs2.Util.LitJson.JsonData current = request;
             foreach (var segment in segments)
             {
                 if (current == null) return null;

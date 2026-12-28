@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Version.Model;
-using Gs2Bind.Gs2Version;
+using global::Gs2.Unity.Gs2Version.Model;
+using global::Gs2Bind.Gs2Version;
 
 namespace GS2Studio.Generated.EmbeddedVersion
 {
@@ -21,11 +21,11 @@ namespace GS2Studio.Generated.EmbeddedVersion
     {
         Task<IEmbeddedVersionBinder> CreateAsync(
             EmbeddedVersionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__versionVersionNamespaceVersionModel_1 = null);
-        IEmbeddedVersionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IEmbeddedVersionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultEmbeddedVersionBinderFactory : IEmbeddedVersionBinderFactory
@@ -34,14 +34,14 @@ namespace GS2Studio.Generated.EmbeddedVersion
 
         public async Task<IEmbeddedVersionBinder> CreateAsync(
             EmbeddedVersionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__versionVersionNamespaceVersionModel_1 = null)
         {
             return await EmbeddedVersionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__versionVersionNamespaceVersionModel_1);
         }
-        public IEmbeddedVersionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IEmbeddedVersionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new EmbeddedVersionBinderCollection(gs2, session);
         }

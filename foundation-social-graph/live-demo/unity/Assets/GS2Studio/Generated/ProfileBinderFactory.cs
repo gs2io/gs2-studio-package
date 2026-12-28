@@ -11,8 +11,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Friend.Model;
-using Gs2Bind.Gs2Friend;
+using global::Gs2.Unity.Gs2Friend.Model;
+using global::Gs2Bind.Gs2Friend;
 
 namespace GS2Studio.Generated.Profile
 {
@@ -21,9 +21,9 @@ namespace GS2Studio.Generated.Profile
     {
         Task<IProfileBinder> CreateAsync(
             ProfileId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
     }
 
     public sealed class DefaultProfileBinderFactory : IProfileBinderFactory
@@ -32,9 +32,9 @@ namespace GS2Studio.Generated.Profile
 
         public async Task<IProfileBinder> CreateAsync(
             ProfileId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await ProfileBinder.CreateAsync(id, gs2, session, cancellationToken);
         }

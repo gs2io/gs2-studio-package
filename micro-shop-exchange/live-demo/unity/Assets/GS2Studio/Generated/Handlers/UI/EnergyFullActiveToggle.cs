@@ -18,13 +18,13 @@ namespace GS2Studio.Generated.Energy.UI
     /// <summary>
     /// Targets must be siblings or children; disabling this host would unsubscribe Updated and leave the toggle unable to reactivate itself.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Energy/ActiveToggle/FullActiveToggle")]
-    public sealed class EnergyFullActiveToggle : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Energy/ActiveToggle/FullActiveToggle")]
+    public sealed class EnergyFullActiveToggle : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private EnergyHandlerBase? _handler;
-        [SerializeField] private GameObject[] _activeWhenTrue = System.Array.Empty<GameObject>();
-        [SerializeField] private GameObject[] _activeWhenFalse = System.Array.Empty<GameObject>();
+        [global::UnityEngine.SerializeField] private EnergyHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenTrue = global::System.Array.Empty<global::UnityEngine.GameObject>();
+        [global::UnityEngine.SerializeField] private global::UnityEngine.GameObject[] _activeWhenFalse = global::System.Array.Empty<global::UnityEngine.GameObject>();
 
         /// <summary>Scene baking compares these names with Gs2SkipsLoaders before a missing loader can leave readings at their defaults.</summary>
         public static readonly string[] RequiredLoaders = { "UserdataStaminaEnergyStaminaModel" };
@@ -41,7 +41,7 @@ namespace GS2Studio.Generated.Energy.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(EnergyFullActiveToggle)} on '{name}': no EnergyHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -71,7 +71,7 @@ namespace GS2Studio.Generated.Energy.UI
         private void OnUpdated(Energy model)
         {
             WarnUnloadedLoadersOnce();
-            bool result = (System.Convert.ToInt64(model.CurrentValue, System.Globalization.CultureInfo.InvariantCulture) >= System.Convert.ToInt64(model.CurrentMaximumValue, System.Globalization.CultureInfo.InvariantCulture));
+            bool result = (global::System.Convert.ToInt64(model.CurrentValue, global::System.Globalization.CultureInfo.InvariantCulture) >= global::System.Convert.ToInt64(model.CurrentMaximumValue, global::System.Globalization.CultureInfo.InvariantCulture));
             ApplyActiveState(_activeWhenTrue, result);
             ApplyActiveState(_activeWhenFalse, !result);
         }
@@ -84,16 +84,16 @@ namespace GS2Studio.Generated.Energy.UI
             if (binder == null) return;
             if (binder.LoadedUserdataStaminaEnergyStaminaModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(EnergyFullActiveToggle)} on '{name}': this row's mount surface did not run UserdataStaminaEnergyStaminaModel, which fills what this component reads (CurrentValue, CurrentMaximumValue); those readings render as their default, not as an absent value.", this);
         }
 
-        private static void ApplyActiveState(GameObject[]? targets, bool active)
+        private static void ApplyActiveState(global::UnityEngine.GameObject[]? targets, bool active)
         {
             if (targets == null) return;
             for (int i = 0; i < targets.Length; i++)
             {
-                GameObject? entry = targets[i];
+                global::UnityEngine.GameObject? entry = targets[i];
                 if (entry != null) entry.SetActive(active);
             }
         }

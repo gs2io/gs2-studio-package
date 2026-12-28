@@ -15,8 +15,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Ranking2.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Gs2Ranking2.Model;
+using global::Gs2Bind.Gs2Ranking2;
 
 namespace GS2Studio.Generated.GuildRanking
 {
@@ -27,16 +27,16 @@ namespace GS2Studio.Generated.GuildRanking
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IGuildRankingBinderCollection : IReadOnlyGuildRankingBinderCollection, IDisposable
+    public interface IGuildRankingBinderCollection : IReadOnlyGuildRankingBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyGuildRankingBinder> Comparer { get; set; }
         event Action<IGuildRankingBinder> ItemAdded;
         event Action<IGuildRankingBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromRanking2GuildRankingMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromRanking2GuildRankingMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromRanking2GuildRankingUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromRanking2GuildRankingUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromRanking2GuildRankingMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromRanking2GuildRankingMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromRanking2GuildRankingUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromRanking2GuildRankingUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -75,7 +75,7 @@ namespace GS2Studio.Generated.GuildRanking
         public virtual IEnumerator<IActionableGuildRankingBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual GuildRankingBinderCollection? GetRootSource() => _rootSource;
 
@@ -122,15 +122,15 @@ namespace GS2Studio.Generated.GuildRanking
 
     public sealed class GuildRankingBinderCollection : ReadOnlyGuildRankingBinderCollection, IGuildRankingBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
         private readonly string? _rankingName;
         private readonly string? _clusterName;
         private readonly long? _season;
         private readonly List<GuildRankingBinder> _binders = new List<GuildRankingBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GuildRankingBinder> _bindersByRowKey = new Dictionary<string, GuildRankingBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyGuildRankingBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyGuildRankingBinderCollection>>();
         private bool _disposed;
@@ -148,7 +148,7 @@ namespace GS2Studio.Generated.GuildRanking
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyGuildRankingBinder> _configuredComparer = GuildRankingBinderComparer.Default;
         private IComparer<IReadOnlyGuildRankingBinder> _effectiveComparer =
@@ -160,7 +160,7 @@ namespace GS2Studio.Generated.GuildRanking
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new GuildRankingBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -185,8 +185,8 @@ namespace GS2Studio.Generated.GuildRanking
         public event Action<IGuildRankingBinder>? ItemRemoved;
 
         public GuildRankingBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? rankingName,
             string? clusterName,
             long? season)
@@ -201,8 +201,8 @@ namespace GS2Studio.Generated.GuildRanking
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Ranking2.ClusterRankingModelArrayLoader("GuildRanking").Invalidate(_gs2, _session);
-            if (_rankingName != null && _clusterName != null && _season != null) new Gs2Bind.Gs2Ranking2.ClusterRankingScoreArrayLoader("GuildRanking", (_rankingName ?? throw new InvalidOperationException("_rankingName is not set; the mounted axis reads it.")), (_clusterName ?? throw new InvalidOperationException("_clusterName is not set; the mounted axis reads it.")), (_season ?? throw new InvalidOperationException("_season is not set; the mounted axis reads it."))).Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Ranking2.ClusterRankingModelArrayLoader("GuildRanking").Invalidate(_gs2, _session);
+            if (_rankingName != null && _clusterName != null && _season != null) new global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreArrayLoader("GuildRanking", (_rankingName ?? throw new global::System.InvalidOperationException("_rankingName is not set; the mounted axis reads it.")), (_clusterName ?? throw new global::System.InvalidOperationException("_clusterName is not set; the mounted axis reads it.")), (_season ?? throw new global::System.InvalidOperationException("_season is not set; the mounted axis reads it."))).Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -249,45 +249,45 @@ namespace GS2Studio.Generated.GuildRanking
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GuildRankingBinderCollection> CreateFromRanking2GuildRankingMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? rankingName,
             string? clusterName,
             long? season,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GuildRankingBinderCollection(gs2, session, rankingName, clusterName, season);
             await coll.MountFromRanking2GuildRankingMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromRanking2GuildRankingMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromRanking2GuildRankingMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromRanking2GuildRankingMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromRanking2GuildRankingMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromRanking2GuildRankingMasterItems");
             _pendingCollectionAxis = "ReconcileFromRanking2GuildRankingMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Ranking2.ClusterRankingModelArrayLoader("GuildRanking");
+                var arrayLoader = new global::Gs2Bind.Gs2Ranking2.ClusterRankingModelArrayLoader("GuildRanking");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromRanking2GuildRankingMasterItems", updateVersion)) return;
@@ -299,25 +299,25 @@ namespace GS2Studio.Generated.GuildRanking
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromRanking2GuildRankingMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromRanking2GuildRankingMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromRanking2GuildRankingMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromRanking2GuildRankingMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Ranking2.ClusterRankingModelArrayLoader("GuildRanking");
+            var arrayLoader = new global::Gs2Bind.Gs2Ranking2.ClusterRankingModelArrayLoader("GuildRanking");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -327,11 +327,11 @@ namespace GS2Studio.Generated.GuildRanking
                     var updateVersion = BeginAxisUpdate("ReconcileFromRanking2GuildRankingMasterItems");
                     try
                     {
-                        await ReconcileFromRanking2GuildRankingMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromRanking2GuildRankingMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -345,14 +345,14 @@ namespace GS2Studio.Generated.GuildRanking
             }
         }
 
-        private async Task ReconcileFromRanking2GuildRankingMasterItems(IList<Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromRanking2GuildRankingMasterItems(IList<global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromRanking2GuildRankingMasterItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractRanking2GuildRankingMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -364,7 +364,7 @@ namespace GS2Studio.Generated.GuildRanking
                 if (existing != null && EqualityComparer<GuildRankingId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyRanking2GuildRankingMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-liveops-guild-ranking\",\"masterData\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\",\"rankingName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id)) == 1);
+                    existing.RegisterOwnedScope("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-liveops-guild-ranking\",\"masterData\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\",\"rankingName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromRanking2GuildRankingMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -375,7 +375,7 @@ namespace GS2Studio.Generated.GuildRanking
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GuildRankingId>.Default.Equals(raced.Id, nextId)) { ApplyRanking2GuildRankingMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-liveops-guild-ranking\",\"masterData\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\",\"rankingName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<GuildRankingId>.Default.Equals(raced.Id, nextId)) { ApplyRanking2GuildRankingMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-liveops-guild-ranking\",\"masterData\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\",\"rankingName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -383,18 +383,18 @@ namespace GS2Studio.Generated.GuildRanking
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-liveops-guild-ranking\",\"masterData\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\",\"rankingName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"micro-liveops-guild-ranking\",\"masterData\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\",\"rankingName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "masterData", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "micro-liveops-guild-ranking", "mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ", "ranking2", "ClusterRankingModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromRanking2GuildRankingMasterItems", updateVersion)) return;
@@ -406,7 +406,7 @@ namespace GS2Studio.Generated.GuildRanking
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -426,18 +426,18 @@ namespace GS2Studio.Generated.GuildRanking
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GuildRankingBinder?> BuildBinderFromRanking2GuildRankingMasterItem(Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GuildRankingBinder?> BuildBinderFromRanking2GuildRankingMasterItem(global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GuildRankingBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(GuildRankingId) : new GuildRankingId(item.Name)));
             ApplyRanking2GuildRankingMasterItemTo(model, item);
@@ -446,54 +446,54 @@ namespace GS2Studio.Generated.GuildRanking
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyRanking2GuildRankingMasterItemTo(MutableGuildRanking model, Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item)
+        private static void ApplyRanking2GuildRankingMasterItemTo(MutableGuildRanking model, global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private GuildRankingId ExtractRanking2GuildRankingMasterIdentity(Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item)
+        private GuildRankingId ExtractRanking2GuildRankingMasterIdentity(global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(GuildRankingId) : new GuildRankingId(item.Name));
         }
 
-        private string? ExtractRanking2GuildRankingMasterRowKey(Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item)
+        private string? ExtractRanking2GuildRankingMasterRowKey(global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingModel item)
         {
             var id = ExtractRanking2GuildRankingMasterIdentity(item);
             if (EqualityComparer<GuildRankingId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"Ranking2GuildRanking\",\"micro-liveops-guild-ranking\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",null,null,\"micro-liveops-guild-ranking\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"Ranking2GuildRanking\",\"micro-liveops-guild-ranking\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",null,null,\"micro-liveops-guild-ranking\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GuildRankingBinderCollection> CreateFromRanking2GuildRankingUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
             string? rankingName,
             string? clusterName,
             long? season,
-            CancellationToken cancellationToken = default)
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new GuildRankingBinderCollection(gs2, session, rankingName, clusterName, season);
             await coll.MountFromRanking2GuildRankingUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromRanking2GuildRankingUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromRanking2GuildRankingUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromRanking2GuildRankingUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromRanking2GuildRankingUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromRanking2GuildRankingUserItems");
             _pendingCollectionAxis = "ReconcileFromRanking2GuildRankingUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Ranking2.ClusterRankingScoreArrayLoader("GuildRanking", (_rankingName ?? throw new InvalidOperationException("_rankingName is not set; the mounted axis reads it.")), (_clusterName ?? throw new InvalidOperationException("_clusterName is not set; the mounted axis reads it.")), (_season ?? throw new InvalidOperationException("_season is not set; the mounted axis reads it.")));
+                var arrayLoader = new global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreArrayLoader("GuildRanking", (_rankingName ?? throw new global::System.InvalidOperationException("_rankingName is not set; the mounted axis reads it.")), (_clusterName ?? throw new global::System.InvalidOperationException("_clusterName is not set; the mounted axis reads it.")), (_season ?? throw new global::System.InvalidOperationException("_season is not set; the mounted axis reads it.")));
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromRanking2GuildRankingUserItems", updateVersion)) return;
@@ -505,25 +505,25 @@ namespace GS2Studio.Generated.GuildRanking
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromRanking2GuildRankingUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromRanking2GuildRankingUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromRanking2GuildRankingUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromRanking2GuildRankingUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Ranking2.ClusterRankingScoreArrayLoader("GuildRanking", (_rankingName ?? throw new InvalidOperationException("_rankingName is not set; the mounted axis reads it.")), (_clusterName ?? throw new InvalidOperationException("_clusterName is not set; the mounted axis reads it.")), (_season ?? throw new InvalidOperationException("_season is not set; the mounted axis reads it.")));
+            var arrayLoader = new global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreArrayLoader("GuildRanking", (_rankingName ?? throw new global::System.InvalidOperationException("_rankingName is not set; the mounted axis reads it.")), (_clusterName ?? throw new global::System.InvalidOperationException("_clusterName is not set; the mounted axis reads it.")), (_season ?? throw new global::System.InvalidOperationException("_season is not set; the mounted axis reads it.")));
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -533,11 +533,11 @@ namespace GS2Studio.Generated.GuildRanking
                     var updateVersion = BeginAxisUpdate("ReconcileFromRanking2GuildRankingUserItems");
                     try
                     {
-                        await ReconcileFromRanking2GuildRankingUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromRanking2GuildRankingUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -551,14 +551,14 @@ namespace GS2Studio.Generated.GuildRanking
             }
         }
 
-        private async Task ReconcileFromRanking2GuildRankingUserItems(IList<Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromRanking2GuildRankingUserItems(IList<global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromRanking2GuildRankingUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractRanking2GuildRankingUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -570,7 +570,7 @@ namespace GS2Studio.Generated.GuildRanking
                 if (existing != null && EqualityComparer<GuildRankingId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyRanking2GuildRankingUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> {  }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id)) == 1);
+                    existing.RegisterOwnedScope("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> {  }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromRanking2GuildRankingUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -581,7 +581,7 @@ namespace GS2Studio.Generated.GuildRanking
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<GuildRankingId>.Default.Equals(raced.Id, nextId)) { ApplyRanking2GuildRankingUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> {  }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id)) == 1); }
+                        if (raced != null && EqualityComparer<GuildRankingId>.Default.Equals(raced.Id, nextId)) { ApplyRanking2GuildRankingUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> {  }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -589,18 +589,18 @@ namespace GS2Studio.Generated.GuildRanking
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> {  }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> {  }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("micro-liveops-guild-ranking", "userData", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "micro-liveops-guild-ranking", "udr_27MST1Z5CYB3WRC556BBMJZJD1", "ranking2", "ClusterRankingScore", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromRanking2GuildRankingUserItems", updateVersion)) return;
@@ -612,7 +612,7 @@ namespace GS2Studio.Generated.GuildRanking
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -632,18 +632,18 @@ namespace GS2Studio.Generated.GuildRanking
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<GuildRankingBinder?> BuildBinderFromRanking2GuildRankingUserItem(Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<GuildRankingBinder?> BuildBinderFromRanking2GuildRankingUserItem(global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = GuildRankingBinder.CreateModel((string.IsNullOrEmpty(item.RankingName) ? default(GuildRankingId) : new GuildRankingId(item.RankingName)));
             ApplyRanking2GuildRankingUserItemTo(model, item);
@@ -652,17 +652,17 @@ namespace GS2Studio.Generated.GuildRanking
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyRanking2GuildRankingUserItemTo(MutableGuildRanking model, Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item)
+        private static void ApplyRanking2GuildRankingUserItemTo(MutableGuildRanking model, global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item)
         {
             GuildRankingBinder.ApplyUserdataRanking2GuildRankingClusterRankingModel(model, item);
         }
 
-        private GuildRankingId ExtractRanking2GuildRankingUserIdentity(Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item)
+        private GuildRankingId ExtractRanking2GuildRankingUserIdentity(global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item)
         {
             return (string.IsNullOrEmpty(item.RankingName) ? default(GuildRankingId) : new GuildRankingId(item.RankingName));
         }
 
-        private string? ExtractRanking2GuildRankingUserRowKey(Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item)
+        private string? ExtractRanking2GuildRankingUserRowKey(global::Gs2.Unity.Gs2Ranking2.Model.EzClusterRankingScore item)
         {
             var id = ExtractRanking2GuildRankingUserIdentity(item);
             if (EqualityComparer<GuildRankingId>.Default.Equals(id, default)) return null;

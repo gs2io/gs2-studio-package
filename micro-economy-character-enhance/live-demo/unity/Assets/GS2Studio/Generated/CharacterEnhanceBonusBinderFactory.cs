@@ -20,10 +20,10 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
     {
         Task<ICharacterEnhanceBonusBinder> CreateAsync(
             CharacterEnhanceBonusId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default);
-        ICharacterEnhanceBonusBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default);
+        ICharacterEnhanceBonusBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultCharacterEnhanceBonusBinderFactory : ICharacterEnhanceBonusBinderFactory
@@ -32,13 +32,13 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
 
         public async Task<ICharacterEnhanceBonusBinder> CreateAsync(
             CharacterEnhanceBonusId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             return await CharacterEnhanceBonusBinder.CreateAsync(id, gs2, session, cancellationToken);
         }
-        public ICharacterEnhanceBonusBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ICharacterEnhanceBonusBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new CharacterEnhanceBonusBinderCollection(gs2, session);
         }

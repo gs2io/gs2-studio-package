@@ -11,11 +11,11 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Core.Model;
-using Gs2.Unity.Gs2Exchange.Model;
-using Gs2.Unity.Gs2Schedule.Model;
-using Gs2Bind.Gs2Exchange;
-using Gs2Bind.Gs2Schedule;
+using global::Gs2.Unity.Core.Model;
+using global::Gs2.Unity.Gs2Exchange.Model;
+using global::Gs2.Unity.Gs2Schedule.Model;
+using global::Gs2Bind.Gs2Exchange;
+using global::Gs2Bind.Gs2Schedule;
 using Gs2.Util.LitJson;
 
 namespace GS2Studio.Generated.Trigger
@@ -25,15 +25,15 @@ namespace GS2Studio.Generated.Trigger
     {
         Task<ITriggerBinder> CreateAsync(
             TriggerId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeTriggerClearNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
             string? __sdk__exchangeTriggerExtendNamespaceRateModel_1 = null,
             string? __sdk__userdataScheduleTrigger_1 = null);
-        ITriggerBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        ITriggerBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultTriggerBinderFactory : ITriggerBinderFactory
@@ -42,9 +42,9 @@ namespace GS2Studio.Generated.Trigger
 
         public async Task<ITriggerBinder> CreateAsync(
             TriggerId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__exchangeTriggerClearNamespaceRateModel_1 = null,
             string? __sdk__transactionAcquireAction_1 = null,
             string? __sdk__transactionConsumeAction_1 = null,
@@ -53,7 +53,7 @@ namespace GS2Studio.Generated.Trigger
         {
             return await TriggerBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__exchangeTriggerClearNamespaceRateModel_1, __sdk__transactionAcquireAction_1, __sdk__transactionConsumeAction_1, __sdk__exchangeTriggerExtendNamespaceRateModel_1, __sdk__userdataScheduleTrigger_1);
         }
-        public ITriggerBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public ITriggerBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new TriggerBinderCollection(gs2, session);
         }

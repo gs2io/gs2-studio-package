@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Ranking2.Model;
-using Gs2Bind.Gs2Ranking2;
+using global::Gs2.Unity.Gs2Ranking2.Model;
+using global::Gs2Bind.Gs2Ranking2;
 
 namespace GS2Studio.Generated.GuildRanking
 {
@@ -22,14 +22,14 @@ namespace GS2Studio.Generated.GuildRanking
     {
         Task<IGuildRankingBinder> CreateAsync(
             GuildRankingId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? clusterName = null,
             long? season = null,
             string? __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1 = null,
             string? __sdk__userdataRanking2GuildRankingClusterRankingModel_1 = null);
-        IGuildRankingBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string? rankingName, string? clusterName, long? season);
+        IGuildRankingBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string? rankingName, string? clusterName, long? season);
     }
 
     public sealed class DefaultGuildRankingBinderFactory : IGuildRankingBinderFactory
@@ -38,9 +38,9 @@ namespace GS2Studio.Generated.GuildRanking
 
         public async Task<IGuildRankingBinder> CreateAsync(
             GuildRankingId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? clusterName = null,
             long? season = null,
             string? __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1 = null,
@@ -48,7 +48,7 @@ namespace GS2Studio.Generated.GuildRanking
         {
             return await GuildRankingBinder.CreateAsync(id, gs2, session, cancellationToken, clusterName, season, __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1, __sdk__userdataRanking2GuildRankingClusterRankingModel_1);
         }
-        public IGuildRankingBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session, string? rankingName, string? clusterName, long? season)
+        public IGuildRankingBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session, string? rankingName, string? clusterName, long? season)
         {
             return new GuildRankingBinderCollection(gs2, session, rankingName, clusterName, season);
         }

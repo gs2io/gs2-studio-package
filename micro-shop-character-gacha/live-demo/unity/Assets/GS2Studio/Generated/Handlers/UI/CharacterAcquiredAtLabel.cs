@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.Character.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/Character/TemplateLabel/AcquiredAtLabel")]
-    public sealed class CharacterAcquiredAtLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/Character/TemplateLabel/AcquiredAtLabel")]
+    public sealed class CharacterAcquiredAtLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CharacterHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -42,7 +42,7 @@ namespace GS2Studio.Generated.Character.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterAcquiredAtLabel)} on '{name}': no CharacterHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;
@@ -72,7 +72,7 @@ namespace GS2Studio.Generated.Character.UI
         private void OnUpdated(Character model)
         {
             WarnUnloadedLoadersOnce();
-            _onUpdate.Invoke($"{model.AcquiredAt.ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture)}");
+            _onUpdate.Invoke($"{model.AcquiredAt.ToString("yyyy-MM-dd HH:mm", global::System.Globalization.CultureInfo.InvariantCulture)}");
         }
 
         // A diagnostic must not blank components that combine available readings with defaults from skipped loaders.
@@ -83,7 +83,7 @@ namespace GS2Studio.Generated.Character.UI
             if (binder == null) return;
             if (binder.LoadedUserdataDictionaryCharacterDictionaryEntryModel) return;
             _warnedUnloadedLoaders = true;
-            Debug.LogWarning(
+            global::UnityEngine.Debug.LogWarning(
                 $"{nameof(CharacterAcquiredAtLabel)} on '{name}': this row's mount surface did not run UserdataDictionaryCharacterDictionaryEntryModel, which fills what this component reads (AcquiredAt); those readings render as their default, not as an absent value.", this);
         }
     }

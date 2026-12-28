@@ -11,12 +11,12 @@ using GS2Studio.Generated.GachaRarity;
 
 namespace GS2Studio.Generated.GachaRarityRate
 {
-    public class GachaRarityRateOverlayEntry : ScriptableObject
+    public class GachaRarityRateOverlayEntry : global::UnityEngine.ScriptableObject
     {
-        [SerializeField] private string _rawInstanceId = default!;
-        [SerializeField] private string _gacha = default!;
-        [SerializeField] private string _rarity = default!;
-        [SerializeField] private int _weight = default!;
+        [global::UnityEngine.SerializeField] private string _rawInstanceId = default!;
+        [global::UnityEngine.SerializeField] private string _gacha = default!;
+        [global::UnityEngine.SerializeField] private string _rarity = default!;
+        [global::UnityEngine.SerializeField] private int _weight = default!;
 
         public string RawInstanceId => _rawInstanceId;
 

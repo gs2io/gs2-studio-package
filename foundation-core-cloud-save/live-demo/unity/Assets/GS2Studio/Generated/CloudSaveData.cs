@@ -30,7 +30,7 @@ namespace GS2Studio.Generated.CloudSaveData
         /// <summary>
         /// When the data was last updated. Empty until the session saves, loads or lists the data.
         /// </summary>
-        DateTime? UpdatedAt { get; }
+        global::System.DateTime? UpdatedAt { get; }
     }
 
     /// <summary>Public setters let external stub models reuse generated Apply methods without exposing the bound mutable model.</summary>
@@ -39,7 +39,7 @@ namespace GS2Studio.Generated.CloudSaveData
         new CloudSaveDataId Id { get; set; }
         new string? Status { get; set; }
         new string? Generation { get; set; }
-        new DateTime? UpdatedAt { get; set; }
+        new global::System.DateTime? UpdatedAt { get; set; }
     }
 
     internal sealed class MutableCloudSaveData : IMutableCloudSaveData
@@ -50,6 +50,6 @@ namespace GS2Studio.Generated.CloudSaveData
 
         public string? Generation { get; set; }
 
-        public DateTime? UpdatedAt { get; set; }
+        public global::System.DateTime? UpdatedAt { get; set; }
     }
 }

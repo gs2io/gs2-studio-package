@@ -18,12 +18,12 @@ namespace GS2Studio.Generated.CharacterFormation.UI
     /// <summary>
     /// UnityEvent output lets formatted templates drive different text-rendering targets without generator-specific adapters.
     /// </summary>
-    [AddComponentMenu("GS2 Studio/DomainType/CharacterFormation/TemplateLabel/SaveAreaLabel")]
-    public sealed class CharacterFormationSaveAreaLabel : MonoBehaviour
+    [global::UnityEngine.AddComponentMenu("GS2 Studio/DomainType/CharacterFormation/TemplateLabel/SaveAreaLabel")]
+    public sealed class CharacterFormationSaveAreaLabel : global::UnityEngine.MonoBehaviour
     {
         [Gs2AutoResolvedHandler]
-        [SerializeField] private CharacterFormationHandlerBase? _handler;
-        [SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
+        [global::UnityEngine.SerializeField] private CharacterFormationHandlerBase? _handler;
+        [global::UnityEngine.SerializeField] private UnityEvent<string> _onUpdate = new UnityEvent<string>();
 
         public UnityEvent<string> OnUpdate => _onUpdate;
 
@@ -38,7 +38,7 @@ namespace GS2Studio.Generated.CharacterFormation.UI
                 if (!_warnedMissingHandler)
                 {
                     _warnedMissingHandler = true;
-                    Debug.LogWarning(
+                    global::UnityEngine.Debug.LogWarning(
                         $"{nameof(CharacterFormationSaveAreaLabel)} on '{name}': no CharacterFormationHandlerBase found in the parent chain; component inactive.", this);
                 }
                 return;

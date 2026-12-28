@@ -14,8 +14,8 @@ using System.Threading.Tasks;
 
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
-using Gs2.Unity.Gs2Version.Model;
-using Gs2Bind.Gs2Version;
+using global::Gs2.Unity.Gs2Version.Model;
+using global::Gs2Bind.Gs2Version;
 
 namespace GS2Studio.Generated.AgreementVersion
 {
@@ -25,16 +25,16 @@ namespace GS2Studio.Generated.AgreementVersion
     }
 
     /// <summary>Factories return this owning contract so callers can control collection subscriptions and disposal.</summary>
-    public interface IAgreementVersionBinderCollection : IReadOnlyAgreementVersionBinderCollection, IDisposable
+    public interface IAgreementVersionBinderCollection : IReadOnlyAgreementVersionBinderCollection, global::System.IDisposable
     {
         IComparer<IReadOnlyAgreementVersionBinder> Comparer { get; set; }
         event Action<IAgreementVersionBinder> ItemAdded;
         event Action<IAgreementVersionBinder> ItemRemoved;
         void Invalidate();
-        Task MountFromVersionVersionMasterDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromVersionVersionMasterData(Action? onChange = null, Action<Exception>? onError = null);
-        Task MountFromVersionVersionUserDataAsync(CancellationToken cancellationToken = default);
-        void SubscribeFromVersionVersionUserData(Action? onChange = null, Action<Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromVersionVersionMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromVersionVersionMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
+        global::System.Threading.Tasks.Task MountFromVersionVersionUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default);
+        void SubscribeFromVersionVersionUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null);
     }
 
     /// <summary>Filtered views borrow binders from one owning root, so they expose no independent mount or disposal.</summary>
@@ -73,7 +73,7 @@ namespace GS2Studio.Generated.AgreementVersion
         public virtual IEnumerator<IActionableAgreementVersionBinder> GetEnumerator()
             => (_dead || _cache == null) ? EmptyList.GetEnumerator() : _cache.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        global::System.Collections.IEnumerator global::System.Collections.IEnumerable.GetEnumerator() => GetEnumerator();
 
         protected virtual AgreementVersionBinderCollection? GetRootSource() => _rootSource;
 
@@ -102,13 +102,13 @@ namespace GS2Studio.Generated.AgreementVersion
 
     public sealed class AgreementVersionBinderCollection : ReadOnlyAgreementVersionBinderCollection, IAgreementVersionBinderCollection
     {
-        private readonly Gs2Domain _gs2;
-        private readonly IGameSession _session;
+        private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
+        private readonly global::Gs2.Unity.Util.IGameSession _session;
 
         private readonly List<AgreementVersionBinder> _binders = new List<AgreementVersionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, AgreementVersionBinder> _bindersByRowKey = new Dictionary<string, AgreementVersionBinder>();
-        private readonly List<Action> _unsubscribers = new List<Action>();
+        private readonly List<global::System.Action> _unsubscribers = new List<global::System.Action>();
         // Weak references let unused filter views be collected while their root remains alive.
         private readonly List<WeakReference<ReadOnlyAgreementVersionBinderCollection>> _derivedViews = new List<WeakReference<ReadOnlyAgreementVersionBinderCollection>>();
         private bool _disposed;
@@ -126,7 +126,7 @@ namespace GS2Studio.Generated.AgreementVersion
         }
         private bool IsCurrentAxisUpdate(string axis, long version) =>
             !_disposed && _axisUpdateVersions.TryGetValue(axis, out var current) && current == version;
-        private Action? _onChange;
+        private global::System.Action? _onChange;
 
         private IComparer<IReadOnlyAgreementVersionBinder> _configuredComparer = AgreementVersionBinderComparer.Default;
         private IComparer<IReadOnlyAgreementVersionBinder> _effectiveComparer =
@@ -138,7 +138,7 @@ namespace GS2Studio.Generated.AgreementVersion
             get => _configuredComparer;
             set
             {
-                var c = value ?? throw new ArgumentNullException(nameof(value));
+                var c = value ?? throw new global::System.ArgumentNullException(nameof(value));
                 _configuredComparer = c;
                 _effectiveComparer = new AgreementVersionBinderIdTieBreakComparer(c);
                 SortBinders();
@@ -163,8 +163,8 @@ namespace GS2Studio.Generated.AgreementVersion
         public event Action<IAgreementVersionBinder>? ItemRemoved;
 
         public AgreementVersionBinderCollection(
-            Gs2Domain gs2,
-            IGameSession session)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session)
         {
             _gs2 = gs2;
             _session = session;
@@ -173,8 +173,8 @@ namespace GS2Studio.Generated.AgreementVersion
         public void Invalidate()
         {
             ThrowIfDisposed();
-            new Gs2Bind.Gs2Version.VersionModelArrayLoader("Version").Invalidate(_gs2, _session);
-            new Gs2Bind.Gs2Version.AcceptVersionArrayLoader("Version").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Version.VersionModelArrayLoader("Version").Invalidate(_gs2, _session);
+            new global::Gs2Bind.Gs2Version.AcceptVersionArrayLoader("Version").Invalidate(_gs2, _session);
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -221,42 +221,42 @@ namespace GS2Studio.Generated.AgreementVersion
             foreach (var b in _binders) b.Dispose();
             _binders.Clear();
             _bindersByRowKey.Clear();
-            GC.SuppressFinalize(this);
+            global::System.GC.SuppressFinalize(this);
         }
 
         private void ThrowIfDisposed()
         {
             if (_disposed)
             {
-                throw new ObjectDisposedException(GetType().Name);
+                throw new global::System.ObjectDisposedException(GetType().Name);
             }
         }
 
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<AgreementVersionBinderCollection> CreateFromVersionVersionMasterDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new AgreementVersionBinderCollection(gs2, session);
             await coll.MountFromVersionVersionMasterDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromVersionVersionMasterDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromVersionVersionMasterDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromVersionVersionMasterItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromVersionVersionMasterItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromVersionVersionMasterItems");
             _pendingCollectionAxis = "ReconcileFromVersionVersionMasterItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Version.VersionModelArrayLoader("Version");
+                var arrayLoader = new global::Gs2Bind.Gs2Version.VersionModelArrayLoader("Version");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionMasterItems", updateVersion)) return;
@@ -268,25 +268,25 @@ namespace GS2Studio.Generated.AgreementVersion
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromVersionVersionMasterData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromVersionVersionMasterData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromVersionVersionMasterItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromVersionVersionMasterItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Version.VersionModelArrayLoader("Version");
+            var arrayLoader = new global::Gs2Bind.Gs2Version.VersionModelArrayLoader("Version");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -296,11 +296,11 @@ namespace GS2Studio.Generated.AgreementVersion
                     var updateVersion = BeginAxisUpdate("ReconcileFromVersionVersionMasterItems");
                     try
                     {
-                        await ReconcileFromVersionVersionMasterItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromVersionVersionMasterItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -314,16 +314,16 @@ namespace GS2Studio.Generated.AgreementVersion
             }
         }
 
-        private async Task ReconcileFromVersionVersionMasterItems(IList<Gs2.Unity.Gs2Version.Model.EzVersionModel> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromVersionVersionMasterItems(IList<global::Gs2.Unity.Gs2Version.Model.EzVersionModel> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionMasterItems", updateVersion)) return;
             // Other resources write rows to the same GS2 list; keep only this axis's rows, told apart by their fixed values.
-            items = items.Where(item => string.Equals(item.Scope, "active", StringComparison.Ordinal)).ToList();
+            items = items.Where(item => string.Equals(item.Scope, "active", global::System.StringComparison.Ordinal)).ToList();
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractVersionVersionMasterRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -335,7 +335,7 @@ namespace GS2Studio.Generated.AgreementVersion
                 if (existing != null && EqualityComparer<AgreementVersionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyVersionVersionMasterItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"masterData\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\",\"versionName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"masterData\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\",\"versionName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromVersionVersionMasterItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -346,7 +346,7 @@ namespace GS2Studio.Generated.AgreementVersion
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<AgreementVersionId>.Default.Equals(raced.Id, nextId)) { ApplyVersionVersionMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"masterData\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\",\"versionName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id)) == 1); }
+                        if (raced != null && EqualityComparer<AgreementVersionId>.Default.Equals(raced.Id, nextId)) { ApplyVersionVersionMasterItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"masterData\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\",\"versionName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -354,18 +354,18 @@ namespace GS2Studio.Generated.AgreementVersion
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"masterData\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\",\"versionName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"masterData\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\",\"versionName\",\"string\"]"] = (object)item.Name! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "masterData", "mdr_319778V7S98XR8N360KTTD5ZS2", "foundation-liveops-version", "mdr_319778V7S98XR8N360KTTD5ZS2", "version", "VersionModel", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionMasterItems", updateVersion)) return;
@@ -377,7 +377,7 @@ namespace GS2Studio.Generated.AgreementVersion
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -397,18 +397,18 @@ namespace GS2Studio.Generated.AgreementVersion
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<AgreementVersionBinder?> BuildBinderFromVersionVersionMasterItem(Gs2.Unity.Gs2Version.Model.EzVersionModel item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<AgreementVersionBinder?> BuildBinderFromVersionVersionMasterItem(global::Gs2.Unity.Gs2Version.Model.EzVersionModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = AgreementVersionBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(AgreementVersionId) : new AgreementVersionId(item.Name)));
             ApplyVersionVersionMasterItemTo(model, item);
@@ -417,51 +417,51 @@ namespace GS2Studio.Generated.AgreementVersion
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyVersionVersionMasterItemTo(MutableAgreementVersion model, Gs2.Unity.Gs2Version.Model.EzVersionModel item)
+        private static void ApplyVersionVersionMasterItemTo(MutableAgreementVersion model, global::Gs2.Unity.Gs2Version.Model.EzVersionModel item)
         {
             // Per-row binders own field subscriptions; this array loader only supplies membership.
             _ = item;
             _ = model;
         }
 
-        private AgreementVersionId ExtractVersionVersionMasterIdentity(Gs2.Unity.Gs2Version.Model.EzVersionModel item)
+        private AgreementVersionId ExtractVersionVersionMasterIdentity(global::Gs2.Unity.Gs2Version.Model.EzVersionModel item)
         {
             return (string.IsNullOrEmpty(item.Name) ? default(AgreementVersionId) : new AgreementVersionId(item.Name));
         }
 
-        private string? ExtractVersionVersionMasterRowKey(Gs2.Unity.Gs2Version.Model.EzVersionModel item)
+        private string? ExtractVersionVersionMasterRowKey(global::Gs2.Unity.Gs2Version.Model.EzVersionModel item)
         {
             var id = ExtractVersionVersionMasterIdentity(item);
             if (EqualityComparer<AgreementVersionId>.Default.Equals(id, default)) return null;
             var __key0 = item.Name;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"master\",\"VersionVersion\",\"foundation-liveops-version\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",null,null,\"foundation-liveops-version\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"master\",\"VersionVersion\",\"foundation-liveops-version\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",null,null,\"foundation-liveops-version\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<AgreementVersionBinderCollection> CreateFromVersionVersionUserDataAsync(
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default)
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new AgreementVersionBinderCollection(gs2, session);
             await coll.MountFromVersionVersionUserDataAsync(cancellationToken);
             return coll;
         }
 
-        public async Task MountFromVersionVersionUserDataAsync(CancellationToken cancellationToken = default)
+        public async global::System.Threading.Tasks.Task MountFromVersionVersionUserDataAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             if (_subscriptionActive && _subscribedCollectionAxis != "ReconcileFromVersionVersionUserItems")
-                throw new InvalidOperationException("Cannot change collection axis while subscribed.");
+                throw new global::System.InvalidOperationException("Cannot change collection axis while subscribed.");
             if (_pendingCollectionMounts != 0 && _pendingCollectionAxis != "ReconcileFromVersionVersionUserItems")
-                throw new InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
+                throw new global::System.InvalidOperationException("Cannot mount a different collection axis while a mount is pending.");
             var updateVersion = BeginAxisUpdate("ReconcileFromVersionVersionUserItems");
             _pendingCollectionAxis = "ReconcileFromVersionVersionUserItems";
             _pendingCollectionMounts++;
             try
             {
-                var arrayLoader = new Gs2Bind.Gs2Version.AcceptVersionArrayLoader("Version");
+                var arrayLoader = new global::Gs2Bind.Gs2Version.AcceptVersionArrayLoader("Version");
                 var loadedItems = await arrayLoader.Load(_gs2, _session);
                 cancellationToken.ThrowIfCancellationRequested();
                 if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionUserItems", updateVersion)) return;
@@ -473,25 +473,25 @@ namespace GS2Studio.Generated.AgreementVersion
             finally { if (--_pendingCollectionMounts == 0) _pendingCollectionAxis = null; }
         }
 
-        public void SubscribeFromVersionVersionUserData(Action? onChange = null, Action<Exception>? onError = null)
+        public void SubscribeFromVersionVersionUserData(global::System.Action? onChange = null, Action<global::System.Exception>? onError = null)
         {
             ThrowIfDisposed();
-            if (_subscriptionActive) throw new InvalidOperationException("Already subscribed");
-            if (_pendingCollectionMounts != 0) throw new InvalidOperationException("Cannot subscribe while a collection mount is pending.");
+            if (_subscriptionActive) throw new global::System.InvalidOperationException("Already subscribed");
+            if (_pendingCollectionMounts != 0) throw new global::System.InvalidOperationException("Cannot subscribe while a collection mount is pending.");
             if (_activeCollectionAxis != null && _activeCollectionAxis != "ReconcileFromVersionVersionUserItems")
-                throw new InvalidOperationException("Cannot subscribe to a different collection axis.");
+                throw new global::System.InvalidOperationException("Cannot subscribe to a different collection axis.");
             _subscriptionActive = true;
             _subscribedCollectionAxis = "ReconcileFromVersionVersionUserItems";
             try
             {
             // Consumer failures need the same error channel as asynchronous reconciliation.
-            Action notify = () =>
+            global::System.Action notify = () =>
             {
                 try { onChange?.Invoke(); }
-                catch (Exception ex) { if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex); }
+                catch (global::System.Exception ex) { if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex); }
             };
             _onChange = notify;
-            var arrayLoader = new Gs2Bind.Gs2Version.AcceptVersionArrayLoader("Version");
+            var arrayLoader = new global::Gs2Bind.Gs2Version.AcceptVersionArrayLoader("Version");
             _unsubscribers.Add(arrayLoader.Subscribe(
                 _gs2,
                 _session,
@@ -501,11 +501,11 @@ namespace GS2Studio.Generated.AgreementVersion
                     var updateVersion = BeginAxisUpdate("ReconcileFromVersionVersionUserItems");
                     try
                     {
-                        await ReconcileFromVersionVersionUserItems(items, attachChildSubscribe: true, CancellationToken.None, updateVersion);
+                        await ReconcileFromVersionVersionUserItems(items, attachChildSubscribe: true, global::System.Threading.CancellationToken.None, updateVersion);
                     }
-                    catch (Exception ex)
+                    catch (global::System.Exception ex)
                     {
-                        if (onError != null) onError(ex); else UnityEngine.Debug.LogException(ex);
+                        if (onError != null) onError(ex); else global::UnityEngine.Debug.LogException(ex);
                     }
                 },
                 notify
@@ -519,14 +519,14 @@ namespace GS2Studio.Generated.AgreementVersion
             }
         }
 
-        private async Task ReconcileFromVersionVersionUserItems(IList<Gs2.Unity.Gs2Version.Model.EzAcceptVersion> items, bool attachChildSubscribe, CancellationToken cancellationToken, long updateVersion)
+        private async global::System.Threading.Tasks.Task ReconcileFromVersionVersionUserItems(IList<global::Gs2.Unity.Gs2Version.Model.EzAcceptVersion> items, bool attachChildSubscribe, global::System.Threading.CancellationToken cancellationToken, long updateVersion)
         {
             if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionUserItems", updateVersion)) return;
             var seen = new HashSet<string>();
             foreach (var item in items)
             {
                 var key = ExtractVersionVersionUserRowKey(item);
-                if (key != null && !seen.Add(key)) throw new InvalidOperationException("Duplicate SDK backing row key.");
+                if (key != null && !seen.Add(key)) throw new global::System.InvalidOperationException("Duplicate SDK backing row key.");
             }
             foreach (var item in items)
             {
@@ -538,7 +538,7 @@ namespace GS2Studio.Generated.AgreementVersion
                 if (existing != null && EqualityComparer<AgreementVersionId>.Default.Equals(existing.Id, nextId))
                 {
                     ApplyVersionVersionUserItemTo(existing.MutableModel, item);
-                    existing.RegisterOwnedScope("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"userData\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",\"version\",\"AcceptVersion\",\"versionName\",\"string\"]"] = (object)item.VersionName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id)) == 1);
+                    existing.RegisterOwnedScope("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"userData\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",\"version\",\"AcceptVersion\",\"versionName\",\"string\"]"] = (object)item.VersionName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, existing), id => existing.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id)) == 1);
                     continue;
                 }
                 var binder = await BuildBinderFromVersionVersionUserItem(item, cancellationToken, updateVersion, attachChildSubscribe);
@@ -549,7 +549,7 @@ namespace GS2Studio.Generated.AgreementVersion
                 {
                     try
                     {
-                        if (raced != null && EqualityComparer<AgreementVersionId>.Default.Equals(raced.Id, nextId)) { ApplyVersionVersionUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"userData\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",\"version\",\"AcceptVersion\",\"versionName\",\"string\"]"] = (object)item.VersionName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id)) == 1); }
+                        if (raced != null && EqualityComparer<AgreementVersionId>.Default.Equals(raced.Id, nextId)) { ApplyVersionVersionUserItemTo(raced.MutableModel, item); raced.RegisterOwnedScope("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"userData\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",\"version\",\"AcceptVersion\",\"versionName\",\"string\"]"] = (object)item.VersionName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, raced), id => raced.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id)) == 1); }
                     }
                     finally { binder.Dispose(); }
                     continue;
@@ -557,18 +557,18 @@ namespace GS2Studio.Generated.AgreementVersion
                 try { if (attachChildSubscribe) binder.Subscribe(_onChange); }
                 catch { binder.Dispose(); throw; }
                 _bindersByRowKey[rowKey] = binder;
-                binder.RegisterOwnedScope("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", rowKey, Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"userData\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",\"version\",\"AcceptVersion\",\"versionName\",\"string\"]"] = (object)item.VersionName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id)) == 1);
-                Exception? notificationError = null;
+                binder.RegisterOwnedScope("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", rowKey, global::System.Array.Empty<string>(), null, new Dictionary<string, object> { ["[\"foundation-liveops-version\",\"userData\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",\"version\",\"AcceptVersion\",\"versionName\",\"string\"]"] = (object)item.VersionName! }, () => !_disposed && _bindersByRowKey.TryGetValue(rowKey, out var current) && ReferenceEquals(current, binder), id => binder.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id) && _bindersByRowKey.Values.Count(candidate => candidate.HasOwnedReference("foundation-liveops-version", "userData", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "foundation-liveops-version", "udr_75Q7XS8KGC8G9AZVS90PHGB4DK", "version", "AcceptVersion", id)) == 1);
+                global::System.Exception? notificationError = null;
                 if (existing != null)
                 {
                     _binders.Remove(existing);
                     _binders.Add(binder);
-                    try { ItemRemoved?.Invoke(existing); } catch (Exception ex) { notificationError = ex; }
-                    try { existing.Dispose(); } catch (Exception ex) { notificationError ??= ex; }
+                    try { ItemRemoved?.Invoke(existing); } catch (global::System.Exception ex) { notificationError = ex; }
+                    try { existing.Dispose(); } catch (global::System.Exception ex) { notificationError ??= ex; }
                     if (_disposed) { if (notificationError != null) throw notificationError; return; }
                 }
                 else _binders.Add(binder);
-                try { ItemAdded?.Invoke(binder); } catch (Exception ex) { notificationError ??= ex; }
+                try { ItemAdded?.Invoke(binder); } catch (global::System.Exception ex) { notificationError ??= ex; }
                 if (notificationError != null) throw notificationError;
             }
             if (!IsCurrentAxisUpdate("ReconcileFromVersionVersionUserItems", updateVersion)) return;
@@ -580,7 +580,7 @@ namespace GS2Studio.Generated.AgreementVersion
                     if (!seen.Contains(kv.Key)) toRemove.Add(kv.Key);
                 }
                 // Detach every stale binder before callbacks; a callback may dispose this Collection.
-                var pendingRemovals = new List<Action>();
+                var pendingRemovals = new List<global::System.Action>();
                 foreach (var rowKey in toRemove)
                 {
                     if (!_bindersByRowKey.TryGetValue(rowKey, out var binder)) continue;
@@ -600,18 +600,18 @@ namespace GS2Studio.Generated.AgreementVersion
                         }
                     });
                 }
-                Exception? removalError = null;
+                global::System.Exception? removalError = null;
                 foreach (var remove in pendingRemovals)
                 {
                     try { remove(); }
-                    catch (Exception ex) { removalError ??= ex; }
+                    catch (global::System.Exception ex) { removalError ??= ex; }
                 }
                 if (removalError != null) throw removalError;
             }
             if (!_disposed) SortBinders();
         }
 
-        private async Task<AgreementVersionBinder?> BuildBinderFromVersionVersionUserItem(Gs2.Unity.Gs2Version.Model.EzAcceptVersion item, CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
+        private async Task<AgreementVersionBinder?> BuildBinderFromVersionVersionUserItem(global::Gs2.Unity.Gs2Version.Model.EzAcceptVersion item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
             var model = AgreementVersionBinder.CreateModel((string.IsNullOrEmpty(item.VersionName) ? default(AgreementVersionId) : new AgreementVersionId(item.VersionName)));
             ApplyVersionVersionUserItemTo(model, item);
@@ -620,23 +620,23 @@ namespace GS2Studio.Generated.AgreementVersion
             catch { binder.Dispose(); throw; }
         }
 
-        private static void ApplyVersionVersionUserItemTo(MutableAgreementVersion model, Gs2.Unity.Gs2Version.Model.EzAcceptVersion item)
+        private static void ApplyVersionVersionUserItemTo(MutableAgreementVersion model, global::Gs2.Unity.Gs2Version.Model.EzAcceptVersion item)
         {
             AgreementVersionBinder.ApplyUserdataVersionVersionVersionModel(model, item);
         }
 
-        private AgreementVersionId ExtractVersionVersionUserIdentity(Gs2.Unity.Gs2Version.Model.EzAcceptVersion item)
+        private AgreementVersionId ExtractVersionVersionUserIdentity(global::Gs2.Unity.Gs2Version.Model.EzAcceptVersion item)
         {
             return (string.IsNullOrEmpty(item.VersionName) ? default(AgreementVersionId) : new AgreementVersionId(item.VersionName));
         }
 
-        private string? ExtractVersionVersionUserRowKey(Gs2.Unity.Gs2Version.Model.EzAcceptVersion item)
+        private string? ExtractVersionVersionUserRowKey(global::Gs2.Unity.Gs2Version.Model.EzAcceptVersion item)
         {
             var id = ExtractVersionVersionUserIdentity(item);
             if (EqualityComparer<AgreementVersionId>.Default.Equals(id, default)) return null;
             var __key0 = item.VersionName;
             if (string.IsNullOrEmpty(__key0)) return null;
-            return string.Concat("[\"user\",\"VersionVersion\",null,null,\"foundation-liveops-version\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",null,null,\"version\",\"AcceptVersion\"]|", __key0.Length.ToString(System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
+            return string.Concat("[\"user\",\"VersionVersion\",null,null,\"foundation-liveops-version\",\"udr_75Q7XS8KGC8G9AZVS90PHGB4DK\",null,null,\"version\",\"AcceptVersion\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
 
         internal sealed class AgreementVersionBinderComparer : IComparer<IReadOnlyAgreementVersionBinder>

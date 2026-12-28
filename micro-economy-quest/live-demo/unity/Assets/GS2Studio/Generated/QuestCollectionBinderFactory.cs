@@ -12,8 +12,8 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 using GS2Studio.Generated.Schedule;
-using Gs2.Unity.Gs2Quest.Model;
-using Gs2Bind.Gs2Quest;
+using global::Gs2.Unity.Gs2Quest.Model;
+using global::Gs2Bind.Gs2Quest;
 
 namespace GS2Studio.Generated.QuestCollection
 {
@@ -22,11 +22,11 @@ namespace GS2Studio.Generated.QuestCollection
     {
         Task<IQuestCollectionBinder> CreateAsync(
             QuestCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__questQuestNamespaceQuestGroupModel_1 = null);
-        IQuestCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session);
+        IQuestCollectionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session);
     }
 
     public sealed class DefaultQuestCollectionBinderFactory : IQuestCollectionBinderFactory
@@ -35,14 +35,14 @@ namespace GS2Studio.Generated.QuestCollection
 
         public async Task<IQuestCollectionBinder> CreateAsync(
             QuestCollectionId id,
-            Gs2Domain gs2,
-            IGameSession session,
-            CancellationToken cancellationToken = default,
+            global::Gs2.Unity.Core.Gs2Domain gs2,
+            global::Gs2.Unity.Util.IGameSession session,
+            global::System.Threading.CancellationToken cancellationToken = default,
             string? __sdk__questQuestNamespaceQuestGroupModel_1 = null)
         {
             return await QuestCollectionBinder.CreateAsync(id, gs2, session, cancellationToken, __sdk__questQuestNamespaceQuestGroupModel_1);
         }
-        public IQuestCollectionBinderCollection CreateCollection(Gs2Domain gs2, IGameSession session)
+        public IQuestCollectionBinderCollection CreateCollection(global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             return new QuestCollectionBinderCollection(gs2, session);
         }
