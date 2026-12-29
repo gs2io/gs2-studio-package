@@ -431,7 +431,7 @@ namespace GS2Studio.Generated.Quest
         {
             var model = QuestBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(QuestId) : new QuestId(item.Name)), _collection);
             ApplyQuestQuestMasterItemTo(model, item);
-            QuestOverlayLoader.Active?.Get(model.Id.ToString())?.ApplyTo(model);
+            QuestBinder.ApplyOverlay(model);
             var binder = new QuestBinder(model, _gs2, _session, __sdk__questQuestQuestModel_2: item.Name, __sdk__transactionAcquireAction_2: item.Name, __sdk__transactionConsumeAction_2: item.Name, __sdk__transactionAcquireAction2_2: item.Name, __sdk__transactionAcquireAction3_2: item.Name, __sdk__membershipQuestCompletedQuestList_1: _collection);
             try { await binder.MountAsync(cancellationToken); return binder; }
             catch { binder.Dispose(); throw; }

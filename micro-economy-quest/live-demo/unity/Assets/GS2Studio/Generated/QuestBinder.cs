@@ -291,6 +291,16 @@ namespace GS2Studio.Generated.Quest
             return model;
         }
 
+        /// <summary>An overlay entry is found by the row's ID alone, so a key that already names the row's data is kept and only an empty one is filled.</summary>
+        internal static void ApplyOverlay(MutableQuest model)
+        {
+            var entry = global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(model.Id.ToString());
+            if (entry == null) return;
+            var __keyCollection = model.Collection;
+            entry.ApplyTo(model);
+            if (!string.IsNullOrEmpty(__keyCollection)) model.Collection = __keyCollection;
+        }
+
         public static async Task<QuestBinder> CreateAsync(
             QuestId id, QuestCollectionId collection,
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -338,7 +348,7 @@ namespace GS2Studio.Generated.Quest
             var _membershipQuestCompletedQuestList = await __membershipQuestCompletedQuestListLoader.LoadOrNull(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyMembershipQuestCompletedQuestList(_model, _membershipQuestCompletedQuestList);
-            global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            ApplyOverlay(_model);
             _model.Reward = default;
             if (_transactionAcquireAction != null)
             {
@@ -376,7 +386,7 @@ namespace GS2Studio.Generated.Quest
                 {
                     if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyQuestQuestQuestModel(_model, value);
-                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -398,7 +408,7 @@ namespace GS2Studio.Generated.Quest
                             if (__action != null && RestoreReward(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -420,7 +430,7 @@ namespace GS2Studio.Generated.Quest
                             if (__action != null && RestoreStaminaCost(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -434,7 +444,7 @@ namespace GS2Studio.Generated.Quest
                     if (value != null)
                     {
                     }
-                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()
@@ -456,7 +466,7 @@ namespace GS2Studio.Generated.Quest
                             if (__action != null && RestoreFirstClearReward(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    global::GS2Studio.Generated.Quest.QuestOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()

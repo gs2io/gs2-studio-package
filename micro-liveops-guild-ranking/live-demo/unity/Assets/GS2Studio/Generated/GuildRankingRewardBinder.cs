@@ -236,6 +236,16 @@ namespace GS2Studio.Generated.GuildRankingReward
             return model;
         }
 
+        /// <summary>An overlay entry is found by the row's ID alone, so a key that already names the row's data is kept and only an empty one is filled.</summary>
+        internal static void ApplyOverlay(MutableGuildRankingReward model)
+        {
+            var entry = global::GS2Studio.Generated.GuildRankingReward.GuildRankingRewardOverlayLoader.Active?.Get(model.Id.ToString());
+            if (entry == null) return;
+            var __keyRanking = model.Ranking;
+            entry.ApplyTo(model);
+            if (!string.IsNullOrEmpty(__keyRanking)) model.Ranking = __keyRanking;
+        }
+
         public static async Task<GuildRankingRewardBinder> CreateAsync(
             GuildRankingId ranking, GuildRankingRewardThresholdRank thresholdRank,
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -258,7 +268,7 @@ namespace GS2Studio.Generated.GuildRankingReward
             if (_transactionAcquireAction != null)
             {
             }
-            global::GS2Studio.Generated.GuildRankingReward.GuildRankingRewardOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            ApplyOverlay(_model);
             _model.Coins = default;
             if (_transactionAcquireAction != null)
             {
@@ -290,7 +300,7 @@ namespace GS2Studio.Generated.GuildRankingReward
                             if (__action != null && RestoreCoins(_model, __action.Action, __action.Request)) break;
                         }
                     }
-                    global::GS2Studio.Generated.GuildRankingReward.GuildRankingRewardOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()

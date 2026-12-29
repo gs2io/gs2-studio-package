@@ -426,6 +426,16 @@ namespace GS2Studio.Generated.Schedule
             return model;
         }
 
+        /// <summary>An overlay entry is found by the row's ID alone, so a key that already names the row's data is kept and only an empty one is filled.</summary>
+        internal static void ApplyOverlay(MutableSchedule model)
+        {
+            var entry = global::GS2Studio.Generated.Schedule.ScheduleOverlayLoader.Active?.Get(model.Id.ToString());
+            if (entry == null) return;
+            var __keyTrigger = model.Trigger;
+            entry.ApplyTo(model);
+            if (!string.IsNullOrEmpty(__keyTrigger)) model.Trigger = __keyTrigger;
+        }
+
         public static async Task<ScheduleBinder> CreateAsync(
             ScheduleId id, string trigger,
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -452,7 +462,7 @@ namespace GS2Studio.Generated.Schedule
             {
                 ApplyUserdataScheduleTrigger(_model, _userdataScheduleTrigger);
             }
-            global::GS2Studio.Generated.Schedule.ScheduleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            ApplyOverlay(_model);
             _mounted = true;
         }
 
@@ -466,7 +476,7 @@ namespace GS2Studio.Generated.Schedule
                 {
                     if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyScheduleScheduleNamespaceEvent(_model, value);
-                    global::GS2Studio.Generated.Schedule.ScheduleOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()

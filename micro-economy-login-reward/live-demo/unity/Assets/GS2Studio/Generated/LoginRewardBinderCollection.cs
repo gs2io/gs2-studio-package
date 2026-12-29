@@ -431,7 +431,7 @@ namespace GS2Studio.Generated.LoginReward
         {
             var model = LoginRewardBinder.CreateModel(ExtractLoginRewardLoginRewardMasterIdentity(item), new LoginRewardCollectionId(_loginRewardCollection));
             ApplyLoginRewardLoginRewardMasterItemTo(model, item);
-            LoginRewardOverlayLoader.Active?.Get(model.Id.ToString())?.ApplyTo(model);
+            LoginRewardBinder.ApplyOverlay(model);
             var binder = new LoginRewardBinder(model, _gs2, _session, rewardIndex: item.RewardIndex, __sdk__transactionAcquireAction_1: _loginRewardCollection);
             try { await binder.MountAsync(cancellationToken); return binder; }
             catch { binder.Dispose(); throw; }

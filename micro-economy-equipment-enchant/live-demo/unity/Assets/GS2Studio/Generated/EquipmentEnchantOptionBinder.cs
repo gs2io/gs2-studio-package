@@ -243,6 +243,16 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             return model;
         }
 
+        /// <summary>An overlay entry is found by the row's ID alone, so a key that already names the row's data is kept and only an empty one is filled.</summary>
+        internal static void ApplyOverlay(MutableEquipmentEnchantOption model)
+        {
+            var entry = global::GS2Studio.Generated.EquipmentEnchantOption.EquipmentEnchantOptionOverlayLoader.Active?.Get(model.Id.ToString());
+            if (entry == null) return;
+            var __keyEnchant = model.Enchant;
+            entry.ApplyTo(model);
+            if (!string.IsNullOrEmpty(__keyEnchant)) model.Enchant = __keyEnchant;
+        }
+
         public static async Task<EquipmentEnchantOptionBinder> CreateAsync(
             EquipmentEnchantOptionId id, EquipmentEnchantId enchant,
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -262,7 +272,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             var _enchantRarityParameterValueModel = await __enchantRarityParameterValueModelLoader.Load(_gs2, _session);
             cancellationToken.ThrowIfCancellationRequested();
             ApplyEnchantRarityParameterValueModel(_model, _enchantRarityParameterValueModel);
-            global::GS2Studio.Generated.EquipmentEnchantOption.EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            ApplyOverlay(_model);
             _mounted = true;
         }
 
@@ -276,7 +286,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 {
                     if (_disposed) return global::System.Threading.Tasks.Task.CompletedTask;
                     ApplyEnchantRarityParameterValueModel(_model, value);
-                    global::GS2Studio.Generated.EquipmentEnchantOption.EquipmentEnchantOptionOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                    ApplyOverlay(_model);
                     return global::System.Threading.Tasks.Task.CompletedTask;
                 },
                 () => onChange?.Invoke()

@@ -554,6 +554,16 @@ namespace GS2Studio.Generated.UsageLimitCounter
             return model;
         }
 
+        /// <summary>An overlay entry is found by the row's ID alone, so a key that already names the row's data is kept and only an empty one is filled.</summary>
+        internal static void ApplyOverlay(MutableUsageLimitCounter model)
+        {
+            var entry = global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(model.Id.ToString());
+            if (entry == null) return;
+            var __keyLimit = model.Limit;
+            entry.ApplyTo(model);
+            if (!string.IsNullOrEmpty(__keyLimit)) model.Limit = __keyLimit;
+        }
+
         public static async Task<UsageLimitCounterBinder> CreateAsync(
             UsageLimitCounterId id, UsageLimitId limit,
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -637,7 +647,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             {
                 ApplyUserdataLimitLimitLimitModel(_model, _userdataLimitLimitLimitModel);
             }
-            global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+            ApplyOverlay(_model);
             if (Runs__transactionConsumeAction2Loader)
             {
                 if (_transactionConsumeAction2 == null) _RestoreLimit__transactionConsumeAction2Cache = null; else _RestoreLimit__transactionConsumeAction2Cache = (_transactionConsumeAction2.Action, _transactionConsumeAction2.Request);
@@ -683,7 +693,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -700,7 +710,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -717,7 +727,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -734,7 +744,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -751,7 +761,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -768,7 +778,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -785,7 +795,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -808,7 +818,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         RestoreIdFromSources();
                         _model.FreeMax = default;
                         if (value != null) RestoreFreeMax(_model, value.Action, value.Request);
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -825,7 +835,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         if (value != null)
                         {
                         }
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
@@ -848,7 +858,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
                         RestoreIdFromSources();
                         _model.AdMax = default;
                         if (value != null) RestoreAdMax(_model, value.Action, value.Request);
-                        global::GS2Studio.Generated.UsageLimitCounter.UsageLimitCounterOverlayLoader.Active?.Get(_model.Id.ToString())?.ApplyTo(_model);
+                        ApplyOverlay(_model);
                         return global::System.Threading.Tasks.Task.CompletedTask;
                     },
                     () => onChange?.Invoke()
