@@ -55,7 +55,7 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
         mode: "append",
         calls: [
           {
-            when: [{ property: "costCount", operator: "gt", value: 0 }],
+            when: [{ property: "costItem", operator: "neq", value: "" }],
             ...inventory.transformCall("ConsumeItem", { itemName: prop("costItem"), count: prop("costCount") }),
           },
           {
@@ -74,7 +74,7 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
         mode: "append",
         calls: [
           {
-            when: [{ property: "rewardItemCount", operator: "gt", value: 0 }],
+            when: [{ property: "rewardItem", operator: "neq", value: "" }],
             ...inventory.transformCall("AcquireItem", {
               itemName: prop("rewardItem"),
               count: prop("rewardItemCount"),
@@ -99,6 +99,10 @@ all in one GS2 transaction: when a check or a cost is refused, the player gets n
     ],
   });
   ```
+
+  The cost and the item reward depend on the item, not on its count: a row that names an item but no count is refused at
+  deploy, where a condition on the count would leave the cost out and trade for free. A count without its item is still
+  left out, so set the two together.
 
   Register the overlay in `domainTypes`. Each kind of exchange is then
   a row that sets its properties:
