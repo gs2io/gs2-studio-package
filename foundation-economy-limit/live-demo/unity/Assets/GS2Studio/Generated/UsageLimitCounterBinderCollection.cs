@@ -131,7 +131,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-        private readonly string _limit;
+        private readonly string? _limit;
         private readonly List<UsageLimitCounterBinder> _binders = new List<UsageLimitCounterBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, UsageLimitCounterBinder> _bindersByRowKey = new Dictionary<string, UsageLimitCounterBinder>();
@@ -192,7 +192,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public UsageLimitCounterBinderCollection(
             global::Gs2.Unity.Core.Gs2Domain gs2,
             global::Gs2.Unity.Util.IGameSession session,
-            string limit)
+            string? limit)
         {
             _gs2 = gs2;
             _session = session;
@@ -267,7 +267,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitResetMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
             global::Gs2.Unity.Util.IGameSession session,
-            string limit,
+            string? limit,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
@@ -440,7 +440,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitResetMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
-            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
+            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId((_limit ?? throw new global::System.InvalidOperationException("_limit is not set; the mounted axis reads it."))));
             ApplyExchangeLimitResetMasterItemTo(model, item);
             var binder = new UsageLimitCounterBinder(model, _gs2, _session, _mountSurface: UsageLimitCounterMountSurface.ExchangeLimitResetMaster, __sdk__transactionAcquireAction_1: item.Name, __sdk__exchangeLimitResetNamespaceRateModel_1: item.Name, __sdk__transactionAcquireAction2_1: item.Name, __sdk__transactionAcquireAction3_1: item.Name, __sdk__transactionAcquireAction4_1: item.Name);
             try { await binder.MountAsync(cancellationToken); return binder; }
@@ -471,7 +471,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitFreeUseMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
             global::Gs2.Unity.Util.IGameSession session,
-            string limit,
+            string? limit,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
@@ -644,7 +644,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitFreeUseMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
-            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
+            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId((_limit ?? throw new global::System.InvalidOperationException("_limit is not set; the mounted axis reads it."))));
             ApplyExchangeLimitFreeUseMasterItemTo(model, item);
             var binder = new UsageLimitCounterBinder(model, _gs2, _session, _mountSurface: UsageLimitCounterMountSurface.ExchangeLimitFreeUseMaster, __sdk__exchangeLimitFreeUseNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction2_1: item.Name);
             try { await binder.MountAsync(cancellationToken); return binder; }
@@ -675,7 +675,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitAdUseMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
             global::Gs2.Unity.Util.IGameSession session,
-            string limit,
+            string? limit,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
@@ -848,7 +848,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         private async Task<UsageLimitCounterBinder?> BuildBinderFromExchangeLimitAdUseMasterItem(global::Gs2.Unity.Gs2Exchange.Model.EzRateModel item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
-            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
+            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId((_limit ?? throw new global::System.InvalidOperationException("_limit is not set; the mounted axis reads it."))));
             ApplyExchangeLimitAdUseMasterItemTo(model, item);
             var binder = new UsageLimitCounterBinder(model, _gs2, _session, _mountSurface: UsageLimitCounterMountSurface.ExchangeLimitAdUseMaster, __sdk__transactionConsumeAction_1: item.Name, __sdk__exchangeLimitAdUseNamespaceRateModel_1: item.Name, __sdk__transactionConsumeAction3_1: item.Name);
             try { await binder.MountAsync(cancellationToken); return binder; }
@@ -879,7 +879,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
         public static async Task<UsageLimitCounterBinderCollection> CreateFromLimitLimitUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
             global::Gs2.Unity.Util.IGameSession session,
-            string limit,
+            string? limit,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var coll = new UsageLimitCounterBinderCollection(gs2, session, limit);
@@ -1052,7 +1052,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
 
         private async Task<UsageLimitCounterBinder?> BuildBinderFromLimitLimitUserItem(global::Gs2.Unity.Gs2Limit.Model.EzCounter item, global::System.Threading.CancellationToken cancellationToken, long updateVersion, bool attachChildSubscribe)
         {
-            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(_limit));
+            var model = UsageLimitCounterBinder.CreateModel((string.IsNullOrEmpty(item.Name) ? default(UsageLimitCounterId) : new UsageLimitCounterId(item.Name)), new UsageLimitId(item.LimitName));
             ApplyLimitLimitUserItemTo(model, item);
             var binder = new UsageLimitCounterBinder(model, _gs2, _session, _mountSurface: UsageLimitCounterMountSurface.LimitLimitUser);
             try { await binder.MountAsync(cancellationToken); return binder; }

@@ -183,10 +183,8 @@ namespace GS2Studio.Generated.UsageLimitCounter
                 var unusableAxisReason = UnusableAxisReason();
                 if (unusableAxisReason != null)
                     throw new global::System.InvalidOperationException(unusableAxisReason);
-                if (string.IsNullOrEmpty(_limit))
-                    throw new global::System.InvalidOperationException("'_limit' is not set.");
 
-                var collection = ResolveBinderFactory().CreateCollection(gs2, session, new UsageLimitId(_limit));
+                var collection = ResolveBinderFactory().CreateCollection(gs2, session, (string.IsNullOrEmpty(_limit) ? null : new UsageLimitId(_limit)));
                 operationCollection = collection;
                 if (!IsCurrentOperation(operationGeneration, null))
                 {
@@ -375,7 +373,6 @@ namespace GS2Studio.Generated.UsageLimitCounter
                     if (string.IsNullOrEmpty(_limit)) return false;
                     break;
                 case UsageLimitCounterListAxis.LimitLimitUser:
-                    if (string.IsNullOrEmpty(_limit)) return false;
                     break;
             }
             return true;
