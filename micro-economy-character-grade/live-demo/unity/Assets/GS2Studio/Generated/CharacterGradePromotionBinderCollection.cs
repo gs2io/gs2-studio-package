@@ -97,8 +97,6 @@ namespace GS2Studio.Generated.CharacterGradePromotion
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class CharacterGradePromotionBinderCollection : ReadOnlyCharacterGradePromotionBinderCollection, ICharacterGradePromotionBinderCollection

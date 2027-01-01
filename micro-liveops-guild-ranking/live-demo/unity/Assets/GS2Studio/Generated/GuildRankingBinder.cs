@@ -107,7 +107,6 @@ namespace GS2Studio.Generated.GuildRanking
         /// <inheritdoc />
         public abstract bool LoadedRanking2GuildRankingNamespaceClusterRankingModel { get; }
 
-
         private protected ReadOnlyGuildRankingBinder(MutableGuildRanking model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -321,14 +320,12 @@ namespace GS2Studio.Generated.GuildRanking
             string? __sdk__userdataRanking2GuildRankingClusterRankingModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             _clusterNameKey = clusterName;
             _seasonKey = season;
             __ranking2GuildRankingNamespaceClusterRankingModelLoader = Runs__ranking2GuildRankingNamespaceClusterRankingModelLoader ? new global::Gs2Bind.Gs2Ranking2.ClusterRankingModelLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__ranking2GuildRankingNamespaceClusterRankingModel_1) ? _model.Id : __sdk__ranking2GuildRankingNamespaceClusterRankingModel_1!)) : null!;
             __userdataRanking2GuildRankingClusterRankingModelLoader = Runs__userdataRanking2GuildRankingClusterRankingModelLoader ? new global::Gs2Bind.Gs2Ranking2.ClusterRankingScoreLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__userdataRanking2GuildRankingClusterRankingModel_1) ? _model.Id : __sdk__userdataRanking2GuildRankingClusterRankingModel_1!), clusterName!, season!.Value) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableGuildRanking CreateModel(GuildRankingId id)
@@ -353,6 +350,7 @@ namespace GS2Studio.Generated.GuildRanking
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -493,8 +491,6 @@ namespace GS2Studio.Generated.GuildRanking
                 model.Score = default;
             }
         }
-
         #endregion
-
     }
 }

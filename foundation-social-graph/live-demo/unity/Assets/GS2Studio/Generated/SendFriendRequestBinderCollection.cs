@@ -94,15 +94,12 @@ namespace GS2Studio.Generated.SendFriendRequest
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class SendFriendRequestBinderCollection : ReadOnlySendFriendRequestBinderCollection, ISendFriendRequestBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<SendFriendRequestBinder> _binders = new List<SendFriendRequestBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, SendFriendRequestBinder> _bindersByRowKey = new Dictionary<string, SendFriendRequestBinder>();

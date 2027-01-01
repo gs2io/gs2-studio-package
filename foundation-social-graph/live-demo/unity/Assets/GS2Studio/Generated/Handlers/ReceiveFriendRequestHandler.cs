@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.ReceiveFriendRequest
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IReceiveFriendRequestBinderFactory? factory)
         {
             _binderFactory = factory;

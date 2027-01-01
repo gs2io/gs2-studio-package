@@ -87,7 +87,6 @@ namespace GS2Studio.Generated.QuestCollection
         /// <inheritdoc />
         public abstract bool LoadedQuestQuestNamespaceQuestGroupModel { get; }
 
-
         private protected ReadOnlyQuestCollectionBinder(MutableQuestCollection model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -249,11 +248,9 @@ namespace GS2Studio.Generated.QuestCollection
             string? __sdk__questQuestNamespaceQuestGroupModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __questQuestNamespaceQuestGroupModelLoader = Runs__questQuestNamespaceQuestGroupModelLoader ? new global::Gs2Bind.Gs2Quest.QuestGroupModelLoader("Quest", (string.IsNullOrEmpty(__sdk__questQuestNamespaceQuestGroupModel_1) ? _model.Id : __sdk__questQuestNamespaceQuestGroupModel_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableQuestCollection CreateModel(QuestCollectionId id)
@@ -275,6 +272,7 @@ namespace GS2Studio.Generated.QuestCollection
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -401,6 +399,5 @@ namespace GS2Studio.Generated.QuestCollection
             return root;
         }
         #endregion
-
     }
 }

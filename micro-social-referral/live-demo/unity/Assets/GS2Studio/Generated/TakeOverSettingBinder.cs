@@ -278,10 +278,8 @@ namespace GS2Studio.Generated.TakeOverSetting
             int? __sdk__userdataAccountAccountTakeOverTypeModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __userdataAccountAccountTakeOverTypeModelLoader = new global::Gs2Bind.Gs2Account.TakeOverLoader("Account", (__sdk__userdataAccountAccountTakeOverTypeModel_1 ?? _model.Type));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableTakeOverSetting CreateModel(TakeOverSettingId id, int type)
@@ -304,6 +302,7 @@ namespace GS2Studio.Generated.TakeOverSetting
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -388,8 +387,6 @@ namespace GS2Studio.Generated.TakeOverSetting
             {
             }
         }
-
         #endregion
-
     }
 }

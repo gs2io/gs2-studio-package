@@ -289,10 +289,8 @@ namespace GS2Studio.Generated.Buff
             string? __sdk__buffBuffNamespaceBuffEntryModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __buffBuffNamespaceBuffEntryModelLoader = new global::Gs2Bind.Gs2Buff.BuffEntryModelLoader("Buff", (string.IsNullOrEmpty(__sdk__buffBuffNamespaceBuffEntryModel_1) ? _model.Id : __sdk__buffBuffNamespaceBuffEntryModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableBuff CreateModel(BuffId id)
@@ -314,6 +312,7 @@ namespace GS2Studio.Generated.Buff
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -421,8 +420,6 @@ namespace GS2Studio.Generated.Buff
                 model.ConditionModelName = string.Empty;
             }
         }
-
         #endregion
-
     }
 }

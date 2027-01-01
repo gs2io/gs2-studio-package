@@ -9,7 +9,6 @@ using System;
 
 using UnityEngine;
 
-
 using GS2Studio.Generated.VerifiedMission;
 using GS2Studio.Generated.Runtime;
 

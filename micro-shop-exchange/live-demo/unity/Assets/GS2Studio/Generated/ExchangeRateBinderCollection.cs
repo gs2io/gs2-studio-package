@@ -99,7 +99,6 @@ namespace GS2Studio.Generated.ExchangeRate
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyExchangeRateBinderCollection WhereCostItem(ItemId costItem)
         {
@@ -133,14 +132,12 @@ namespace GS2Studio.Generated.ExchangeRate
         private static bool MatchRewardItem(IReadOnlyExchangeRateBinder b, ItemId rewardItem)
             => b.RewardItem.HasValue && EqualityComparer<ItemId>.Default.Equals(b.RewardItem.Value, rewardItem);
         #endregion
-
     }
 
     public sealed class ExchangeRateBinderCollection : ReadOnlyExchangeRateBinderCollection, IExchangeRateBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<ExchangeRateBinder> _binders = new List<ExchangeRateBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, ExchangeRateBinder> _bindersByRowKey = new Dictionary<string, ExchangeRateBinder>();

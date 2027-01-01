@@ -204,11 +204,9 @@ namespace GS2Studio.Generated.EquipmentCatalog
             string? __sdk__transactionAcquireAction_1 = null
         ) : base(model, gs2, session)
         {
-
             __exchangeEquipmentTakeNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentTake", (string.IsNullOrEmpty(__sdk__exchangeEquipmentTakeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentTakeNamespaceRateModel_1!));
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EquipmentTake", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEquipmentCatalog CreateModel(EquipmentCatalogId id)
@@ -231,6 +229,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -377,6 +376,5 @@ namespace GS2Studio.Generated.EquipmentCatalog
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

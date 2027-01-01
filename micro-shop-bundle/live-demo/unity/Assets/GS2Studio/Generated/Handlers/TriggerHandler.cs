@@ -52,7 +52,6 @@ namespace GS2Studio.Generated.Trigger
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(ITriggerBinderFactory? factory)
         {
             _binderFactory = factory;

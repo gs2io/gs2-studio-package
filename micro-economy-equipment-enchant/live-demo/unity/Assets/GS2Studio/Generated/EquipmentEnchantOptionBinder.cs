@@ -229,10 +229,8 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             string? __sdk__enchantRarityParameterValueModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __enchantRarityParameterValueModelLoader = new global::Gs2Bind.Gs2Enchant.RarityParameterModelRarityParameterValueModelLoader("EquipmentEnchant", (string.IsNullOrEmpty(__sdk__enchantRarityParameterValueModel_1) ? _model.Enchant : __sdk__enchantRarityParameterValueModel_1!), _model.Id);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEquipmentEnchantOption CreateModel(EquipmentEnchantOptionId id, EquipmentEnchantId enchant)
@@ -265,6 +263,7 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -357,8 +356,6 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
                 model.Weight = default;
             }
         }
-
         #endregion
-
     }
 }

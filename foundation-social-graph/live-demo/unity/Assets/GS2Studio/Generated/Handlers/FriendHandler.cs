@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.Friend
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IFriendBinderFactory? factory)
         {
             _binderFactory = factory;

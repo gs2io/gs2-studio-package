@@ -272,7 +272,6 @@ namespace GS2Studio.Generated.Quest
             string? __sdk__membershipQuestCompletedQuestList_1 = null
         ) : base(model, gs2, session)
         {
-
             __questQuestQuestModelLoader = new global::Gs2Bind.Gs2Quest.QuestModelLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__questQuestQuestModel_2) ? _model.Id : __sdk__questQuestQuestModel_2!));
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Quest.QuestModelContentsAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction_2) ? _model.Id : __sdk__transactionAcquireAction_2!), 0);
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Quest.QuestModelConsumeActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionConsumeAction_2) ? _model.Id : __sdk__transactionConsumeAction_2!));
@@ -280,7 +279,6 @@ namespace GS2Studio.Generated.Quest
             __transactionAcquireAction3Loader = new global::Gs2Bind.Gs2Quest.QuestModelFirstCompleteAcquireActionArrayLoader("Quest", _model.Collection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction3_2) ? _model.Id : __sdk__transactionAcquireAction3_2!));
             __membershipQuestCompletedQuestListLoader = new global::Gs2Bind.Gs2Quest.CompletedQuestListLoader("Quest", (string.IsNullOrEmpty(__sdk__membershipQuestCompletedQuestList_1) ? _model.Collection : __sdk__membershipQuestCompletedQuestList_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableQuest CreateModel(QuestId id, QuestCollectionId collection)
@@ -318,6 +316,7 @@ namespace GS2Studio.Generated.Quest
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -575,7 +574,6 @@ namespace GS2Studio.Generated.Quest
         {
             model.PremiseQuests = item.PremiseQuestNames == null ? null : item.PremiseQuestNames;
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -649,6 +647,5 @@ namespace GS2Studio.Generated.Quest
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

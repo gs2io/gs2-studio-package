@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 
-
 namespace GS2Studio.Generated.CharacterGradeStep
 {
     /// <summary>Handlers accept this factory so tests and alternate runtimes can replace construction without owning the GS2 context.</summary>

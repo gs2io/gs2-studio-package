@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.BundleProduct
         public string Value { get; }
 
         public BundleProductId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(BundleProductId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(BundleProductId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is BundleProductId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.BundleProduct
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(BundleProductId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(BundleProductId id) => id.Value;
         public static explicit operator BundleProductId(string value) => new BundleProductId(value);
 

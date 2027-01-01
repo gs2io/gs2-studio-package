@@ -99,15 +99,12 @@ namespace GS2Studio.Generated.GlobalMessage
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class GlobalMessageBinderCollection : ReadOnlyGlobalMessageBinderCollection, IGlobalMessageBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<GlobalMessageBinder> _binders = new List<GlobalMessageBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GlobalMessageBinder> _bindersByRowKey = new Dictionary<string, GlobalMessageBinder>();
@@ -438,6 +435,7 @@ namespace GS2Studio.Generated.GlobalMessage
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeInboxDeliver\",\"foundation-liveops-inbox-demo\",\"mdr_3V90RSG8MJB8BVY29ZQGS45EZZ\",null,null,\"foundation-liveops-inbox-demo\",\"mdr_3V90RSG8MJB8BVY29ZQGS45EZZ\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GlobalMessageBinderCollection> CreateFromScheduleInboxScheduleMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

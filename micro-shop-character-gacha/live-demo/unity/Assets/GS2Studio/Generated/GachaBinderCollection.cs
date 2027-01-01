@@ -104,7 +104,6 @@ namespace GS2Studio.Generated.Gacha
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyGachaBinderCollection WhereSchedule(ScheduleId schedule)
         {
@@ -122,14 +121,12 @@ namespace GS2Studio.Generated.Gacha
         private static bool MatchSchedule(IReadOnlyGachaBinder b, ScheduleId schedule)
             => b.Schedule.HasValue && EqualityComparer<ScheduleId>.Default.Equals(b.Schedule.Value, schedule);
         #endregion
-
     }
 
     public sealed class GachaBinderCollection : ReadOnlyGachaBinderCollection, IGachaBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<GachaBinder> _binders = new List<GachaBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GachaBinder> _bindersByRowKey = new Dictionary<string, GachaBinder>();
@@ -463,6 +460,7 @@ namespace GS2Studio.Generated.Gacha
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ShowcaseCharacterGacha_SalesItem\",\"micro-shop-character-gacha\",\"mdr_028ZABCBPXBJYV9XV7741Q468N\",null,null,\"micro-shop-character-gacha\",\"mdr_5PRP4NWC3688X91404V01TV2F9\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GachaBinderCollection> CreateFromLotteryCharacterGachaMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -668,6 +666,7 @@ namespace GS2Studio.Generated.Gacha
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"LotteryCharacterGacha\",\"micro-shop-character-gacha\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",null,null,\"micro-shop-character-gacha\",\"mdr_0RHJ2THW6N8MT9CJQ9W0309GPP\",\"lottery\",\"LotteryModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GachaBinderCollection> CreateFromShowcaseCharacterGacha_DisplayItemMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

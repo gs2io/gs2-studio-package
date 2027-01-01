@@ -59,7 +59,6 @@ namespace GS2Studio.Generated.Equipment
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IEquipmentBinderFactory? factory)
         {
             _binderFactory = factory;

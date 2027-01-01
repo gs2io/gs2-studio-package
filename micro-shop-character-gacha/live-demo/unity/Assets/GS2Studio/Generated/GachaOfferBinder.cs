@@ -243,10 +243,8 @@ namespace GS2Studio.Generated.GachaOffer
             string? __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2 = null
         ) : base(model, gs2, session)
         {
-
             __showcaseCharacterGachaNamespaceShowcaseDisplayItemLoader = new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", (string.IsNullOrEmpty(__sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseCharacterGachaNamespaceShowcaseDisplayItem_2!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableGachaOffer CreateModel(GachaOfferId id)
@@ -268,6 +266,7 @@ namespace GS2Studio.Generated.GachaOffer
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -355,6 +354,5 @@ namespace GS2Studio.Generated.GachaOffer
             await new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("CharacterGacha", "Showcase", _model.Id).Buy(_gs2, _session, quantity: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

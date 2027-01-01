@@ -237,10 +237,8 @@ namespace GS2Studio.Generated.StoreProductPrices
             string? __sdk__showcaseShopCurrencyNamespaceShowcaseDisplayItem_2 = null
         ) : base(model, gs2, session)
         {
-
             __showcaseShopCurrencyNamespaceShowcaseDisplayItemLoader = new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("ShopCurrency", _model.CurrencyType, (string.IsNullOrEmpty(__sdk__showcaseShopCurrencyNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseShopCurrencyNamespaceShowcaseDisplayItem_2!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableStoreProductPrices CreateModel(StoreProductPricesId id, StoreProductId storeProduct, CurrencyTypeId currencyType)
@@ -265,6 +263,7 @@ namespace GS2Studio.Generated.StoreProductPrices
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -431,6 +430,5 @@ namespace GS2Studio.Generated.StoreProductPrices
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

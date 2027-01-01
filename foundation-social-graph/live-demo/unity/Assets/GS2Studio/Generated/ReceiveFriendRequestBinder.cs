@@ -190,10 +190,8 @@ namespace GS2Studio.Generated.ReceiveFriendRequest
             string? __sdk__userdataFriendReceiveFriendRequest_1 = null
         ) : base(model, gs2, session)
         {
-
             __userdataFriendReceiveFriendRequestLoader = new global::Gs2Bind.Gs2Friend.ReceiveFriendRequestLoader("Friend", (string.IsNullOrEmpty(__sdk__userdataFriendReceiveFriendRequest_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataFriendReceiveFriendRequest_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableReceiveFriendRequest CreateModel(ReceiveFriendRequestId id)
@@ -215,6 +213,7 @@ namespace GS2Studio.Generated.ReceiveFriendRequest
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -306,6 +305,5 @@ namespace GS2Studio.Generated.ReceiveFriendRequest
             await new global::Gs2Bind.Gs2Friend.ReceiveFriendRequestLoader("Friend", _model.Id).Reject(_gs2, _session, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

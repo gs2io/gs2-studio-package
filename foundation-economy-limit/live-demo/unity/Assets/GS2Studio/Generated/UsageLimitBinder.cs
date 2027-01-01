@@ -251,10 +251,8 @@ namespace GS2Studio.Generated.UsageLimit
             string? __sdk__limitLimitNamespaceLimitModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __limitLimitNamespaceLimitModelLoader = new global::Gs2Bind.Gs2Limit.LimitModelLoader("Limit", (string.IsNullOrEmpty(__sdk__limitLimitNamespaceLimitModel_1) ? _model.Id : __sdk__limitLimitNamespaceLimitModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableUsageLimit CreateModel(UsageLimitId id)
@@ -276,6 +274,7 @@ namespace GS2Studio.Generated.UsageLimit
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -414,8 +413,6 @@ namespace GS2Studio.Generated.UsageLimit
                 model.ResetType = string.Empty;
             }
         }
-
         #endregion
-
     }
 }

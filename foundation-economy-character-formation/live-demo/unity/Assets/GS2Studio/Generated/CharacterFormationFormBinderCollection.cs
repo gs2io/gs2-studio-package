@@ -94,8 +94,6 @@ namespace GS2Studio.Generated.CharacterFormationForm
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class CharacterFormationFormBinderCollection : ReadOnlyCharacterFormationFormBinderCollection, ICharacterFormationFormBinderCollection

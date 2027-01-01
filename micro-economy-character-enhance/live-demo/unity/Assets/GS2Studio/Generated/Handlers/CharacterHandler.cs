@@ -56,7 +56,6 @@ namespace GS2Studio.Generated.Character
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(ICharacterBinderFactory? factory)
         {
             _binderFactory = factory;

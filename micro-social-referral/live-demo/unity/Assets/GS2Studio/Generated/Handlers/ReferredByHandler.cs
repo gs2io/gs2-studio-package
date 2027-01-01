@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.ReferredBy
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IReferredByBinderFactory? factory)
         {
             _binderFactory = factory;

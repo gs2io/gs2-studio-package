@@ -104,7 +104,6 @@ namespace GS2Studio.Generated.Equipment
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyEquipmentBinderCollection WhereCategory(EquipmentCategoryId category)
         {
@@ -122,14 +121,12 @@ namespace GS2Studio.Generated.Equipment
         private static bool MatchCategory(IReadOnlyEquipmentBinder b, EquipmentCategoryId category)
             => EqualityComparer<EquipmentCategoryId>.Default.Equals(b.Category, category);
         #endregion
-
     }
 
     public sealed class EquipmentBinderCollection : ReadOnlyEquipmentBinderCollection, IEquipmentBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<EquipmentBinder> _binders = new List<EquipmentBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EquipmentBinder> _bindersByRowKey = new Dictionary<string, EquipmentBinder>();
@@ -461,6 +458,7 @@ namespace GS2Studio.Generated.Equipment
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"InventoryEquipment\",\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",null,null,\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromExchangeEquipmentDiscardMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -664,6 +662,7 @@ namespace GS2Studio.Generated.Equipment
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeEquipmentDiscard\",\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",null,null,\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromInventoryEquipmentUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

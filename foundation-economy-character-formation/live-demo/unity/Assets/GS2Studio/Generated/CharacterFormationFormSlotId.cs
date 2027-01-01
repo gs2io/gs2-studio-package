@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.CharacterFormationFormSlot
         public string Value { get; }
 
         public CharacterFormationFormSlotId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(CharacterFormationFormSlotId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(CharacterFormationFormSlotId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is CharacterFormationFormSlotId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.CharacterFormationFormSlot
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(CharacterFormationFormSlotId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(CharacterFormationFormSlotId id) => id.Value;
         public static explicit operator CharacterFormationFormSlotId(string value) => new CharacterFormationFormSlotId(value);
 

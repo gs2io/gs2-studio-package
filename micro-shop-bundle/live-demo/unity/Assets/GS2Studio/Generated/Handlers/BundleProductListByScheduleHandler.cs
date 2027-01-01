@@ -131,7 +131,6 @@ namespace GS2Studio.Generated.BundleProduct
         private IBundleProductBinderFactory ResolveBinderFactory()
             => _binderFactory ?? DefaultBundleProductBinderFactory.Instance;
 
-
         /// <summary>
         /// Per-item sort-key changes do not trigger collection sorting; call this to refresh their order.
         /// </summary>

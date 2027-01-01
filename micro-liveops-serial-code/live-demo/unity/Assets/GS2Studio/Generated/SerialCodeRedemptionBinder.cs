@@ -200,7 +200,6 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             string? __sdk__transactionConsumeAction2_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("SerialCodeStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __exchangeSerialCodeStartOverNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeStartOver", (string.IsNullOrEmpty(__sdk__exchangeSerialCodeStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeSerialCodeStartOverNamespaceRateModel_1!));
             __transactionAcquireAction2Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? "redeem" : __sdk__transactionAcquireAction2_1!), 0);
@@ -208,7 +207,6 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? "redeem" : __sdk__transactionConsumeAction_1!), 1);
             __transactionConsumeAction2Loader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("SerialCodeRedemption", (string.IsNullOrEmpty(__sdk__transactionConsumeAction2_1) ? "redeem" : __sdk__transactionConsumeAction2_1!), 0);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableSerialCodeRedemption CreateModel(SerialCodeRedemptionId id)
@@ -235,6 +233,7 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -413,6 +412,5 @@ namespace GS2Studio.Generated.SerialCodeRedemption
             await new global::Gs2Bind.Gs2Exchange.RateModelLoader("SerialCodeRedemption", "redeem").Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

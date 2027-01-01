@@ -101,15 +101,12 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class CharacterEnhanceMaterialBinderCollection : ReadOnlyCharacterEnhanceMaterialBinderCollection, ICharacterEnhanceMaterialBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<CharacterEnhanceMaterialBinder> _binders = new List<CharacterEnhanceMaterialBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterEnhanceMaterialBinder> _bindersByRowKey = new Dictionary<string, CharacterEnhanceMaterialBinder>();
@@ -441,6 +438,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"InventoryCharacterEnhanceMaterial\",\"micro-economy-character-enhance\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",null,null,\"micro-economy-character-enhance\",\"mdr_2PEA8RQ1MGA16V5HGXBZA28G57\",\"inventory\",\"SimpleItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterEnhanceMaterialBinderCollection> CreateFromExchangeCharacterEnhanceMaterialGetMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -644,6 +642,7 @@ namespace GS2Studio.Generated.CharacterEnhanceMaterial
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeCharacterEnhanceMaterialGet\",\"micro-economy-character-enhance-demo\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",null,null,\"micro-economy-character-enhance-demo\",\"mdr_5MBDT874NCB50AGHC6NS8XH9NP\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterEnhanceMaterialBinderCollection> CreateFromInventoryCharacterEnhanceMaterialUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

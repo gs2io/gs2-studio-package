@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.Follow
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IFollowBinderFactory? factory)
         {
             _binderFactory = factory;

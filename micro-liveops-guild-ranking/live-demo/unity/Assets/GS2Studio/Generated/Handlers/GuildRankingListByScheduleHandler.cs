@@ -132,7 +132,6 @@ namespace GS2Studio.Generated.GuildRanking
         private IGuildRankingBinderFactory ResolveBinderFactory()
             => _binderFactory ?? DefaultGuildRankingBinderFactory.Instance;
 
-
         /// <summary>
         /// Scope values discovered at runtime cannot be fixed in the authored scene. Reload is fire-and-forget;
         /// await <see cref="ReloadAsync"/> directly when completion must be observed.

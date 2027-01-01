@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.LoginReward
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyLoginRewardBinderCollection WhereLoginRewardCollection(LoginRewardCollectionId loginRewardCollection)
         {
@@ -116,7 +115,6 @@ namespace GS2Studio.Generated.LoginReward
         private static bool MatchLoginRewardCollection(IReadOnlyLoginRewardBinder b, LoginRewardCollectionId loginRewardCollection)
             => EqualityComparer<LoginRewardCollectionId>.Default.Equals(b.LoginRewardCollection, loginRewardCollection);
         #endregion
-
     }
 
     public sealed class LoginRewardBinderCollection : ReadOnlyLoginRewardBinderCollection, ILoginRewardBinderCollection

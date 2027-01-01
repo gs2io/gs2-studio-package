@@ -113,7 +113,6 @@ namespace GS2Studio.Generated.ReferredBy
         private IReferredByBinderFactory ResolveBinderFactory()
             => _binderFactory ?? DefaultReferredByBinderFactory.Instance;
 
-
         /// <summary>
         /// Per-item sort-key changes do not trigger collection sorting; call this to refresh their order.
         /// </summary>

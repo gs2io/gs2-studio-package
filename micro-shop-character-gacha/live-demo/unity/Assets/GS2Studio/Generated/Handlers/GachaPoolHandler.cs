@@ -48,7 +48,6 @@ namespace GS2Studio.Generated.GachaPool
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IGachaPoolBinderFactory? factory)
         {
             _binderFactory = factory;
@@ -67,7 +66,6 @@ namespace GS2Studio.Generated.GachaPool
             else
                 DisposeOwnedBinder();
         }
-
 
         /// <summary>
         /// Not needed after an action, nor after one that failed: the bound row already follows the GS2 SDK cache, which applies action results.

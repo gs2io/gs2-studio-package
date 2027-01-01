@@ -97,7 +97,6 @@ namespace GS2Studio.Generated.RankingReward
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyRankingRewardBinderCollection WhereRanking(RankingId ranking)
         {
@@ -115,14 +114,12 @@ namespace GS2Studio.Generated.RankingReward
         private static bool MatchRanking(IReadOnlyRankingRewardBinder b, RankingId ranking)
             => EqualityComparer<RankingId>.Default.Equals(b.Ranking, ranking);
         #endregion
-
     }
 
     public sealed class RankingRewardBinderCollection : ReadOnlyRankingRewardBinderCollection, IRankingRewardBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<RankingRewardBinder> _binders = new List<RankingRewardBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, RankingRewardBinder> _bindersByRowKey = new Dictionary<string, RankingRewardBinder>();
@@ -177,7 +174,6 @@ namespace GS2Studio.Generated.RankingReward
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.
@@ -321,6 +317,7 @@ namespace GS2Studio.Generated.RankingReward
             }
             if (!_disposed) SortBinders();
         }
+
         private static bool TryParseCompositeIdentity(string idScalar, out int thresholdRank, out string ranking)
         {
             thresholdRank = default!;

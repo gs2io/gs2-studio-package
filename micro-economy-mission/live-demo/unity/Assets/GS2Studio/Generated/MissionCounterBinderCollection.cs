@@ -101,15 +101,12 @@ namespace GS2Studio.Generated.MissionCounter
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class MissionCounterBinderCollection : ReadOnlyMissionCounterBinderCollection, IMissionCounterBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<MissionCounterBinder> _binders = new List<MissionCounterBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, MissionCounterBinder> _bindersByRowKey = new Dictionary<string, MissionCounterBinder>();
@@ -441,6 +438,7 @@ namespace GS2Studio.Generated.MissionCounter
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"MissionMission\",\"micro-economy-mission\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",null,null,\"micro-economy-mission\",\"mdr_5Z7G0Z6F359G1APS9TBY5BFARQ\",\"mission\",\"CounterModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<MissionCounterBinderCollection> CreateFromExchangeMissionAdvanceMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -644,6 +642,7 @@ namespace GS2Studio.Generated.MissionCounter
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeMissionAdvance\",\"micro-economy-mission-demo\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",null,null,\"micro-economy-mission-demo\",\"mdr_21DB51BXCRBDQBFYF1JB1TQQ8M\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<MissionCounterBinderCollection> CreateFromMissionMissionUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

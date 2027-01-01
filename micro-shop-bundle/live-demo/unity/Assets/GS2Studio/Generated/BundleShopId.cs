@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.BundleShop
         public string Value { get; }
 
         public BundleShopId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(BundleShopId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(BundleShopId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is BundleShopId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.BundleShop
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(BundleShopId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(BundleShopId id) => id.Value;
         public static explicit operator BundleShopId(string value) => new BundleShopId(value);
 

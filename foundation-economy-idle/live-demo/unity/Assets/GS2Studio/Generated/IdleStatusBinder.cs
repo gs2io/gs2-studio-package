@@ -272,11 +272,9 @@ namespace GS2Studio.Generated.IdleStatus
             string? __sdk__userdataIdleIdleCategoryModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __idleIdleNamespaceCategoryModelLoader = new global::Gs2Bind.Gs2Idle.CategoryModelLoader("Idle", (string.IsNullOrEmpty(__sdk__idleIdleNamespaceCategoryModel_1) ? "Idle" : __sdk__idleIdleNamespaceCategoryModel_1!));
             __userdataIdleIdleCategoryModelLoader = new global::Gs2Bind.Gs2Idle.StatusLoader("Idle", (string.IsNullOrEmpty(__sdk__userdataIdleIdleCategoryModel_1) ? "Idle" : __sdk__userdataIdleIdleCategoryModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableIdleStatus CreateModel(IdleStatusId id)
@@ -299,6 +297,7 @@ namespace GS2Studio.Generated.IdleStatus
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -428,8 +427,6 @@ namespace GS2Studio.Generated.IdleStatus
                 model.NextRewardsAt = default;
             }
         }
-
         #endregion
-
     }
 }

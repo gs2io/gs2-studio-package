@@ -54,7 +54,6 @@ namespace GS2Studio.Generated.UsageLimitCounter
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IUsageLimitCounterBinderFactory? factory)
         {
             _binderFactory = factory;

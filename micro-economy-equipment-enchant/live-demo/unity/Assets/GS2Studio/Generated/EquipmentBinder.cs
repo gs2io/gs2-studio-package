@@ -241,7 +241,6 @@ namespace GS2Studio.Generated.Equipment
         /// <inheritdoc />
         public abstract bool LoadedInventoryEquipmentNamespaceInventoryModelItemModel { get; }
 
-
         private protected ReadOnlyEquipmentBinder(MutableEquipment model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -560,7 +559,6 @@ namespace GS2Studio.Generated.Equipment
             string? __sdk__userdataEnchantEquipmentEnchantRarityParameterModel_2 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __exchangeEquipmentDiscardNamespaceRateModelLoader = Runs__exchangeEquipmentDiscardNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentDiscard", (string.IsNullOrEmpty(__sdk__exchangeEquipmentDiscardNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentDiscardNamespaceRateModel_1!)) : null!;
             __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EquipmentDiscard", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
@@ -574,7 +572,6 @@ namespace GS2Studio.Generated.Equipment
             __userdataInventoryEquipmentItemModelLoader = Runs__userdataInventoryEquipmentItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemSetLoader("Equipment", "Equipment", (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentItemModel_2) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryEquipmentItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentItemModel_3) ? (_model.PropertyId ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataInventoryEquipmentItemModel_3!)) : null!;
             __userdataEnchantEquipmentEnchantRarityParameterModelLoader = Runs__userdataEnchantEquipmentEnchantRarityParameterModelLoader ? new global::Gs2Bind.Gs2Enchant.RarityParameterStatusLoader("EquipmentEnchant", (string.IsNullOrEmpty(__sdk__userdataEnchantEquipmentEnchantRarityParameterModel_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataEnchantEquipmentEnchantRarityParameterModel_1!), (string.IsNullOrEmpty(__sdk__userdataEnchantEquipmentEnchantRarityParameterModel_2) ? (_model.PropertyId ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataEnchantEquipmentEnchantRarityParameterModel_2!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEquipment CreateModel(EquipmentId id, string propertyId, EquipmentEnchantId enchant)
@@ -610,6 +607,7 @@ namespace GS2Studio.Generated.Equipment
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -1081,7 +1079,6 @@ namespace GS2Studio.Generated.Equipment
                 model.PropertyId = source.PropertyId;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -1123,6 +1120,5 @@ namespace GS2Studio.Generated.Equipment
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

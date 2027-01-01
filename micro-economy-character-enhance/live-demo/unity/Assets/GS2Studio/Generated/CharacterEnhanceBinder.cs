@@ -189,10 +189,8 @@ namespace GS2Studio.Generated.CharacterEnhance
             string? __sdk__enhanceCharacterEnhanceNamespaceRateModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __enhanceCharacterEnhanceNamespaceRateModelLoader = new global::Gs2Bind.Gs2Enhance.RateModelLoader("CharacterEnhance", (string.IsNullOrEmpty(__sdk__enhanceCharacterEnhanceNamespaceRateModel_1) ? _model.Id : __sdk__enhanceCharacterEnhanceNamespaceRateModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterEnhance CreateModel(CharacterEnhanceId id)
@@ -214,6 +212,7 @@ namespace GS2Studio.Generated.CharacterEnhance
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -297,6 +296,5 @@ namespace GS2Studio.Generated.CharacterEnhance
             await new global::Gs2Bind.Gs2Enhance.RateModelLoader("CharacterEnhance", _model.Id).Enhance(_gs2, _session, targetItemSetId: targetItemSetId, materials: materials, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

@@ -15,7 +15,6 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 
-
 namespace GS2Studio.Generated.CharacterGradeStep
 {
     /// <summary>Use non-owning ordered rows because multiple backing rows may share one domain ID.</summary>
@@ -92,15 +91,12 @@ namespace GS2Studio.Generated.CharacterGradeStep
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class CharacterGradeStepBinderCollection : ReadOnlyCharacterGradeStepBinderCollection, ICharacterGradeStepBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<CharacterGradeStepBinder> _binders = new List<CharacterGradeStepBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterGradeStepBinder> _bindersByRowKey = new Dictionary<string, CharacterGradeStepBinder>();
@@ -155,7 +151,6 @@ namespace GS2Studio.Generated.CharacterGradeStep
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.

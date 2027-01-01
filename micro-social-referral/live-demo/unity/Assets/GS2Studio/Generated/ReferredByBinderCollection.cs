@@ -94,15 +94,12 @@ namespace GS2Studio.Generated.ReferredBy
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class ReferredByBinderCollection : ReadOnlyReferredByBinderCollection, IReferredByBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<ReferredByBinder> _binders = new List<ReferredByBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, ReferredByBinder> _bindersByRowKey = new Dictionary<string, ReferredByBinder>();

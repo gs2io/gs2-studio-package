@@ -114,7 +114,6 @@ namespace GS2Studio.Generated.RankingContest
         /// <inheritdoc />
         public abstract bool LoadedExchangeRankingContestFinishNamespaceRateModel { get; }
 
-
         private protected ReadOnlyRankingContestBinder(MutableRankingContest model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -293,14 +292,12 @@ namespace GS2Studio.Generated.RankingContest
             string? __sdk__exchangeRankingContestStartNamespaceRateModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("RankingContestFinish", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
             __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("RankingContestStart", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
             __exchangeRankingContestFinishNamespaceRateModelLoader = Runs__exchangeRankingContestFinishNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestFinish", (string.IsNullOrEmpty(__sdk__exchangeRankingContestFinishNamespaceRateModel_1) ? _model.Id : __sdk__exchangeRankingContestFinishNamespaceRateModel_1!)) : null!;
             __exchangeRankingContestStartNamespaceRateModelLoader = Runs__exchangeRankingContestStartNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestStart", (string.IsNullOrEmpty(__sdk__exchangeRankingContestStartNamespaceRateModel_1) ? _model.Id : __sdk__exchangeRankingContestStartNamespaceRateModel_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableRankingContest CreateModel(RankingContestId id)
@@ -325,6 +322,7 @@ namespace GS2Studio.Generated.RankingContest
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -495,6 +493,5 @@ namespace GS2Studio.Generated.RankingContest
             await new global::Gs2Bind.Gs2Exchange.RateModelLoader("RankingContestFinish", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

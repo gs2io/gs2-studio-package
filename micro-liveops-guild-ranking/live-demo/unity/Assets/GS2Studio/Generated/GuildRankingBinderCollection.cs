@@ -99,7 +99,6 @@ namespace GS2Studio.Generated.GuildRanking
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyGuildRankingBinderCollection WhereSchedule(ScheduleId schedule)
         {
@@ -117,7 +116,6 @@ namespace GS2Studio.Generated.GuildRanking
         private static bool MatchSchedule(IReadOnlyGuildRankingBinder b, ScheduleId schedule)
             => EqualityComparer<ScheduleId>.Default.Equals(b.Schedule, schedule);
         #endregion
-
     }
 
     public sealed class GuildRankingBinderCollection : ReadOnlyGuildRankingBinderCollection, IGuildRankingBinderCollection
@@ -466,6 +464,7 @@ namespace GS2Studio.Generated.GuildRanking
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"Ranking2GuildRanking\",\"micro-liveops-guild-ranking\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",null,null,\"micro-liveops-guild-ranking\",\"mdr_7QANVQ73WFB35V1E9F2Y7SH2GZ\",\"ranking2\",\"ClusterRankingModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<GuildRankingBinderCollection> CreateFromRanking2GuildRankingUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

@@ -15,7 +15,6 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 
-
 namespace GS2Studio.Generated.GuildRole
 {
     /// <summary>Read consumers can substitute this contract without implementing server actions or owning binder lifecycle.</summary>
@@ -191,8 +190,6 @@ namespace GS2Studio.Generated.GuildRole
         private global::GS2Studio.Generated.Guild.GuildBinderCollection? _guildsRoot;
         private Task<global::GS2Studio.Generated.Guild.GuildBinderCollection>? _guildsRootTask;
 
-
-
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal GuildRoleBinder(
             MutableGuildRole model,
@@ -200,9 +197,7 @@ namespace GS2Studio.Generated.GuildRole
             global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
-
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableGuildRole CreateModel(GuildRoleId id)
@@ -223,6 +218,7 @@ namespace GS2Studio.Generated.GuildRole
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -235,13 +231,11 @@ namespace GS2Studio.Generated.GuildRole
         public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
-
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         private void ThrowIfDisposed()
@@ -333,6 +327,5 @@ namespace GS2Studio.Generated.GuildRole
             return root;
         }
         #endregion
-
     }
 }

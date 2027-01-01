@@ -217,8 +217,6 @@ namespace GS2Studio.Generated.Maintenance
         private bool _disposed;
         internal bool _mounted;
 
-
-
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal MaintenanceBinder(
             MutableMaintenance model,
@@ -226,9 +224,7 @@ namespace GS2Studio.Generated.Maintenance
             global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
-
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableMaintenance CreateModel(MaintenanceId id)
@@ -249,25 +245,23 @@ namespace GS2Studio.Generated.Maintenance
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
             cancellationToken.ThrowIfCancellationRequested();
             await global::System.Threading.Tasks.Task.CompletedTask;
-
             _mounted = true;
         }
 
         public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
-
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         private void ThrowIfDisposed()
@@ -309,6 +303,5 @@ namespace GS2Studio.Generated.Maintenance
 
             global::System.GC.SuppressFinalize(this);
         }
-
     }
 }

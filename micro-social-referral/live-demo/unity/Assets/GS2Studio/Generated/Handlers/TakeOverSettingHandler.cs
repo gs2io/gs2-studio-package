@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.TakeOverSetting
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(ITakeOverSettingBinderFactory? factory)
         {
             _binderFactory = factory;
@@ -69,7 +68,6 @@ namespace GS2Studio.Generated.TakeOverSetting
             else
                 DisposeOwnedBinder();
         }
-
 
         /// <summary>
         /// Not needed after an action, nor after one that failed: the bound row already follows the GS2 SDK cache, which applies action results.

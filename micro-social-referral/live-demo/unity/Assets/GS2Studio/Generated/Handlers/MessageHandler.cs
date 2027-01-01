@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.Message
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IMessageBinderFactory? factory)
         {
             _binderFactory = factory;

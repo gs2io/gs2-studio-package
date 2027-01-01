@@ -235,12 +235,10 @@ namespace GS2Studio.Generated.SkillNode
             string? __sdk__membershipSkillTreeStatus_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2SkillTree.NodeModelConsumeActionArrayLoader("SkillTree", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
             __skillTreeSkillTreeNamespaceNodeModelLoader = new global::Gs2Bind.Gs2SkillTree.NodeModelLoader("SkillTree", (string.IsNullOrEmpty(__sdk__skillTreeSkillTreeNamespaceNodeModel_1) ? _model.Id : __sdk__skillTreeSkillTreeNamespaceNodeModel_1!));
             __membershipSkillTreeStatusLoader = new global::Gs2Bind.Gs2SkillTree.StatusLoader("SkillTree", (string.IsNullOrEmpty(__sdk__membershipSkillTreeStatus_1) ? (_model.Owner ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__membershipSkillTreeStatus_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableSkillNode CreateModel(SkillNodeId id, string owner)
@@ -265,6 +263,7 @@ namespace GS2Studio.Generated.SkillNode
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -421,7 +420,6 @@ namespace GS2Studio.Generated.SkillNode
                 model.Released = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -463,6 +461,5 @@ namespace GS2Studio.Generated.SkillNode
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

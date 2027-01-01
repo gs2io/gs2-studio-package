@@ -153,7 +153,6 @@ namespace GS2Studio.Generated.Item
         /// <inheritdoc />
         public abstract bool LoadedInventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel { get; }
 
-
         private protected ReadOnlyItemBinder(MutableItem model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -369,7 +368,6 @@ namespace GS2Studio.Generated.Item
             string? __sdk__userdataInventoryInventorySimpleItemModel_2 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ItemGain", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
             __exchangeItemGainNamespaceRateModelLoader = Runs__exchangeItemGainNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("ItemGain", (string.IsNullOrEmpty(__sdk__exchangeItemGainNamespaceRateModel_1) ? _model.Id : __sdk__exchangeItemGainNamespaceRateModel_1!)) : null!;
@@ -378,7 +376,6 @@ namespace GS2Studio.Generated.Item
             __inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader("Inventory", "Inventory", (string.IsNullOrEmpty(__sdk__inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryInventoryNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
             __userdataInventoryInventorySimpleItemModelLoader = Runs__userdataInventoryInventorySimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemLoader("Inventory", "Inventory", (string.IsNullOrEmpty(__sdk__userdataInventoryInventorySimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryInventorySimpleItemModel_2!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableItem CreateModel(ItemId id)
@@ -405,6 +402,7 @@ namespace GS2Studio.Generated.Item
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -651,7 +649,6 @@ namespace GS2Studio.Generated.Item
                 model.Count = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -711,6 +708,5 @@ namespace GS2Studio.Generated.Item
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

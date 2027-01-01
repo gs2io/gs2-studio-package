@@ -101,15 +101,12 @@ namespace GS2Studio.Generated.Trigger
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class TriggerBinderCollection : ReadOnlyTriggerBinderCollection, ITriggerBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<TriggerBinder> _binders = new List<TriggerBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, TriggerBinder> _bindersByRowKey = new Dictionary<string, TriggerBinder>();
@@ -441,6 +438,7 @@ namespace GS2Studio.Generated.Trigger
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeTriggerClear\",\"foundation-economy-schedule-demo\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",null,null,\"foundation-economy-schedule-demo\",\"mdr_0EW19XBQ94A2PB07R85WZ9TE2H\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<TriggerBinderCollection> CreateFromExchangeTriggerExtendMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -644,6 +642,7 @@ namespace GS2Studio.Generated.Trigger
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeTriggerExtend\",\"foundation-economy-schedule-demo\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",null,null,\"foundation-economy-schedule-demo\",\"mdr_43ANN972MFBQHAXGP4CHFKDN2K\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<TriggerBinderCollection> CreateFromScheduleScheduleUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

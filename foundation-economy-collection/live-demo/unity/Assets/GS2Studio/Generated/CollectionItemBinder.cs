@@ -409,7 +409,6 @@ namespace GS2Studio.Generated.CollectionItem
         /// <inheritdoc />
         public abstract bool LoadedInventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel { get; }
 
-
         private protected ReadOnlyCollectionItemBinder(MutableCollectionItem model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -891,7 +890,6 @@ namespace GS2Studio.Generated.CollectionItem
             string? __sdk__userdataInventoryCollectionItemModel_2 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __transactionVerifyActionLoader = Runs__transactionVerifyActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelVerifyActionLoader("CollectionUpgrade", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!), 0) : null!;
             __inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader = Runs__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemModelLoader("CollectionStar", "Star", (string.IsNullOrEmpty(__sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2) ? _model.Id : __sdk__inventoryCollectionStarNamespaceSimpleInventoryModelSimpleItemModel_2!)) : null!;
@@ -912,7 +910,6 @@ namespace GS2Studio.Generated.CollectionItem
             __userdataInventoryCollectionSimpleItemModelLoader = Runs__userdataInventoryCollectionSimpleItemModelLoader ? new global::Gs2Bind.Gs2Inventory.SimpleItemLoader("Collection", "CollectionPiece", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionSimpleItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionSimpleItemModel_2!)) : null!;
             __userdataInventoryCollectionItemModelLoader = Runs__userdataInventoryCollectionItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemSetLoader("Collection", "Collection", (string.IsNullOrEmpty(__sdk__userdataInventoryCollectionItemModel_2) ? _model.Id : __sdk__userdataInventoryCollectionItemModel_2!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCollectionItem CreateModel(CollectionItemId id)
@@ -951,6 +948,7 @@ namespace GS2Studio.Generated.CollectionItem
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -1585,7 +1583,6 @@ namespace GS2Studio.Generated.CollectionItem
                 model.PropertyId = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -1702,6 +1699,5 @@ namespace GS2Studio.Generated.CollectionItem
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

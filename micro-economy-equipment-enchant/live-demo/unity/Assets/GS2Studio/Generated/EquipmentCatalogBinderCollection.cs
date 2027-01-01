@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.EquipmentCatalog
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyEquipmentCatalogBinderCollection WhereEquipment(EquipmentId equipment)
         {
@@ -116,14 +115,12 @@ namespace GS2Studio.Generated.EquipmentCatalog
         private static bool MatchEquipment(IReadOnlyEquipmentCatalogBinder b, EquipmentId equipment)
             => EqualityComparer<EquipmentId>.Default.Equals(b.Equipment, equipment);
         #endregion
-
     }
 
     public sealed class EquipmentCatalogBinderCollection : ReadOnlyEquipmentCatalogBinderCollection, IEquipmentCatalogBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<EquipmentCatalogBinder> _binders = new List<EquipmentCatalogBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EquipmentCatalogBinder> _bindersByRowKey = new Dictionary<string, EquipmentCatalogBinder>();

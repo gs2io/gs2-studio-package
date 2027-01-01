@@ -297,10 +297,8 @@ namespace GS2Studio.Generated.BundleProduct
             string? __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2 = null
         ) : base(model, gs2, session)
         {
-
             __showcaseBundleNamespaceShowcaseDisplayItemLoader = new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", (string.IsNullOrEmpty(__sdk__showcaseBundleNamespaceShowcaseDisplayItem_2) ? _model.Id : __sdk__showcaseBundleNamespaceShowcaseDisplayItem_2!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableBundleProduct CreateModel(BundleProductId id)
@@ -322,6 +320,7 @@ namespace GS2Studio.Generated.BundleProduct
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -434,6 +433,5 @@ namespace GS2Studio.Generated.BundleProduct
             await new global::Gs2Bind.Gs2Showcase.DisplayItemLoader("Bundle", "Bundle", _model.Id).BuyWithFakeReceipt(_gs2, _session, quantity: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

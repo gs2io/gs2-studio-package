@@ -204,11 +204,9 @@ namespace GS2Studio.Generated.TriggerPull
             string? __sdk__transactionAcquireAction_1 = null
         ) : base(model, gs2, session)
         {
-
             __exchangeTriggerPullNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("TriggerPull", (string.IsNullOrEmpty(__sdk__exchangeTriggerPullNamespaceRateModel_1) ? _model.Id : __sdk__exchangeTriggerPullNamespaceRateModel_1!));
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("TriggerPull", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableTriggerPull CreateModel(TriggerPullId id)
@@ -231,6 +229,7 @@ namespace GS2Studio.Generated.TriggerPull
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -377,6 +376,5 @@ namespace GS2Studio.Generated.TriggerPull
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

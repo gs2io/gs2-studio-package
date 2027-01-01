@@ -8,7 +8,6 @@
 using System;
 
 using UnityEngine;
-
 using GS2Studio.Generated.Runtime;
 
 namespace GS2Studio.Generated.GuildRole

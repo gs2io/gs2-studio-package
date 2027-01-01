@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.StarterGift
         public string Value { get; }
 
         public StarterGiftId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(StarterGiftId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(StarterGiftId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is StarterGiftId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.StarterGift
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(StarterGiftId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(StarterGiftId id) => id.Value;
         public static explicit operator StarterGiftId(string value) => new StarterGiftId(value);
 

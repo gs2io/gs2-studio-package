@@ -98,8 +98,6 @@ namespace GS2Studio.Generated.StoreProduct
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class StoreProductBinderCollection : ReadOnlyStoreProductBinderCollection, IStoreProductBinderCollection
@@ -438,6 +436,7 @@ namespace GS2Studio.Generated.StoreProduct
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ShowcaseShopCurrency\",\"micro-shop-currency\",\"mdr_536KCCGT1ABNT9C0MQ4D79H9GE\",null,null,\"micro-shop-currency\",\"mdr_5G3AX0767581SRB6QPW3FRXDBR\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<StoreProductBinderCollection> CreateFromMoney2CurrencyMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

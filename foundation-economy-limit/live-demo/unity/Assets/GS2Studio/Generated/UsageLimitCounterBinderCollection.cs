@@ -106,7 +106,6 @@ namespace GS2Studio.Generated.UsageLimitCounter
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyUsageLimitCounterBinderCollection WhereLimit(UsageLimitId limit)
         {
@@ -124,7 +123,6 @@ namespace GS2Studio.Generated.UsageLimitCounter
         private static bool MatchLimit(IReadOnlyUsageLimitCounterBinder b, UsageLimitId limit)
             => EqualityComparer<UsageLimitId>.Default.Equals(b.Limit, limit);
         #endregion
-
     }
 
     public sealed class UsageLimitCounterBinderCollection : ReadOnlyUsageLimitCounterBinderCollection, IUsageLimitCounterBinderCollection
@@ -472,6 +470,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeLimitReset\",\"foundation-economy-limit-demo\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",null,null,\"foundation-economy-limit-demo\",\"mdr_2B66P1TX2CA2EV81HAS32228JF\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitFreeUseMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -681,6 +680,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeLimitFreeUse\",\"foundation-economy-limit-demo\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",null,null,\"foundation-economy-limit-demo\",\"mdr_3QQV27BR5AA419F2032R6T95RZ\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromExchangeLimitAdUseMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -890,6 +890,7 @@ namespace GS2Studio.Generated.UsageLimitCounter
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeLimitAdUse\",\"foundation-economy-limit-demo\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",null,null,\"foundation-economy-limit-demo\",\"mdr_6TC5FMVGD2AE0BT03QA7GCXZS0\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<UsageLimitCounterBinderCollection> CreateFromLimitLimitUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

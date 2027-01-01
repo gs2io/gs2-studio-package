@@ -154,7 +154,6 @@ namespace GS2Studio.Generated.LoginRewardCollection
         /// <inheritdoc />
         public abstract bool LoadedLoginRewardLoginRewardNamespaceBonusModel { get; }
 
-
         private protected ReadOnlyLoginRewardCollectionBinder(MutableLoginRewardCollection model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -419,7 +418,6 @@ namespace GS2Studio.Generated.LoginRewardCollection
             string? __sdk__userdataLoginRewardLoginRewardBonusModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("LoginRewardStartOver", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
             __exchangeLoginRewardStartOverNamespaceRateModelLoader = Runs__exchangeLoginRewardStartOverNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("LoginRewardStartOver", (string.IsNullOrEmpty(__sdk__exchangeLoginRewardStartOverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeLoginRewardStartOverNamespaceRateModel_1!)) : null!;
@@ -427,7 +425,6 @@ namespace GS2Studio.Generated.LoginRewardCollection
             __loginRewardLoginRewardNamespaceBonusModelLoader = Runs__loginRewardLoginRewardNamespaceBonusModelLoader ? new global::Gs2Bind.Gs2LoginReward.BonusModelLoader("LoginReward", (string.IsNullOrEmpty(__sdk__loginRewardLoginRewardNamespaceBonusModel_1) ? _model.Id : __sdk__loginRewardLoginRewardNamespaceBonusModel_1!)) : null!;
             __userdataLoginRewardLoginRewardBonusModelLoader = Runs__userdataLoginRewardLoginRewardBonusModelLoader ? new global::Gs2Bind.Gs2LoginReward.ReceiveStatusLoader("LoginReward", (string.IsNullOrEmpty(__sdk__userdataLoginRewardLoginRewardBonusModel_1) ? _model.Id : __sdk__userdataLoginRewardLoginRewardBonusModel_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableLoginRewardCollection CreateModel(LoginRewardCollectionId id)
@@ -453,6 +450,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -745,7 +743,6 @@ namespace GS2Studio.Generated.LoginRewardCollection
                 model.ReceivedSteps = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -787,6 +784,5 @@ namespace GS2Studio.Generated.LoginRewardCollection
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

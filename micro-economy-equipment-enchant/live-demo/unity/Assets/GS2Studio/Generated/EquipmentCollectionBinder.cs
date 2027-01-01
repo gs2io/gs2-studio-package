@@ -238,13 +238,11 @@ namespace GS2Studio.Generated.EquipmentCollection
             string? __sdk__userdataInventoryEquipmentInventoryModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EquipmentExpand", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __exchangeEquipmentExpandNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("EquipmentExpand", (string.IsNullOrEmpty(__sdk__exchangeEquipmentExpandNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEquipmentExpandNamespaceRateModel_1!));
             __inventoryEquipmentNamespaceInventoryModelLoader = new global::Gs2Bind.Gs2Inventory.InventoryModelLoader("Equipment", (string.IsNullOrEmpty(__sdk__inventoryEquipmentNamespaceInventoryModel_1) ? "Equipment" : __sdk__inventoryEquipmentNamespaceInventoryModel_1!));
             __userdataInventoryEquipmentInventoryModelLoader = new global::Gs2Bind.Gs2Inventory.InventoryLoader("Equipment", (string.IsNullOrEmpty(__sdk__userdataInventoryEquipmentInventoryModel_1) ? "Equipment" : __sdk__userdataInventoryEquipmentInventoryModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEquipmentCollection CreateModel(EquipmentCollectionId id)
@@ -269,6 +267,7 @@ namespace GS2Studio.Generated.EquipmentCollection
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -432,8 +431,6 @@ namespace GS2Studio.Generated.EquipmentCollection
                 model.CurrentMaximumCapacity = default;
             }
         }
-
         #endregion
-
     }
 }

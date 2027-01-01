@@ -238,13 +238,11 @@ namespace GS2Studio.Generated.EnergyProduct
             string? __sdk__transactionVerifyAction_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __exchangeEnergyProductNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__exchangeEnergyProductNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyProductNamespaceRateModel_1!));
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0);
             __transactionVerifyActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader("EnergyProduct", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEnergyProduct CreateModel(EnergyProductId id)
@@ -269,6 +267,7 @@ namespace GS2Studio.Generated.EnergyProduct
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -498,6 +497,5 @@ namespace GS2Studio.Generated.EnergyProduct
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

@@ -94,15 +94,12 @@ namespace GS2Studio.Generated.TransferCode
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class TransferCodeBinderCollection : ReadOnlyTransferCodeBinderCollection, ITransferCodeBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<TransferCodeBinder> _binders = new List<TransferCodeBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, TransferCodeBinder> _bindersByRowKey = new Dictionary<string, TransferCodeBinder>();

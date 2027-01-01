@@ -116,7 +116,6 @@ namespace GS2Studio.Generated.Schedule
         /// <inheritdoc />
         public abstract bool LoadedUserdataScheduleTrigger { get; }
 
-
         private protected ReadOnlyScheduleBinder(MutableSchedule model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -410,12 +409,10 @@ namespace GS2Studio.Generated.Schedule
             string? __sdk__userdataScheduleTrigger_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __scheduleScheduleNamespaceEventLoader = new global::Gs2Bind.Gs2Schedule.EventLoader("Schedule", (string.IsNullOrEmpty(__sdk__scheduleScheduleNamespaceEvent_1) ? _model.Id : __sdk__scheduleScheduleNamespaceEvent_1!));
             __userdataScheduleTriggerLoader = Runs__userdataScheduleTriggerLoader ? new global::Gs2Bind.Gs2Schedule.TriggerLoader("Schedule", (string.IsNullOrEmpty(__sdk__userdataScheduleTrigger_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataScheduleTrigger_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableSchedule CreateModel(ScheduleId id, string trigger)
@@ -449,6 +446,7 @@ namespace GS2Studio.Generated.Schedule
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -678,8 +676,6 @@ namespace GS2Studio.Generated.Schedule
                 model.RelativeStartAt = default;
             }
         }
-
         #endregion
-
     }
 }

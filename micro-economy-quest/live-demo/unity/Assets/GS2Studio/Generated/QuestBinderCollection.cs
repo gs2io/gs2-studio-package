@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.Quest
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyQuestBinderCollection WhereCollection(QuestCollectionId collection)
         {
@@ -116,7 +115,6 @@ namespace GS2Studio.Generated.Quest
         private static bool MatchCollection(IReadOnlyQuestBinder b, QuestCollectionId collection)
             => EqualityComparer<QuestCollectionId>.Default.Equals(b.Collection, collection);
         #endregion
-
     }
 
     public sealed class QuestBinderCollection : ReadOnlyQuestBinderCollection, IQuestBinderCollection

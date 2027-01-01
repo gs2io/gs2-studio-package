@@ -132,7 +132,6 @@ namespace GS2Studio.Generated.MissionCounter
         /// <inheritdoc />
         public abstract bool LoadedMissionMissionNamespaceCounterModel { get; }
 
-
         private protected ReadOnlyMissionCounterBinder(MutableMissionCounter model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -351,14 +350,12 @@ namespace GS2Studio.Generated.MissionCounter
             string? __sdk__userdataMissionMissionCounterModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("MissionAdvance", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
             __exchangeMissionAdvanceNamespaceRateModelLoader = Runs__exchangeMissionAdvanceNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("MissionAdvance", (string.IsNullOrEmpty(__sdk__exchangeMissionAdvanceNamespaceRateModel_1) ? _model.Id : __sdk__exchangeMissionAdvanceNamespaceRateModel_1!)) : null!;
             __missionMissionNamespaceCounterModelLoader = Runs__missionMissionNamespaceCounterModelLoader ? new global::Gs2Bind.Gs2Mission.CounterModelLoader("Mission", (string.IsNullOrEmpty(__sdk__missionMissionNamespaceCounterModel_1) ? _model.Id : __sdk__missionMissionNamespaceCounterModel_1!)) : null!;
             __userdataMissionMissionCounterModelLoader = Runs__userdataMissionMissionCounterModelLoader ? new global::Gs2Bind.Gs2Mission.CounterLoader("Mission", (string.IsNullOrEmpty(__sdk__userdataMissionMissionCounterModel_1) ? _model.Id : __sdk__userdataMissionMissionCounterModel_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableMissionCounter CreateModel(MissionCounterId id)
@@ -383,6 +380,7 @@ namespace GS2Studio.Generated.MissionCounter
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -664,7 +662,6 @@ namespace GS2Studio.Generated.MissionCounter
                 model.TotalValue = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -706,6 +703,5 @@ namespace GS2Studio.Generated.MissionCounter
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

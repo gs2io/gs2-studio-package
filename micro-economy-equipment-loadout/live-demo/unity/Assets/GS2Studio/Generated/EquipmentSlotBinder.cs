@@ -198,10 +198,8 @@ namespace GS2Studio.Generated.EquipmentSlot
             string? __sdk__formationSlotModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __formationSlotModelLoader = new global::Gs2Bind.Gs2Formation.PropertyFormModelSlotModelLoader("CharacterEquipment", (string.IsNullOrEmpty(__sdk__formationSlotModel_1) ? "CharacterEquipment" : __sdk__formationSlotModel_1!), _model.Id);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEquipmentSlot CreateModel(EquipmentSlotId id)
@@ -223,6 +221,7 @@ namespace GS2Studio.Generated.EquipmentSlot
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -309,8 +308,6 @@ namespace GS2Studio.Generated.EquipmentSlot
                 model.PropertyRegex = string.Empty;
             }
         }
-
         #endregion
-
     }
 }

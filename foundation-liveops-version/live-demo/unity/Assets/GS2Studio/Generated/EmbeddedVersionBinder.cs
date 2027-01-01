@@ -268,10 +268,8 @@ namespace GS2Studio.Generated.EmbeddedVersion
             string? __sdk__versionVersionNamespaceVersionModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __versionVersionNamespaceVersionModelLoader = new global::Gs2Bind.Gs2Version.VersionModelLoader("Version", (string.IsNullOrEmpty(__sdk__versionVersionNamespaceVersionModel_1) ? _model.Id : __sdk__versionVersionNamespaceVersionModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEmbeddedVersion CreateModel(EmbeddedVersionId id)
@@ -293,6 +291,7 @@ namespace GS2Studio.Generated.EmbeddedVersion
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -390,8 +389,6 @@ namespace GS2Studio.Generated.EmbeddedVersion
                 model.WarningMinor = default;
             }
         }
-
         #endregion
-
     }
 }

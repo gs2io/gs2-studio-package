@@ -218,10 +218,8 @@ namespace GS2Studio.Generated.Profile
             global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
-
             __userdataFriendProfileLoader = new global::Gs2Bind.Gs2Friend.ProfileLoader("Friend");
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableProfile CreateModel(ProfileId id)
@@ -242,6 +240,7 @@ namespace GS2Studio.Generated.Profile
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -339,8 +338,6 @@ namespace GS2Studio.Generated.Profile
                 model.PublicProfile = default;
             }
         }
-
         #endregion
-
     }
 }

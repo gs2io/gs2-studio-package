@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.CharacterRecruit
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyCharacterRecruitBinderCollection WhereCharacter(CharacterId character)
         {
@@ -116,14 +115,12 @@ namespace GS2Studio.Generated.CharacterRecruit
         private static bool MatchCharacter(IReadOnlyCharacterRecruitBinder b, CharacterId character)
             => EqualityComparer<CharacterId>.Default.Equals(b.Character, character);
         #endregion
-
     }
 
     public sealed class CharacterRecruitBinderCollection : ReadOnlyCharacterRecruitBinderCollection, ICharacterRecruitBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<CharacterRecruitBinder> _binders = new List<CharacterRecruitBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterRecruitBinder> _bindersByRowKey = new Dictionary<string, CharacterRecruitBinder>();

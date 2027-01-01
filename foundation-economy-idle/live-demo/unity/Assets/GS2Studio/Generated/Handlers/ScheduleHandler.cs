@@ -50,7 +50,6 @@ namespace GS2Studio.Generated.Schedule
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IScheduleBinderFactory? factory)
         {
             _binderFactory = factory;

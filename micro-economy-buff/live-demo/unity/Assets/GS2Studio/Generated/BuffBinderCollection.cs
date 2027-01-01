@@ -97,7 +97,6 @@ namespace GS2Studio.Generated.Buff
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyBuffBinderCollection WhereSchedule(ScheduleId schedule)
         {
@@ -115,14 +114,12 @@ namespace GS2Studio.Generated.Buff
         private static bool MatchSchedule(IReadOnlyBuffBinder b, ScheduleId schedule)
             => b.Schedule.HasValue && EqualityComparer<ScheduleId>.Default.Equals(b.Schedule.Value, schedule);
         #endregion
-
     }
 
     public sealed class BuffBinderCollection : ReadOnlyBuffBinderCollection, IBuffBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<BuffBinder> _binders = new List<BuffBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, BuffBinder> _bindersByRowKey = new Dictionary<string, BuffBinder>();

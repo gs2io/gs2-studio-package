@@ -104,7 +104,6 @@ namespace GS2Studio.Generated.LoginRewardCollection
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyLoginRewardCollectionBinderCollection WhereSchedule(ScheduleId schedule)
         {
@@ -122,14 +121,12 @@ namespace GS2Studio.Generated.LoginRewardCollection
         private static bool MatchSchedule(IReadOnlyLoginRewardCollectionBinder b, ScheduleId schedule)
             => b.Schedule.HasValue && EqualityComparer<ScheduleId>.Default.Equals(b.Schedule.Value, schedule);
         #endregion
-
     }
 
     public sealed class LoginRewardCollectionBinderCollection : ReadOnlyLoginRewardCollectionBinderCollection, ILoginRewardCollectionBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<LoginRewardCollectionBinder> _binders = new List<LoginRewardCollectionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, LoginRewardCollectionBinder> _bindersByRowKey = new Dictionary<string, LoginRewardCollectionBinder>();
@@ -461,6 +458,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"LoginRewardLoginReward\",\"micro-economy-login-reward\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",null,null,\"micro-economy-login-reward\",\"mdr_1VVYCBC8X1AZSSWXJHHSN1XCC7\",\"loginReward\",\"BonusModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<LoginRewardCollectionBinderCollection> CreateFromExchangeLoginRewardStartOverMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -664,6 +662,7 @@ namespace GS2Studio.Generated.LoginRewardCollection
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeLoginRewardStartOver\",\"micro-economy-login-reward-demo\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",null,null,\"micro-economy-login-reward-demo\",\"mdr_764ATR9HCQB89B3EVDJZ7D08VS\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<LoginRewardCollectionBinderCollection> CreateFromLoginRewardLoginRewardUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

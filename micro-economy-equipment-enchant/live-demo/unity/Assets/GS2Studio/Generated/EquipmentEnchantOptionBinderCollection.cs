@@ -96,7 +96,6 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyEquipmentEnchantOptionBinderCollection WhereEnchant(EquipmentEnchantId enchant)
         {
@@ -114,14 +113,12 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         private static bool MatchEnchant(IReadOnlyEquipmentEnchantOptionBinder b, EquipmentEnchantId enchant)
             => EqualityComparer<EquipmentEnchantId>.Default.Equals(b.Enchant, enchant);
         #endregion
-
     }
 
     public sealed class EquipmentEnchantOptionBinderCollection : ReadOnlyEquipmentEnchantOptionBinderCollection, IEquipmentEnchantOptionBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<EquipmentEnchantOptionBinder> _binders = new List<EquipmentEnchantOptionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EquipmentEnchantOptionBinder> _bindersByRowKey = new Dictionary<string, EquipmentEnchantOptionBinder>();
@@ -176,7 +173,6 @@ namespace GS2Studio.Generated.EquipmentEnchantOption
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.

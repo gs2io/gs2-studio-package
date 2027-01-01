@@ -218,10 +218,8 @@ namespace GS2Studio.Generated.CharacterExperience
             string? __sdk__experienceCharacterExperienceNamespaceExperienceModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __experienceCharacterExperienceNamespaceExperienceModelLoader = new global::Gs2Bind.Gs2Experience.ExperienceModelLoader("CharacterExperience", (string.IsNullOrEmpty(__sdk__experienceCharacterExperienceNamespaceExperienceModel_1) ? "Experience" : __sdk__experienceCharacterExperienceNamespaceExperienceModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterExperience CreateModel(CharacterExperienceId id)
@@ -243,6 +241,7 @@ namespace GS2Studio.Generated.CharacterExperience
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -332,8 +331,6 @@ namespace GS2Studio.Generated.CharacterExperience
                 model.Threshold = new List<long>();
             }
         }
-
         #endregion
-
     }
 }

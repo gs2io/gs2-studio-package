@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.SendFriendRequest
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(ISendFriendRequestBinderFactory? factory)
         {
             _binderFactory = factory;

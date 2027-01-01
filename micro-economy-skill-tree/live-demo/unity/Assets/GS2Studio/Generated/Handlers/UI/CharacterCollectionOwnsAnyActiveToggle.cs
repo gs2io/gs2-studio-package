@@ -9,7 +9,6 @@ using System;
 
 using UnityEngine;
 
-
 using GS2Studio.Generated.CharacterCollection;
 using GS2Studio.Generated.Runtime;
 

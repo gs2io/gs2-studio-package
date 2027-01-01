@@ -212,11 +212,9 @@ namespace GS2Studio.Generated.SerialCodeCampaign
             string? __sdk__serialKeySerialCodeNamespaceCampaignModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2SerialKey.CampaignModelAcquireActionArrayLoader("SerialCode", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!));
             __serialKeySerialCodeNamespaceCampaignModelLoader = new global::Gs2Bind.Gs2SerialKey.CampaignModelLoader("SerialCode", (string.IsNullOrEmpty(__sdk__serialKeySerialCodeNamespaceCampaignModel_1) ? _model.Id : __sdk__serialKeySerialCodeNamespaceCampaignModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableSerialCodeCampaign CreateModel(SerialCodeCampaignId id)
@@ -239,6 +237,7 @@ namespace GS2Studio.Generated.SerialCodeCampaign
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -359,7 +358,6 @@ namespace GS2Studio.Generated.SerialCodeCampaign
                 model.EnableCampaignCode = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -401,6 +399,5 @@ namespace GS2Studio.Generated.SerialCodeCampaign
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

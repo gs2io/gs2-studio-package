@@ -87,7 +87,6 @@ namespace GS2Studio.Generated.Message
         /// <inheritdoc />
         public abstract bool LoadedUserdataInboxMessage { get; }
 
-
         private protected ReadOnlyMessageBinder(MutableMessage model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -270,11 +269,9 @@ namespace GS2Studio.Generated.Message
             string? __sdk__userdataInboxMessage_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __userdataInboxMessageLoader = Runs__userdataInboxMessageLoader ? new global::Gs2Bind.Gs2Inbox.MessageLoader("Inbox", (string.IsNullOrEmpty(__sdk__userdataInboxMessage_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInboxMessage_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableMessage CreateModel(MessageId id)
@@ -296,6 +293,7 @@ namespace GS2Studio.Generated.Message
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -405,8 +403,6 @@ namespace GS2Studio.Generated.Message
                 model.ReceivedAt = default;
             }
         }
-
         #endregion
-
     }
 }

@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.EnergyProduct
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyEnergyProductBinderCollection WhereEnergy(EnergyId energy)
         {
@@ -116,14 +115,12 @@ namespace GS2Studio.Generated.EnergyProduct
         private static bool MatchEnergy(IReadOnlyEnergyProductBinder b, EnergyId energy)
             => EqualityComparer<EnergyId>.Default.Equals(b.Energy, energy);
         #endregion
-
     }
 
     public sealed class EnergyProductBinderCollection : ReadOnlyEnergyProductBinderCollection, IEnergyProductBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<EnergyProductBinder> _binders = new List<EnergyProductBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EnergyProductBinder> _bindersByRowKey = new Dictionary<string, EnergyProductBinder>();

@@ -217,13 +217,11 @@ namespace GS2Studio.Generated.VerifiedMission
             string? __sdk__membershipMissionComplete_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Mission.MissionTaskModelAcquireActionArrayLoader("Mission", _model.MissionCollection, (string.IsNullOrEmpty(__sdk__transactionAcquireAction_2) ? _model.Id : __sdk__transactionAcquireAction_2!));
             __transactionVerifyActionLoader = new global::Gs2Bind.Gs2Mission.MissionTaskModelVerifyActionArrayLoader("Mission", _model.MissionCollection, (string.IsNullOrEmpty(__sdk__transactionVerifyAction_2) ? _model.Id : __sdk__transactionVerifyAction_2!));
             __missionMissionMissionTaskModelLoader = new global::Gs2Bind.Gs2Mission.MissionTaskModelLoader("Mission", _model.MissionCollection, (string.IsNullOrEmpty(__sdk__missionMissionMissionTaskModel_2) ? _model.Id : __sdk__missionMissionMissionTaskModel_2!));
             __membershipMissionCompleteLoader = new global::Gs2Bind.Gs2Mission.CompleteLoader("Mission", (string.IsNullOrEmpty(__sdk__membershipMissionComplete_1) ? _model.MissionCollection : __sdk__membershipMissionComplete_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableVerifiedMission CreateModel(VerifiedMissionId id, MissionCollectionId missionCollection)
@@ -249,6 +247,7 @@ namespace GS2Studio.Generated.VerifiedMission
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -399,8 +398,6 @@ namespace GS2Studio.Generated.VerifiedMission
                 model.Received = default;
             }
         }
-
         #endregion
-
     }
 }

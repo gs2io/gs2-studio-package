@@ -235,7 +235,6 @@ namespace GS2Studio.Generated.CharacterGradePromotion
             string? __sdk__userdataGradeCharacterGradeGradeModel_2 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterGradePromotion", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader("CharacterGradePromotion", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
             __exchangeCharacterGradePromotionNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterGradePromotion", (string.IsNullOrEmpty(__sdk__exchangeCharacterGradePromotionNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterGradePromotionNamespaceRateModel_1!));
@@ -244,7 +243,6 @@ namespace GS2Studio.Generated.CharacterGradePromotion
             __transactionVerifyAction3Loader = new global::Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader("CharacterGradePromotion", (string.IsNullOrEmpty(__sdk__transactionVerifyAction3_1) ? _model.Id : __sdk__transactionVerifyAction3_1!));
             __userdataGradeCharacterGradeGradeModelLoader = new global::Gs2Bind.Gs2Grade.StatusLoader("CharacterGrade", (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_1) ? "CharacterGrade" : __sdk__userdataGradeCharacterGradeGradeModel_1!), (string.IsNullOrEmpty(__sdk__userdataGradeCharacterGradeGradeModel_2) ? (_model.Owner ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataGradeCharacterGradeGradeModel_2!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterGradePromotion CreateModel(CharacterGradePromotionId id, string owner)
@@ -274,6 +272,7 @@ namespace GS2Studio.Generated.CharacterGradePromotion
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -488,8 +487,6 @@ namespace GS2Studio.Generated.CharacterGradePromotion
                 model.CurrentGrade = default;
             }
         }
-
         #endregion
-
     }
 }

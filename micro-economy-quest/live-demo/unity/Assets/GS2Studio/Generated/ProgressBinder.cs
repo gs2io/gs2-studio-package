@@ -231,10 +231,8 @@ namespace GS2Studio.Generated.Progress
             global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
-
             __userdataQuestQuestQuestModelLoader = new global::Gs2Bind.Gs2Quest.ProgressLoader("Quest");
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableProgress CreateModel(ProgressId id)
@@ -255,6 +253,7 @@ namespace GS2Studio.Generated.Progress
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -387,8 +386,6 @@ namespace GS2Studio.Generated.Progress
                 model.Quest = new QuestId(string.Empty);
             }
         }
-
         #endregion
-
     }
 }

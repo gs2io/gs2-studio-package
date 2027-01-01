@@ -202,10 +202,8 @@ namespace GS2Studio.Generated.GachaPool
             string? __sdk__lotteryCharacterGachaNamespaceLotteryModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __lotteryCharacterGachaNamespaceLotteryModelLoader = new global::Gs2Bind.Gs2Lottery.LotteryModelLoader("CharacterGacha", (string.IsNullOrEmpty(__sdk__lotteryCharacterGachaNamespaceLotteryModel_1) ? _model.Id : __sdk__lotteryCharacterGachaNamespaceLotteryModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableGachaPool CreateModel(GachaPoolId id)
@@ -227,6 +225,7 @@ namespace GS2Studio.Generated.GachaPool
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -347,6 +346,5 @@ namespace GS2Studio.Generated.GachaPool
             return root;
         }
         #endregion
-
     }
 }

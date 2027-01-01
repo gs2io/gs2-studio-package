@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
         public string Value { get; }
 
         public CharacterEnhanceBonusId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(CharacterEnhanceBonusId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(CharacterEnhanceBonusId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is CharacterEnhanceBonusId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(CharacterEnhanceBonusId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(CharacterEnhanceBonusId id) => id.Value;
         public static explicit operator CharacterEnhanceBonusId(string value) => new CharacterEnhanceBonusId(value);
 

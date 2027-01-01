@@ -199,10 +199,8 @@ namespace GS2Studio.Generated.CurrencyType
             string? __sdk__showcaseShopCurrencyNamespaceShowcase_1 = null
         ) : base(model, gs2, session)
         {
-
             __showcaseShopCurrencyNamespaceShowcaseLoader = new global::Gs2Bind.Gs2Showcase.ShowcaseLoader("ShopCurrency", (string.IsNullOrEmpty(__sdk__showcaseShopCurrencyNamespaceShowcase_1) ? _model.Id : __sdk__showcaseShopCurrencyNamespaceShowcase_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCurrencyType CreateModel(CurrencyTypeId id)
@@ -224,6 +222,7 @@ namespace GS2Studio.Generated.CurrencyType
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -299,6 +298,5 @@ namespace GS2Studio.Generated.CurrencyType
 
             global::System.GC.SuppressFinalize(this);
         }
-
     }
 }

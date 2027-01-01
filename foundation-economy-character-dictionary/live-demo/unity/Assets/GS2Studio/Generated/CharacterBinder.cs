@@ -241,7 +241,6 @@ namespace GS2Studio.Generated.Character
         /// <inheritdoc />
         public abstract bool LoadedUserdataDictionaryCharacterDictionaryEntryModel { get; }
 
-
         private protected ReadOnlyCharacterBinder(MutableCharacter model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -576,7 +575,6 @@ namespace GS2Studio.Generated.Character
             string? __sdk__userdataExperienceCharacterExperienceExperienceModel_2 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __transactionAcquireActionLoader = Runs__transactionAcquireActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterTrain", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0) : null!;
             __exchangeCharacterTrainNamespaceRateModelLoader = Runs__exchangeCharacterTrainNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterTrain", (string.IsNullOrEmpty(__sdk__exchangeCharacterTrainNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterTrainNamespaceRateModel_1!)) : null!;
@@ -589,7 +587,6 @@ namespace GS2Studio.Generated.Character
             __userdataInventoryCharacterItemModelLoader = Runs__userdataInventoryCharacterItemModelLoader ? new global::Gs2Bind.Gs2Inventory.ItemSetLoader("Character", "Character", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_2) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_2!), (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterItemModel_3) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataInventoryCharacterItemModel_3!)) : null!;
             __userdataExperienceCharacterExperienceExperienceModelLoader = Runs__userdataExperienceCharacterExperienceExperienceModelLoader ? new global::Gs2Bind.Gs2Experience.StatusLoader("CharacterExperience", (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_1) ? "Experience" : __sdk__userdataExperienceCharacterExperienceExperienceModel_1!), (string.IsNullOrEmpty(__sdk__userdataExperienceCharacterExperienceExperienceModel_2) ? ((string.IsNullOrEmpty(_model.PropertyId) ? null : _model.PropertyId + ":level") ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataExperienceCharacterExperienceExperienceModel_2!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacter CreateModel(CharacterId id, string propertyId)
@@ -623,6 +620,7 @@ namespace GS2Studio.Generated.Character
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -1055,7 +1053,6 @@ namespace GS2Studio.Generated.Character
                 model.Level = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -1115,6 +1112,5 @@ namespace GS2Studio.Generated.Character
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

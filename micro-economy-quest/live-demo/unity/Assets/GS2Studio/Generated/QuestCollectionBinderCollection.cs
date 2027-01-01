@@ -99,7 +99,6 @@ namespace GS2Studio.Generated.QuestCollection
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyQuestCollectionBinderCollection WhereSchedule(ScheduleId schedule)
         {
@@ -117,14 +116,12 @@ namespace GS2Studio.Generated.QuestCollection
         private static bool MatchSchedule(IReadOnlyQuestCollectionBinder b, ScheduleId schedule)
             => b.Schedule.HasValue && EqualityComparer<ScheduleId>.Default.Equals(b.Schedule.Value, schedule);
         #endregion
-
     }
 
     public sealed class QuestCollectionBinderCollection : ReadOnlyQuestCollectionBinderCollection, IQuestCollectionBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<QuestCollectionBinder> _binders = new List<QuestCollectionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, QuestCollectionBinder> _bindersByRowKey = new Dictionary<string, QuestCollectionBinder>();
@@ -455,6 +452,7 @@ namespace GS2Studio.Generated.QuestCollection
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"QuestQuest\",\"micro-economy-quest\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",null,null,\"micro-economy-quest\",\"mdr_51ABASNT7P8KMR2GCA3GN5685F\",\"quest\",\"QuestGroupModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<QuestCollectionBinderCollection> CreateFromQuestQuestUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

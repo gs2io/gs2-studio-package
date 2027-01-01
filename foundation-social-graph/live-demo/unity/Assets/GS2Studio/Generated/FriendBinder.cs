@@ -85,7 +85,6 @@ namespace GS2Studio.Generated.Friend
         /// <inheritdoc />
         public abstract bool LoadedUserdataFriendFriendUser { get; }
 
-
         private protected ReadOnlyFriendBinder(MutableFriend model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -260,11 +259,9 @@ namespace GS2Studio.Generated.Friend
             string? __sdk__userdataFriendFriendUser_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __userdataFriendFriendUserLoader = Runs__userdataFriendFriendUserLoader ? new global::Gs2Bind.Gs2Friend.FriendUserLoader("Friend", (string.IsNullOrEmpty(__sdk__userdataFriendFriendUser_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataFriendFriendUser_1!), withProfile: true) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableFriend CreateModel(FriendId id)
@@ -286,6 +283,7 @@ namespace GS2Studio.Generated.Friend
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -392,8 +390,6 @@ namespace GS2Studio.Generated.Friend
                 model.PublicProfile = default;
             }
         }
-
         #endregion
-
     }
 }

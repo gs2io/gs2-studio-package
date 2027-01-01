@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.TriggerPull
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyTriggerPullBinderCollection WhereTrigger(TriggerId trigger)
         {
@@ -116,14 +115,12 @@ namespace GS2Studio.Generated.TriggerPull
         private static bool MatchTrigger(IReadOnlyTriggerPullBinder b, TriggerId trigger)
             => EqualityComparer<TriggerId>.Default.Equals(b.Trigger, trigger);
         #endregion
-
     }
 
     public sealed class TriggerPullBinderCollection : ReadOnlyTriggerPullBinderCollection, ITriggerPullBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<TriggerPullBinder> _binders = new List<TriggerPullBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, TriggerPullBinder> _bindersByRowKey = new Dictionary<string, TriggerPullBinder>();

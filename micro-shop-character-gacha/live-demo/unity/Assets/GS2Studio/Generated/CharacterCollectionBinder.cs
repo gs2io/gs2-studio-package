@@ -230,11 +230,9 @@ namespace GS2Studio.Generated.CharacterCollection
             string? __sdk__userdataInventoryCharacterInventoryModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __inventoryCharacterNamespaceInventoryModelLoader = new global::Gs2Bind.Gs2Inventory.InventoryModelLoader("Character", (string.IsNullOrEmpty(__sdk__inventoryCharacterNamespaceInventoryModel_1) ? "Character" : __sdk__inventoryCharacterNamespaceInventoryModel_1!));
             __userdataInventoryCharacterInventoryModelLoader = new global::Gs2Bind.Gs2Inventory.InventoryLoader("Character", (string.IsNullOrEmpty(__sdk__userdataInventoryCharacterInventoryModel_1) ? "Character" : __sdk__userdataInventoryCharacterInventoryModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterCollection CreateModel(CharacterCollectionId id)
@@ -257,6 +255,7 @@ namespace GS2Studio.Generated.CharacterCollection
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -374,8 +373,6 @@ namespace GS2Studio.Generated.CharacterCollection
                 model.CurrentCapacity = default;
             }
         }
-
         #endregion
-
     }
 }

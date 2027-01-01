@@ -15,7 +15,6 @@ using Cysharp.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 
-
 namespace GS2Studio.Generated.CharacterGradeStep
 {
     /// <summary>Read consumers can substitute this contract without implementing server actions or owning binder lifecycle.</summary>
@@ -207,8 +206,6 @@ namespace GS2Studio.Generated.CharacterGradeStep
         private bool _disposed;
         internal bool _mounted;
 
-
-
         /// <summary>Factories own initialization and mounting so external consumers cannot construct an incomplete binder.</summary>
         internal CharacterGradeStepBinder(
             MutableCharacterGradeStep model,
@@ -216,9 +213,7 @@ namespace GS2Studio.Generated.CharacterGradeStep
             global::Gs2.Unity.Util.IGameSession session
         ) : base(model, gs2, session)
         {
-
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterGradeStep CreateModel(CharacterGradeStepId id)
@@ -239,6 +234,7 @@ namespace GS2Studio.Generated.CharacterGradeStep
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -251,13 +247,11 @@ namespace GS2Studio.Generated.CharacterGradeStep
         public void Subscribe(global::System.Action? onChange = null)
         {
             ThrowIfDisposed();
-
         }
 
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         private void ThrowIfDisposed()
@@ -299,6 +293,5 @@ namespace GS2Studio.Generated.CharacterGradeStep
 
             global::System.GC.SuppressFinalize(this);
         }
-
     }
 }

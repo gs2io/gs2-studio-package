@@ -167,7 +167,6 @@ namespace GS2Studio.Generated.Energy
         /// <inheritdoc />
         public abstract bool LoadedStaminaEnergyNamespaceStaminaModel { get; }
 
-
         private protected ReadOnlyEnergyBinder(MutableEnergy model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -439,7 +438,6 @@ namespace GS2Studio.Generated.Energy
             string? __sdk__userdataStaminaEnergyStaminaModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __staminaEnergyNamespaceStaminaModelLoader = Runs__staminaEnergyNamespaceStaminaModelLoader ? new global::Gs2Bind.Gs2Stamina.StaminaModelLoader("Energy", (string.IsNullOrEmpty(__sdk__staminaEnergyNamespaceStaminaModel_1) ? _model.Id : __sdk__staminaEnergyNamespaceStaminaModel_1!)) : null!;
             __exchangeEnergyRecoverNamespaceRateModelLoader = Runs__exchangeEnergyRecoverNamespaceRateModelLoader ? new global::Gs2Bind.Gs2Exchange.RateModelLoader("EnergyRecover", (string.IsNullOrEmpty(__sdk__exchangeEnergyRecoverNamespaceRateModel_1) ? _model.Id : __sdk__exchangeEnergyRecoverNamespaceRateModel_1!)) : null!;
@@ -448,7 +446,6 @@ namespace GS2Studio.Generated.Energy
             __transactionConsumeActionLoader = Runs__transactionConsumeActionLoader ? new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("EnergyConsume", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!), 0) : null!;
             __userdataStaminaEnergyStaminaModelLoader = Runs__userdataStaminaEnergyStaminaModelLoader ? new global::Gs2Bind.Gs2Stamina.StaminaLoader("Energy", (string.IsNullOrEmpty(__sdk__userdataStaminaEnergyStaminaModel_1) ? _model.Id : __sdk__userdataStaminaEnergyStaminaModel_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableEnergy CreateModel(EnergyId id)
@@ -475,6 +472,7 @@ namespace GS2Studio.Generated.Energy
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -745,7 +743,6 @@ namespace GS2Studio.Generated.Energy
                 model.CurrentValue = default;
             }
         }
-
         #endregion
 
         #region MasterData reverse decode
@@ -805,6 +802,5 @@ namespace GS2Studio.Generated.Energy
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

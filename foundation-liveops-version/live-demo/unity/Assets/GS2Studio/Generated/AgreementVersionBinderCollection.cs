@@ -96,15 +96,12 @@ namespace GS2Studio.Generated.AgreementVersion
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class AgreementVersionBinderCollection : ReadOnlyAgreementVersionBinderCollection, IAgreementVersionBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<AgreementVersionBinder> _binders = new List<AgreementVersionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, AgreementVersionBinder> _bindersByRowKey = new Dictionary<string, AgreementVersionBinder>();
@@ -437,6 +434,7 @@ namespace GS2Studio.Generated.AgreementVersion
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"VersionVersion\",\"foundation-liveops-version\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",null,null,\"foundation-liveops-version\",\"mdr_319778V7S98XR8N360KTTD5ZS2\",\"version\",\"VersionModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<AgreementVersionBinderCollection> CreateFromVersionVersionUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

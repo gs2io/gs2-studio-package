@@ -102,7 +102,6 @@ namespace GS2Studio.Generated.BundleProduct
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyBundleProductBinderCollection WhereStoreProduct(StoreProductId storeProduct)
         {
@@ -136,14 +135,12 @@ namespace GS2Studio.Generated.BundleProduct
         private static bool MatchSchedule(IReadOnlyBundleProductBinder b, ScheduleId schedule)
             => b.Schedule.HasValue && EqualityComparer<ScheduleId>.Default.Equals(b.Schedule.Value, schedule);
         #endregion
-
     }
 
     public sealed class BundleProductBinderCollection : ReadOnlyBundleProductBinderCollection, IBundleProductBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<BundleProductBinder> _binders = new List<BundleProductBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, BundleProductBinder> _bindersByRowKey = new Dictionary<string, BundleProductBinder>();
@@ -474,6 +471,7 @@ namespace GS2Studio.Generated.BundleProduct
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ShowcaseBundle_DisplayItem\",\"micro-shop-bundle\",\"mdr_535KRZ0CN7BGABWF8XTZ25WMX1\",null,null,\"micro-shop-bundle\",\"mdr_535KRZ0CN7BGABWF8XTZ25WMX1\",\"showcase\",\"DisplayItem\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<BundleProductBinderCollection> CreateFromShowcaseBundle_SalesItemMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

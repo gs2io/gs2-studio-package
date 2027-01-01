@@ -50,7 +50,6 @@ namespace GS2Studio.Generated.StarterGift
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IStarterGiftBinderFactory? factory)
         {
             _binderFactory = factory;
@@ -68,7 +67,6 @@ namespace GS2Studio.Generated.StarterGift
             else
                 DisposeOwnedBinder();
         }
-
 
         /// <summary>
         /// Not needed after an action, nor after one that failed: the bound row already follows the GS2 SDK cache, which applies action results.

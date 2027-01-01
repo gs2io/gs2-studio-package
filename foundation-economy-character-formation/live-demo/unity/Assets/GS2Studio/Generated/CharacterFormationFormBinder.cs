@@ -200,10 +200,8 @@ namespace GS2Studio.Generated.CharacterFormationForm
             int? __sdk__userdataFormationForm_2 = null
         ) : base(model, gs2, session)
         {
-
             __userdataFormationFormLoader = new global::Gs2Bind.Gs2Formation.FormLoader("CharacterFormation", "CharacterFormation", (__sdk__userdataFormationForm_2 ?? index));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterFormationForm CreateModel(CharacterFormationFormId id)
@@ -225,6 +223,7 @@ namespace GS2Studio.Generated.CharacterFormationForm
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -338,6 +337,5 @@ namespace GS2Studio.Generated.CharacterFormationForm
             await __userdataFormationFormLoader.SetFormWithVerify(_gs2, _session, slots: slots, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

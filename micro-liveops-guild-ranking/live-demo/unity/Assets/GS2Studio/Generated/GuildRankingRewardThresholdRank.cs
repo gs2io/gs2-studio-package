@@ -13,12 +13,17 @@ namespace GS2Studio.Generated.GuildRankingReward
         public int Value { get; }
 
         public GuildRankingRewardThresholdRank(int value)
-        {            Value = value;        }        public bool Equals(GuildRankingRewardThresholdRank other) => Value.Equals(other.Value);
+        {
+            Value = value;
+        }
+
+        public bool Equals(GuildRankingRewardThresholdRank other) => Value.Equals(other.Value);
         public override bool Equals(object? obj) => obj is GuildRankingRewardThresholdRank other && Equals(other);
         public override int GetHashCode() => Value.GetHashCode();
         public override string ToString() => Value.ToString();
 
         public int CompareTo(GuildRankingRewardThresholdRank other) => Value.CompareTo(other.Value);
+
         public static implicit operator int(GuildRankingRewardThresholdRank id) => id.Value;
         public static explicit operator GuildRankingRewardThresholdRank(int value) => new GuildRankingRewardThresholdRank(value);
 

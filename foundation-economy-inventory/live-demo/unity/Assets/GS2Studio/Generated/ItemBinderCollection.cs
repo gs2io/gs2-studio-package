@@ -103,15 +103,12 @@ namespace GS2Studio.Generated.Item
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class ItemBinderCollection : ReadOnlyItemBinderCollection, IItemBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<ItemBinder> _binders = new List<ItemBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, ItemBinder> _bindersByRowKey = new Dictionary<string, ItemBinder>();
@@ -444,6 +441,7 @@ namespace GS2Studio.Generated.Item
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"InventoryInventory\",\"foundation-economy-inventory\",\"mdr_2MZFS2Y6618P68QQHD5XJHVFV5\",null,null,\"foundation-economy-inventory\",\"mdr_2MZFS2Y6618P68QQHD5XJHVFV5\",\"inventory\",\"SimpleItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<ItemBinderCollection> CreateFromExchangeItemGainMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -647,6 +645,7 @@ namespace GS2Studio.Generated.Item
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeItemGain\",\"foundation-economy-inventory-demo\",\"mdr_458KCGR65PBYEAQY4PZN1E6X4S\",null,null,\"foundation-economy-inventory-demo\",\"mdr_458KCGR65PBYEAQY4PZN1E6X4S\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<ItemBinderCollection> CreateFromExchangeItemSpendMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -850,6 +849,7 @@ namespace GS2Studio.Generated.Item
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeItemSpend\",\"foundation-economy-inventory-demo\",\"mdr_5YKJWTPD8BAC19G3AQ15T8P2ZB\",null,null,\"foundation-economy-inventory-demo\",\"mdr_5YKJWTPD8BAC19G3AQ15T8P2ZB\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<ItemBinderCollection> CreateFromInventoryInventoryUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

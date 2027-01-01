@@ -94,7 +94,6 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyCharacterEnhanceBonusBinderCollection WhereEnhance(CharacterEnhanceId enhance)
         {
@@ -112,14 +111,12 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
         private static bool MatchEnhance(IReadOnlyCharacterEnhanceBonusBinder b, CharacterEnhanceId enhance)
             => EqualityComparer<CharacterEnhanceId>.Default.Equals(b.Enhance, enhance);
         #endregion
-
     }
 
     public sealed class CharacterEnhanceBonusBinderCollection : ReadOnlyCharacterEnhanceBonusBinderCollection, ICharacterEnhanceBonusBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<CharacterEnhanceBonusBinder> _binders = new List<CharacterEnhanceBonusBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterEnhanceBonusBinder> _bindersByRowKey = new Dictionary<string, CharacterEnhanceBonusBinder>();
@@ -174,7 +171,6 @@ namespace GS2Studio.Generated.CharacterEnhanceBonus
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.

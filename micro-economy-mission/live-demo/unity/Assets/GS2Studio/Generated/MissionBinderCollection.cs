@@ -100,7 +100,6 @@ namespace GS2Studio.Generated.Mission
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyMissionBinderCollection WhereMissionCollection(MissionCollectionId missionCollection)
         {
@@ -134,7 +133,6 @@ namespace GS2Studio.Generated.Mission
         private static bool MatchCounter(IReadOnlyMissionBinder b, MissionCounterId counter)
             => EqualityComparer<MissionCounterId>.Default.Equals(b.Counter, counter);
         #endregion
-
     }
 
     public sealed class MissionBinderCollection : ReadOnlyMissionBinderCollection, IMissionBinderCollection

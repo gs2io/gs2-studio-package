@@ -105,15 +105,12 @@ namespace GS2Studio.Generated.Character
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class CharacterBinderCollection : ReadOnlyCharacterBinderCollection, ICharacterBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<CharacterBinder> _binders = new List<CharacterBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, CharacterBinder> _bindersByRowKey = new Dictionary<string, CharacterBinder>();
@@ -445,6 +442,7 @@ namespace GS2Studio.Generated.Character
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"InventoryCharacter\",\"foundation-economy-character\",\"mdr_3EJ714VYYS8V2SWXMCQTYD32VN\",null,null,\"foundation-economy-character\",\"mdr_3EJ714VYYS8V2SWXMCQTYD32VN\",\"inventory\",\"ItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterBinderCollection> CreateFromExchangeCharacterTrainMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -648,6 +646,7 @@ namespace GS2Studio.Generated.Character
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeCharacterTrain\",\"foundation-economy-character-demo\",\"mdr_610EXTERWVB0FRCTCXD30A4ZX6\",null,null,\"foundation-economy-character-demo\",\"mdr_610EXTERWVB0FRCTCXD30A4ZX6\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<CharacterBinderCollection> CreateFromInventoryCharacterUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

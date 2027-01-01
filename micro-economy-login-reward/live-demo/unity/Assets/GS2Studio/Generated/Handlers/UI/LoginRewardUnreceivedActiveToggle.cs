@@ -9,7 +9,6 @@ using System;
 
 using UnityEngine;
 
-
 using GS2Studio.Generated.LoginReward;
 using GS2Studio.Generated.LoginRewardCollection;
 using GS2Studio.Generated.Runtime;

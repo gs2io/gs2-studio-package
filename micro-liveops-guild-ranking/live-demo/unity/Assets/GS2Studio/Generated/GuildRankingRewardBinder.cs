@@ -221,10 +221,8 @@ namespace GS2Studio.Generated.GuildRankingReward
             string? __sdk__transactionAcquireAction_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Ranking2.ClusterRankingModelRankingRewardAcquireActionArrayLoader("GuildRanking", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Ranking : __sdk__transactionAcquireAction_1!), _model.ThresholdRank);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableGuildRankingReward CreateModel(GuildRankingRewardId id, GuildRankingId ranking, GuildRankingRewardThresholdRank thresholdRank)
@@ -259,6 +257,7 @@ namespace GS2Studio.Generated.GuildRankingReward
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -392,6 +391,5 @@ namespace GS2Studio.Generated.GuildRankingReward
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

@@ -102,7 +102,6 @@ namespace GS2Studio.Generated.Guild
         /// <inheritdoc />
         public abstract bool LoadedUserdataGuildGuildGuildModel { get; }
 
-
         private protected ReadOnlyGuildBinder(MutableGuild model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -329,12 +328,10 @@ namespace GS2Studio.Generated.Guild
             string? __sdk__userdataGuildGuildGuildModel_2 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __guildGuildNamespaceGuildModelLoader = new global::Gs2Bind.Gs2Guild.GuildModelLoader("Guild", (string.IsNullOrEmpty(__sdk__guildGuildNamespaceGuildModel_1) ? _model.Id : __sdk__guildGuildNamespaceGuildModel_1!));
             __userdataGuildGuildGuildModelLoader = Runs__userdataGuildGuildGuildModelLoader ? new global::Gs2Bind.Gs2Guild.JoinedGuildLoader("Guild", (string.IsNullOrEmpty(__sdk__userdataGuildGuildGuildModel_1) ? throw new global::System.InvalidOperationException("An SDK backing key is required for this loader.") : __sdk__userdataGuildGuildGuildModel_1!), (string.IsNullOrEmpty(__sdk__userdataGuildGuildGuildModel_2) ? (_model.JoinedGuildName ?? throw new global::System.InvalidOperationException("The model property supplying this loader's SDK key is not set.")) : __sdk__userdataGuildGuildGuildModel_2!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableGuild CreateModel(GuildId id, string joinedGuildName)
@@ -359,6 +356,7 @@ namespace GS2Studio.Generated.Guild
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -489,8 +487,6 @@ namespace GS2Studio.Generated.Guild
                 model.JoinedGuildName = source.GuildName;
             }
         }
-
         #endregion
-
     }
 }

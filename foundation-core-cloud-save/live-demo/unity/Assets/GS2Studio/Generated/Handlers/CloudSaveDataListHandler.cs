@@ -113,7 +113,6 @@ namespace GS2Studio.Generated.CloudSaveData
         private ICloudSaveDataBinderFactory ResolveBinderFactory()
             => _binderFactory ?? DefaultCloudSaveDataBinderFactory.Instance;
 
-
         /// <summary>
         /// Per-item sort-key changes do not trigger collection sorting; call this to refresh their order.
         /// </summary>

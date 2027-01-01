@@ -50,7 +50,6 @@ namespace GS2Studio.Generated.Ranking
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IRankingBinderFactory? factory)
         {
             _binderFactory = factory;

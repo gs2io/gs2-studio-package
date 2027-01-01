@@ -48,7 +48,6 @@ namespace GS2Studio.Generated.IdleStatus
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IIdleStatusBinderFactory? factory)
         {
             _binderFactory = factory;
@@ -66,7 +65,6 @@ namespace GS2Studio.Generated.IdleStatus
             else
                 DisposeOwnedBinder();
         }
-
 
         /// <summary>
         /// Not needed after an action, nor after one that failed: the bound row already follows the GS2 SDK cache, which applies action results.

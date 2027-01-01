@@ -98,7 +98,6 @@ namespace GS2Studio.Generated.VerifiedMission
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyVerifiedMissionBinderCollection WhereMissionCollection(MissionCollectionId missionCollection)
         {
@@ -116,7 +115,6 @@ namespace GS2Studio.Generated.VerifiedMission
         private static bool MatchMissionCollection(IReadOnlyVerifiedMissionBinder b, MissionCollectionId missionCollection)
             => EqualityComparer<MissionCollectionId>.Default.Equals(b.MissionCollection, missionCollection);
         #endregion
-
     }
 
     public sealed class VerifiedMissionBinderCollection : ReadOnlyVerifiedMissionBinderCollection, IVerifiedMissionBinderCollection

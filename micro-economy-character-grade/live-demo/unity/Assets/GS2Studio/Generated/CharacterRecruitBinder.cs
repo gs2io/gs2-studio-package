@@ -206,12 +206,10 @@ namespace GS2Studio.Generated.CharacterRecruit
             string? __sdk__exchangeCharacterRecruitNamespaceRateModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("CharacterRecruit", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!));
             __transactionAcquireAction2Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterRecruit", (string.IsNullOrEmpty(__sdk__transactionAcquireAction2_1) ? _model.Id : __sdk__transactionAcquireAction2_1!), 0);
             __exchangeCharacterRecruitNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterRecruit", (string.IsNullOrEmpty(__sdk__exchangeCharacterRecruitNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterRecruitNamespaceRateModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterRecruit CreateModel(CharacterRecruitId id)
@@ -235,6 +233,7 @@ namespace GS2Studio.Generated.CharacterRecruit
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -400,6 +399,5 @@ namespace GS2Studio.Generated.CharacterRecruit
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

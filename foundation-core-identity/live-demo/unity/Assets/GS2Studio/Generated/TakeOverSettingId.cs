@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.TakeOverSetting
         public string Value { get; }
 
         public TakeOverSettingId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(TakeOverSettingId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(TakeOverSettingId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is TakeOverSettingId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.TakeOverSetting
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(TakeOverSettingId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(TakeOverSettingId id) => id.Value;
         public static explicit operator TakeOverSettingId(string value) => new TakeOverSettingId(value);
 

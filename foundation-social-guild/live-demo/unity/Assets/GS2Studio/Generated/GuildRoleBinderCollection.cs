@@ -15,7 +15,6 @@ using System.Threading.Tasks;
 using Gs2.Unity.Core;
 using Gs2.Unity.Util;
 
-
 namespace GS2Studio.Generated.GuildRole
 {
     /// <summary>Use non-owning ordered rows because multiple backing rows may share one domain ID.</summary>
@@ -92,15 +91,12 @@ namespace GS2Studio.Generated.GuildRole
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class GuildRoleBinderCollection : ReadOnlyGuildRoleBinderCollection, IGuildRoleBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<GuildRoleBinder> _binders = new List<GuildRoleBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, GuildRoleBinder> _bindersByRowKey = new Dictionary<string, GuildRoleBinder>();
@@ -155,7 +151,6 @@ namespace GS2Studio.Generated.GuildRole
         public void Invalidate()
         {
             ThrowIfDisposed();
-
         }
 
         // Stable sorting preserves row order when both the sort key and domain ID compare equal.

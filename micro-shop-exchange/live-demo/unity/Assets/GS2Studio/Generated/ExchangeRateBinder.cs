@@ -257,13 +257,11 @@ namespace GS2Studio.Generated.ExchangeRate
             string? __sdk__transactionVerifyAction_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? _model.Id : __sdk__transactionConsumeAction_1!));
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!));
             __exchangeExchangeNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("Exchange", (string.IsNullOrEmpty(__sdk__exchangeExchangeNamespaceRateModel_1) ? _model.Id : __sdk__exchangeExchangeNamespaceRateModel_1!));
             __transactionVerifyActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelVerifyActionArrayLoader("Exchange", (string.IsNullOrEmpty(__sdk__transactionVerifyAction_1) ? _model.Id : __sdk__transactionVerifyAction_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableExchangeRate CreateModel(ExchangeRateId id)
@@ -288,6 +286,7 @@ namespace GS2Studio.Generated.ExchangeRate
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -433,6 +432,5 @@ namespace GS2Studio.Generated.ExchangeRate
             await new global::Gs2Bind.Gs2Exchange.RateModelLoader("Exchange", _model.Id).Exchange(_gs2, _session, count: count, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

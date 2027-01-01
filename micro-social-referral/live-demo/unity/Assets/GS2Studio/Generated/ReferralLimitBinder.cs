@@ -192,11 +192,9 @@ namespace GS2Studio.Generated.ReferralLimit
             string? __sdk__exchangeReferralDemoNamespaceRateModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ReferralDemo", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __exchangeReferralDemoNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("ReferralDemo", (string.IsNullOrEmpty(__sdk__exchangeReferralDemoNamespaceRateModel_1) ? _model.Id : __sdk__exchangeReferralDemoNamespaceRateModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableReferralLimit CreateModel(ReferralLimitId id)
@@ -219,6 +217,7 @@ namespace GS2Studio.Generated.ReferralLimit
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -321,6 +320,5 @@ namespace GS2Studio.Generated.ReferralLimit
             await new global::Gs2Bind.Gs2Exchange.RateModelLoader("ReferralDemo", _model.Id).Exchange(_gs2, _session, count: 1, config: config, duplicationAvoider: duplicationAvoider);
         }
         #endregion
-
     }
 }

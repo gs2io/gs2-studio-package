@@ -99,7 +99,6 @@ namespace GS2Studio.Generated.MissionCollection
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyMissionCollectionBinderCollection WhereSchedule(ScheduleId schedule)
         {
@@ -117,14 +116,12 @@ namespace GS2Studio.Generated.MissionCollection
         private static bool MatchSchedule(IReadOnlyMissionCollectionBinder b, ScheduleId schedule)
             => b.Schedule.HasValue && EqualityComparer<ScheduleId>.Default.Equals(b.Schedule.Value, schedule);
         #endregion
-
     }
 
     public sealed class MissionCollectionBinderCollection : ReadOnlyMissionCollectionBinderCollection, IMissionCollectionBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<MissionCollectionBinder> _binders = new List<MissionCollectionBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, MissionCollectionBinder> _bindersByRowKey = new Dictionary<string, MissionCollectionBinder>();
@@ -455,6 +452,7 @@ namespace GS2Studio.Generated.MissionCollection
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"MissionMission\",\"micro-economy-mission\",\"mdr_6TZWN38W1Y9BNAEXRSX3X8EJYM\",null,null,\"micro-economy-mission\",\"mdr_6TZWN38W1Y9BNAEXRSX3X8EJYM\",\"mission\",\"MissionGroupModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<MissionCollectionBinderCollection> CreateFromMissionMissionUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

@@ -269,7 +269,6 @@ namespace GS2Studio.Generated.Referral
             string? __sdk__transactionAcquireAction5_1 = null
         ) : base(model, gs2, session)
         {
-
             __exchangeReferralRewardNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__exchangeReferralRewardNamespaceRateModel_1) ? "referee" : __sdk__exchangeReferralRewardNamespaceRateModel_1!));
             __transactionConsumeActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelConsumeActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionConsumeAction_1) ? "referrer" : __sdk__transactionConsumeAction_1!), 0);
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? "referee" : __sdk__transactionAcquireAction_1!), 0);
@@ -281,7 +280,6 @@ namespace GS2Studio.Generated.Referral
             __transactionAcquireAction4Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction4_1) ? "referrer" : __sdk__transactionAcquireAction4_1!));
             __transactionAcquireAction5Loader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionArrayLoader("ReferralReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction5_1) ? "referee" : __sdk__transactionAcquireAction5_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableReferral CreateModel(ReferralId id)
@@ -312,6 +310,7 @@ namespace GS2Studio.Generated.Referral
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -727,6 +726,5 @@ namespace GS2Studio.Generated.Referral
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

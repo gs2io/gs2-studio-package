@@ -51,7 +51,6 @@ namespace GS2Studio.Generated.Guild
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IGuildBinderFactory? factory)
         {
             _binderFactory = factory;

@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.CloudSaveData
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(ICloudSaveDataBinderFactory? factory)
         {
             _binderFactory = factory;

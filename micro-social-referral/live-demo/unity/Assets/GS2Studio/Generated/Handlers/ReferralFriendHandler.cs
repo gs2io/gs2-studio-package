@@ -49,7 +49,6 @@ namespace GS2Studio.Generated.ReferralFriend
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IReferralFriendBinderFactory? factory)
         {
             _binderFactory = factory;

@@ -228,13 +228,11 @@ namespace GS2Studio.Generated.CharacterFormation
             string? __sdk__userdataFormationCharacterFormationMoldModel_1 = null
         ) : base(model, gs2, session)
         {
-
             __exchangeCharacterFormationExpandNamespaceRateModelLoader = new global::Gs2Bind.Gs2Exchange.RateModelLoader("CharacterFormationExpand", (string.IsNullOrEmpty(__sdk__exchangeCharacterFormationExpandNamespaceRateModel_1) ? _model.Id : __sdk__exchangeCharacterFormationExpandNamespaceRateModel_1!));
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2Exchange.RateModelAcquireActionLoader("CharacterFormationExpand", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.Id : __sdk__transactionAcquireAction_1!), 0);
             __formationCharacterFormationNamespaceMoldModelLoader = new global::Gs2Bind.Gs2Formation.MoldModelLoader("CharacterFormation", (string.IsNullOrEmpty(__sdk__formationCharacterFormationNamespaceMoldModel_1) ? "CharacterFormation" : __sdk__formationCharacterFormationNamespaceMoldModel_1!));
             __userdataFormationCharacterFormationMoldModelLoader = new global::Gs2Bind.Gs2Formation.MoldLoader("CharacterFormation", (string.IsNullOrEmpty(__sdk__userdataFormationCharacterFormationMoldModel_1) ? "CharacterFormation" : __sdk__userdataFormationCharacterFormationMoldModel_1!));
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableCharacterFormation CreateModel(CharacterFormationId id)
@@ -259,6 +257,7 @@ namespace GS2Studio.Generated.CharacterFormation
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -420,8 +419,6 @@ namespace GS2Studio.Generated.CharacterFormation
                 model.CurrentSaveArea = default;
             }
         }
-
         #endregion
-
     }
 }

@@ -63,7 +63,6 @@ namespace GS2Studio.Generated.LoginReward
         /// <inheritdoc />
         public abstract int ElementIndex { get; }
 
-
         private protected ReadOnlyLoginRewardBinder(MutableLoginReward model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -232,11 +231,9 @@ namespace GS2Studio.Generated.LoginReward
             string? __sdk__transactionAcquireAction_1 = null
         ) : base(model, gs2, session)
         {
-
             _rewardIndex = rewardIndex;
             __transactionAcquireActionLoader = new global::Gs2Bind.Gs2LoginReward.BonusModelRewardAcquireActionArrayLoader("LoginReward", (string.IsNullOrEmpty(__sdk__transactionAcquireAction_1) ? _model.LoginRewardCollection : __sdk__transactionAcquireAction_1!), rewardIndex);
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableLoginReward CreateModel(LoginRewardId id, LoginRewardCollectionId loginRewardCollection)
@@ -269,6 +266,7 @@ namespace GS2Studio.Generated.LoginReward
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -402,6 +400,5 @@ namespace GS2Studio.Generated.LoginReward
             return current == null ? null : current.ToString();
         }
         #endregion
-
     }
 }

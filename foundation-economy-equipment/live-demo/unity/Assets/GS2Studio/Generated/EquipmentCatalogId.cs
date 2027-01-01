@@ -13,7 +13,11 @@ namespace GS2Studio.Generated.EquipmentCatalog
         public string Value { get; }
 
         public EquipmentCatalogId(string value)
-        {            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));        }        public bool Equals(EquipmentCatalogId other) => Value == other.Value;
+        {
+            Value = value ?? throw new global::System.ArgumentNullException(nameof(value));
+        }
+
+        public bool Equals(EquipmentCatalogId other) => Value == other.Value;
         public override bool Equals(object? obj) => obj is EquipmentCatalogId other && Equals(other);
         public override int GetHashCode() => Value?.GetHashCode() ?? 0;
         public override string ToString() => Value;
@@ -21,6 +25,7 @@ namespace GS2Studio.Generated.EquipmentCatalog
         // Collection tie-breaks must use the same ID order regardless of the current culture.
         public int CompareTo(EquipmentCatalogId other) =>
             string.Compare(Value, other.Value, global::System.StringComparison.Ordinal);
+
         public static implicit operator string(EquipmentCatalogId id) => id.Value;
         public static explicit operator EquipmentCatalogId(string value) => new EquipmentCatalogId(value);
 

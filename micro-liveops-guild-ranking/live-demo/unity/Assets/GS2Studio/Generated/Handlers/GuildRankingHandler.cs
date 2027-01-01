@@ -51,7 +51,6 @@ namespace GS2Studio.Generated.GuildRanking
             _runtimeOverride = provider;
         }
 
-
         public void SetBinderFactory(IGuildRankingBinderFactory? factory)
         {
             _binderFactory = factory;

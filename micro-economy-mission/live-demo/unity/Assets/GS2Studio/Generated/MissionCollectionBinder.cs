@@ -91,7 +91,6 @@ namespace GS2Studio.Generated.MissionCollection
         /// <inheritdoc />
         public abstract bool LoadedUserdataMissionMissionMissionGroupModel { get; }
 
-
         private protected ReadOnlyMissionCollectionBinder(MutableMissionCollection model, global::Gs2.Unity.Core.Gs2Domain gs2, global::Gs2.Unity.Util.IGameSession session)
         {
             _model = model ?? throw new global::System.ArgumentNullException(nameof(model));
@@ -275,12 +274,10 @@ namespace GS2Studio.Generated.MissionCollection
             string? __sdk__userdataMissionMissionMissionGroupModel_1 = null
         ) : base(model, gs2, session)
         {
-
             _mountSurfaceValue = _mountSurface;
             __missionMissionNamespaceMissionGroupModelLoader = new global::Gs2Bind.Gs2Mission.MissionGroupModelLoader("Mission", (string.IsNullOrEmpty(__sdk__missionMissionNamespaceMissionGroupModel_1) ? _model.Id : __sdk__missionMissionNamespaceMissionGroupModel_1!));
             __userdataMissionMissionMissionGroupModelLoader = Runs__userdataMissionMissionMissionGroupModelLoader ? new global::Gs2Bind.Gs2Mission.CompleteLoader("Mission", (string.IsNullOrEmpty(__sdk__userdataMissionMissionMissionGroupModel_1) ? _model.Id : __sdk__userdataMissionMissionMissionGroupModel_1!)) : null!;
         }
-
 
         /// <summary>Seed identity before constructing loaders because their arguments may read model ID and reference properties.</summary>
         internal static MutableMissionCollection CreateModel(MissionCollectionId id)
@@ -303,6 +300,7 @@ namespace GS2Studio.Generated.MissionCollection
             await binder.MountAsync(cancellationToken);
             return binder;
         }
+
         public async global::System.Threading.Tasks.Task MountAsync(global::System.Threading.CancellationToken cancellationToken = default)
         {
             ThrowIfDisposed();
@@ -517,8 +515,6 @@ namespace GS2Studio.Generated.MissionCollection
                 model.NextResetAt = default;
             }
         }
-
         #endregion
-
     }
 }

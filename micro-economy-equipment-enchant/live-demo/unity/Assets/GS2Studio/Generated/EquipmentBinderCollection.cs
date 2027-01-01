@@ -112,7 +112,6 @@ namespace GS2Studio.Generated.Equipment
             _cache?.Clear();
         }
 
-
         #region Reference navigation
         public IReadOnlyEquipmentBinderCollection WhereCategory(EquipmentCategoryId category)
         {
@@ -146,7 +145,6 @@ namespace GS2Studio.Generated.Equipment
         private static bool MatchEnchant(IReadOnlyEquipmentBinder b, EquipmentEnchantId enchant)
             => b.Enchant.HasValue && EqualityComparer<EquipmentEnchantId>.Default.Equals(b.Enchant.Value, enchant);
         #endregion
-
     }
 
     public sealed class EquipmentBinderCollection : ReadOnlyEquipmentBinderCollection, IEquipmentBinderCollection
@@ -490,6 +488,7 @@ namespace GS2Studio.Generated.Equipment
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"InventoryEquipment\",\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",null,null,\"foundation-economy-equipment\",\"mdr_74CE4M8X7P8HTVNAF9MV0BHSG7\",\"inventory\",\"ItemModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromExchangeEquipmentDiscardMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -694,6 +693,7 @@ namespace GS2Studio.Generated.Equipment
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeEquipmentDiscard\",\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",null,null,\"foundation-economy-equipment-demo\",\"mdr_6M7AJBQK3ZA8A9BHRV62XQWVRB\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromExchangeEquipmentEnchantAddMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -898,6 +898,7 @@ namespace GS2Studio.Generated.Equipment
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeEquipmentEnchantAdd\",\"micro-economy-equipment-enchant-demo\",\"mdr_1GGPJSBVVQB1MAWJR3VTQ9Y7QK\",null,null,\"micro-economy-equipment-enchant-demo\",\"mdr_1GGPJSBVVQB1MAWJR3VTQ9Y7QK\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromExchangeEquipmentEnchantRerollMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -1102,6 +1103,7 @@ namespace GS2Studio.Generated.Equipment
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeEquipmentEnchantReroll\",\"micro-economy-equipment-enchant-demo\",\"mdr_7B5FM276ZTBNSAQYJ948JES7GM\",null,null,\"micro-economy-equipment-enchant-demo\",\"mdr_7B5FM276ZTBNSAQYJ948JES7GM\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EquipmentBinderCollection> CreateFromInventoryEquipmentUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,

@@ -103,15 +103,12 @@ namespace GS2Studio.Generated.Energy
             _dead = true;
             _cache?.Clear();
         }
-
-
     }
 
     public sealed class EnergyBinderCollection : ReadOnlyEnergyBinderCollection, IEnergyBinderCollection
     {
         private readonly global::Gs2.Unity.Core.Gs2Domain _gs2;
         private readonly global::Gs2.Unity.Util.IGameSession _session;
-
         private readonly List<EnergyBinder> _binders = new List<EnergyBinder>();
         // Reconcile by backing row key because distinct rows may share a domain ID.
         private readonly Dictionary<string, EnergyBinder> _bindersByRowKey = new Dictionary<string, EnergyBinder>();
@@ -444,6 +441,7 @@ namespace GS2Studio.Generated.Energy
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"StaminaEnergy\",\"foundation-economy-energy\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",null,null,\"foundation-economy-energy\",\"mdr_50W1CZCFK9821RVN6VZJ8P3JZ5\",\"stamina\",\"StaminaModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromExchangeEnergyRecoverMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -647,6 +645,7 @@ namespace GS2Studio.Generated.Energy
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeEnergyRecover\",\"foundation-economy-energy-demo\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",null,null,\"foundation-economy-energy-demo\",\"mdr_1XEHH2NYH5BWYTCAZ0SFPMYHW8\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromExchangeEnergyConsumeMasterDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
@@ -850,6 +849,7 @@ namespace GS2Studio.Generated.Energy
             if (string.IsNullOrEmpty(__key0)) return null;
             return string.Concat("[\"master\",\"ExchangeEnergyConsume\",\"foundation-economy-energy-demo\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",null,null,\"foundation-economy-energy-demo\",\"mdr_57KN8WGDJJBYHAZR30EV6G0H9R\",\"exchange\",\"RateModel\"]|", __key0.Length.ToString(global::System.Globalization.CultureInfo.InvariantCulture), ":", __key0);
         }
+
         /// <summary>Leave subscription ownership with the caller so construction does not start a persistent listener.</summary>
         public static async Task<EnergyBinderCollection> CreateFromStaminaEnergyUserDataAsync(
             global::Gs2.Unity.Core.Gs2Domain gs2,
